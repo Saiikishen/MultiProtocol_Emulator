@@ -1,15 +1,15 @@
 # Development checklist
 
-Status at repository initialization: 19 November 2026.
+Progress updated: 25 November 2026. Historical starting notes remain in Day1.md.
 
 ## 1. Establish the 8x4 toolchain baseline
 
 - [x] Run the unchanged adder test locally; save simulator/tool versions.
 - [x] Pass Verilator lint and the Yosys structural check.
 - [x] Pass the new repository's RTL test and documentation workflows.
-- [ ] Complete 8x4 GDS generation with the pinned CMOS5L flow.
-- [ ] Pass Tiny Tapeout precheck and gate-level simulation on that build.
-- [ ] Save the run ID, source SHA, artifacts, warnings and physical results.
+- [x] Complete 8x4 GDS generation with the pinned CMOS5L flow.
+- [x] Pass Tiny Tapeout precheck and gate-level simulation on that build.
+- [x] Save the run ID, source SHA, artifacts, warnings and physical results.
 
 A passing combinational example validates the flow, not the proposed emulator.
 Do not infer a core frequency or SRAM feasibility from this result.
@@ -18,8 +18,18 @@ The completed checks used source `6327d96528f02c483ecdad33ee30d942260b8e52`.
 Cloud evidence: [RTL test](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164499)
 and [documentation](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164455).
 The [physical workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500)
-was still running when this progress record was written. Its downstream precheck
-and gate-level results are pending. Check the live run before updating this record.
+completed successfully. Its 10 precheck cases and one gate-level test passed.
+[Saved results](../reports/baseline_results_8x4.json) identify the source, PDK,
+GDS checksum, physical metrics and warnings. Downloaded raw artifacts remain
+under ignored `reports/local/cloud/8x4/` in the local working copy.
+
+Warning disposition: clock-tree warnings are expected for the combinational
+adder, and generic fallback SDC provides no core-frequency evidence. KLayout
+DRC skipped inside hardening is covered by the separate passing CMOS5L precheck.
+OpenROAD's unsupported LEF rule warnings, absent long-wire threshold and absent
+IR-drop voltage-source locations remain recorded limitations. Power-pin/antenna
+metadata warnings are retained; the flow/precheck passed. Review these again
+with real memories and sequential RTL, rather than treating them as waived.
 
 ## 2. Define the programmable engine before RTL expansion
 
@@ -33,6 +43,15 @@ and gate-level results are pending. Check the live run before updating this reco
 
 Deliverable: architecture/ISA v0.1, pin/register maps, executable model and a
 minimal assembler, with explicit unresolved choices.
+
+Completed in this contribution: provisional instruction/cycle contract,
+two-core Python model, assembler, UART TX example, SCL release/wait primitive,
+CRC kernel and independent behavioral tests. See [ISA v0.1](isa-v0.1.md) and
+[example measurements](../reports/model_examples_v0.1.json).
+
+Still open before the RTL skeleton: the actual host-SPI command/register and
+physical pin maps, SRAM/flip-flop choice, memory capacities, monitor/mailbox
+parameters and timing constraints. Small kernels do not size complete stacks.
 
 ## 3. Build and measure the feasibility skeleton
 

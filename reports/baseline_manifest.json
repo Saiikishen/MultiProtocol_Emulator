@@ -39,8 +39,13 @@
     "docs": {"status": "passed", "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164455"},
     "physical": {
       "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500",
-      "status_at_recording": "in_progress",
-      "acceptance": "Pending GDS, precheck and gate-level results; check the live run."
+      "status_at_recording": "completed_successfully",
+      "reviewed_on": "2026-11-25",
+      "gds": "passed",
+      "precheck": "10 cases passed; no failures, errors or skips",
+      "gate_level": "1 case passed; no failures, errors or skips",
+      "acceptance": "Template-adder 8x4 baseline accepted; no emulator or SRAM feasibility claim.",
+      "summary": "reports/baseline_results_8x4.json"
     }
   },
   "summary_tool_validation": "20 focused success/error fixtures passed; historical 1x1 artifact parsing checked. This is not evidence for the new physical run.",

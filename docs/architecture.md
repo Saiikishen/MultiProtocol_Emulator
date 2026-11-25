@@ -6,6 +6,12 @@ The current RTL remains the Tiny Tapeout adder baseline. It implements none of
 the engines, loader, protocol firmware or diagnostic features described here.
 Passing the baseline flow does not establish this architecture's feasibility.
 
+Update, 25 November: the separate [v0.1 instruction contract](isa-v0.1.md),
+Python model, assembler and small firmware examples are now available. They
+use provisional 16-bit registers and 32-bit instructions. They do not implement
+the SPI loader, mailboxes or monitor hardware, and their candidate capacities
+remain subject to firmware sizing and physical validation.
+
 ## Purpose and agreed structure
 
 Build a protocol emulator whose pin behavior is controlled by reloadable

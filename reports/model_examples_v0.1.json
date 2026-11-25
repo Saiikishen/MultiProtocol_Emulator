@@ -1,0 +1,133 @@
+{
+  "scope": "Provisional v0.1 Python model only; no synthesized emulator RTL or bus-speed claim",
+  "ci_source_sha": null,
+  "source_files_sha256": {
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
+    "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
+    "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb",
+    "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
+    "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
+    "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
+    "tests/test_assembler.py": "668aade3df914bf01599e05db1659d1ae18fe5f4bb22decc951fe0df9cc9272b",
+    "tests/test_examples.py": "c134b2cccc54555cb0ee3a09b68f37e30459f56bcb4f674ba7243363e591f003",
+    "tests/test_model.py": "42452592798b4d300dfdfe1a89e5f2b1d1579cc87aefd5db9e9b89c19379fd04",
+    "tools/report_model.py": "cb0a6a9787ef590324ee8efccd15dbd2f60243916a401a0773696b7a89884754"
+  },
+  "candidate_storage_bits_two_cores": 24576,
+  "examples": [
+    {
+      "example": "uart_tx",
+      "source": "firmware/examples/uart_tx.asm",
+      "program_words": 33,
+      "program_bytes": 132,
+      "program_capacity_words": 256,
+      "initialized_data_words": 0,
+      "highest_initialized_data_address": null,
+      "data_capacity_words": 256,
+      "system_ticks_through_halt": 188,
+      "executed_instructions": 33,
+      "r0_at_halt": 1,
+      "gpio_changes": [
+        {
+          "cycle": 7,
+          "output": 1,
+          "enable": 1
+        },
+        {
+          "cycle": 25,
+          "output": 0,
+          "enable": 1
+        },
+        {
+          "cycle": 41,
+          "output": 1,
+          "enable": 1
+        },
+        {
+          "cycle": 57,
+          "output": 0,
+          "enable": 1
+        },
+        {
+          "cycle": 73,
+          "output": 1,
+          "enable": 1
+        },
+        {
+          "cycle": 89,
+          "output": 0,
+          "enable": 1
+        },
+        {
+          "cycle": 121,
+          "output": 1,
+          "enable": 1
+        },
+        {
+          "cycle": 137,
+          "output": 0,
+          "enable": 1
+        },
+        {
+          "cycle": 153,
+          "output": 1,
+          "enable": 1
+        },
+        {
+          "cycle": 187,
+          "output": 0,
+          "enable": 0
+        }
+      ],
+      "program_sha256": "3ac144a13c5f14321efde15a74c79f996742a099aaed71d8601d38774b759f15"
+    },
+    {
+      "example": "i2c_wait",
+      "source": "firmware/examples/i2c_wait.asm",
+      "program_words": 9,
+      "program_bytes": 36,
+      "program_capacity_words": 256,
+      "initialized_data_words": 0,
+      "highest_initialized_data_address": null,
+      "data_capacity_words": 256,
+      "system_ticks_through_halt": 26,
+      "executed_instructions": 7,
+      "r0_at_halt": 1,
+      "gpio_changes": [
+        {
+          "cycle": 1,
+          "output": 0,
+          "enable": 1
+        },
+        {
+          "cycle": 9,
+          "output": 0,
+          "enable": 0
+        }
+      ],
+      "program_sha256": "c054837d42cd9a262ceb97b38d8831aa3f12b73176feaa81fdad549c922340b2"
+    },
+    {
+      "example": "modbus_crc",
+      "source": "firmware/examples/modbus_crc.asm",
+      "program_words": 22,
+      "program_bytes": 88,
+      "program_capacity_words": 256,
+      "initialized_data_words": 8,
+      "highest_initialized_data_address": 255,
+      "data_capacity_words": 256,
+      "system_ticks_through_halt": 731,
+      "executed_instructions": 362,
+      "r0_at_halt": 52677,
+      "gpio_changes": [],
+      "program_sha256": "5f313547385c7fc7d383e18df256565e65501dfae4557d65c347f291566e9343"
+    }
+  ],
+  "limits": [
+    "These are small example programs, not complete protocol stacks or minimum capacity measurements.",
+    "The CRC result slot at address255 is a fixture choice, not evidence that256 datawords are necessary.",
+    "Inputs are already synchronized; host APIs do not implement the serial SPI loader.",
+    "Physical reports apply only to the separate template-adder baseline."
+  ]
+}
