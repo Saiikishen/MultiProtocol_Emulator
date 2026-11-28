@@ -6,6 +6,9 @@ on:
       - 'tests/**'
       - 'firmware/**'
       - 'tools/report_model.py'
+      - 'tools/report_memory.py'
+      - 'tools/run_host_demo.py'
+      - 'reports/baseline_results_8x4.json'
       - '.github/workflows/model.yaml'
   pull_request:
     paths:
@@ -13,6 +16,9 @@ on:
       - 'tests/**'
       - 'firmware/**'
       - 'tools/report_model.py'
+      - 'tools/report_memory.py'
+      - 'tools/run_host_demo.py'
+      - 'reports/baseline_results_8x4.json'
       - '.github/workflows/model.yaml'
   workflow_dispatch:
 jobs:
@@ -23,11 +29,19 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Check ISA, assembler, timing and example programs
+      - name: Check ISA, assembler, host commands, memory budgets and timing
         run: python -m unittest discover -s tests -v
       - name: Report example occupancy and model cycles
         run: python tools/report_model.py --output reports/local/model_examples.json
+      - name: Check host-loaded dual-core demonstration
+        run: python tools/run_host_demo.py --output reports/local/host_demo.json
+      - name: Report memory capacity and pinned SRAM evidence
+        run: python tools/report_memory.py --model-report reports/local/model_examples.json --output reports/local/memory_plan.json
       - uses: actions/upload-artifact@v7
         with:
           name: model-results
-          path: reports/local/model_examples.json
+          if-no-files-found: error
+          path: |
+            reports/local/model_examples.json
+            reports/local/host_demo.json
+            reports/local/memory_plan.json

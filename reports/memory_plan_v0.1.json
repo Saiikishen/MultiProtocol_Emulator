@@ -1,0 +1,220 @@
+{
+  "scope": "Day 3 candidate capacity and source-view study; no SRAM RTL or physical validation",
+  "sources_checked_on": "2026-11-28",
+  "source_files_sha256": {
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
+    "emulator/host.py": "0809dcac66ddf179e5a2b0138a588ca33896a0d68333724e40501524ae7b9034",
+    "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
+    "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb",
+    "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
+    "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
+    "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
+    "reports/baseline_results_8x4.json": "21903913e07b4420a4c82c22306d3da8a8c5bdec3eba8568d7c8c8c1614a382e",
+    "reports/model_examples_v0.1.json": "a2d915f6ab53d26c0f35737ae77b477ee111a1861a76e29d093aa5e2647053f0",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/report_model.py": "330d9bf94fe46f1464646865cb90c025a5624af31841147efe34b516092edc9b"
+  },
+  "candidate": {
+    "cores": 2,
+    "program_words_per_core": 256,
+    "program_word_bits": 32,
+    "data_words_per_core": 256,
+    "data_word_bits": 16,
+    "logical_storage_bits": 24576,
+    "logical_storage_bytes": 3072,
+    "physical_macros": 2,
+    "physical_words_per_macro": 512,
+    "physical_word_bits": 32,
+    "physical_storage_bits": 32768,
+    "program_window_inclusive": [
+      0,
+      255
+    ],
+    "data_window_inclusive": [
+      256,
+      511
+    ],
+    "required_physical_words_per_core": 512,
+    "spare_physical_words_per_core": 0,
+    "word_shortfall_per_core": 0,
+    "width_shortfall_bits": 0,
+    "unused_bits_in_allocated_words": 8192,
+    "capacity_ok": true,
+    "physical_feasibility": "not_validated"
+  },
+  "examples": [
+    {
+      "example": "uart_tx",
+      "program_words": 33,
+      "program_bytes": 132,
+      "program_capacity_words": 256,
+      "program_headroom_words": 223,
+      "program_shortfall_words": 0,
+      "program_occupancy_percent": 12.8906,
+      "initialized_data_words": 0,
+      "highest_initialized_data_address": null,
+      "data_address_span_words": 0,
+      "data_capacity_words": 256,
+      "data_span_shortfall_words": 0,
+      "fits_current_fixture": true,
+      "full_protocol_capacity_proven": false
+    },
+    {
+      "example": "i2c_wait",
+      "program_words": 9,
+      "program_bytes": 36,
+      "program_capacity_words": 256,
+      "program_headroom_words": 247,
+      "program_shortfall_words": 0,
+      "program_occupancy_percent": 3.5156,
+      "initialized_data_words": 0,
+      "highest_initialized_data_address": null,
+      "data_address_span_words": 0,
+      "data_capacity_words": 256,
+      "data_span_shortfall_words": 0,
+      "fits_current_fixture": true,
+      "full_protocol_capacity_proven": false
+    },
+    {
+      "example": "modbus_crc",
+      "program_words": 22,
+      "program_bytes": 88,
+      "program_capacity_words": 256,
+      "program_headroom_words": 234,
+      "program_shortfall_words": 0,
+      "program_occupancy_percent": 8.5938,
+      "initialized_data_words": 8,
+      "highest_initialized_data_address": 255,
+      "data_address_span_words": 256,
+      "data_capacity_words": 256,
+      "data_span_shortfall_words": 0,
+      "fits_current_fixture": true,
+      "full_protocol_capacity_proven": false
+    }
+  ],
+  "macro_evidence": {
+    "name": "RM_IHPSG13_1P_512x32_c2_bm_bist",
+    "status": "provisional_candidate_not_integrated",
+    "pdk_repository": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+    "pdk_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+    "cmos5l_library_symlink": "../../ihp-sg13g2/libs.ref/sg13g2_sram",
+    "upstream_views": [
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/doc/RM_IHPSG13_1P_512x32_c2_bm_bist.txt",
+        "git_blob_sha1": "2ad0a30921f97fcfc5691875e7123e76d6ee60fa",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/doc/RM_IHPSG13_1P_512x32_c2_bm_bist.txt"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_512x32_c2_bm_bist.lef",
+        "git_blob_sha1": "afaba433968f13da7f14b09d28f888f26bd6a6b6",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/lef/RM_IHPSG13_1P_512x32_c2_bm_bist.lef"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_512x32_c2_bm_bist.gds",
+        "git_blob_sha1": "cd149cb236a9b850c6b8742fc5e035b170664c51",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/gds/RM_IHPSG13_1P_512x32_c2_bm_bist.gds"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/cdl/RM_IHPSG13_1P_512x32_c2_bm_bist.cdl",
+        "git_blob_sha1": "1b58ff2ff63a492afba40aea0f2907aed110c33e",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/cdl/RM_IHPSG13_1P_512x32_c2_bm_bist.cdl"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_fast_1p32V_m55C.lib",
+        "git_blob_sha1": "bc51a983f1cc15c5383465dc1daa30fb341a92af",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_fast_1p32V_m55C.lib"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib",
+        "git_blob_sha1": "5bf9f229d15a450fb4585ef00f1b0794b980b1aa",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_typ_1p20V_25C.lib",
+        "git_blob_sha1": "e749ab275d4a91da377d2adf6921944ae0b57a89",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_typ_1p20V_25C.lib"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+        "git_blob_sha1": "7c92612d91d791a41d9561c95b057f16b6a6f7ec",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v"
+      },
+      {
+        "path": "ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+        "git_blob_sha1": "f6f009ecca80cb999fec6b76d2dbe54bf76a5957",
+        "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v"
+      }
+    ],
+    "contents_inspected": [
+      "datasheet",
+      "LEF",
+      "Verilog wrapper",
+      "shared behavioral model"
+    ],
+    "inventory_only": [
+      "GDS",
+      "CDL",
+      "Liberty"
+    ],
+    "lef_origin_um": [
+      0,
+      0
+    ],
+    "lef_size_um": [
+      416.64,
+      191.34
+    ],
+    "normal_ports": 1,
+    "address_bits": 9,
+    "data_bits": 32,
+    "read_behavior": "rising-edge request; registered output after that edge",
+    "write_mask": "one bit per data bit; 1 enables write",
+    "a_dly_tie": 1,
+    "bist_policy": "disabled; not a concurrent second core/host port",
+    "lef_power_pins": [
+      "VDD!",
+      "VDDARRAY!",
+      "VSS!"
+    ],
+    "lef_power_layer": "Metal4",
+    "liberty_corners": [
+      "fast_1p32V_m55C",
+      "slow_1p08V_125C",
+      "typ_1p20V_25C"
+    ]
+  },
+  "outline_arithmetic_only": {
+    "baseline_design": "Unmodified combinational template adder; no emulator cores or SRAM",
+    "baseline_run_url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500",
+    "tile_boundary_um": [
+      1724.16,
+      710.64
+    ],
+    "two_macro_outline_area_um2": 159439.7952,
+    "fraction_of_die_percent": 13.0128,
+    "excludes": [
+      "halos",
+      "routing channels",
+      "power connection",
+      "cores",
+      "host loader",
+      "register files",
+      "clock tree",
+      "timing checker",
+      "fault logic",
+      "event storage"
+    ],
+    "placement_or_timing_pass": false
+  },
+  "limits": [
+    "Logical 3 KiB uses two 2 KiB macros: 1 KiB physical padding is unused high data halfwords.",
+    "The 512-word layout has no spare physical words; full protocol firmware growth is unmeasured.",
+    "Small example occupancy is not proof that complete UART/SPI/I2C/MODBUS firmware fits.",
+    "CRC address 255 is a fixture choice, not a minimum data memory requirement.",
+    "Separate program/data macros remain an alternative; no area ranking without exact chosen views.",
+    "PDN, routing, SRAM timing, reset, wrapper simulation and precheck remain unvalidated.",
+    "Fast SRAM characterization is at -55 C; any mapping to -40 C flow corner needs explicit review.",
+    "Existing passing GDS/precheck is the adder baseline only."
+  ]
+}

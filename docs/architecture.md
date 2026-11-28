@@ -12,6 +12,12 @@ use provisional 16-bit registers and 32-bit instructions. They do not implement
 the SPI loader, mailboxes or monitor hardware, and their candidate capacities
 remain subject to firmware sizing and physical validation.
 
+Update, 28 November: the [host command contract](host-interface.md), byte-level
+loader model, [physical pin proposal](pin-map.md) and [memory study](memory-plan.md)
+are available. The provisional memory mapping uses a private 512x32 single-port
+SRAM per core, split into 256 instruction words and 256 low-half data words.
+Neither SPI RTL nor SRAM integration has been implemented or physically tested.
+
 ## Purpose and agreed structure
 
 Build a protocol emulator whose pin behavior is controlled by reloadable
@@ -44,10 +50,13 @@ memory or drive pins unexpectedly.
 
 After power loss or deselection/reselection, the host must reset/reinitialize
 the design, configure ownership and reload both images before starting them.
-Ordinary stop/start behavior and program-valid transitions need a precise host
-contract. Reset, stop, timeout recovery and fatal-fault output behavior must be
-specified separately. Tests must cover a running peer during permitted host
-access and reject programming attempts against an active core.
+The host contract now specifies stop/start and program-valid transitions:
+BEGIN invalidates only the stopped target, contiguous chunks fill the bank, and
+COMMIT validates length/CRC before enabling execution. It does not preserve the
+previous image during replacement. Reset, stop, timeout recovery and fatal-fault
+output behavior remain distinct. Model tests cover a running peer during
+permitted host access and reject programming attempts against an active core;
+real SPI/CDC and memory handoff still require RTL tests.
 
 ## Four priority features
 
@@ -89,8 +98,8 @@ document. Resolve the following from models and implementation evidence:
   macros; actual ports, read latency, power connections and physical views.
 - Mailbox/FIFO widths and depths, timer/timestamp widths, monitor rule count,
   snapshot layout, priority rules and maximum bounded-wait durations.
-- Host command encodings, register map, allowed concurrent reads, program-valid
-  rules, synchronization latency and the complete pin map.
+- Validate the provisional host commands, concurrent status reads, program-valid
+  rules and pin map in RTL; establish actual synchronization and command latency.
 - Supported system clock, protocol rates and timing tolerance. Planning targets
   become supported specifications only after cycle budgets and physical checks.
 
@@ -120,12 +129,13 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-First write cycle-level semantics and a provisional host/pin map. Implement an
-executable model and minimal assembler, then model representative UART, I2C and
-Modbus work to estimate instruction/data needs. Select candidate storage from
-those measurements and available memory views; feed its latency back into the
-ISA. Only then build the loader/core feasibility skeleton and run the matched
-physical comparisons. Freeze numeric contracts after reviewing those results.
+The cycle contract, assembler, executable model, byte-level host contract and
+candidate memory views are now available. The next step is a real SRAM wrapper
+and a loader/core feasibility skeleton, with differential tests against the
+model and matched physical comparisons. In parallel, size complete protocol
+programs and buffers; the existing small kernels do not establish their needs.
+Feed measured memory/control latency back into the ISA before freezing numeric
+contracts.
 
 Follow the [development checklist](development.md) and attach source revisions,
 assumptions and evidence to every claimed result.

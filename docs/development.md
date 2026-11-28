@@ -1,6 +1,6 @@
 # Development checklist
 
-Progress updated: 25 November 2026. Historical starting notes remain in Day1.md.
+Progress updated: 28 November 2026. Historical starting notes remain in Day1.md.
 
 ## 1. Establish the 8x4 toolchain baseline
 
@@ -49,14 +49,24 @@ two-core Python model, assembler, UART TX example, SCL release/wait primitive,
 CRC kernel and independent behavioral tests. See [ISA v0.1](isa-v0.1.md) and
 [example measurements](../reports/model_examples_v0.1.json).
 
-Still open before the RTL skeleton: the actual host-SPI command/register and
-physical pin maps, SRAM/flip-flop choice, memory capacities, monitor/mailbox
-parameters and timing constraints. Small kernels do not size complete stacks.
+Day 3 adds the [host command contract](host-interface.md), byte-level loader
+model/client, [pin map](pin-map.md), [candidate SRAM mapping](memory-plan.md),
+adversarial transfer tests and a host-loaded two-core demo. Read the
+[Day 3 walkthrough](../Day3.md) for the commands and expected results.
+
+Still open: real SPI/CDC timing, SRAM integration and physical validation,
+complete-firmware capacity, monitor/mailbox parameters and clock constraints.
+The proposed one-macro-per-core mapping is a candidate; small kernels and macro
+outline arithmetic do not establish full-system feasibility.
 
 ## 3. Build and measure the feasibility skeleton
 
 - Implement one parameterized core, then instantiate two copies with private
   state, a real loader and observable outputs.
+- First test the exact pinned SRAM wrapper's address windows, masks, read
+  latency, two simultaneous private accesses and safe host/core port handoff.
+- Implement host framing/CRC/READY in RTL and verify truncated bit/byte frames,
+  reset during transfers, response replay and asynchronous SCK/CS boundaries.
 - Load different programs through the host pins; exercise branch, memory and I/O.
 - Compare one core, two cores and diagnostics-inclusive builds using identical
   8x4 boundaries, flow versions and clock constraints.

@@ -84,7 +84,7 @@ def main():
     args = parser.parse_args()
     result = report()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     for item in result['examples']:
         print(f"{item['example']}: {item['program_words']} words / {item['program_bytes']} bytes, "
               f"{item['system_ticks_through_halt']} ticks")
