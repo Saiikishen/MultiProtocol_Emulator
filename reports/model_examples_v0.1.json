@@ -15,6 +15,7 @@
     "tests/test_host.py": "3cae895491aad79fdd49ac1fd350e16ae98223c531616ef716a02876359d468b",
     "tests/test_memory.py": "bc315bd0466125b8285204e64d3aae848573bb256686d63ef813bc4bc65f9840",
     "tests/test_model.py": "42452592798b4d300dfdfe1a89e5f2b1d1579cc87aefd5db9e9b89c19379fd04",
+    "tests/test_sram_tooling.py": "54a3a77313e7c6dc92a9bd716778bebdc4846b80babcae4279554e0304519f27",
     "tools/report_model.py": "330d9bf94fe46f1464646865cb90c025a5624af31841147efe34b516092edc9b"
   },
   "candidate_storage_bits_two_cores": 24576,

@@ -1,6 +1,6 @@
 # Development checklist
 
-Progress updated: 28 November 2026. Historical starting notes remain in Day1.md.
+Progress updated: 30 November 2026. Historical starting notes remain in Day1.md.
 
 ## 1. Establish the 8x4 toolchain baseline
 
@@ -61,10 +61,17 @@ outline arithmetic do not establish full-system feasibility.
 
 ## 3. Build and measure the feasibility skeleton
 
+Day 4 completes the standalone SRAM adapters and their functional/structural
+checks: 10 scenarios, 16,209 checks, 500 seeded cycles and two retained macro
+instances. See [Day 4](../Day4.md) and the [memory interface](memory-rtl.md).
+This is not yet an integrated processor or SRAM physical build.
+
 - Implement one parameterized core, then instantiate two copies with private
   state, a real loader and observable outputs.
-- First test the exact pinned SRAM wrapper's address windows, masks, read
-  latency, two simultaneous private accesses and safe host/core port handoff.
+- [x] Test the exact pinned SRAM wrapper's windows, masks, synchronous read
+  latency, reset, ownership and two simultaneous private accesses.
+- [ ] Verify safe stop/start and port handoff again with the actual core and
+  host-control state machines; external ownership inputs do not prove that integration.
 - Implement host framing/CRC/READY in RTL and verify truncated bit/byte frames,
   reset during transfers, response replay and asynchronous SCK/CS boundaries.
 - Load different programs through the host pins; exercise branch, memory and I/O.

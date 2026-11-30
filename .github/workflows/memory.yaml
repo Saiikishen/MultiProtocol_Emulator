@@ -1,0 +1,41 @@
+name: memory
+on:
+  push:
+    paths:
+      - 'src/mpe_*memory.v'
+      - 'test/memory/**'
+      - 'tools/fetch_sram_models.py'
+      - 'tools/run_memory_rtl.py'
+      - 'tools/report_memory.py'
+      - '.github/workflows/memory.yaml'
+  pull_request:
+    paths:
+      - 'src/mpe_*memory.v'
+      - 'test/memory/**'
+      - 'tools/fetch_sram_models.py'
+      - 'tools/run_memory_rtl.py'
+      - 'tools/report_memory.py'
+      - '.github/workflows/memory.yaml'
+  workflow_dispatch:
+jobs:
+  memory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install simulation and structural-check tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - name: Check pinned models and dual-bank RTL
+        run: python tools/run_memory_rtl.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: memory-results
+          if-no-files-found: error
+          path: |
+            reports/local/memory-rtl/*.json
+            reports/local/memory-rtl/*.log
+            reports/local/memory-rtl/*.ys
+            reports/local/pdk-sram/manifest.json

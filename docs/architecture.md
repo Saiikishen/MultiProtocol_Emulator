@@ -18,6 +18,12 @@ are available. The provisional memory mapping uses a private 512x32 single-port
 SRAM per core, split into 256 instruction words and 256 low-half data words.
 Neither SPI RTL nor SRAM integration has been implemented or physically tested.
 
+Update, 30 November: [Day 4](../Day4.md) implements and tests standalone
+single-bank and dual-bank SRAM adapters using the exact pinned functional PDK
+model. Generic synthesis retains two real macro instances. Processor/serial
+host integration and all SRAM physical validation remain open; the Tiny Tapeout
+top is still the original adder.
+
 ## Purpose and agreed structure
 
 Build a protocol emulator whose pin behavior is controlled by reloadable

@@ -8,6 +8,8 @@ on:
       - 'tools/report_model.py'
       - 'tools/report_memory.py'
       - 'tools/run_host_demo.py'
+      - 'tools/fetch_sram_models.py'
+      - 'tools/run_memory_rtl.py'
       - 'reports/baseline_results_8x4.json'
       - '.github/workflows/model.yaml'
   pull_request:
@@ -18,6 +20,8 @@ on:
       - 'tools/report_model.py'
       - 'tools/report_memory.py'
       - 'tools/run_host_demo.py'
+      - 'tools/fetch_sram_models.py'
+      - 'tools/run_memory_rtl.py'
       - 'reports/baseline_results_8x4.json'
       - '.github/workflows/model.yaml'
   workflow_dispatch:

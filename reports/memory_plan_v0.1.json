@@ -11,7 +11,7 @@
     "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
     "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
     "reports/baseline_results_8x4.json": "21903913e07b4420a4c82c22306d3da8a8c5bdec3eba8568d7c8c8c1614a382e",
-    "reports/model_examples_v0.1.json": "a2d915f6ab53d26c0f35737ae77b477ee111a1861a76e29d093aa5e2647053f0",
+    "reports/model_examples_v0.1.json": "fd492dff459f4b5929927b0947a4f45972e21ea31266b3706cf56eeebe8b8da7",
     "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
     "tools/report_model.py": "330d9bf94fe46f1464646865cb90c025a5624af31841147efe34b516092edc9b"
   },

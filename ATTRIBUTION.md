@@ -23,3 +23,12 @@ It does not include upstream commit ancestry. Original template provenance,
 authorship and licensing remain acknowledged here and in the source files.
 Older local project copies and reports are retained separately as historical
 material; they are not validation evidence for this repository's current build.
+
+Day 4 simulation downloads two unmodified SRAM Verilog models from the
+[IHP Open PDK](https://github.com/IHP-GmbH/IHP-Open-PDK) at revision
+`89d42ee6d2fd9b50b86a1aada6fee6673c3e6008`. They are copyright IHP PDK Authors,
+licensed under Apache-2.0. Their original notices are retained in the downloaded
+files. The fetch tool checks the exact upstream Git blob IDs and stores them
+under ignored `reports/local/pdk-sram/`; these files are not original project RTL.
+The new memory adapters instantiate the IHP macro by its exact name. See the
+[memory study](docs/memory-plan.md) for upstream views and provenance.

@@ -1,0 +1,114 @@
+{
+  "scope": "Day 4 SRAM adapter RTL and pinned functional PDK simulation; no integrated processor or physical signoff",
+  "ci_source_sha": null,
+  "source_files_sha256": {
+    "src/mpe_core_memory.v": "85a4728d3a76a92f1853c91d744fbff59038d3c15034b52be122c34331e3112b",
+    "src/mpe_dual_memory.v": "563f16c096221e9c6eed5cd6ebc73f75b25044d40ace21b9da4eb03c69eb24ff",
+    "test/memory/tb_memory.v": "f10587df10cb8ee50fe6e8653e322db227536393a0edc2d21e841d66f9b0be27",
+    "tools/run_memory_rtl.py": "b745a51af71243c1e0b05536be9ff64bf0bd7671374e1af391123b90d9f7b98e",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6"
+  },
+  "pdk_models": {
+    "repository": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+    "revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+    "license": "Apache-2.0",
+    "models": [
+      {
+        "file": "RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+        "git_blob_sha1": "7c92612d91d791a41d9561c95b057f16b6a6f7ec",
+        "sha256": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+        "bytes": 7504,
+        "url": "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v"
+      },
+      {
+        "file": "RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+        "git_blob_sha1": "f6f009ecca80cb999fec6b76d2dbe54bf76a5957",
+        "sha256": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+        "bytes": 3951,
+        "url": "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v"
+      }
+    ]
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "simulation": {
+    "status": "pass",
+    "cases": [
+      "unknown_memory_and_reset_control",
+      "program_data_boundaries_and_write_masks",
+      "host_address_and_selector_rejection_without_aliasing",
+      "simultaneous_core_reads_and_rejected_program_writes",
+      "core_data_store_load_and_idle_schedule",
+      "owner_priority_and_idle_response_clear",
+      "synchronous_read_latency_and_captured_response_selection",
+      "reset_blocks_access_clears_responses_and_retains_sram",
+      "peer_host_load_isolation_and_owner_handoff",
+      "seeded_mixed_requests_and_complete_readback"
+    ],
+    "case_count": 10,
+    "assertion_checks": 16209,
+    "randomized_cycles": 500,
+    "seed": "0x1badf00d"
+  },
+  "structure": {
+    "status": "pass",
+    "retained_sram_instances": [
+      "banks[0].bank.sram",
+      "banks[1].bank.sram"
+    ],
+    "macro_count": 2,
+    "generic_cell_count_including_macros": 353,
+    "inferred_memories": 0,
+    "inferred_latches": 0,
+    "limits": "Generic synthesis structure only; no mapped area, STA, placement or physical acceptance"
+  },
+  "commands": [
+    [
+      "iverilog",
+      "-V"
+    ],
+    [
+      "vvp",
+      "-V"
+    ],
+    [
+      "yosys",
+      "-V"
+    ],
+    [
+      "iverilog",
+      "-g2012",
+      "-Wall",
+      "-DFUNCTIONAL",
+      "-s",
+      "tb_memory",
+      "-o",
+      "reports/local/memory-rtl/memory.vvp",
+      "src/mpe_core_memory.v",
+      "src/mpe_dual_memory.v",
+      "reports/local/pdk-sram/RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+      "reports/local/pdk-sram/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+      "test/memory/tb_memory.v"
+    ],
+    [
+      "vvp",
+      "-n",
+      "reports/local/memory-rtl/memory.vvp"
+    ],
+    [
+      "yosys",
+      "-s",
+      "reports/local/memory-rtl/memory_check.ys"
+    ]
+  ],
+  "limits": [
+    "FUNCTIONAL omits macro timing checks; the test clock is not a supported chip frequency.",
+    "Requests are already synchronous; SPI pins, CRC loading and CDC are not implemented in this RTL.",
+    "The external core_running signal supplies ownership; no processor or upload-validity FSM is integrated.",
+    "Tiny Tapeout top remains the adder; its passing GDS cannot validate these SRAM modules."
+  ]
+}
