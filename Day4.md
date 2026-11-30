@@ -39,6 +39,14 @@ words across both banks. The [saved result](reports/memory_rtl_v0.1.json) record
 source hashes, exact vendor file hashes, tool versions, commands and case names.
 All **71 Python tests** also pass: the previous 68 plus three evidence-tool tests.
 
+Both [memory CI](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386324859)
+and [model CI](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386329699)
+passed at source `c6e435eb6d543d17bc61b02452f24889ad7ab82d`. Downloaded results
+match the local source hashes and test outputs. [CI evidence](reports/day4_ci.json)
+records those runs. The [project summary](docs/project-status.md) and
+[interactive PDF checklist](output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
+cover all work through Day 4 and the remaining acceptance tasks.
+
 | Check | Observed result |
 | --- | --- |
 | Addresses and windows | First/last instruction and data words stay distinct; full-width invalid addresses are rejected before narrowing |

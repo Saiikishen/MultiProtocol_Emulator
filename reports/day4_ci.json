@@ -1,0 +1,34 @@
+{
+  "source_sha": "c6e435eb6d543d17bc61b02452f24889ad7ab82d",
+  "verified_on": "2026-11-30",
+  "scope": "Day 4 software model and standalone SRAM adapter RTL only",
+  "runs": [
+    {
+      "workflow": "memory",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386324859",
+      "conclusion": "success",
+      "cases": 10,
+      "assertion_checks": 16209,
+      "randomized_cycles": 500,
+      "retained_macros": 2
+    },
+    {
+      "workflow": "model",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386329699",
+      "conclusion": "success",
+      "python_tests": 71
+    }
+  ],
+  "artifact_sha256": {
+    "memory_rtl.json": "9c099c31a9b125a12261eca9beb2a06d25582d7a91c96b806059a622fffaf992"
+  },
+  "source_files_sha256": {
+    "src/mpe_core_memory.v": "85a4728d3a76a92f1853c91d744fbff59038d3c15034b52be122c34331e3112b",
+    "src/mpe_dual_memory.v": "563f16c096221e9c6eed5cd6ebc73f75b25044d40ace21b9da4eb03c69eb24ff",
+    "test/memory/tb_memory.v": "f10587df10cb8ee50fe6e8653e322db227536393a0edc2d21e841d66f9b0be27",
+    "tools/run_memory_rtl.py": "b745a51af71243c1e0b05536be9ff64bf0bd7671374e1af391123b90d9f7b98e",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6"
+  },
+  "physical_sram_validation": "not_performed"
+}

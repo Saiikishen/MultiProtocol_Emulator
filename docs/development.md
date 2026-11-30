@@ -2,6 +2,9 @@
 
 Progress updated: 30 November 2026. Historical starting notes remain in Day1.md.
 
+See the [complete progress summary and remaining checklist](project-status.md)
+or the [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf).
+
 ## 1. Establish the 8x4 toolchain baseline
 
 - [x] Run the unchanged adder test locally; save simulator/tool versions.
