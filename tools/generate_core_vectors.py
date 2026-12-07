@@ -1,0 +1,510 @@
+"""Generate clock-by-clock CPU expectations from the existing Python oracle.
+
+The small controller below models only direct bring-up transactions. Instruction
+execution is delegated to emulator.model.Machine, independently of the RTL.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import random
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from emulator.assembler import assemble
+from emulator.host import CAUSE_CODES, PHASE_CODES, WAIT_CODES
+from emulator.isa import Opcode, decode, encode
+from emulator.model import Machine
+
+
+def pack(fields):
+    value = 0
+    shift = 0
+    for item, width in fields:
+        if not 0 <= int(item) < 1 << width:
+            raise ValueError(f'{item} does not fit {width} bits')
+        value |= int(item) << shift
+        shift += width
+    return value
+
+
+class Vectors:
+    def __init__(self, output):
+        self.output = Path(output)
+        self.output.mkdir(parents=True, exist_ok=True)
+        self.file = (self.output / 'vectors.hex').open('w', encoding='ascii', newline='\n')
+        self.cases = []
+        self.total = 0
+        self.opcodes = set()
+        self.faults = set()
+        self.previous_line = None
+        self.machine = None
+
+    def begin_case(self, name):
+        if self.previous_line is not None:
+            self.end_case()
+        self.name = name
+        self.case_ticks = 0
+        self.machine = Machine()
+        self.time = 0
+        self.upload = [False, False]
+        self.program_memory = [[None] * 256 for _ in range(2)]
+        self.row(reset=True)
+
+    def state(self, index):
+        core = self.machine.cores[index]
+        snapshot = core.snapshot
+        if snapshot:
+            self.faults.add(snapshot.cause)
+        return pack([(pack([(r, 16) for r in core.regs]), 128),
+                     (core.pc, 17), (PHASE_CODES[core.phase], 3),
+                     (core.running, 1), (core.program_valid, 1), (self.upload[index], 1),
+                     (len(core.program), 9), (core.out, 8), (core.oe, 8),
+                     (core.owner_mask, 8), (core.open_drain_mask, 8),
+                     (WAIT_CODES[core.wait_result], 2), (snapshot is not None, 1),
+                     (CAUSE_CODES[snapshot.cause] if snapshot else 0, 4),
+                     (snapshot.pc if snapshot else 0, 17),
+                     (snapshot.timestamp if snapshot else 0, 32),
+                     (snapshot.pins if snapshot else 0, 8)])
+
+    def row(self, *, reset=False, control=None, host=None, pins=255, expected_retained_read=None):
+        """One real clock edge, including setup/control cycles and peer execution."""
+        machine = self.machine
+        machine.cycle = self.time
+        ca = ce = ha = he = hr = 0
+        deferred = None
+        if reset:
+            machine.reset()
+            self.upload = [False, False]
+        elif control is not None and host is not None:
+            ce = he = 1
+        else:
+            if control is not None:
+                op, target, value = control
+                legal_target = target in (0, 1)
+                core = machine.cores[target] if legal_target else None
+                valid = False
+                if op == 6:
+                    entries = [value & 65535, value >> 16]
+                    valid = target == 3 and all(not c.running and c.program_valid and entries[i] < len(c.program)
+                                                 for i, c in enumerate(machine.cores))
+                    if valid:
+                        deferred = lambda: [machine.start(i, entry) for i, entry in enumerate(entries)]
+                elif legal_target:
+                    if op == 0:
+                        valid = not core.running and value == 0
+                        if valid:
+                            def begin():
+                                machine.stop(target)
+                                machine.cores[target].program = ()
+                                machine.cores[target].program_valid = False
+                                self.upload[target] = True
+                            deferred = begin
+                    elif op == 1:
+                        valid = not core.running and self.upload[target] and 1 <= value <= 256
+                        if valid:
+                            image = self.program_memory[target][:value]
+                            if any(word is None for word in image):
+                                raise ValueError('test tried to execute an incomplete trusted COMMIT')
+                            def commit():
+                                machine.load(target, image)
+                                self.upload[target] = False
+                            deferred = commit
+                    elif op == 2:
+                        owner, od = value & 255, (value >> 8) & 255
+                        valid = (not core.running and value >> 16 == 0 and not od & ~owner
+                                 and not owner & machine.cores[1 - target].owner_mask)
+                        if valid:
+                            deferred = lambda: machine.configure_pins(target, owner, od)
+                    elif op == 3:
+                        valid = not core.running and core.program_valid and value < len(core.program)
+                        if valid:
+                            deferred = lambda: machine.start(target, value)
+                    elif op == 4:
+                        valid = value == 0
+                        if valid:
+                            machine.stop(target)  # Suppress a store or LOAD commit on this edge.
+                    elif op == 5:
+                        valid = value == 0
+                        if valid:
+                            machine.acknowledge(target)  # A new capture on this edge wins.
+                ca, ce = int(valid), int(not valid)
+            if host is not None:
+                target, write, space, address, value = host
+                valid = (target in (0, 1) and address < 256 and not machine.cores[target].running
+                         and (not write or space or self.upload[target]))
+                ha, he = int(valid), int(not valid)
+                if valid:
+                    if write:
+                        if space:
+                            machine.write_data(target, address, value & 65535)
+                        else:
+                            self.program_memory[target][address] = value
+                    elif space:
+                        hr = machine.cores[target].data[address]
+                    else:
+                        hr = self.program_memory[target][address]
+                    if hr is None and expected_retained_read is not None and not write and space:
+                        # Reset forgets data in the software oracle but does not
+                        # erase physical SRAM. A directed reset/STOP fixture may
+                        # explicitly check a previously initialized physical word.
+                        hr = expected_retained_read
+                    if hr is None:
+                        raise ValueError('Day 5 trace read uninitialized memory; covered separately by Day 4')
+        if not reset:
+            for core in machine.cores:
+                if core.running and core.phase == 'EXEC':
+                    try:
+                        self.opcodes.add(int(decode(core._word).op))
+                    except ValueError:
+                        pass
+            machine.tick(pins)
+            if deferred:
+                deferred()
+        output = 0
+        enables = 0
+        for core in machine.cores:
+            output |= core.out & core.oe
+            enables |= core.oe
+        op, target, value = control if control is not None else (0, 0, 0)
+        htarget, write, space, address, hvalue = host if host is not None else (0, 0, 0, 0, 0)
+        stimulus = pack([(not reset, 1), (control is not None, 1), (op, 3), (target, 2), (value, 32),
+                         (host is not None, 1), (htarget, 2), (write, 1), (space, 1), (address, 16),
+                         (hvalue, 32), (pins, 8), (self.time & 0xffffffff, 32)])
+        other = pack([(ca, 1), (ce, 1), (ha, 1), (he, 1), (hr, 32), (output, 8), (enables, 8)])
+        record = stimulus | (self.state(0) << 160) | (self.state(1) << 416) | (other << 672)
+        record |= len(self.cases) << 736
+        if self.previous_line is not None:
+            self.file.write(f'{self.previous_line:0192x}\n')
+        self.previous_line = record
+        self.time += 1
+        self.case_ticks += 1
+        self.total += 1
+
+    def command(self, op, target=0, value=0, **kwargs):
+        self.row(control=(op, target, value), **kwargs)
+
+    def memory(self, target, write, space, address, value=0, **kwargs):
+        self.row(host=(target, write, space, address, value), **kwargs)
+
+    def load(self, target, words, owner=0, od=0, data=None):
+        if isinstance(words, str):
+            words = assemble(words)
+        self.command(0, target)
+        for address, word in enumerate(words):
+            self.memory(target, 1, 0, address, word)
+        self.command(1, target, len(words))
+        self.command(2, target, owner | od << 8)
+        for address, value in (data or {}).items():
+            self.memory(target, 1, 1, address, value)
+
+    def until_halt(self, pins=255, limit=2000):
+        for _ in range(limit):
+            if not any(core.running for core in self.machine.cores):
+                return
+            self.row(pins=pins(self) if callable(pins) else pins)
+        raise RuntimeError(f'{self.name} exceeded {limit} model ticks')
+
+    def end_case(self):
+        if self.previous_line is None:
+            return
+        self.file.write(f'{self.previous_line | (1 << 752):0192x}\n')
+        self.previous_line = None
+        self.cases.append({'name': self.name, 'ticks': self.case_ticks})
+
+    def finish(self):
+        self.end_case()
+        self.file.close()
+        lines = ['function [8*100-1:0] case_name;', 'input integer id;', 'begin', 'case (id)']
+        lines += [f'{i}: case_name = "{case["name"]}";' for i, case in enumerate(self.cases)]
+        lines += ['default: case_name = "unknown_case";', 'endcase', 'end', 'endfunction']
+        (self.output / 'case_names.vh').write_text('\n'.join(lines) + '\n', encoding='ascii', newline='\n')
+        paths = [ROOT / 'tools/generate_core_vectors.py', ROOT / 'emulator/model.py', ROOT / 'emulator/isa.py',
+                 ROOT / 'emulator/assembler.py', ROOT / 'emulator/host.py', *sorted(ROOT.glob('firmware/examples/*.asm'))]
+        return {'scope': 'Direct synchronous control and SRAM-backed CPU differential test; no serial SPI/CDC or physical timing',
+                'cases': self.cases, 'total_ticks': self.total, 'executed_opcodes': sorted(self.opcodes),
+                'observed_faults': sorted(self.faults), 'seed': '0x5a17',
+                'source_files_sha256': {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+                'vector_files_sha256': {name: hashlib.sha256((self.output / name).read_bytes()).hexdigest()
+                                        for name in ('vectors.hex', 'case_names.vh')},
+                'limits': ['Trusted COMMIT assumes complete image validation by the caller; no CRC loader is claimed.',
+                           'Inputs are synchronized samples; timestamps are provided externally by the harness.',
+                           'Uninitialized-memory values are excluded from this oracle and tested in the Day 4 four-state suite.']}
+
+
+def generate(output_dir):
+    v = Vectors(output_dir)
+    # Arithmetic, logical operations, all register fields, memory read/write,
+    # input extension, output masking and conditional branches in one fixture.
+    v.begin_case('arithmetic_memory_gpio_branches')
+    v.load(0, '''LDI R0,0xffff
+LDI R1,2
+ADD R0,R1
+MOV R2,R0
+SUB R2,R1
+ADDI R2,2
+LDI R3,0x1234
+AND R3,R2
+OR R3,R1
+XOR R3,R2
+ANDI R3,0xff
+XORI R3,0x8000
+SHL R3,1
+SHR R3,1
+LDI R4,255
+ST R3,R4
+LD R5,R4
+IN R6
+LDI R7,0xff
+OUT R6
+DIR R7
+PIN 7,Z
+JZ R0,bad
+JNZ R0,nonzero
+bad: LDI R0,0xbad
+nonzero: BLTU R5,R1,bad
+BLTU R0,R1,less
+JMP bad
+less: NOP
+HALT''', owner=255)
+    v.command(3)
+    v.until_halt(pins=0xa5)
+    v.memory(0, 0, 1, 255)
+    untaken = [[encode(Opcode.JEV, imm=99), encode(Opcode.JTO, imm=99), encode(Opcode.HALT)],
+               [encode(Opcode.LDI, imm=1), encode(Opcode.JZ, imm=99), encode(Opcode.HALT)],
+               [encode(Opcode.LDI, imm=0), encode(Opcode.JNZ, imm=99), encode(Opcode.HALT)],
+               [encode(Opcode.LDI, imm=1), encode(Opcode.BLTU, imm=99), encode(Opcode.HALT)]]
+    for i, source in enumerate(untaken):
+        v.begin_case(f'untaken_invalid_target_{i}')
+        v.load(0, source)
+        v.command(3)
+        v.until_halt()
+    for op in (Opcode.JMP, Opcode.JZ, Opcode.JNZ, Opcode.BLTU):
+        words = [encode(Opcode.LDI, a=1, imm=1), encode(op, a=0 if op != Opcode.JNZ else 1,
+                  b=1 if op == Opcode.BLTU else 0, imm=65535)]
+        v.begin_case(f'taken_invalid_target_{op.name.lower()}')
+        v.load(0, words)
+        v.command(3)
+        v.until_halt()
+    v.begin_case('fallthrough_pc_256_does_not_wrap')
+    v.load(0, [encode(Opcode.NOP)] * 256)
+    v.command(3, value=255)
+    v.until_halt()
+    # Every illegal field class plus an unknown opcode; none may mutate pins/RAM.
+    malformed = [0xff000000, 0x00000001, 0x01100000, 0x02010000, 0x02800000,
+                 0x03800000, 0x03080000, 0x03000001, 0x0c000010, 0x10000001,
+                 0x10010000, 0x13800000, 0x14010000, 0x16800000, 0x16020000,
+                 0x19010000, 0x1a000001, 0x1b030000, 0x1b000001, 0x1c080000,
+                 0x0f000001, 0x1b800000]
+    for i, word in enumerate(malformed):
+        v.begin_case(f'illegal_encoding_{i:02d}')
+        v.load(0, [word], owner=255, data={0: 0x4321})
+        v.command(3)
+        v.until_halt()
+        v.memory(0, 0, 1, 0)
+    for instruction in ('LD R0,R1', 'ST R0,R1'):
+        for address in (256, 65535):
+            v.begin_case(f'data_range_{instruction[:2].lower()}_{address}')
+            v.load(0, f'LDI R1,{address}\n{instruction}', data={0: 0x2468, 255: 0x1357})
+            v.command(3)
+            v.until_halt()
+            v.memory(0, 0, 1, 0)
+            v.memory(0, 0, 1, 255)
+    for name, source, owner, od in [
+            ('unowned_pin', 'PIN 1,HIGH', 1, 0),
+            ('unowned_dir', 'LDI R0,2\nDIR R0', 1, 0),
+            ('open_drain_pin', 'PIN 0,HIGH', 1, 1),
+            ('open_drain_out', 'PIN 0,LOW\nLDI R0,1\nOUT R0', 1, 1),
+            ('open_drain_dir', 'LDI R0,1\nOUT R0\nDIR R0', 1, 1),
+            ('open_drain_release', 'PIN 0,LOW\nPIN 0,Z\nHALT', 1, 1)]:
+        v.begin_case(name)
+        v.load(0, source, owner=owner, od=od)
+        v.command(3)
+        v.until_halt()
+    wait_source = 'WAIT 0,HIGH,3\nJEV event\nJTO timeout\nevent: LDI R0,1\nHALT\ntimeout: LDI R0,2\nHALT'
+    for event_delta in (-1, 0, 1, 2, 3, 4, None):
+        v.begin_case(f'wait_deadline_event_{event_delta}')
+        v.load(0, wait_source)
+        v.command(3)
+        armed = v.time + 1
+        event = None if event_delta is None else armed + event_delta
+        v.until_halt(pins=lambda s: int(event is not None and s.time >= event))
+    for level in (0, 1):
+        v.begin_case(f'wait_zero_level_{level}')
+        v.load(0, 'WAIT 0,HIGH,0\nHALT')
+        v.command(3)
+        v.until_halt(pins=level)
+    v.begin_case('maximum_wait_timestamp_wrap')
+    v.load(0, 'WAIT 0,HIGH,65535\nHALT')
+    v.time = 0xfffffff0
+    v.command(3)
+    v.until_halt(pins=0, limit=65540)
+    for sleep in (0, 1, 14, 65535):
+        v.begin_case(f'sleep_exact_{sleep}')
+        v.load(0, f'PIN 0,HIGH\nSLEEP {sleep}\nPIN 0,LOW\nHALT', owner=1)
+        v.command(3)
+        v.until_halt(limit=sleep + 20)
+    v.begin_case('first_failure_retained_then_instruction_ack')
+    v.load(0, 'WAIT 0,HIGH,0\nWAIT 1,HIGH,0\nACK\nWAIT 2,HIGH,0\nHALT')
+    v.command(3)
+    v.until_halt(pins=0)
+    # ACK and rejected control must leave an executing ST active; accepted STOP
+    # must cancel it. Each check reads through the real stopped-core memory port.
+    for action in ('stop', 'reset', 'ack', 'rejected', 'collision'):
+        v.begin_case(f'control_on_store_{action}')
+        v.load(0, 'LDI R0,0xbeef\nLDI R1,7\nST R0,R1\nHALT', data={7: 0x1234})
+        v.command(3)
+        while not (v.machine.cores[0].phase == 'EXEC' and v.machine.cores[0].pc == 2):
+            v.row()
+        if action == 'stop':
+            v.command(4)
+        elif action == 'reset':
+            v.row(reset=True)
+        elif action == 'ack':
+            v.command(5)
+        elif action == 'rejected':
+            v.command(3)
+        else:
+            v.row(control=(4, 0, 0), host=(0, 1, 1, 7, 0xdead))
+        v.until_halt()
+        v.memory(0, 0, 1, 7, expected_retained_read=0x1234 if action == 'reset' else None)
+    for phase, source, data in [('FETCH', 'LDI R0,5\nHALT', {}),
+                                ('LOAD', 'LDI R1,7\nLD R0,R1\nHALT', {7: 0xabcd}),
+                                ('WAIT', 'WAIT 0,HIGH,30\nHALT', {}),
+                                ('SLEEP', 'SLEEP 30\nHALT', {})]:
+        for action in ('stop', 'reset'):
+            v.begin_case(f'{action}_during_{phase.lower()}')
+            v.load(0, source, data=data)
+            v.command(3)
+            while v.machine.cores[0].phase != phase:
+                v.row(pins=0)
+            if action == 'stop':
+                v.command(4, pins=0)
+            else:
+                v.row(reset=True, pins=0)
+            v.row(pins=0)
+    v.begin_case('ack_same_edge_capture_wins')
+    v.load(0, 'WAIT 0,HIGH,0\nWAIT 1,HIGH,0\nHALT')
+    v.command(3)
+    while not (v.machine.cores[0].phase == 'EXEC' and v.machine.cores[0].pc == 1):
+        v.row(pins=0)
+    v.command(5, pins=0)
+    v.until_halt(pins=0)
+    v.begin_case('dual_first_records_and_independent_host_ack')
+    v.load(0, 'WAIT 0,HIGH,0\nHALT')
+    v.load(1, 'WAIT 1,HIGH,0\nHALT')
+    v.command(6, 3)
+    v.row(pins=0)
+    v.row(pins=0)
+    v.command(5, 0, pins=0)
+    v.until_halt(pins=0)
+    v.begin_case('stop_start_without_reload_retains_state_clears_wait')
+    v.load(0, 'LDI R0,0x1234\nPIN 0,HIGH\nWAIT 1,HIGH,0\nSLEEP 10\nHALT',
+           owner=1, data={9: 0x9876})
+    v.command(3)
+    while v.machine.cores[0].wait_result is None:
+        v.row(pins=0)
+    v.command(4, pins=0)
+    v.memory(0, 0, 1, 9)
+    v.command(3, value=3)
+    v.until_halt(pins=0)
+    v.begin_case('control_validation_and_atomic_dual_start')
+    for control in [(3, 0, 0), (1, 0, 1), (6, 3, 0), (0, 2, 0), (7, 0, 0), (5, 0, 1)]:
+        v.row(control=control)
+    v.memory(0, 1, 0, 0, 0x01000000)  # Requires BEGIN.
+    v.command(0)
+    for length in (0, 257, 65536):
+        v.command(1, value=length)
+    v.load(0, 'PIN 0,HIGH\nHALT', owner=1)
+    v.command(6, 3)
+    v.load(1, 'PIN 1,HIGH\nHALT', owner=2)
+    v.command(2, 1, 1)  # Overlap core 0.
+    v.command(2, 1, 0x0804)  # OD is not a subset.
+    v.command(2, 1, 0x10002)  # Reserved high bits.
+    v.command(6, 3, 2 << 16)  # Second entry invalid, neither starts.
+    v.command(6, 3)
+    v.command(0, 0)  # Running target rejects; both still execute.
+    v.memory(1, 1, 1, 0, 0x55)  # Running target rejects.
+    v.until_halt()
+    v.begin_case('reload_retains_data_latch_ownership_and_record')
+    v.load(0, 'PIN 0,HIGH\nWAIT 1,HIGH,0\nHALT', owner=1, data={9: 0x9876})
+    v.command(3)
+    v.until_halt(pins=0)
+    v.load(0, 'LDI R1,9\nLD R0,R1\nHALT', owner=1)
+    v.command(3)
+    v.until_halt()
+    v.memory(0, 0, 1, 9)
+    # Real firmware kernel fixtures, independently previously checked at model
+    # level, now subjected to every-edge RTL/oracle comparison.
+    uart = (ROOT / 'firmware/examples/uart_tx.asm').read_text(encoding='utf-8')
+    for value in range(256):
+        v.begin_case(f'uart_tx_byte_{value:02x}')
+        v.load(0, uart.replace('LDI R0, 0x00A5', f'LDI R0, {value}'), owner=1)
+        v.command(3)
+        v.until_halt()
+    i2c = (ROOT / 'firmware/examples/i2c_wait.asm').read_text(encoding='utf-8')
+    for when in (18, 19, 20, None):
+        v.begin_case(f'i2c_wait_event_{when}')
+        v.load(0, i2c, owner=1, od=1)
+        v.command(3)
+        start = v.time
+        v.until_halt(pins=lambda s: int(when is not None and s.time - start >= when))
+    crc = (ROOT / 'firmware/examples/modbus_crc.asm').read_text(encoding='utf-8')
+    rng = random.Random(0x5a17)
+    messages = [b'', b'123456789', bytes.fromhex('01030000000a'), bytes.fromhex('0207')]
+    messages += [bytes(rng.randrange(256) for _ in range(n)) for n in (1, 3, 8, 15)]
+    for index, message in enumerate(messages):
+        v.begin_case(f'crc_fixture_{index}')
+        v.load(1, crc, data={0: len(message), **dict(enumerate(message, 1))})
+        v.command(3, 1)
+        v.until_halt(limit=20000)
+        v.memory(1, 0, 1, 255)
+    v.begin_case('uart_with_peer_wait_stop_reload_and_restart')
+    v.load(0, uart, owner=1)
+    v.load(1, 'WAIT 1,LOW,100\nHALT')
+    v.command(6, 3)
+    for _ in range(25):
+        v.row()
+    v.command(4, 1)
+    v.load(1, 'LDI R0,0x99\nHALT')
+    v.command(3, 1)
+    v.until_halt()
+    v.begin_case('dual_uart_crc_concurrent')
+    v.load(0, uart, owner=1)
+    message = bytes.fromhex('01030000000a')
+    v.load(1, crc, data={0: len(message), **dict(enumerate(message, 1))})
+    v.command(6, 3)
+    v.until_halt()
+    v.memory(1, 0, 1, 255)
+    # Seeded arithmetic schedules vary all register indices and dependencies.
+    for fixture in range(24):
+        v.begin_case(f'seeded_arithmetic_{fixture:02d}')
+        words = [encode(Opcode.LDI, a=i, imm=rng.randrange(65536)) for i in range(8)]
+        for _ in range(40):
+            op = rng.choice([Opcode.MOV, Opcode.ADD, Opcode.SUB, Opcode.AND, Opcode.OR,
+                             Opcode.XOR, Opcode.ADDI, Opcode.ANDI, Opcode.XORI, Opcode.SHL, Opcode.SHR])
+            a = rng.randrange(8)
+            if op in (Opcode.ADDI, Opcode.ANDI, Opcode.XORI):
+                words.append(encode(op, a=a, imm=rng.randrange(65536)))
+            elif op in (Opcode.SHL, Opcode.SHR):
+                words.append(encode(op, a=a, imm=rng.randrange(16)))
+            else:
+                words.append(encode(op, a=a, b=rng.randrange(8)))
+        words.append(encode(Opcode.HALT))
+        v.load(0, words)
+        v.command(3)
+        v.until_halt()
+    manifest = v.finish()
+    if manifest['executed_opcodes'] != list(range(29)):
+        raise RuntimeError(f'incomplete valid opcode coverage: {manifest["executed_opcodes"]}')
+    (Path(output_dir) / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
+    return manifest
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, default=ROOT / 'reports/local/core-vectors')
+    args = parser.parse_args()
+    result = generate(args.output_dir)
+    print(f"Generated {len(result['cases'])} cases and {result['total_ticks']} clock rows; all 29 opcodes covered")

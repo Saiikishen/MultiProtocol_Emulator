@@ -11,6 +11,7 @@
     "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
     "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
     "tests/test_assembler.py": "668aade3df914bf01599e05db1659d1ae18fe5f4bb22decc951fe0df9cc9272b",
+    "tests/test_core_tooling.py": "ecca1b7b9ed4dbf389cdd07d0e7917f5a271e38efbed5600f210e3967311c0e1",
     "tests/test_examples.py": "c134b2cccc54555cb0ee3a09b68f37e30459f56bcb4f674ba7243363e591f003",
     "tests/test_host.py": "3cae895491aad79fdd49ac1fd350e16ae98223c531616ef716a02876359d468b",
     "tests/test_memory.py": "bc315bd0466125b8285204e64d3aae848573bb256686d63ef813bc4bc65f9840",

@@ -1,0 +1,33 @@
+"""Evidence guards for differential core verification, without external tools."""
+import unittest
+
+from tools.run_core_rtl import inspect_structure, parse_simulation
+from tools.report_memory import MACRO
+
+
+class CoreEvidenceTests(unittest.TestCase):
+    def test_complete_expected_cases_edges_and_opcode_coverage_are_required(self):
+        manifest = {'cases': [{'name': 'arithmetic'}, {'name': 'timing'}],
+                    'total_ticks': 42, 'executed_opcodes': list(range(29))}
+        log = 'CASE_PASS arithmetic\nCASE_PASS timing\nCORE_RTL_PASS cases=2 ticks=42 checks=84\n'
+        self.assertEqual(parse_simulation(log, manifest)['clock_edges_compared'], 42)
+        for bad in ('', log + log, log.replace('ticks=42', 'ticks=41'),
+                    log.replace('CASE_PASS timing', 'CASE_PASS arithmetic'), log + 'CORE_RTL_FAIL\n'):
+            with self.subTest(log=bad), self.assertRaises(RuntimeError):
+                parse_simulation(bad, manifest)
+        with self.assertRaisesRegex(RuntimeError, '29 ISA'):
+            parse_simulation(log, {**manifest, 'executed_opcodes': list(range(28))})
+
+    def test_two_macros_and_substantial_sequential_state_survive_synthesis(self):
+        def fixture(types):
+            return {'modules': {'mpe_dual_core': {'cells': {
+                str(i): {'type': kind} for i, kind in enumerate(types)}}}}
+        good = [MACRO, MACRO] + ['$_DFFE_PP0P_'] * 256
+        self.assertEqual(inspect_structure(fixture(good))['macro_count'], 2)
+        for bad in (good[1:], good[:100], good + ['$mem_v2'], good + ['$_DLATCH_P_']):
+            with self.subTest(types=bad[-2:]), self.assertRaises(RuntimeError):
+                inspect_structure(fixture(bad))
+
+
+if __name__ == '__main__':
+    unittest.main()
