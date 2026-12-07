@@ -1,0 +1,68 @@
+{
+  "source_sha": "8c743d1e6ebc3bbb2e5f83f9a4d52bfe702fb490",
+  "verified_on": "2026-12-07",
+  "scope": "Day 5 standalone dual processor RTL with real SRAM models and direct synchronous controls",
+  "runs": [
+    {
+      "workflow": "core",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767529740",
+      "conclusion": "success",
+      "cases": 369,
+      "clock_edges_compared": 200827,
+      "packed_bundle_comparisons": 602481,
+      "executed_opcodes": 29,
+      "retained_macros": 2,
+      "generic_cells_including_macros": 14192,
+      "generic_flip_flop_cells": 579
+    },
+    {
+      "workflow": "model",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767534352",
+      "conclusion": "success",
+      "python_tests": 73
+    }
+  ],
+  "artifact_sha256": {
+    "core_rtl.json": "c9bf4cfb2d25866ea49f28934338f491617ec7fafe63ac5c6a4b9e112e9d8212",
+    "model_examples.json": "2666c991502ad4c59599abe4cce5d3b9749cb5d6c690329a336ea1ca231fc7cb",
+    "memory_plan.json": "067354bc40ac074959d627fa46b3358a25ee77c9d62423772b3e83afccf45e96",
+    "host_demo.json": "e73b6c8cf698f5cb09be4a7e3416198d5b215b4e7a2f107b725c413e363ce572"
+  },
+  "source_files_sha256": {
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
+    "emulator/host.py": "0809dcac66ddf179e5a2b0138a588ca33896a0d68333724e40501524ae7b9034",
+    "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
+    "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb",
+    "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
+    "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
+    "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
+    "src/mpe_core.v": "9f53faecd77bdb8d7c9c4d10586f02eb770ba0dc49bb099f26cfdd600e24df58",
+    "src/mpe_core_memory.v": "85a4728d3a76a92f1853c91d744fbff59038d3c15034b52be122c34331e3112b",
+    "src/mpe_dual_core.v": "a01a78faa9a34981e50a6f0f65b64ab5075f8fcb98c6b66049da3ddfeff80daf",
+    "src/mpe_dual_memory.v": "563f16c096221e9c6eed5cd6ebc73f75b25044d40ace21b9da4eb03c69eb24ff",
+    "test/core/tb_core.v": "0d282447495846317bc4bfda6b8978ecaac6bdf674a85667a82c1556329b80ae",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/generate_core_vectors.py": "ffd96eecf524304d88b5d7ffc7cd1e20cd2948304237028af5272770163f4853",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/run_core_rtl.py": "42dfb95425982e56b4802a372dd0d36ada14be729f67557bcdfcf3661dca9e28"
+  },
+  "vector_files_sha256": {
+    "vectors.hex": "627d5812c219da5e5dcc30fd66cfe0df076302a8cbfe3e1fad341d709e9311bb",
+    "case_names.vh": "cdf8650e448b51717974270ee5da1f22f14e29dc427ec84012779b8228c3bad3"
+  },
+  "cloud_matches_local": [
+    "source hashes",
+    "vector manifest and generated vector hashes",
+    "all simulation results",
+    "generic synthesis structure"
+  ],
+  "physical_core_sram_validation": "not_performed",
+  "limits": [
+    "FUNCTIONAL simulation and generic synthesis do not establish ASIC frequency, area or physical feasibility.",
+    "Control and memory requests are already synchronous; no serial SPI, CRC loader or CDC RTL is included.",
+    "COMMIT trusts the enclosing loader to validate complete image contents and CRC.",
+    "The timestamp is a shared external input; its final system counter is not integrated here.",
+    "Tiny Tapeout top remains the adder. Mailboxes, independent monitor and full protocol firmware remain future work."
+  ]
+}

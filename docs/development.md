@@ -1,9 +1,10 @@
 # Development checklist
 
-Progress updated: 30 November 2026. Historical starting notes remain in Day1.md.
+Progress updated: 7 December 2026. Historical starting notes remain in Day1.md.
 
 See the [complete progress summary and remaining checklist](project-status.md)
-or the [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf).
+for current status. The [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
+is the historical Day 4 snapshot dated 30 November; it does not include Day 5.
 
 ## 1. Establish the 8x4 toolchain baseline
 
@@ -57,7 +58,7 @@ model/client, [pin map](pin-map.md), [candidate SRAM mapping](memory-plan.md),
 adversarial transfer tests and a host-loaded two-core demo. Read the
 [Day 3 walkthrough](../Day3.md) for the commands and expected results.
 
-Still open: real SPI/CDC timing, SRAM integration and physical validation,
+Still open: real SPI/CDC timing, SRAM physical integration and validation,
 complete-firmware capacity, monitor/mailbox parameters and clock constraints.
 The proposed one-macro-per-core mapping is a candidate; small kernels and macro
 outline arithmetic do not establish full-system feasibility.
@@ -67,21 +68,35 @@ outline arithmetic do not establish full-system feasibility.
 Day 4 completes the standalone SRAM adapters and their functional/structural
 checks: 10 scenarios, 16,209 checks, 500 seeded cycles and two retained macro
 instances. See [Day 4](../Day4.md) and the [memory interface](memory-rtl.md).
-This is not yet an integrated processor or SRAM physical build.
+At that milestone there was no integrated processor or SRAM physical build.
 
-- Implement one parameterized core, then instantiate two copies with private
-  state, a real loader and observable outputs.
+Day 5 adds one reusable core implementing all 29 provisional operations and two
+instances connected to the private SRAM adapters. Local checks pass 369 cases,
+200,827 clock edges and 602,481 comparisons against the Python oracle, plus
+73 Python tests. Yosys structural checks pass and retain two SRAM instances.
+See [Day 5](../Day5.md), the [core/control contract](core-rtl.md) and
+[saved results](../reports/core_rtl_v0.1.json). These are functional and generic
+synthesis results, not emulator placement, routing or clock-rate evidence.
+
+- [x] Implement one reusable core and instantiate two copies with private state,
+  direct synchronous controls and observable execution/failure state.
 - [x] Test the exact pinned SRAM wrapper's windows, masks, synchronous read
   latency, reset, ownership and two simultaneous private accesses.
-- [ ] Verify safe stop/start and port handoff again with the actual core and
-  host-control state machines; external ownership inputs do not prove that integration.
-- Implement host framing/CRC/READY in RTL and verify truncated bit/byte frames,
+- [x] Verify core instruction/memory timing and safe stop/start/port handoff
+  through the direct control interface, including cancellation of an EXEC store.
+- [x] Compare both cores against the model, including malformed instructions,
+  waits/deadlines, first-failure capture, ownership and peer execution.
+- [ ] Implement the real loader: direct COMMIT currently trusts the image length
+  and does not validate written-word completeness, chunk order or CRC.
+- [ ] Implement host framing/CRC/READY in RTL and verify truncated bit/byte frames,
   reset during transfers, response replay and asynchronous SCK/CS boundaries.
-- Load different programs through the host pins; exercise branch, memory and I/O.
-- Compare one core, two cores and diagnostics-inclusive builds using identical
+- [ ] Load different programs through the host pins; exercise branch, memory and I/O.
+- [ ] Integrate the timestamp counter, input/reset synchronization and safe
+  Tiny Tapeout output wrapper. The current fabrication top is still the adder.
+- [ ] Compare one core, two cores and diagnostics-inclusive builds using identical
   8x4 boundaries, flow versions and clock constraints.
-- Inspect retained netlist state, memory views, placement, routing and timing.
-- Record missing logic and its budget before deciding whether the complete
+- [ ] Inspect retained netlist state, memory views, placement, routing and timing.
+- [ ] Record missing logic and its budget before deciding whether the complete
   dual-core architecture remains feasible.
 
 Only after this gate should protocol and diagnostic implementation expand.

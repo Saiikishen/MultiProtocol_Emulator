@@ -71,6 +71,14 @@ verification, a reload case exposed a test-controller closure that invalidated
 the wrong expected core. Correcting that oracle-side control bug restored the
 intended BEGIN contract; the processor RTL did not need a change for it.
 
+GitHub reproduced these results at commit
+`8c743d1e6ebc3bbb2e5f83f9a4d52bfe702fb490`: both the
+[core workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767529740)
+and [Python workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767534352)
+passed. Downloaded artifacts match the local source hashes, vector manifest,
+simulation results and generic structure. [Saved CI evidence](reports/day5_ci.json)
+records the tested revision and artifact checksums.
+
 ## Reproduce the contribution
 
 Use Linux/WSL with Python 3.11+, Icarus Verilog and Yosys. The first hardware
