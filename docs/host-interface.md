@@ -7,9 +7,18 @@ interface is SPI mode 0, MSB first within each byte, with active-low CS and a
 separate READY output. Multi-byte numbers inside packets are little-endian.
 See the [pin map](pin-map.md).
 
+Update, 12 December: [Day 6](../Day6.md) implements this serial command path in
+`mpe_spi_link`, `mpe_host_controller` and `mpe_system`. The byte model remains a
+transaction-level oracle; it does not model wire or internal processing time.
+See the [controller contract](host-rtl.md) and [serial timing contract](spi-link.md)
+for RTL acceptance, synchronization and reset details. The fabrication top is
+still the separate adder baseline.
+
 ## Request, response and recovery
 
-One request occupies one CS window while READY is low:
+One request occupies one CS window while READY is low and no command is already
+outstanding. After submitting it, wait for READY before fetching the response;
+READY low during processing is not permission to submit a second command:
 
 | Byte offset | Request field |
 | --- | --- |
@@ -139,14 +148,20 @@ Wait values: none=0, EVENT=1, TIMEOUT=2. Timestamp is the low 32 bits of the sha
 tick count. Snapshot causes: WAIT_TIMEOUT=1, PC_RANGE=2, ILLEGAL_ENCODING=3,
 DATA_RANGE=4, OPEN_DRAIN_HIGH=5, PIN_OWNERSHIP=6. Once captured into a pending
 response, these bytes stay unchanged even if a core executes or its record is
-acknowledged before the response is fetched.
+acknowledged before the response is fetched. RTL additionally uses
+`MEMORY_RESPONSE=7` for an unexpected instruction/data response failure; the
+software machine does not produce that hardware integration diagnostic.
 
 Status values: OK=0, BAD_FRAME=1, BAD_CRC=2, BAD_COMMAND=3, BAD_CORE=4,
 BAD_FIELDS=5, CORE_RUNNING=6, ADDRESS_RANGE=7, BAD_COUNT=8, NO_UPLOAD=9,
 UPLOAD_ORDER=10, UPLOAD_INCOMPLETE=11, IMAGE_CRC=12, NO_PROGRAM=13,
-PIN_CONFLICT=14, UNINITIALIZED_DATA=15. Error payloads are empty. BAD_FRAME
-includes unsupported protocol versions. Rejections do not mutate machine or
-upload state; they still create a response to report the error.
+PIN_CONFLICT=14, UNINITIALIZED_DATA=15, INTERNAL_ERROR=16. Error payloads are empty. BAD_FRAME
+includes unsupported protocol versions. Protocol validation rejections do not
+mutate machine or upload state; they still create a response to report the
+error. INTERNAL_ERROR is the RTL's downstream bus failure/timeout diagnostic;
+reset/reload after it because already acknowledged writes cannot be rolled
+back. UNINITIALIZED_DATA remains an oracle diagnostic: actual SRAM has no
+initialized-word tracking. Initialize data before issuing a hardware read.
 
 ## Bring-up sequence
 

@@ -11,6 +11,7 @@ on:
       - 'tools/fetch_sram_models.py'
       - 'tools/run_memory_rtl.py'
       - 'tools/run_core_rtl.py'
+      - 'tools/run_host_rtl.py'
       - 'reports/baseline_results_8x4.json'
       - '.github/workflows/model.yaml'
   pull_request:
@@ -24,6 +25,7 @@ on:
       - 'tools/fetch_sram_models.py'
       - 'tools/run_memory_rtl.py'
       - 'tools/run_core_rtl.py'
+      - 'tools/run_host_rtl.py'
       - 'reports/baseline_results_8x4.json'
       - '.github/workflows/model.yaml'
   workflow_dispatch:

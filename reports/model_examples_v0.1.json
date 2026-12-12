@@ -4,7 +4,7 @@
   "source_files_sha256": {
     "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
     "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
-    "emulator/host.py": "0809dcac66ddf179e5a2b0138a588ca33896a0d68333724e40501524ae7b9034",
+    "emulator/host.py": "b5e3ff6694db3c14c588416241720b4ba1ae96dc659ddcb1d6ada47e64c119d5",
     "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
     "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb",
     "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
@@ -14,6 +14,7 @@
     "tests/test_core_tooling.py": "ecca1b7b9ed4dbf389cdd07d0e7917f5a271e38efbed5600f210e3967311c0e1",
     "tests/test_examples.py": "c134b2cccc54555cb0ee3a09b68f37e30459f56bcb4f674ba7243363e591f003",
     "tests/test_host.py": "3cae895491aad79fdd49ac1fd350e16ae98223c531616ef716a02876359d468b",
+    "tests/test_host_rtl_tooling.py": "6a8396916a3dbab0424c7205adf92ccac9807636bcfe3435b4b60e50522f6826",
     "tests/test_memory.py": "bc315bd0466125b8285204e64d3aae848573bb256686d63ef813bc4bc65f9840",
     "tests/test_model.py": "42452592798b4d300dfdfe1a89e5f2b1d1579cc87aefd5db9e9b89c19379fd04",
     "tests/test_sram_tooling.py": "54a3a77313e7c6dc92a9bd716778bebdc4846b80babcae4279554e0304519f27",

@@ -48,13 +48,15 @@ class Status(IntEnum):
     NO_PROGRAM = 13
     PIN_CONFLICT = 14
     UNINITIALIZED_DATA = 15
+    INTERNAL_ERROR = 16  # RTL adapter/control failure; requires reset/reload.
 
 
 PHASE_CODES = {'STOPPED': 0, 'FETCH': 1, 'EXEC': 2, 'LOAD': 3,
                'WAIT': 4, 'SLEEP': 5}
 WAIT_CODES = {None: 0, 'EVENT': 1, 'TIMEOUT': 2}
 CAUSE_CODES = {'WAIT_TIMEOUT': 1, 'PC_RANGE': 2, 'ILLEGAL_ENCODING': 3,
-               'DATA_RANGE': 4, 'OPEN_DRAIN_HIGH': 5, 'PIN_OWNERSHIP': 6}
+               'DATA_RANGE': 4, 'OPEN_DRAIN_HIGH': 5, 'PIN_OWNERSHIP': 6,
+               'MEMORY_RESPONSE': 7}
 
 
 @dataclass(frozen=True)

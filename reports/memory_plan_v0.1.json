@@ -4,14 +4,14 @@
   "source_files_sha256": {
     "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
     "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
-    "emulator/host.py": "0809dcac66ddf179e5a2b0138a588ca33896a0d68333724e40501524ae7b9034",
+    "emulator/host.py": "b5e3ff6694db3c14c588416241720b4ba1ae96dc659ddcb1d6ada47e64c119d5",
     "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
     "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb",
     "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
     "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
     "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
     "reports/baseline_results_8x4.json": "21903913e07b4420a4c82c22306d3da8a8c5bdec3eba8568d7c8c8c1614a382e",
-    "reports/model_examples_v0.1.json": "0004057273ca67ad0ed2ef3be05d5fbfdc099670803fc05baf3b3cd9a879582b",
+    "reports/model_examples_v0.1.json": "095620a132a0b77aa259a8e5ab3702fae597f9ecffc00bc1414f2a37e6ac2b64",
     "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
     "tools/report_model.py": "330d9bf94fe46f1464646865cb90c025a5624af31841147efe34b516092edc9b"
   },

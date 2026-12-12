@@ -1,0 +1,108 @@
+# Day 6 validated host controller
+
+12 December 2026. `src/mpe_host_controller.v` implements all 14 commands from
+the [host byte contract](host-interface.md), with the fixed Day 5 geometry of
+256 instruction words and 256 data words per core. It sits between the
+[SPI link](spi-link.md) and `mpe_dual_core`. All controller and core state uses
+the system clock. The link finishes collecting a CS window before handing its
+request to the controller; no serial shift register can directly write SRAM.
+
+## Packet validation and command effects
+
+The request interface carries a pulse, up to 43 packed bytes, the count of
+complete bytes and a partial/overflow flag. Byte zero occupies bits 7:0.
+The controller captures those fields and becomes busy before checking:
+
+1. Complete framing, magic, version, maximum payload and exact total length.
+2. Request CRC, one byte per system clock.
+3. Recognized command, core selection, reserved fields, count, range and state.
+4. The complete upload chunk's order and range before issuing its first write.
+
+The rejection order follows `emulator/host.py`. For example, unknown commands
+return BAD_COMMAND before target validation, while mutation commands reject a
+running target before inspecting their remaining fields. START_BOTH checks
+core 0 and then core 1 before issuing one simultaneous-start control pulse.
+Frame errors use the sequence byte if three complete bytes arrived, otherwise
+`0xff`. Malformed packets do not issue core or memory requests.
+
+Requests are serialized internally. Every control or memory request is a
+single-cycle pulse followed by acknowledgment handling. Control and SRAM
+requests are never asserted together. The private memory port remains with a
+running core; host data access and image programming require a stopped target.
+The other core continues executing during packet checks, data movement, CRC
+calculation and response reads.
+
+## Complete-image validation
+
+The controller maintains separate expected length, accepted-word cursor and
+rolling image CRC for each core. BEGIN acknowledges the core's image invalidation
+before initializing this tracking state. WRITE_PROGRAM requires 1..8 words,
+exact payload length, contiguous order and a complete range inside the declared
+image. Its rolling CRC is calculated from the frozen payload, then every word
+is written and acknowledged. Cursor/CRC publication and the successful response
+occur only after the last acknowledgment.
+
+COMMIT requires accepted length equal to expected length and the host-provided
+CRC equal to the rolling CRC. Only then does the controller issue the Day 5
+trusted COMMIT operation. Partial images, holes, duplicate chunks, incorrect
+CRCs and writes outside the declared image therefore cannot make an image
+startable through the serial interface. BEGIN replaces the stopped core's
+previous image immediately; this design has no second image bank or rollback.
+Raw instruction encodings are permitted in a valid image and are checked by
+the core during execution.
+
+WRITE_DATA validates its whole 1..16-word span before any write. READ_DATA waits
+for each SRAM response and freezes the returned low 16 bits into its payload.
+No data-validity bitmap is added: software must initialize words before reading
+them. The model-only UNINITIALIZED_DATA diagnostic is not a hardware promise;
+unknown SRAM data propagates as unknown bits in four-state simulation.
+
+## Coherent responses and processing time
+
+STATUS and READ_SNAPSHOT copy all their fields on one dispatch edge. Timestamp,
+PC, pin levels and other fields are not reread while the response is transmitted.
+PROGRAM_STATUS similarly captures the upload cursor/CRC together. Response CRC
+is calculated one byte per edge, then `response_valid` is asserted. All 39 packed
+response bytes, including zero padding, remain immutable until the SPI link
+reports an exactly complete fetch. Short, long and partial fetches replay the
+same result without repeating the command.
+
+`request_busy` remains high during processing and while a response is pending.
+A link window that starts while processing is ignored even if READY rises before
+that window ends. The host waits for READY before starting its response fetch;
+it must not use a fixed software delay in place of the handshake. The host
+contract's byte model does not represent this nonzero hardware processing time.
+
+CRC polynomial, initialization, byte order, payload layouts and ordinary status
+codes match the host contract. Snapshot cause 7, MEMORY_RESPONSE, is passed
+through from the Day 5 hardware diagnostic. A request needs at most 41 request
+CRC edges, 32 rolling-image CRC edges, 16 acknowledged memory transfers and
+37 response CRC edges, depending on its command. These are implementation work
+counts, not a supported SPI or ASIC clock frequency.
+
+## Reset and unexpected downstream failures
+
+Reset cancels controller requests, invalidates pending responses and clears all
+upload tracking. The enclosing system resets the cores at the same time. SRAM
+contents are not erased; configure, upload and initialize again after reset.
+
+The included adapters have fixed response latency. Each bus operation nevertheless
+has a 16-wait-edge timeout. An error response or missing acknowledgment produces
+INTERNAL_ERROR (status 16), avoiding indefinite busy. Upload failures additionally
+invalidate controller-side upload tracking, so another WRITE/COMMIT requires a
+new BEGIN. Status 16 is an integration failure, not an ordinary malformed-host
+request result; reset and reload before continuing.
+
+No rollback of already acknowledged SRAM writes is claimed for an unexpected
+downstream fault. Ordinary malformed frames/chunks are rejected before any write;
+an internal bus failure is a different failure class. A late or corrupt response
+after this timeout lies outside the fixed-latency adapter contract.
+
+## Verification boundary
+
+The Day 6 serial tests exercise this controller through SPI pins and actual IHP
+functional SRAM models, with independent packet CRC/response checks and software
+oracle fixtures. Read [Day 6](../Day6.md) for measured results and reproduction.
+Simulation does not prove metastability performance, physical clock margins,
+SRAM power connectivity or placement/routing. The fabrication top remains the
+adder until the separate physical integration milestone is completed.

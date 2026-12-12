@@ -1,10 +1,10 @@
 # Development checklist
 
-Progress updated: 7 December 2026. Historical starting notes remain in Day1.md.
+Progress updated: 12 December 2026. Historical starting notes remain in Day1.md.
 
 See the [complete progress summary and remaining checklist](project-status.md)
 for current status. The [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
-is the historical Day 4 snapshot dated 30 November; it does not include Day 5.
+is the historical Day 4 snapshot dated 30 November; it does not include later contributions.
 
 ## 1. Establish the 8x4 toolchain baseline
 
@@ -58,7 +58,7 @@ model/client, [pin map](pin-map.md), [candidate SRAM mapping](memory-plan.md),
 adversarial transfer tests and a host-loaded two-core demo. Read the
 [Day 3 walkthrough](../Day3.md) for the commands and expected results.
 
-Still open: real SPI/CDC timing, SRAM physical integration and validation,
+Still open: physical SPI/CDC timing, SRAM physical integration and validation,
 complete-firmware capacity, monitor/mailbox parameters and clock constraints.
 The proposed one-macro-per-core mapping is a candidate; small kernels and macro
 outline arithmetic do not establish full-system feasibility.
@@ -78,6 +78,14 @@ See [Day 5](../Day5.md), the [core/control contract](core-rtl.md) and
 [saved results](../reports/core_rtl_v0.1.json). These are functional and generic
 synthesis results, not emulator placement, routing or clock-rate evidence.
 
+Day 6 adds `mpe_system`: serial SPI framing, all host commands, packet/image CRC,
+complete-image loading, frozen responses, a shared timestamp and synchronized
+inputs/reset release. Read [Day 6](../Day6.md), [host RTL](host-rtl.md),
+[SPI timing assumptions](spi-link.md) and the [serial report](../reports/host_rtl_v0.1.json).
+Its serial acceptance checks are recorded separately from the Day 5 core tests.
+The eight-system-tick SPI interval assumptions are digital functional limits;
+physical CDC, pad timing and operating frequency still require validation.
+
 - [x] Implement one reusable core and instantiate two copies with private state,
   direct synchronous controls and observable execution/failure state.
 - [x] Test the exact pinned SRAM wrapper's windows, masks, synchronous read
@@ -86,13 +94,14 @@ synthesis results, not emulator placement, routing or clock-rate evidence.
   through the direct control interface, including cancellation of an EXEC store.
 - [x] Compare both cores against the model, including malformed instructions,
   waits/deadlines, first-failure capture, ownership and peer execution.
-- [ ] Implement the real loader: direct COMMIT currently trusts the image length
-  and does not validate written-word completeness, chunk order or CRC.
-- [ ] Implement host framing/CRC/READY in RTL and verify truncated bit/byte frames,
+- [x] Pass Day 6 loader tests: the serial controller validates
+  written-word completeness, chunk order and image CRC before direct COMMIT.
+- [x] Pass host framing/CRC/READY tests for truncated bit/byte frames,
   reset during transfers, response replay and asynchronous SCK/CS boundaries.
-- [ ] Load different programs through the host pins; exercise branch, memory and I/O.
-- [ ] Integrate the timestamp counter, input/reset synchronization and safe
-  Tiny Tapeout output wrapper. The current fabrication top is still the adder.
+- [x] Load distinct programs through host pins, exercising execution,
+  memory and I/O while the peer continues.
+- [ ] Connect the standalone timestamp/reset/input/output integration to the
+  Tiny Tapeout wrapper. The current fabrication top is still the adder.
 - [ ] Compare one core, two cores and diagnostics-inclusive builds using identical
   8x4 boundaries, flow versions and clock constraints.
 - [ ] Inspect retained netlist state, memory views, placement, routing and timing.

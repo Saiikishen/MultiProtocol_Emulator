@@ -1,0 +1,21 @@
+[
+  "reset_info_and_idle_poll",
+  "spi_phase_and_rate_sweeps",
+  "empty_partial_and_truncated_frames",
+  "frame_crc_header_and_overflow_rejection",
+  "pending_response_short_long_partial_replay",
+  "pending_wrong_marker_and_request_are_ignored",
+  "command_core_field_and_count_rejections",
+  "upload_order_length_crc_and_validity",
+  "maximum_image_and_address_boundaries",
+  "data_chunks_bounds_and_no_partial_writes",
+  "ownership_open_drain_and_atomic_dual_start",
+  "live_status_snapshot_and_independent_ack",
+  "live_response_is_coherent_and_frozen",
+  "running_target_rejection_and_peer_upload_isolation",
+  "response_created_during_busy_window_is_not_consumed",
+  "reset_during_partial_request_and_pending_response",
+  "reset_during_request_processing_discards_side_effects",
+  "disable_safely_releases_and_requires_reload",
+  "serial_loaded_crc_kernel_with_concurrent_gpio"
+]

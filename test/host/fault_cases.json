@@ -1,0 +1,8 @@
+[
+  "controller_missing_control_ack",
+  "controller_control_error",
+  "controller_missing_memory_ack",
+  "controller_memory_error_after_one_write",
+  "controller_pending_response_immutable",
+  "controller_reset_and_recovery"
+]

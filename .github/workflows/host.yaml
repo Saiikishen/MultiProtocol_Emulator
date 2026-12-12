@@ -1,0 +1,43 @@
+name: host
+on:
+  push:
+    paths:
+      - 'src/mpe_*.v'
+      - 'test/host/**'
+      - 'emulator/**'
+      - 'tools/run_host_rtl.py'
+      - 'tools/fetch_sram_models.py'
+      - 'tools/report_memory.py'
+      - '.github/workflows/host.yaml'
+  pull_request:
+    paths:
+      - 'src/mpe_*.v'
+      - 'test/host/**'
+      - 'emulator/**'
+      - 'tools/run_host_rtl.py'
+      - 'tools/fetch_sram_models.py'
+      - 'tools/report_memory.py'
+      - '.github/workflows/host.yaml'
+  workflow_dispatch:
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Install simulation and synthesis tools
+        run: sudo apt-get update && sudo apt-get install -y iverilog yosys
+      - name: Check serial programming and dual-core execution with real SRAM
+        run: python tools/run_host_rtl.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: host-results
+          if-no-files-found: error
+          path: |
+            reports/local/host-rtl/*.json
+            reports/local/host-rtl/*.log
+            reports/local/host-rtl/*.ys
+            reports/local/pdk-sram/manifest.json

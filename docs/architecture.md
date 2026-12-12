@@ -1,11 +1,11 @@
 # Architecture contract: provisional implementation
 
-Status: **updated 7 December 2026**. This document records the agreed direction,
-implemented components and decisions still open. Standalone dual-core RTL now
-implements the provisional ISA using two private SRAM banks. The fabrication
-top remains the Tiny Tapeout adder baseline; it does not instantiate the cores.
-Neither the adder build nor functional core tests establish full-system
-physical feasibility.
+Status: **updated 12 December 2026**. This document records the agreed direction,
+implemented components and decisions still open. The standalone system combines
+two programmable cores, private SRAM banks and a validated serial host loader.
+The fabrication top remains the Tiny Tapeout adder baseline; it does not
+instantiate this system. Neither the adder build nor functional system tests
+establish full-system physical feasibility.
 
 Update, 25 November: the separate [v0.1 instruction contract](isa-v0.1.md),
 Python model, assembler and small firmware examples are now available. They
@@ -32,8 +32,17 @@ waits, per-core first-failure records and independent run control are implemente
 Local differential tests pass 369 cases and 200,827 edges against the Python
 model; generic synthesis retains both SRAM instances. See the
 [RTL contract](core-rtl.md) and [saved results](../reports/core_rtl_v0.1.json).
-Serial loading/CDC, mailboxes, the independent monitor, complete protocol
-firmware and emulator physical integration remain open.
+At that milestone, serial loading/CDC, mailboxes, the independent monitor,
+complete firmware and emulator physical integration remained open.
+
+Update, 12 December: [Day 6](../Day6.md) adds a mode-0 SPI transport, all 14 host
+commands, complete-image length/order/CRC validation and immutable responses.
+`mpe_system` also supplies the shared timestamp, input synchronizers and reset/
+disable handling. See the [host RTL contract](host-rtl.md), [SPI timing contract](spi-link.md)
+and [serial verification report](../reports/host_rtl_v0.1.json) for exact scope
+and recorded evidence. Digital synchronization tests do not establish physical
+CDC margins or a silicon rate. The final Tiny Tapeout wrapper, SRAM physical
+integration, mailboxes, independent monitor and complete firmware remain open.
 
 ## Purpose and agreed structure
 
@@ -57,9 +66,10 @@ state and disjoint driven pins, under a defined host-access policy. Starting,
 stopping or stalling the peer must not change scheduled pin transitions. Shared
 mailbox interactions need their own explicitly documented timing. Day 5 tests
 exercise private execution while the peer runs, waits, stops and reloads. This
-is functional RTL evidence under the direct synchronous interface; timing
-isolation through the final serial host and routed implementation remains an
-acceptance requirement.
+is functional RTL evidence under the direct synchronous interface. Day 6 adds
+serial host traffic around the same private core ports. Its supported cases are
+recorded in the serial regression; routed timing isolation and complete-protocol
+workloads remain acceptance requirements.
 
 ## Reset, loading and restart
 
@@ -76,12 +86,22 @@ COMMIT validates length/CRC before enabling execution. It does not preserve the
 previous image during replacement. Reset, stop, timeout recovery and fatal-fault
 output behavior remain distinct. Model tests cover the complete byte-level
 contract. Day 5 RTL tests cover running-peer access restrictions and SRAM port
-handoff through a direct synchronous interface.
+handoff through a direct synchronous interface. The Day 6 serial controller now
+validates packet framing and CRC before issuing that interface's requests.
 
-The RTL COMMIT is currently a **trusted internal handoff**: it checks an active
-upload and a declared length of 1..256 words, but does not validate completeness,
-chunk order or CRC. The future serial loader must establish those properties
-before issuing COMMIT. It is not yet a safe external image-loading interface.
+The core's direct COMMIT remains a **trusted internal handoff**. The enclosing
+Day 6 controller tracks declared length, accepted contiguous words and rolling
+image CRC; it requests COMMIT only when the complete image passes validation.
+A packet or chunk rejection cannot partially write its requested span. An
+unexpected downstream bus error is a separate integration failure, returns
+INTERNAL_ERROR and requires reset/reload; already acknowledged writes are not
+rolled back.
+
+`mpe_system` asserts reset asynchronously and releases it after two system-clock
+edges. It synchronizes programmable inputs and gates outputs during reset or
+disable. Here, `ena=0` is destructive: cores, uploads and responses are reset,
+so re-enabling requires configuration and reload. This standalone behavior still
+needs connection to the authoritative Tiny Tapeout fabrication wrapper.
 
 ## Four priority features
 
@@ -98,8 +118,9 @@ records. Per-core RTL records now capture cause, PC, shared timestamp and pin
 levels; the selected record bank identifies the source. Tests cover retention,
 independent clearing, wrap and same-edge acknowledgment/capture: new capture
 wins. Monitor records, rule/interval fields and FIFO occupancy remain planned.
-The enclosing system must supply the shared timestamp counter; the standalone
-cores currently receive it as an input.
+The standalone cores receive a shared timestamp input; Day 6's enclosing system
+now supplies its 32-bit tick counter. Serial status/snapshot responses capture
+their fields together before response CRC and transmission.
 
 **F3: independent two-signal timing monitor.** Observe selected synchronized
 signals while the engines execute. Planned rules cover pulse widths,
@@ -126,9 +147,11 @@ physical evidence justify freezing them. Resolve the following:
   timing views and available placement/routing margin. Functional read latency
   is tested; macro retention in generic synthesis is not a physical fit result.
 - Mailbox/FIFO widths and depths, monitor rule count, extended snapshot layout
-  and priority rules; integration of the common 32-bit timestamp counter.
-- Validate the provisional host commands, concurrent status reads, program-valid
-  rules and pin map in RTL; establish actual synchronization and command latency.
+  and priority rules.
+- Connect the serial system and proposed pin map to the fabrication wrapper;
+  establish physical synchronization margins and external timing constraints.
+- Supply a real host transport driver and validate it against hardware; the
+  current software client and serial testbench are simulation infrastructure.
 - Supported system clock, protocol rates and timing tolerance. Planning targets
   become supported specifications only after cycle budgets and physical checks.
 
@@ -158,13 +181,12 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-The cycle contract, assembler, executable model, SRAM wrappers and standalone
-dual-core implementation now have differential-test evidence. Next, implement
-the validated serial loader and final reset/pin/timestamp wrapper, then run the
-emulator through matched physical comparisons. In parallel, size complete
-protocol programs and buffers; the existing small kernels do not establish
-their needs. Feed measured host and physical timing back into the contracts
-before freezing supported capacities and rates.
+The cycle contract, assembler, executable model, SRAM wrappers, cores and serial
+system are available. Next, connect the actual emulator fabrication top and SRAM
+physical views, then run matched physical comparisons. In parallel, size
+complete protocol programs and buffers; the existing small kernels do not
+establish their needs. Feed measured host and physical timing back into the
+contracts before freezing supported capacities and rates.
 
 Follow the [development checklist](development.md) and attach source revisions,
 assumptions and evidence to every claimed result.

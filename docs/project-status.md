@@ -1,16 +1,16 @@
 # MultiProtocol Emulator progress and remaining work
 
-Status date: 7 December 2026
+Status date: 12 December 2026
 
-We are building a runtime-programmable, dual-core protocol emulator for the Jane Street ASIC competition. The project now has two reusable RTL cores connected to private SRAM banks, with all 29 provisional instructions tested against the Python model. The assembler, host-command model and small firmware examples are also available. The Tiny Tapeout toolchain has produced a passing physical build of the template adder; the fabrication top still uses that adder. The serial host interface, independent monitor, mailboxes, complete protocol demonstrations and emulator physical integration remain open.
+We are building a runtime-programmable, dual-core protocol emulator for the Jane Street ASIC competition. The project has two reusable RTL cores with private SRAM banks, all 29 provisional instructions, and a serial SPI loader implementing the 14 host commands. The assembler, host-command model and small firmware examples are also available. The standalone system adds the shared timestamp and input/reset synchronization. The Tiny Tapeout toolchain has produced a passing physical build of the template adder; the fabrication top still uses that adder. Physical integration, the independent monitor, mailboxes, complete protocol demonstrations and a hardware host driver remain open.
 
-The immediate priority is the validated serial loader and final reset, pin and timestamp integration, followed by an early emulator physical build. The standalone cores now match the modeled memory timing in functional simulation. Neither two cores nor additional protocol names establish a competitive advantage by themselves: our intended distinction needs measured timing isolation, bounded recovery and reliable fault evidence.
+The immediate priority is to connect the authoritative emulator fabrication top and run an early physical build with the actual SRAM views. The standalone cores match the modeled memory timing in functional simulation, and the serial-system regression exercises their host loading/control path. Neither two cores nor additional protocol names establish a competitive advantage by themselves: our intended distinction needs measured timing isolation, bounded recovery and reliable fault evidence.
 
-The [existing PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. This page and [Day 5](../Day5.md) contain the current status.
+The [existing PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. This page and [Day 6](../Day6.md) contain the current status.
 
 ## Competition and submission requirements
 
-These competition details were last verified on **30 November 2026**, not rechecked for this Day 5 update. The deadline is **18 January 2027**. The confirmed allocation is **8x4 tiles on IHP CMOS5L**, targeting the March 2027 shuttle. Submission requires a public repository containing RTL, tests, a passing Tiny Tapeout GDS/precheck run, architecture/ISA documentation, a toolchain with examples, and a verification write-up describing AI use. Gate-level simulation is strongly recommended; FPGA testing and a video are optional. Judging emphasizes reprogrammability, demonstrated capability, design/verification quality and clear explanations, with no fixed scoring weights. As of that check, the final submission form was still to be added. [Official announcement and FAQ, checked 30 November](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
+These competition details were last verified on **30 November 2026**, not rechecked for this Day 6 update. The deadline is **18 January 2027**. The confirmed allocation is **8x4 tiles on IHP CMOS5L**, targeting the March 2027 shuttle. Submission requires a public repository containing RTL, tests, a passing Tiny Tapeout GDS/precheck run, architecture/ISA documentation, a toolchain with examples, and a verification write-up describing AI use. Gate-level simulation is strongly recommended; FPGA testing and a video are optional. Judging emphasizes reprogrammability, demonstrated capability, design/verification quality and clear explanations, with no fixed scoring weights. As of that check, the final submission form was still to be added. [Official announcement and FAQ, checked 30 November](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
 
 ## Work completed so far
 
@@ -23,6 +23,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 3, 28 November | Binary host contract/client, chunked loading, CRC checks, simultaneous start, status/snapshot reads, proposed pin map and SRAM capacity study | 68 software tests; host-loaded UART and CRC run concurrently. No serial SPI/CDC validation. |
 | Day 4, 30 November | SRAM adapters, pinned model fetcher, independent testbench, runner and CI | 71 Python tests; 10 RTL scenario groups, 16,209 checks and 500 seeded cycles; two SRAM instances retained in generic synthesis. |
 | Day 5, 7 December | Reusable 29-operation RTL core, dual-core SRAM integration, direct synchronous controls and differential regression | Local: 73 Python tests; 369 RTL cases, 200,827 edges and 602,481 comparisons; Yosys checks pass with two retained SRAM instances. No serial loader or emulator physical build. |
+| Day 6, 12 December | Mode-0 SPI link, 14-command controller, packet/image CRC validation, shared timestamp and reset/input integration | 19 serial scenarios/18,147 checks; 6 controller-fault scenarios/789 checks; 369 core scenarios and 76 Python tests pass locally. Physical CDC/timing, final fabrication wrapper and SRAM physical implementation remain open. |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -34,9 +35,11 @@ Day 5's local regression compares both engines' registers, PC, phase, pins, load
 
 GitHub reproduced the Day 5 core and Python results at `8c743d1e6ebc3bbb2e5f83f9a4d52bfe702fb490`. Both workflows passed, and downloaded source/vector hashes and simulation/synthesis results match the local run. [Core checks](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767529740), [Python checks](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767534352), [saved CI evidence](../reports/day5_ci.json).
 
+Day 6 separates transport framing from command effects. It buffers complete requests, checks packet CRC, validates image chunks before writing, waits for each SRAM acknowledgment, and freezes the complete response before READY. Digital SPI tests use explicit minimum intervals and asynchronous phase offsets; they cannot establish metastability probability or physical pin timing. [Walkthrough](../Day6.md), [host RTL](host-rtl.md), [SPI assumptions](spi-link.md), [serial report](../reports/host_rtl_v0.1.json).
+
 ## Architecture and memory decisions
 
-The implemented standalone architecture has two identical engines sharing a clock and an external timestamp input, with private PCs, registers and execution state. The provisional ISA has 29 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. The final shared timestamp counter, input/reset synchronizers and Tiny Tapeout wrapper still need integration.
+The implemented standalone architecture has two identical engines sharing a clock and the 32-bit timestamp supplied by `mpe_system`, with private PCs, registers and execution state. The provisional ISA has 29 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe synchronized inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. `mpe_system` resets and gates outputs when disabled, and re-enabling requires configuration and reload. The authoritative Tiny Tapeout wrapper and physical implementation still need integration.
 
 The candidate memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**; unused upper data halfwords are padding. Full UART/SPI/I2C/RTU programs have not been sized. [Memory study](memory-plan.md)
 
@@ -44,21 +47,21 @@ The selected candidate is `RM_IHPSG13_1P_512x32_c2_bm_bist`, using pinned IHP PD
 
 The host contract permits programming only a stopped target. BEGIN invalidates its previous image; sequential chunks and a final length/CRC check make the replacement valid. The peer continues independently in the model. A frozen response can be replayed after a short read; sequence numbers do not deduplicate commands. The proposed pins reserve three inputs for host CS/SCK/MOSI, two outputs for MISO/READY and all eight bidirectional lanes for protocols. Output-only MISO needs external gating to share a conventional MISO bus. [Host contract](host-interface.md), [pin map](pin-map.md)
 
-The Day 5 hardware currently exposes a direct synchronous interface, separate from that serial contract. Its trusted COMMIT checks active-upload state and a declared length of 1..256 words; it does **not** count written words, detect holes, enforce chunk order or verify CRC. The future loader must validate the complete image before issuing COMMIT. Direct controls and memory accesses now have RTL tests, including independent peer execution and atomic START BOTH; serial framing, CDC and host-visible response packing remain open.
+The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now encloses it in a serial controller that tracks the declared image length, accepted contiguous words and rolling image CRC before issuing COMMIT. Malformed packets and invalid chunks are rejected before memory/control effects. Unexpected bus errors or missing acknowledgments return INTERNAL_ERROR (16); this integration-failure case requires reset/reload and does not promise rollback of already acknowledged writes. Coherent response packing is implemented; physical CDC and timing acceptance remain open.
 
 ## Feature and protocol status
 
 | Priority feature | Available now | Remaining acceptance work |
 | --- | --- | --- |
 | F1 Event or timeout | Model and RTL pin waits, event-wins deadline ties, explicit result branches, wrap/max-timeout and peer isolation tests | Mailbox-ready waits and measured recovery bounds through the final system |
-| F2 First-failure records | Per-core model and RTL records with cause, PC, timestamp and pins; first-record retention, independent clearing and capture-over-ACK tests | Monitor record, FIFO occupancy, extended cause priority and coherent serial RTL responses |
+| F2 First-failure records | Per-core model and RTL records with cause, PC, timestamp and pins; first-record retention and capture-over-ACK tests; Day 6 coherent serial response capture | Monitor record, FIFO occupancy, extended cause priority and complete-system acceptance |
 | F3 Independent timing monitor | Requirements for two selected signals and timing rules | Model, RTL, configuration, first-violation record and boundary/false-alarm tests |
 | F4 Stateful I2C fault sensor | Behavioral specification | Register-based firmware, NACK-first-N, bounded stretching and complete recovery demonstration |
 
 | Protocol | Existing evidence | Planned supported profile |
 | --- | --- | --- |
 | UART | One-byte 8N1 TX fragment; all 256 byte values checked in the model and Day 5 RTL regression | TX/RX, 8N1/8E1/8N2, configurable baud and parity/framing recovery |
-| SPI | Host command byte format only; no firmware SPI demonstration | Controller, modes 0–3, 8-bit MSB-first transfers and configurable CS timing |
+| SPI | Dedicated mode-0 host transport and command controller; no firmware SPI demonstration | Firmware controller, modes 0–3, 8-bit MSB-first transfers and configurable CS timing |
 | I2C | Open-drain clock release/wait fragment checked against the model in RTL | Seven-bit controller reads/writes, repeated START and target sensor profile; 100 kHz target |
 | Modbus RTU | CRC kernel checked in model and RTL, including concurrent UART/CRC execution | Autonomous functions 03/06 server, 16 holding registers, 9600/19200 baud, 8E1/8N2 |
 
@@ -66,24 +69,24 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Remaining checklist
 
-There are **33 remaining items** below and six completed core/memory items. Check an item only when evidence is saved with its revision. Separate model, RTL, formal, FPGA and physical results. Day 5 completion applies to the standalone cores and direct controls; it does not close the serial-interface or physical gates.
+There are **30 remaining items** below and nine completed core/memory/serial items. Check an item only when evidence is saved with its revision. Separate model, RTL, formal, FPGA and physical results. Functional serial completion does not close physical CDC, fabrication-wrapper or silicon timing gates.
 
 ### Gate 1 Integrate memory and the programmable core
 
 - [x] Validate the SRAM adapters against the pinned model; retain two macro instances in generic synthesis and record versions/hashes in the Day 4 result.
 - [x] Integrate the adapter into a reusable core implementing all 29 provisional opcodes; differential tests match register, PC, pin and fault behavior against the Python model.
 - [x] Verify FETCH/EXEC/LOAD and ST edge timing with the actual SRAM response; no additional instruction pipeline stage is needed for the tested contract.
-- [x] Implement declared image length/validity and address protection; unloaded starts, malformed instructions, out-of-range branches and data accesses fail predictably. Upload completeness and CRC remain Gate 2 work.
+- [x] Implement declared image length/validity and address protection; unloaded starts, malformed instructions, out-of-range branches and data accesses fail predictably. Serial upload completeness and CRC acceptance are tracked in Gate 2.
 - [x] Implement and test reset, stop and restart across execution phases; STOP suppresses canceled requests, including an EXEC store.
 - [x] Instantiate both cores and test private simultaneous accesses; tested peer start/wait/stop/reload cases preserve disjoint workload execution through the direct interface.
 - [ ] Measure full firmware and buffer requirements before freezing capacities; resize and rerun affected tests if any required workload exceeds its budget.
 
 ### Gate 2 Implement the real host and pin interfaces
 
-- [ ] Implement serial SPI framing, CRC, READY and response replay in RTL; truncated, overlong and partial-bit requests cannot partially change state.
-- [ ] Cross CS/SCK/MOSI into the system-clock domain safely; test asynchronous phase sweeps and establish minimum SCK/CS timing limits.
-- [ ] Complete BEGIN/WRITE/COMMIT, data access and run-control commands; reject running-target memory access without disturbing the peer.
-- [ ] Capture live status/snapshots coherently; verify responses remain stable during execution and both cores start at one validated boundary.
+- [x] Pass Day 6 serial SPI framing, CRC, READY and replay checks; tested truncated, overlong and partial-bit requests do not partially change state.
+- [ ] Validate physical CDC and external SCK/CS timing margins. Day 6 implements two-stage synchronizers and digital phase sweeps under eight-system-tick interval assumptions; these do not close the physical gate.
+- [x] Pass BEGIN/WRITE/COMMIT, data access and run-control checks through the serial pins, including running-target rejection and peer isolation.
+- [x] Pass coherent status/snapshot response and simultaneous-start checks through the serial interface.
 - [ ] Enforce ownership/open-drain masks and safe output enables in the top wrapper; test reset, disable and ownership conflicts.
 - [ ] Add a real host driver and reload procedure; a clean host can configure, load, start, diagnose and recover the chip through documented pins.
 
@@ -127,6 +130,6 @@ There are **33 remaining items** below and six completed core/memory items. Chec
 
 ## Completion sequence and principal risks
 
-Complete the real serial host and final top integration around the tested memory/core skeleton, then obtain an early physical build before expanding all protocol profiles. In parallel, size realistic firmware and define monitor/mailbox semantics. Then add diagnostics and full protocol tests, rerun physical checks, and reserve time before 18 January for a clean rebuild and review.
+Complete the authoritative fabrication top around `mpe_system`, then obtain an early physical build before expanding all protocol profiles. In parallel, size realistic firmware and define monitor/mailbox semantics. Then add diagnostics and full protocol tests, rerun physical checks, and reserve time before 18 January for a clean rebuild and review.
 
-The main risks are insufficient firmware capacity, physical timing on the SRAM-to-core path, host synchronization errors, reset/port handoff in the final wrapper, and routing or power integration that fails despite promising area estimates. Day 5 reduces functional core/memory/control risk under the tested synchronous interface; it does not close those system risks. A successful release must connect all evidence to the same integrated design and make unsupported behavior explicit.
+The main risks are insufficient firmware capacity, physical timing on the SRAM-to-core path, synchronization margins, final-wrapper integration, and routing or power integration that fails despite promising area estimates. Core and serial functional checks reduce implementation risk under their tested assumptions; they do not close those physical/system risks. A successful release must connect all evidence to the same integrated design and make unsupported behavior explicit.

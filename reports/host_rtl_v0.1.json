@@ -1,0 +1,181 @@
+{
+  "scope": "Day 6 serial host, validated image loader and dual-core RTL with actual SRAM functional models",
+  "ci_source_sha": null,
+  "source_files_sha256": {
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
+    "emulator/host.py": "b5e3ff6694db3c14c588416241720b4ba1ae96dc659ddcb1d6ada47e64c119d5",
+    "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
+    "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb",
+    "src/mpe_core.v": "9f53faecd77bdb8d7c9c4d10586f02eb770ba0dc49bb099f26cfdd600e24df58",
+    "src/mpe_core_memory.v": "85a4728d3a76a92f1853c91d744fbff59038d3c15034b52be122c34331e3112b",
+    "src/mpe_dual_core.v": "a01a78faa9a34981e50a6f0f65b64ab5075f8fcb98c6b66049da3ddfeff80daf",
+    "src/mpe_dual_memory.v": "563f16c096221e9c6eed5cd6ebc73f75b25044d40ace21b9da4eb03c69eb24ff",
+    "src/mpe_host_controller.v": "3f26dbcaf3aac8f8469520ffa4b1f6bdd1413f2a2cf2c9709297010c88c13c60",
+    "src/mpe_spi_link.v": "9a13ac2c714400527855d339ba3f1f33b966a5bdfb66be8c5c2f10301fe18ad3",
+    "src/mpe_system.v": "8b89bda63888c891bf73fd9d6a5a523c6beea8d6f9f1698b9aa29a2a665e18c8",
+    "test/host/cases.json": "1b22f4cfa77cea5d044846d44d5b54115f60c70ff8f6d768817461f05c649aa6",
+    "test/host/fault_cases.json": "b0d3556fbe69a111b768d33604fb2cd12415d16a83409c44e8f8d95446cb33f3",
+    "test/host/tb_host.v": "2cad12aaeaf4fa7bdbedba0fb5ab96a1da3325f9f844ca1f5eb5df9890282598",
+    "test/host/tb_host_faults.v": "b8f9756b169f4ab6e1df2a8c1ce0ea20a71809bd821cc0f7b7eae0b3e13650ca",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/run_host_rtl.py": "926c57366f402b81f8e0cd5f3c6c0fbbb130336fa27f580d7e5546f46dca8453"
+  },
+  "pdk_models": {
+    "repository": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+    "revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+    "license": "Apache-2.0",
+    "models": [
+      {
+        "file": "RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+        "git_blob_sha1": "7c92612d91d791a41d9561c95b057f16b6a6f7ec",
+        "sha256": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+        "bytes": 7504,
+        "url": "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v"
+      },
+      {
+        "file": "RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+        "git_blob_sha1": "f6f009ecca80cb999fec6b76d2dbe54bf76a5957",
+        "sha256": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+        "bytes": 3951,
+        "url": "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v"
+      }
+    ]
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "simulation": {
+    "status": "pass",
+    "cases": [
+      "reset_info_and_idle_poll",
+      "spi_phase_and_rate_sweeps",
+      "empty_partial_and_truncated_frames",
+      "frame_crc_header_and_overflow_rejection",
+      "pending_response_short_long_partial_replay",
+      "pending_wrong_marker_and_request_are_ignored",
+      "command_core_field_and_count_rejections",
+      "upload_order_length_crc_and_validity",
+      "maximum_image_and_address_boundaries",
+      "data_chunks_bounds_and_no_partial_writes",
+      "ownership_open_drain_and_atomic_dual_start",
+      "live_status_snapshot_and_independent_ack",
+      "live_response_is_coherent_and_frozen",
+      "running_target_rejection_and_peer_upload_isolation",
+      "response_created_during_busy_window_is_not_consumed",
+      "reset_during_partial_request_and_pending_response",
+      "reset_during_request_processing_discards_side_effects",
+      "disable_safely_releases_and_requires_reload",
+      "serial_loaded_crc_kernel_with_concurrent_gpio"
+    ],
+    "case_count": 19,
+    "assertion_checks": 18147
+  },
+  "controller_faults": {
+    "status": "pass",
+    "cases": [
+      "controller_missing_control_ack",
+      "controller_control_error",
+      "controller_missing_memory_ack",
+      "controller_memory_error_after_one_write",
+      "controller_pending_response_immutable",
+      "controller_reset_and_recovery"
+    ],
+    "case_count": 6,
+    "assertion_checks": 789
+  },
+  "structure": {
+    "status": "pass",
+    "macro_count": 2,
+    "retained_sram_instances": [
+      "engines.memory.banks[0].bank.sram",
+      "engines.memory.banks[1].bank.sram"
+    ],
+    "generic_cells_including_macros": 33512,
+    "generic_flip_flop_cells": 2156,
+    "inferred_memories": 0,
+    "inferred_latches": 0,
+    "all_flip_flops_use_system_clock": true,
+    "limits": "Generic synthesis at the serial system boundary; no mapped area, STA or physical acceptance"
+  },
+  "commands": [
+    [
+      "iverilog",
+      "-V"
+    ],
+    [
+      "vvp",
+      "-V"
+    ],
+    [
+      "yosys",
+      "-V"
+    ],
+    [
+      "iverilog",
+      "-g2012",
+      "-Wall",
+      "-DFUNCTIONAL",
+      "-s",
+      "tb_host",
+      "-o",
+      "reports/local/host-rtl/host.vvp",
+      "src/mpe_core_memory.v",
+      "src/mpe_dual_memory.v",
+      "src/mpe_core.v",
+      "src/mpe_dual_core.v",
+      "src/mpe_spi_link.v",
+      "src/mpe_host_controller.v",
+      "src/mpe_system.v",
+      "reports/local/pdk-sram/RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+      "reports/local/pdk-sram/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+      "test/host/tb_host.v"
+    ],
+    [
+      "vvp",
+      "-n",
+      "reports/local/host-rtl/host.vvp"
+    ],
+    [
+      "iverilog",
+      "-g2012",
+      "-Wall",
+      "-s",
+      "tb_host_faults",
+      "-o",
+      "reports/local/host-rtl/host_faults.vvp",
+      "src/mpe_host_controller.v",
+      "test/host/tb_host_faults.v"
+    ],
+    [
+      "vvp",
+      "-n",
+      "reports/local/host-rtl/host_faults.vvp"
+    ],
+    [
+      "yosys",
+      "-s",
+      "reports/local/host-rtl/host_check.ys"
+    ]
+  ],
+  "serial_contract": {
+    "mode": 0,
+    "bit_order": "MSB first",
+    "minimum_sck_half_period_system_ticks": 8,
+    "minimum_cs_setup_hold_high_gap_system_ticks": 8,
+    "maximum_request_bytes": 43,
+    "response_fetch_bytes": 40
+  },
+  "limits": [
+    "FUNCTIONAL simulation and generic synthesis do not establish ASIC area, clock or pad timing.",
+    "Digital asynchronous-phase tests do not model metastability or prove MTBF; physical CDC/reset/timing review remains required.",
+    "The serial emulator system is not yet the Tiny Tapeout fabrication top; existing GDS is still the adder.",
+    "Reset or disable invalidates programs and uploads without clearing SRAM; reinitialize required data.",
+    "Uninitialized data has no hardware validity tracking; initialize it before reading.",
+    "INTERNAL_ERROR signals a bus integration failure; reset/reload after it, since acknowledged writes cannot be rolled back.",
+    "Mailboxes, independent timing monitor and full protocol firmware remain future work."
+  ]
+}
