@@ -131,6 +131,16 @@ The real SRAM banks remain macro instances. The larger generic system count
 includes serial buffers and packet/control logic; it is not a measured physical
 area or evidence that the complete emulator fits inside 8x4 tiles.
 
+GitHub reproduced these results at source commit
+`6551a95c5aa3eafe0d183038870edee3341d5e1a`. The
+[serial host](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940160847),
+[core regression](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940163354)
+and [Python model](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940166094)
+workflows all passed. Downloaded artifacts match the local source hashes,
+simulation results, core vectors and generic synthesis structures.
+[Saved CI evidence](reports/day6_ci.json) records the tested revision, run links
+and artifact checksums.
+
 ## Learning walkthrough
 
 1. Follow a request bit from MOSI through synchronization, byte collection and

@@ -1,0 +1,98 @@
+{
+  "source_sha": "6551a95c5aa3eafe0d183038870edee3341d5e1a",
+  "verified_on": "2026-12-12",
+  "scope": "Day 6 serial emulator system, controller fault injection and core/model regression; no physical signoff",
+  "runs": [
+    {
+      "workflow": "host",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940160847",
+      "conclusion": "success",
+      "serial_scenarios": 19,
+      "serial_checks": 18147,
+      "controller_fault_scenarios": 6,
+      "controller_fault_checks": 789,
+      "retained_macros": 2,
+      "generic_cells_including_macros": 33512,
+      "generic_flip_flop_cells": 2156,
+      "all_flip_flops_use_system_clock": true
+    },
+    {
+      "workflow": "core",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940163354",
+      "conclusion": "success",
+      "scenarios": 369,
+      "clock_edges_compared": 200827,
+      "packed_bundle_comparisons": 602481
+    },
+    {
+      "workflow": "model",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940166094",
+      "conclusion": "success",
+      "python_tests": 76
+    }
+  ],
+  "artifact_sha256": {
+    "host_rtl.json": "636d97c67ffdbcf87a4f629aa54621d3220bcd7700d5bb1c5bc7f93ac87f7bd7",
+    "core_rtl.json": "22498453b642152908be246adb316e1632fe1719f37234919e03b9b8a1ab7fe6",
+    "model_examples.json": "adefe562381e3a12bd274261f4c1f6fb9c76f0d596ffc14c7e0ba2675a237427",
+    "memory_plan.json": "06145042c6a92d8905d1cec6f9f34084974508da559c62454cf02a7498cb9950",
+    "host_demo.json": "27ded44d10f6d4074a5112703ee7d53de4bf87e24933e1c4b16e95fc53d33a61"
+  },
+  "source_files_sha256": {
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
+    "emulator/host.py": "b5e3ff6694db3c14c588416241720b4ba1ae96dc659ddcb1d6ada47e64c119d5",
+    "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
+    "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb",
+    "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
+    "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
+    "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
+    "src/mpe_core.v": "9f53faecd77bdb8d7c9c4d10586f02eb770ba0dc49bb099f26cfdd600e24df58",
+    "src/mpe_core_memory.v": "85a4728d3a76a92f1853c91d744fbff59038d3c15034b52be122c34331e3112b",
+    "src/mpe_dual_core.v": "a01a78faa9a34981e50a6f0f65b64ab5075f8fcb98c6b66049da3ddfeff80daf",
+    "src/mpe_dual_memory.v": "563f16c096221e9c6eed5cd6ebc73f75b25044d40ace21b9da4eb03c69eb24ff",
+    "src/mpe_host_controller.v": "3f26dbcaf3aac8f8469520ffa4b1f6bdd1413f2a2cf2c9709297010c88c13c60",
+    "src/mpe_spi_link.v": "9a13ac2c714400527855d339ba3f1f33b966a5bdfb66be8c5c2f10301fe18ad3",
+    "src/mpe_system.v": "8b89bda63888c891bf73fd9d6a5a523c6beea8d6f9f1698b9aa29a2a665e18c8",
+    "test/core/tb_core.v": "0d282447495846317bc4bfda6b8978ecaac6bdf674a85667a82c1556329b80ae",
+    "test/host/cases.json": "1b22f4cfa77cea5d044846d44d5b54115f60c70ff8f6d768817461f05c649aa6",
+    "test/host/fault_cases.json": "b0d3556fbe69a111b768d33604fb2cd12415d16a83409c44e8f8d95446cb33f3",
+    "test/host/tb_host.v": "2cad12aaeaf4fa7bdbedba0fb5ab96a1da3325f9f844ca1f5eb5df9890282598",
+    "test/host/tb_host_faults.v": "b8f9756b169f4ab6e1df2a8c1ce0ea20a71809bd821cc0f7b7eae0b3e13650ca",
+    "tests/test_assembler.py": "668aade3df914bf01599e05db1659d1ae18fe5f4bb22decc951fe0df9cc9272b",
+    "tests/test_core_tooling.py": "ecca1b7b9ed4dbf389cdd07d0e7917f5a271e38efbed5600f210e3967311c0e1",
+    "tests/test_examples.py": "c134b2cccc54555cb0ee3a09b68f37e30459f56bcb4f674ba7243363e591f003",
+    "tests/test_host.py": "3cae895491aad79fdd49ac1fd350e16ae98223c531616ef716a02876359d468b",
+    "tests/test_host_rtl_tooling.py": "6a8396916a3dbab0424c7205adf92ccac9807636bcfe3435b4b60e50522f6826",
+    "tests/test_memory.py": "bc315bd0466125b8285204e64d3aae848573bb256686d63ef813bc4bc65f9840",
+    "tests/test_model.py": "42452592798b4d300dfdfe1a89e5f2b1d1579cc87aefd5db9e9b89c19379fd04",
+    "tests/test_sram_tooling.py": "54a3a77313e7c6dc92a9bd716778bebdc4846b80babcae4279554e0304519f27",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/generate_core_vectors.py": "ffd96eecf524304d88b5d7ffc7cd1e20cd2948304237028af5272770163f4853",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/report_model.py": "330d9bf94fe46f1464646865cb90c025a5624af31841147efe34b516092edc9b",
+    "tools/run_core_rtl.py": "42dfb95425982e56b4802a372dd0d36ada14be729f67557bcdfcf3661dca9e28",
+    "tools/run_host_rtl.py": "926c57366f402b81f8e0cd5f3c6c0fbbb130336fa27f580d7e5546f46dca8453"
+  },
+  "core_vector_files_sha256": {
+    "vectors.hex": "627d5812c219da5e5dcc30fd66cfe0df076302a8cbfe3e1fad341d709e9311bb",
+    "case_names.vh": "cdf8650e448b51717974270ee5da1f22f14e29dc427ec84012779b8228c3bad3"
+  },
+  "cloud_matches_local": [
+    "all tested source hashes",
+    "serial integration and controller fault results",
+    "core differential results and vectors",
+    "model examples",
+    "generic synthesis structures"
+  ],
+  "physical_emulator_validation": "not_performed",
+  "limits": [
+    "FUNCTIONAL simulation and generic synthesis do not establish ASIC area, clock or pad timing.",
+    "Digital asynchronous-phase tests do not model metastability or prove MTBF; physical CDC/reset/timing review remains required.",
+    "The serial emulator system is not yet the Tiny Tapeout fabrication top; existing GDS is still the adder.",
+    "Reset or disable invalidates programs and uploads without clearing SRAM; reinitialize required data.",
+    "Uninitialized data has no hardware validity tracking; initialize it before reading.",
+    "INTERNAL_ERROR signals a bus integration failure; reset/reload after it, since acknowledged writes cannot be rolled back.",
+    "Mailboxes, independent timing monitor and full protocol firmware remain future work."
+  ]
+}
