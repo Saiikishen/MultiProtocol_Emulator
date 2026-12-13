@@ -1,26 +1,29 @@
 # Provisional ISA and cycle contract v0.1
 
-25 November 2026. This is an executable design proposal, not the final silicon
-ISA. The synthesizable top is still the adder baseline. No SRAM capacity,
-core frequency or supported bus rate is established by the Python model.
+First published 25 November 2026. The [processor RTL](core-rtl.md) implements
+all 29 instructions. The [Tiny Tapeout wrapper](../src/project.v) connects two
+cores to private SRAMs and a serial loader. See [Day 7](../Day7.md) for the
+integrated build status. This ISA remains provisional while firmware sizing
+and physical timing are evaluated.
 
 ## Candidate state and encoding
 
 Each of two engines has eight 16-bit unsigned registers R0-R7, a word-addressed
 PC, private program/data storage and independent execution state. R0 is writable.
 Arithmetic wraps modulo 65536; no arithmetic flags or hidden carry state exist.
-The candidate model capacity is 256 32-bit instructions and 256 16-bit data
-words per engine, configurable from 1 to 65536 words. This totals 24,576 storage
-bits for both engines at defaults, excluding registers and diagnostics. These
-are modeling capacities, not a validated macro choice or area budget.
+Each RTL core stores 256 32-bit instructions and 256 16-bit data words.
+The Python model defaults to these capacities and allows 1 to 65,536 words
+per space. Both cores together expose 24,576 logical storage bits, excluding
+registers and diagnostics. The [SRAM mapping](memory-rtl.md) explains how the
+two 512x32 physical banks provide that storage.
 
 Each instruction is `[opcode:8, a:4, b:4, immediate:16]`. The opcode values are
 defined in `emulator/isa.py`; unused fields must be zero. Registers are 0-7,
 virtual pins are 0-7, and shifts are 0-15. Unknown opcodes, reserved bits and
 invalid fields fault on EXEC. Addresses and targets are word indices, not bytes.
 The assembler writes one eight-digit hexadecimal word per line. Binary export
-uses four little-endian bytes per instruction; the eventual SPI wire protocol
-is not defined by this file format.
+uses four little-endian bytes per instruction. The [host protocol](host-interface.md)
+defines how those bytes are framed, checked and loaded over SPI.
 
 | Opcode (hex) | Assembly | Effect |
 | --- | --- | --- |
@@ -59,7 +62,8 @@ The first tick after start fetches PC=entry; the next executes it. Effects and
 PC update occur on EXEC. Taken and
 untaken branches both take two ticks. A taken out-of-image target faults on the
 branch's EXEC edge; falling off the image faults on the next FETCH. PC does not
-silently wrap at 65536; eventual RTL must retain overflow/range detection.
+silently wrap at 65536. The RTL retains a 17-bit PC and checks the loaded
+length before each fetch.
 
 LD checks/captures address on EXEC and commits the synchronous memory response
 on one extra LOAD tick (three ticks total). ST writes on EXEC (two ticks).
@@ -86,8 +90,8 @@ constants must include instruction overhead; no bus frequency is implied.
 
 ## Pins, reset and failure records
 
-The eight virtual lanes are not a finalized Tiny Tapeout pin map. Host-side pin
-configuration assigns disjoint ownership masks while the affected engine is
+The eight virtual lanes map directly to [Tiny Tapeout GPIO 0 through 7](pin-map.md).
+Host configuration assigns disjoint ownership masks while the affected engine is
 stopped. Open-drain masks must be subsets of ownership. Both engines may read
 all lanes. IN zero-extends its input byte. OUT and DIR consume register bits7:0
 and ignore bits15:8. DIR may enable only owned pins. OUT changes the private low-byte
@@ -104,8 +108,9 @@ data, the output latch, ownership and any unacknowledged record. HALT retains
 its own PC for inspection. Start rejects an already-running
 or waiting engine. Start chooses a valid entry point,
 preserves registers/data, clears WAIT result and begins FETCH. Stop cancels any
-pending operation. Reloading a stopped engine must not advance time or disturb
-the peer. After modeled power loss, both images must be reloaded.
+pending operation. The model's load API takes no ticks. In the integrated
+system, the running peer continues to execute while SPI transfers load a
+stopped engine. After power loss or disable, both images must be reloaded.
 
 The first timeout or fatal fault captures immutable source, cause, instruction
 PC, timestamp and sampled pins. Later failures cannot overwrite it. ACK clears
@@ -115,7 +120,8 @@ faults stop only the affected engine. HALT and explicit stop are not faults.
 
 ## Deliberately deferred
 
-Python load/start/stop APIs are logical test controls, not a validated SPI loader.
+The Python load/start/stop APIs provide direct model controls. The separate
+[serial loader](host-rtl.md) validates the image before starting an RTL core.
 Mailboxes/FIFOs, monitor rules, full snapshot occupancy fields, UART RX, complete
 SPI/I2C stacks and the Modbus server are not implemented in this milestone.
 This model covers instruction timing, bounded GPIO waits, basic fault capture

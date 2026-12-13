@@ -1,17 +1,12 @@
-# Proposed emulator pin map v0.1
+# Tiny Tapeout emulator pin map v0.1
 
-28 November 2026. This is the proposed interface for the emulator RTL. The
-current `src/project.v` is still the adder baseline, so `info.yaml` deliberately
-continues to describe the actual adder pins. Change both together when the
-emulator wrapper is implemented.
+The [Day 7 fabrication wrapper](../src/project.v) implements the pin map first
+proposed on 28 November 2026. It connects the [Day 6 system](../src/mpe_system.v)
+to the user port assignments in [info.yaml](../info.yaml). The local
+[wrapper test](../test/README.md) exercises this interface using only external
+pins. See [Day 7](../Day7.md) for the physical build status and decisions.
 
-Update, 12 December: the standalone [Day 6 system](../src/mpe_system.v) exposes
-`host_cs_n`, `host_sck`, `host_mosi`, `host_miso`, `host_ready` and
-`pins_in/out/oe` corresponding to this proposal. Its serial path and both cores
-are functionally integrated. The actual Tiny Tapeout wrapper/source manifest
-and physical SRAM build are still pending, so the adder's metadata stays intact.
-
-| Tiny Tapeout port | Proposed function | Direction at the chip |
+| Tiny Tapeout port | Function | Direction at the chip |
 | --- | --- | --- |
 | `ui_in[0]` | `HOST_CS_N`, active-low host selection | Input |
 | `ui_in[1]` | `HOST_SCK`, host SPI clock | Input |
@@ -24,7 +19,7 @@ and physical SRAM build are still pending, so the adder's metadata stays intact.
 | `clk`, `rst_n`, `ena` | Standard wrapper clock, reset and enable | Dedicated wrapper controls |
 
 The three wrapper controls are separate from the 24 user I/O signals. Host SPI
-has dedicated pins; a firmware SPI example uses the programmable lanes.
+has dedicated pins. A future firmware SPI example will use programmable lanes.
 `uo_out[0]` cannot be tri-stated: use a point-to-point host connection or external
 gating before sharing a conventional SPI MISO wire with other devices.
 
@@ -51,17 +46,14 @@ require the external transceiver.
 
 ## Reset and timing obligations for RTL
 
-The wrapper must release all programmable output enables during reset and when
-disabled. Reset clears host READY and partial transactions, stops both cores and
-invalidates their images. It does not promise to erase SRAM bits. After power
-loss or deselection/reselection, explicitly reset, configure and reload. Do not
-rely on an `ena` transition as a guaranteed retained-state deselection detector.
-
-The Day 6 system implements two-stage lane input synchronization, synchronized
-reset release and the serial link synchronizers. Reset or disable immediately
-gates outputs safe and invalidates programs, uploads and pending responses;
-re-enable requires reconfiguration and reload. Keep CS high/SCK low during that
-sequence. The eventual Tiny Tapeout wrapper must preserve these semantics.
+The wrapper passes `rst_n` and `ena` to `mpe_system`. Driving either low
+immediately releases the programmable output enables and clears MISO and READY.
+It stops both cores and discards image validity, uploads and partial transactions.
+The SRAM bits may retain old values. After power loss or re-enable, explicitly
+reset, configure, reload and initialize data. Keep CS high and SCK low through
+reset release and the required idle interval. Each lane input passes through a
+two-register synchronizer. Reset release also takes two clock edges. The serial
+link synchronizes CS, SCK and MOSI separately.
 
 The model receives already synchronized lane values and complete host byte
 frames. It does not measure pad delay or metastability. The

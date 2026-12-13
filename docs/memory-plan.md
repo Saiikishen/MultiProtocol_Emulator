@@ -1,6 +1,8 @@
-# Day 3 memory plan: a capacity candidate, not physical sign-off
+# Day 3 memory capacity study
 
-Checked 2026-11-28. The candidate is **one private 512 x 32 single-port SRAM per core**, with disjoint program and data windows. Keep the software contract at **256 x 32-bit instructions and 256 x 16-bit data words per core** until real firmware and a routed SRAM prototype justify a change. Two cores need 3 KiB of logical storage; this mapping allocates 4 KiB physically. No SRAM or processor RTL has been integrated yet.
+[Day 7](../Day7.md) integrates this memory organization in the fabrication top. The study below records the original sizing decision.
+
+Checked 2026-11-28. The candidate is **one private 512 x 32 single-port SRAM per core**, with disjoint program and data windows. Keep the software contract at **256 x 32-bit instructions and 256 x 16-bit data words per core** until real firmware and a routed SRAM prototype justify a change. Two cores need 3 KiB of logical storage; this mapping allocates 4 KiB physically. At the time of this study the SRAM and processor RTL were still pending.
 
 The competition FAQ permits multiple IHP SRAM macros when the complete design fits and passes Tiny Tapeout precheck. It does not certify this project's implementation. [Organizer FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
 
@@ -47,7 +49,7 @@ Ken Pettit's organizer-linked CMOS5L example demonstrates the same macro family,
 
 ## What the numbers do and do not show
 
-The actual baseline 8x4 boundary is **1724.16 x 710.64 micrometers**, from its generated die bounding box. Two candidate macro outlines total **159,439.7952 square micrometers**, about **13.01%** of that rectangle. This excludes halos, power routing, signal access, cores, clock tree and all extra features. It is useful screening arithmetic; it is not a placement, routing, timing or power result. The existing passing GDS/precheck belongs to the template adder, which contains no SRAM.
+The actual baseline 8x4 boundary is **1724.16 x 710.64 micrometers**, from its generated die bounding box. Two candidate macro outlines total **159,439.7952 square micrometers**, about **13.01%** of that rectangle. This excludes halos, power routing, signal access, cores, clock tree and all extra features. It is useful screening arithmetic; it is not a placement, routing, timing or power result. The original passing GDS/precheck belongs to the template adder, which contains no SRAM.
 
 | Existing example | Program use | Program headroom at 256 words | Initialized data | Highest data address |
 | --- | --- | --- | --- | --- |

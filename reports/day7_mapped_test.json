@@ -1,0 +1,33 @@
+{
+  "scope": "Functional pre-layout simulation of the Yosys/ABC netlist with IHP cell models and two functional SRAMs. No SDF or routing.",
+  "mapping": "day7_area_screen.json",
+  "top": "tt_um_saiikishen_mpe",
+  "simulator": "Icarus Verilog 13.0",
+  "cocotb": "2.0.1",
+  "cell_pdk": "e73adb4045731ddec21634146d536380057f6a26",
+  "sram_pdk": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "defines": [
+    "FUNCTIONAL",
+    "SIM",
+    "GL_TEST"
+  ],
+  "test": "test_serial_dual_core_pins",
+  "simulated_ns": 4562125,
+  "result": {
+    "cases": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sha256": {
+    "gate_level_netlist.v": "3da4c02e9413794ab7ddc8eb25f610d6d92df6624a91507aca4fbdaad1bb70df",
+    "results.xml": "8f83569c3edd76a7211df36a193936ee2cd61954c8c6491dbe94334d910b71d2",
+    "sg13cmos5l_io.v": "ae986803821a9d6c3af9c221c33c3aa58ca23c283d3ad93ed4b3a2c45d6ccb4d",
+    "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735",
+    "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "RM_IHPSG13_1P_512x32_c2_bm_bist.v": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+    "RM_IHPSG13_1P_core_behavioral_bm_bist.v": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+    "tb.v": "94977f48fbd4fea69e41b8101f4f65086481f7b3213d3cbe0501be40bc61f99d",
+    "test.py": "01a63bec5a541270c2cdd234daee1b2d558ce945a3790dbe9f48b446cb7954ad"
+  }
+}

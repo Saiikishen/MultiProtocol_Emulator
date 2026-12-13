@@ -1,6 +1,6 @@
 # Development checklist
 
-Progress updated: 12 December 2026. Historical starting notes remain in Day1.md.
+Updated 13 December 2026. Historical starting notes remain in Day1.md.
 
 See the [complete progress summary and remaining checklist](project-status.md)
 for current status. The [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
@@ -58,10 +58,10 @@ model/client, [pin map](pin-map.md), [candidate SRAM mapping](memory-plan.md),
 adversarial transfer tests and a host-loaded two-core demo. Read the
 [Day 3 walkthrough](../Day3.md) for the commands and expected results.
 
-Still open: physical SPI/CDC timing, SRAM physical integration and validation,
-complete-firmware capacity, monitor/mailbox parameters and clock constraints.
-The proposed one-macro-per-core mapping is a candidate; small kernels and macro
-outline arithmetic do not establish full-system feasibility.
+Review physical SPI/CDC timing, SRAM placement and power, complete firmware
+capacity and the monitor/mailbox parameters against [Day 7](../Day7.md).
+The integrated design uses one SRAM macro per core. Physical feasibility
+depends on the implementation evidence for the actual emulator.
 
 ## 3. Build and measure the feasibility skeleton
 
@@ -86,6 +86,13 @@ Its serial acceptance checks are recorded separately from the Day 5 core tests.
 The eight-system-tick SPI interval assumptions are digital functional limits;
 physical CDC, pad timing and operating frequency still require validation.
 
+[Day 7](../Day7.md) connects this system to the Tiny Tapeout wrapper. Its
+[pin-level test](../test/README.md) passed locally using the project source
+list in [info.yaml](../info.yaml). The test loads both cores through SPI,
+observes simultaneous GPIO activation, reads back a sampled input from SRAM
+and verifies disable and restart behavior. See Day 7 for the separate physical
+build results and decisions.
+
 - [x] Implement one reusable core and instantiate two copies with private state,
   direct synchronous controls and observable execution/failure state.
 - [x] Test the exact pinned SRAM wrapper's windows, masks, synchronous read
@@ -100,8 +107,8 @@ physical CDC, pad timing and operating frequency still require validation.
   reset during transfers, response replay and asynchronous SCK/CS boundaries.
 - [x] Load distinct programs through host pins, exercising execution,
   memory and I/O while the peer continues.
-- [ ] Connect the standalone timestamp/reset/input/output integration to the
-  Tiny Tapeout wrapper. The current fabrication top is still the adder.
+- [x] Connect the timestamp, reset and synchronized I/O system to the Tiny
+  Tapeout wrapper and verify the public pins in RTL.
 - [ ] Compare one core, two cores and diagnostics-inclusive builds using identical
   8x4 boundaries, flow versions and clock constraints.
 - [ ] Inspect retained netlist state, memory views, placement, routing and timing.

@@ -6,10 +6,10 @@ them to the Day 4 private SRAM banks. The integration has a direct, synchronous
 control and memory interface for verification and bring-up. It is not the serial
 SPI host interface described by the separate byte-level host contract.
 
-The Tiny Tapeout top remains the template adder. This module has no fabricated
-frequency or physical-fit claim. Processor integration, serial-host integration
-and physical acceptance are separate milestones; see [Day 5](../Day5.md) for
-the exact tests and evidence completed in this contribution.
+[Day 5](../Day5.md) records the direct-interface tests. The [Day 6 controller](host-rtl.md)
+drives these internal ports from serial commands. The [Day 7 wrapper](../src/project.v)
+exposes the combined system through the Tiny Tapeout pins. See [Day 7](../Day7.md)
+for the wrapper tests and physical build status.
 
 ## Engine state and execution
 
@@ -44,9 +44,8 @@ exactly its immediate number of additional ticks. Neither stalls the other
 engine. WAIT result values are none=0, EVENT=1 and TIMEOUT=2.
 
 The common `timestamp[31:0]` input is sampled when a record is captured. The
-enclosing system must supply a shared system-tick counter. This module does
-not implement that counter, synchronize it, or validate its monotonicity. Wait
-and sleep duration counters are independent of timestamp wrap.
+enclosing `mpe_system` supplies a shared system-tick counter. Wait and sleep
+duration counters are independent of timestamp wrap.
 
 ## Direct synchronous control port
 
@@ -75,10 +74,9 @@ there is no simultaneous two-core configuration update.
 
 COMMIT is a **trusted internal handoff**, not a complete loader. It checks the
 declared range and upload-active state but does not count written words, detect
-holes, enforce sequential chunk order or verify image CRC. The future serial
-loader must establish those properties before requesting COMMIT. The test
-harness writes complete images before using this interface. Software must not
-expose this trusted operation directly to an unvalidated external upload.
+holes, enforce sequential chunk order or verify image CRC. The serial loader
+establishes these properties before requesting COMMIT. The direct-interface
+test harness writes complete images before using this interface.
 
 COMMIT clears registers, PC, wait result and pending execution state, retaining
 data RAM, output latch, ownership, open-drain mask and any unacknowledged failure
@@ -126,9 +124,9 @@ fault priority. PIN performs its latch/enable update atomically.
 
 Asserting `rst_n=0` asynchronously clears core/control/record state, invalidates
 images and releases outputs. The SRAM adapters suppress requests during reset
-but do not erase RAM. Releasing reset safely is the enclosing design's
-responsibility; this module does not include a reset synchronizer or a Tiny
-Tapeout `ena` wrapper. Initialize all data used by firmware after reset.
+but do not erase RAM. The enclosing `mpe_system` synchronizes reset release
+and gates outputs when Tiny Tapeout `ena` is low. Initialize all data used by
+firmware after reset.
 
 First records contain valid, cause, PC, timestamp and sampled pins. The core
 index is implicit in the separate record bank. Existing causes retain the
@@ -141,25 +139,22 @@ unacknowledged record. HALT and STOP are not faults.
 The RTL reserves cause 7, MEMORY_RESPONSE, for a missing/error response when an
 instruction or LD response is due. It is a fail-closed hardware-integration
 diagnostic, not a new ordinary model instruction outcome. Legal traffic through
-the included fixed-latency adapter cannot generate it. A future host decoder
-must account for this code before integrating the full serial status interface.
+the included fixed-latency adapter cannot generate it. The serial controller
+includes this cause in READ_SNAPSHOT and the host codec recognizes it.
 Uninitialized data reads remain unknown in four-state simulation; the Python
 oracle's `ModelError` is not implemented as SRAM validity hardware.
 
 ## Observation ports and remaining work
 
-The top exposes packed state for independent verification and future status
-plumbing. Core 0 occupies the low slice of every field: `running`,
-`program_valid`, `upload_active`, and `snapshot_valid` use one bit per core;
+`mpe_dual_core` exposes packed state for verification and host status capture.
+Core 0 occupies the low slice of every packed field. The signals `running`,
+`program_valid`, `upload_active` and `snapshot_valid` use one bit per core.
 `loaded_words` uses nine, `phase` three, `pc` and `snapshot_pc` seventeen,
 `wait_result` two, `snapshot_cause` four, each pin/latch/mask eight, and
 `snapshot_timestamp` thirty-two. `registers[255:0]` contains 128 bits per core,
-with R0 in that core's lowest 16 bits. These observation ports are not a proposed
-physical pin allocation; the final top must connect the required state to its
-host interface and avoid unnecessary externally visible debug wiring.
+with R0 in that core's lowest 16 bits. These signals stay inside the wrapper.
+The host reads selected fields through STATUS and READ_SNAPSHOT.
 
-Still required are the real shared timestamp counter, serial SPI/CDC and upload
-validation logic, host status decoding, final reset/output-enable wrapper,
-mailboxes, independent timing monitor, complete protocol firmware and full
-physical integration. No supported clock rate, SRAM power connection, routed
-area or sign-off result follows from this module's functional contract.
+Mailboxes, the independent timing monitor and complete protocol firmware remain
+open. Physical clock rates, SRAM power connectivity and routed area require
+evidence from the integrated build described in [Day 7](../Day7.md).

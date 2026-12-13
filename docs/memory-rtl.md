@@ -3,13 +3,10 @@
 30 November 2026. `src/mpe_core_memory.v` connects one core and its stopped-core
 host access to the exact IHP `RM_IHPSG13_1P_512x32_c2_bm_bist` macro.
 `src/mpe_dual_memory.v` instantiates two independent banks and decodes one host
-request to core 0 or 1. This is the first synthesizable memory integration layer;
-the execution cores and serial host interface remain to be implemented.
-
-The Tiny Tapeout top, `src/project.v`, is still the adder baseline. These modules
-are tested separately. They have not yet been placed, routed, or added to a
-passing SRAM-containing Tiny Tapeout submission. The prior adder GDS result
-does not apply to them.
+request to core 0 or 1. [Day 5](../Day5.md) integrated the execution cores
+and [Day 6](../Day6.md) added serial host access. The [fabrication wrapper](../src/project.v)
+now instantiates that system. [Day 7](../Day7.md) records its physical build
+status. The original adder GDS result applies only to the baseline.
 
 ## Address spaces and macro signals
 
@@ -34,10 +31,10 @@ The pinned simulation inputs are the
 [macro wrapper](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v)
 and [shared behavioral model](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v)
 at revision `89d42ee6d2fd9b50b86a1aada6fee6673c3e6008`.
-Simulation defines `FUNCTIONAL`; this selects the PDK's own synchronous model,
-not a project-authored substitute. For structural synthesis, declare the macro
-as a black box and retain two instances. Do not synthesize the functional array
-into registers and call that SRAM integration.
+Wrapper simulation defines `FUNCTIONAL` to select the PDK's synchronous model
+and `SIM` to exclude [the synthesis declaration](../src/sram_bb.v). The design
+instantiates one macro in `bank0` and another in `bank1`. The physical flow
+must preserve both macro instances.
 
 ## Request and response interface
 
@@ -59,8 +56,8 @@ request sampled at that edge. A successful write has `ack=1`, `error=0` and
 `rdata=0`; a rejected request has `ack=0`, `error=1` and `rdata=0`. There is no
 request queue or backpressure. Hold request fields stable before the edge and
 sample the response after clock-to-output settling. A request held high across
-multiple edges requests the operation repeatedly; future command logic must
-generate the intended system-clock strobes.
+multiple edges requests the operation repeatedly. The serial controller issues
+a single-cycle strobe for each host access.
 
 The dual wrapper packs core 0 in the low slices: bit 0 for one-bit controls,
 `core_addr[15:0]`, and `core_wdata/rdata[31:0]`. Core 1 uses bit 1 and the upper
@@ -71,7 +68,8 @@ selection after an edge cannot redirect the response to another bank.
 
 This adapter accepts already synchronized controls. It does not implement CS,
 SCK, bytes, CRC, READY, program loading validity, image length or first-failure
-records. Those remain responsibilities of the planned host/core control RTL.
+records. The [serial link](spi-link.md), [host controller](host-rtl.md) and
+[processor cores](core-rtl.md) implement those functions.
 
 ## Ownership and simultaneous access
 
@@ -82,8 +80,8 @@ records. Those remain responsibilities of the planned host/core control RTL.
 | Reset asserted | Suppress, with no response | Suppress, with no response |
 
 The executing core cannot write program space, even if other request fields
-are valid. The current ISA's ST instruction writes only data; future decoding
-must honor that separation. Host program writes require a stopped target.
+are valid. ST writes only data. Host program writes require a stopped target
+with an active upload in the integrated dual-core system.
 
 If both requesters assert in one cycle, the current owner's valid request may
 succeed while the nonowner receives an error. A bad owner request does not give
@@ -92,14 +90,12 @@ stall. Core 0 and core 1 can read or write their own banks at the same edge.
 Host access to stopped core 1 can proceed concurrently with core 0's memory
 traffic, and vice versa.
 
-Ownership must be stable before the sampling edge. When a future core is
-stopped by a control-register update at an edge, its old running state still
-governs requests sampled on that edge. Deassert its request and present the host
-request on a subsequent edge. Do not acknowledge STOP to the byte-level host
-until outstanding core access is quiescent. Starting similarly requires the
-last host write to have completed before the first core fetch. The adapter has
-no pending multi-cycle transaction to drain, but it does not implement that
-outer control sequencing for its caller.
+Ownership must be stable before the sampling edge. On an accepted STOP, the
+old running state still governs the port, so the core suppresses its request
+before that edge. This prevents a pending store from reaching SRAM. The host
+controller issues memory commands on subsequent edges and waits for the final
+write acknowledgment before publishing a successful upload. START schedules
+the first core fetch on the next clock edge.
 
 ## Read timing and reset
 
@@ -110,7 +106,7 @@ Changing input address, data-space selection or host target after E does not
 change that response. A second request may be presented for E+1; it produces
 the following response after E+1. No extra output-data register is inserted.
 
-This timing supports the proposed FETCH at E / EXEC at E+1 schedule and an LD
+This timing supports the implemented FETCH at E / EXEC at E+1 schedule and an LD
 address at EXEC followed by a LOAD commit at the next edge. It does not prove a
 particular clock frequency. Macro clock-to-output, decode/setup paths and
 routing still need characterized timing analysis.
@@ -118,11 +114,9 @@ routing still need characterized timing analysis.
 `rst_n` asynchronously clears response flags and masks request acceptance.
 Responses and read outputs become zero during reset; SRAM contents are not
 reset. A request presented only during reset has no effect. After reset,
-previously written physical values may still be present, but future control RTL
-must invalidate program status and require reload before execution. Reset
-release must be synchronized by the enclosing design; this module does not
-include a reset synchronizer. Do not change reset or ownership at an active
-edge and interpret simulator scheduling as a hardware guarantee.
+previously written physical values may still be present. The core invalidates
+program status and requires reload before execution. The enclosing `mpe_system`
+synchronizes reset release.
 
 An uninitialized read is acknowledged normally and exposes unknown data in
 four-state simulation. The Python machine's uninitialized-data error is an
@@ -136,22 +130,25 @@ functional views. Required cases include first/last addresses, rejection before
 address narrowing, independent program/data windows, both write masks,
 synchronous read latency, unknown reads, reset suppression/retention, switching
 ownership, concurrent accesses and rejection without partial side effects.
-It must also verify that the response survives changing the next request's
+It also verifies that the response survives changing the next request's
 fields and that continuous core traffic is unchanged while the peer is loaded.
 
-Still required before claiming full physical feasibility:
+The [core regression](../test/core/README.md) checks FETCH, EXEC and LOAD
+against the model. The [serial suite](../test/host/README.md) exercises
+stopped-image validity and upload behavior. The [wrapper test](../test/README.md)
+also reads a core's stored input sample back through the public SPI pins.
 
-- Implement actual engine and host control RTL and differentially test the
-  FETCH/EXEC/LOAD schedule, stopped-image validity and serial loading behavior.
-- Include exact GDS/LEF/CDL/Liberty views in the Tiny Tapeout flow and connect
+Review the following physical evidence against [Day 7](../Day7.md).
+
+- Check the exact GDS/LEF/CDL/Liberty views and verify the connections to
   `VDD!`, `VDDARRAY!` and `VSS!` in the physical power network. The functional
   Verilog interface has no power pins and cannot verify those connections.
-- Resolve the fast SRAM corner's -55 C characterization versus the flow's -40 C
-  corner label; record the selected mapping and assumptions.
-- Place both macros with legal orientation, halos and Metal4 power access; run
-  extraction, setup/hold checks, DRC/LVS/antenna and Tiny Tapeout precheck.
-- Run RTL and gate-level system tests, compare one-core/two-core/full-feature
-  builds, and size complete firmware and working buffers before memory freeze.
+- Review the fast SRAM corner's -55 C characterization and the flow's -40 C
+  label together with the selected mapping and assumptions.
+- Inspect orientations, halos, Metal4 power access, extraction, setup/hold,
+  DRC/LVS/antenna and Tiny Tapeout precheck results.
+- Check the gate-level system run and compare one-core, two-core and
+  full-feature builds. Size complete firmware and buffers before memory freeze.
 
 The [Day 3 memory study](memory-plan.md) retains the detailed capacity and
 physical-source evidence; it is a historical planning result, not a physical

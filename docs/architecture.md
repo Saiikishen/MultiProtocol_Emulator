@@ -1,11 +1,10 @@
 # Architecture contract: provisional implementation
 
-Status: **updated 12 December 2026**. This document records the agreed direction,
-implemented components and decisions still open. The standalone system combines
-two programmable cores, private SRAM banks and a validated serial host loader.
-The fabrication top remains the Tiny Tapeout adder baseline; it does not
-instantiate this system. Neither the adder build nor functional system tests
-establish full-system physical feasibility.
+Updated **13 December 2026**. The Tiny Tapeout fabrication top
+[`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
+cores, their private SRAM banks and the validated serial loader through
+`mpe_system`. [Day 7](../Day7.md) records the physical build status and
+decisions. The earlier adder results apply only to the original baseline.
 
 Update, 25 November: the separate [v0.1 instruction contract](isa-v0.1.md),
 Python model, assembler and small firmware examples are now available. They
@@ -22,9 +21,8 @@ or physically tested.
 
 Update, 30 November: [Day 4](../Day4.md) implements and tests standalone
 single-bank and dual-bank SRAM adapters using the exact pinned functional PDK
-model. Generic synthesis retains two real macro instances. Processor/serial
-host integration and all SRAM physical validation remain open; the Tiny Tapeout
-top is still the original adder.
+model. Generic synthesis retained two real macro instances. At this milestone
+the Tiny Tapeout top still contained the original adder.
 
 Update, 7 December: [Day 5](../Day5.md) connects two reusable cores to those SRAM
 banks through a direct synchronous control interface. All 29 operations, pin
@@ -41,8 +39,13 @@ commands, complete-image length/order/CRC validation and immutable responses.
 disable handling. See the [host RTL contract](host-rtl.md), [SPI timing contract](spi-link.md)
 and [serial verification report](../reports/host_rtl_v0.1.json) for exact scope
 and recorded evidence. Digital synchronization tests do not establish physical
-CDC margins or a silicon rate. The final Tiny Tapeout wrapper, SRAM physical
-integration, mailboxes, independent monitor and complete firmware remain open.
+CDC margins or a silicon rate.
+
+On 13 December the [wrapper test](../test/README.md) passed locally in RTL.
+It uses the same project source list as the fabrication flow and drives only
+external pins. Two different programs enabled GPIO 0 and GPIO 7 on one clock
+edge. Core 1 sampled the input byte and stored it in its own SRAM. The host
+stopped core 1 and read back that word while core 0 kept driving GPIO 0.
 
 ## Purpose and agreed structure
 
@@ -100,8 +103,8 @@ rolled back.
 `mpe_system` asserts reset asynchronously and releases it after two system-clock
 edges. It synchronizes programmable inputs and gates outputs during reset or
 disable. Here, `ena=0` is destructive: cores, uploads and responses are reset,
-so re-enabling requires configuration and reload. This standalone behavior still
-needs connection to the authoritative Tiny Tapeout fabrication wrapper.
+so re-enabling requires configuration and reload. The [wrapper](../src/project.v)
+passes `ena` and `rst_n` through to this reset and output control logic.
 
 ## Four priority features
 
@@ -148,8 +151,8 @@ physical evidence justify freezing them. Resolve the following:
   is tested; macro retention in generic synthesis is not a physical fit result.
 - Mailbox/FIFO widths and depths, monitor rule count, extended snapshot layout
   and priority rules.
-- Connect the serial system and proposed pin map to the fabrication wrapper;
-  establish physical synchronization margins and external timing constraints.
+- Establish physical synchronization margins and external timing constraints
+  for the [implemented pin map](pin-map.md).
 - Supply a real host transport driver and validate it against hardware; the
   current software client and serial testbench are simulation infrastructure.
 - Supported system clock, protocol rates and timing tolerance. Planning targets
@@ -181,12 +184,10 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-The cycle contract, assembler, executable model, SRAM wrappers, cores and serial
-system are available. Next, connect the actual emulator fabrication top and SRAM
-physical views, then run matched physical comparisons. In parallel, size
-complete protocol programs and buffers; the existing small kernels do not
-establish their needs. Feed measured host and physical timing back into the
-contracts before freezing supported capacities and rates.
+Use the [Day 7 physical evidence](../Day7.md) to identify the remaining routing,
+power and timing risks before comparing core and diagnostic configurations.
+In parallel, size complete protocol programs and buffers. Feed measured timing
+and storage needs back into the contracts before freezing capacities and rates.
 
 Follow the [development checklist](development.md) and attach source revisions,
 assumptions and evidence to every claimed result.

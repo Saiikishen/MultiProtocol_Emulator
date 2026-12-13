@@ -104,5 +104,8 @@ The Day 6 serial tests exercise this controller through SPI pins and actual IHP
 functional SRAM models, with independent packet CRC/response checks and software
 oracle fixtures. Read [Day 6](../Day6.md) for measured results and reproduction.
 Simulation does not prove metastability performance, physical clock margins,
-SRAM power connectivity or placement/routing. The fabrication top remains the
-adder until the separate physical integration milestone is completed.
+SRAM power connectivity or placement/routing. The [Tiny Tapeout wrapper](../src/project.v)
+now exposes the serial link through the [implemented pin map](pin-map.md).
+The local wrapper test loaded two distinct programs over SPI and read back an
+input sample stored in SRAM. [Day 7](../Day7.md) records the physical build
+status and decisions for this integrated design.

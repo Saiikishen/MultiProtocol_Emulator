@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run from Ubuntu/WSL. Keep the upstream example RTL and test unchanged.
+# Run the current Tiny Tapeout top in Linux/WSL. Day 1 used the template adder.
 set -euo pipefail
 project_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_dir"
@@ -21,18 +21,31 @@ mkdir -p reports/local
     yosys -V
 } > reports/local/environment.txt
 
-# The upstream Makefile uses unescaped absolute paths. WSL workspace paths
-# containing spaces require relative source paths. Keep that override local.
+# Match the one-line-per-source manifest used by the Tiny Tapeout template.
+top=$(awk '/^  top_module:/ {gsub(/"/,"",$2); print $2}' info.yaml)
+mapfile -t sources < <(awk '/^  source_files:/ {src=1; next}
+    src && /^    - / {gsub(/"/,"",$2); print "src/" $2; next} src {exit}' info.yaml)
+[[ "$top" =~ ^tt_um_[a-zA-Z0-9_]+$ && ${#sources[@]} -gt 0 ]] || {
+    echo "Missing or invalid project manifest" >&2
+    exit 1
+}
+for file in "${sources[@]}"; do
+    [[ "$file" =~ ^src/[a-zA-Z0-9_]+\.v$ && -f "$file" ]] || {
+        echo "Missing or invalid RTL path $file" >&2
+        exit 1
+    }
+done
+
 (
     cd test
     make clean
-    make PWD=. SRC_DIR=../src
+    make
     python -m cocotb_tools.check_results results.xml
 ) 2>&1 | tee reports/local/rtl-test.log
 cp test/results.xml reports/local/results.xml
 
-verilator --lint-only --top-module tt_um_example src/project.v \
+verilator --lint-only --top-module "$top" "${sources[@]}" \
     2>&1 | tee reports/local/lint.log
-yosys -p 'read_verilog src/project.v; hierarchy -check -top tt_um_example; proc; opt; check -assert; stat' \
+yosys -p "read_verilog ${sources[*]}; hierarchy -check -top $top; proc; flatten; opt; check -assert; select -assert-count 2 t:RM_IHPSG13_1P_512x32_c2_bm_bist; stat" \
     2>&1 | tee reports/local/structural-check.log
-printf '\nBaseline RTL checks passed. Physical implementation is a separate required gate.\n'
+printf '\nWrapper RTL, lint and two-SRAM structural checks passed. Run the physical workflow separately.\n'

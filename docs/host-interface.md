@@ -2,7 +2,7 @@
 
 28 November 2026. `emulator/host.py` defines a provisional binary command
 contract and a byte-transaction oracle around the Day 2 machine. It does not
-implement SPI pins, clock-domain crossings or SRAM RTL. The proposed electrical
+implement SPI pins, clock-domain crossings or SRAM RTL. The wrapper's electrical
 interface is SPI mode 0, MSB first within each byte, with active-low CS and a
 separate READY output. Multi-byte numbers inside packets are little-endian.
 See the [pin map](pin-map.md).
@@ -11,8 +11,9 @@ Update, 12 December: [Day 6](../Day6.md) implements this serial command path in
 `mpe_spi_link`, `mpe_host_controller` and `mpe_system`. The byte model remains a
 transaction-level oracle; it does not model wire or internal processing time.
 See the [controller contract](host-rtl.md) and [serial timing contract](spi-link.md)
-for RTL acceptance, synchronization and reset details. The fabrication top is
-still the separate adder baseline.
+for RTL acceptance, synchronization and reset details. The [Day 7](../Day7.md)
+fabrication wrapper connects the SPI link to the Tiny Tapeout pins. A local
+[wrapper test](../test/README.md) verifies loading and readback over those pins.
 
 ## Request, response and recovery
 
@@ -55,10 +56,9 @@ with no response returns zeros.
 The model's `exchange(bytes)` represents one complete CS window and returns
 the same number of MISO bytes. Requests return zeros. Command acceptance is
 atomic between model ticks; response creation has no modeled wire or internal
-processing latency. Actual RTL must latch transaction type at CS assertion,
-reject partial final bytes, synchronize the handshakes, and acknowledge SRAM
-writes only after they finish. None of those bit-level properties is proved by
-this byte model.
+processing latency. The RTL latches the transaction type at synchronized CS
+assertion, rejects partial final bytes and acknowledges SRAM writes after they
+finish. The [serial tests](../test/host/README.md) exercise these properties.
 
 Only one command can be outstanding. Sequence numbers correlate responses;
 there is **no deduplication or automatic replay guarantee for requests**. After
@@ -92,7 +92,7 @@ core 0 or 1. Unused nonzero fields are errors, not ignored extensions.
 Program and data addresses are in separate logical spaces. Check bounds before
 truncating an address. The model permits capacities up to 65,536 words; INFO,
 declared image lengths and upload cursors therefore use u32 even though word
-addresses are u16. The physical candidate remains 256 program and 256 data words
+addresses are u16. The wrapper implements 256 program and 256 data words
 per core. Larger model configurations do not imply available silicon storage.
 
 BEGIN requires a length of 1..program capacity. It immediately invalidates the
@@ -117,18 +117,19 @@ sets the entry and clears the pending wait. START_BOTH validates both images,
 stopped states and entries before changing either core. Both enter FETCH at the
 same model boundary; failure starts neither.
 
-Memory access to a running target is rejected so it cannot steal the candidate
+Memory access to a running target is rejected so it cannot steal the
 single SRAM port. Status and snapshot reads may run concurrently because they
 capture control registers, not SRAM. Loading a stopped peer does not advance,
-stall or change the running core in this model. A future implementation must
-prove that isolation under real serial traffic and memory handoff.
+stall or change the running core in this model. In RTL the peer continues to
+run during serial transfers. The Day 6 regression checks pin intervals through
+a peer upload and the Day 7 wrapper test checks continued output during readback.
 
 READ_DATA on an uninitialized word returns an oracle diagnostic. Do not turn
 that into an assumed hardware feature without implementing validity tracking;
 silicon software must initialize memory before reading it. ACK clears the
 current record, not a record identified by an earlier read. Commands occur
 between model ticks, so a new capture on the next tick can become the new first
-record. RTL must specify same-clock acknowledgment/capture priority.
+record. In RTL a new capture on the acknowledgment edge takes priority.
 
 ## Response payloads
 
