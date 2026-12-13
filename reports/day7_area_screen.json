@@ -12,7 +12,7 @@
     "src/mpe_system.v": "8b89bda63888c891bf73fd9d6a5a523c6beea8d6f9f1698b9aa29a2a665e18c8",
     "src/project.v": "5869ea75a06328f0a237ca700298aadf03b98e648bcc619363a5b4b760702363",
     "info.yaml": "997206fdf837b3ac6f1aca9ee1dd2956d985ca53ce98b5d20b9bb3dac1a9c64f",
-    "src/config.json": "85c1bcda6afce28646077446f698467d0b59d5b6c85536f878fbb7892e6f19da",
+    "src/config.json": "d5c16bd34a3394ce8d27ddabc2ec144dc056de12365a1f6293428df3935c3423",
     "tools/map_emulator.py": "869cdf5613e4326c904f04230f1d20bf5d4f7532fdf36a19e5f565cf77abe351"
   },
   "yosys": "Yosys 0.33 (git sha1 2584903a060)",

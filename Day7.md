@@ -5,7 +5,10 @@
 The [fabrication top](src/project.v) now instantiates the complete
 [serial emulator](src/mpe_system.v). Both cores, two private SRAMs, the SPI
 loader and the shared timestamp are present in the design sent for hardening.
-The Day 1 adder results remain historical.
+**The wrapper passes RTL and pre-layout gate simulation. Routing remains
+open.** Moving both SRAMs to the right edge reduced global overflow by
+95.4%, leaving 362 units of unresolved demand. The Day 1 adder results
+remain historical.
 
 ## What the external pins prove
 
@@ -31,7 +34,7 @@ while idle. See the [serial contract](docs/spi-link.md) before sharing a bus.
 
 [Source c9dbd00](https://github.com/Saiikishen/MultiProtocol_Emulator/commit/c9dbd004c1cbc95b67f2be03c31f898cf1d63ce3)
 passed the following checks. The [CI record](reports/day7_ci.json) links
-each workflow and includes file hashes. The memory, core and host simulations
+each workflow and includes file hashes for the initial configuration. The memory, core and host simulations
 and structural results agree between the local and downloaded reports.
 
 | Check | Passed |
@@ -64,8 +67,8 @@ instance names allow the flow to match each bank to its power connections.
 
 | Bank | Requested origin in µm | Orientation | Placement intent |
 | --- | --- | --- | --- |
-| `system_i.engines.memory.bank0.sram` | 677.76, 3.78 | FS | Bottom, signal pins toward the center |
-| `system_i.engines.memory.bank1.sram` | 677.76, 514.08 | N | Top, signal pins toward the center |
+| `system_i.engines.memory.bank0.sram` | 1304.64, 3.78 | FS | Bottom right, signal pins facing up |
+| `system_i.engines.memory.bank1.sram` | 1304.64, 514.08 | N | Top right, signal pins facing down |
 
 Both banks line up with the same Metal4 columns. Each bank connects VDD! and
 VDDARRAY! to VPWR and VSS! to VGND. The [Tiny Tapeout SRAM example](https://github.com/TinyTapeout/ttihp-cmos5l-sram-example/tree/15ac9bc8560384d1ca7b24e5df0b7b82357d98db)
@@ -111,13 +114,76 @@ The combined estimate occupies **34.34%** of the die. It excludes clock-tree
 buffers, ties, filler cells, placement margins, power and routing. LibreLane
 can choose a different mapping. Use the physical results for the routed design.
 
-## Physical run
+## Physical results
 
-[First 8×4 emulator workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49086605151)
-uses the [pinned Tiny Tapeout action](.github/workflows/gds.yaml) and LibreLane
-3.1.0rc1. The initial functional checkpoint was taken while hardening was
-still in progress. Routing, power connectivity, timing, LVS, precheck and
-post-route gate simulation require separate results for this top.
+The [first 8×4 emulator job](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49086605151/job/150993361663)
+hit GitHub's six-hour limit during detailed routing. The [saved measurements](reports/day7_physical.json)
+come from its console log and the two follow-up trials. GitHub cancelled the first
+job before artifact upload. No final GDS, extracted timing, LVS, IR connectivity
+report, Tiny Tapeout precheck or post-route gate test is available for that run.
+
+| Stage | Observation from the first build |
+| --- | --- |
+| Synthesis | LibreLane retained both SRAMs. Standard cells occupied 266,657.49 µm² before physical optimization. |
+| Early timing | Pre-placement clock estimates were 15.35 MHz slow, 22.24 MHz typical and 33.65 MHz fast. The slow estimate falls below the 20 MHz target. |
+| Power | Initial PDN generation flagged 212 violations. The extension ran on both macros and reported 19 VPWR and 19 VGND stripes per bank. Final rail connectivity still needs verification. |
+| Placement | Hold repair inserted 2,301 buffers. Placement then used 40.2% of the core, including the SRAMs. |
+| Global routing | Overall resource use reached 45.58%. The tool reported 7,940 units of overflow, including 6,981 on Metal3. |
+| Detailed routing | The first reported count was 43,101 violations. The last completed pass had 4,794, including 4,074 Metal4 shorts. The job stopped during iteration 55. |
+
+Area and routing measure different constraints. A cell can fit on the die
+while wires near it compete for the same tracks. Global overflow measures
+excess demand on routing resources. Detailed routing checks actual wire
+geometries. The two counts use different units and cannot be added or
+treated as a single error count. The logs establish congestion but do
+not identify the SRAMs or the power grid as its cause.
+
+### Controlled floorplan trials
+
+The diagnostic branch limits the build step to 22 minutes and tells the
+global router to stop on residual congestion. This preserves useful logs on
+a normal routing failure. The RTL, clock budget and SRAM views stay fixed.
+
+| Trial | SRAM x in µm | Placement target | Metal2 overflow | Metal3 overflow | Metal4 overflow | Total overflow |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 677.76 | 60% | 819 | 6,981 | 140 | 7,940 |
+| Lower density | 677.76 | 38% | 420 | 7,816 | 110 | 8,346 |
+| Right edge | 1304.64 | 60% | 2 | 343 | 17 | **362** |
+
+The [38% density run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49121217461/job/151102736814)
+increased total overflow by 406 units. Metal2 improved from 819 to 420,
+while Metal3 worsened from 6,981 to 7,816. Metal3 is the only horizontal
+layer used by the global router. Spreading cells further apart can also
+increase wire length. The router's estimate rose from 2.55 m to 2.93 m.
+
+The trial's placement file confirms both requested SRAM coordinates and
+orientations. Its powered netlist shows all six expected supply connections
+across the two banks. These files describe intended connectivity before
+routing. Final verification still requires the layout, LVS and a connectivity
+check on both rails.
+
+The slow pre-placement setup report traces a −21.51 ns path through the
+reset-release net `system_i.controller.rst_n` to READY. That net drives 2,154
+loads before physical buffering. After clock-tree synthesis and repair, the
+**typical** corner showed +27.56 ns setup and +0.247 ns hold slack before
+routing. The corner and implementation stage both differ. Recheck the reset
+tree and all corners after routing before accepting the clock target.
+
+The [right-edge trial](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49122704203/job/151107407388)
+restored the 60% placement target and left the center clear. The router
+estimated 2.39 m of wire. Global overflow fell by 95.4% relative to the first
+run. OpenROAD still stopped with `GRT-0116`. Metal3 accounted for 343 of
+the 362 remaining overflow units. No detailed-routing result exists for
+this floorplan.
+
+The selected [configuration](src/config.json) matches the right-edge trial
+at [1931eb2](https://github.com/Saiikishen/MultiProtocol_Emulator/commit/1931eb2a4ee703412e09eef751e0548ea1c76d19).
+Its placement file and powered netlist confirm the coordinates and supply
+assignments above. The [wrapper test](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49122704249)
+and [documentation](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49122704241)
+also passed on that revision. The main workflow keeps the stricter
+`GRT_ALLOW_CONGESTION=0` check. Only the diagnostic branch has the short
+time limit. A clean global route can proceed to detailed routing on main.
 
 ## Reproduce the checks
 
@@ -159,6 +225,12 @@ Keep the mapped netlist separate from the routed submission. Use GitHub Actions 
 `gds` → Run workflow on the selected revision for the full physical flow.
 
 ## Next checks
+
+Start with the [right-edge routing reports](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49122704203).
+Inspect the post-clock-tree placement and obtain a spatial congestion report.
+Use the same clock and layer constraints to compare changes against 362 units
+of overflow. Require zero overflow, then inspect detailed routing, power and
+extracted timing. The current logs localize demand by layer only.
 
 Review the [project checklist](docs/project-status.md) before adding hardware.
 The one-core comparison, diagnostics overhead, hardware host driver, complete

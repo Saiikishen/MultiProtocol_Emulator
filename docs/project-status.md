@@ -4,7 +4,9 @@ Updated 13 December 2026
 
 The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 29 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 14 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
 
-[Day 7](../Day7.md) records the first 8×4 emulator build, physical checks and limitations. The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, mailboxes, full protocol examples and hardware host driver remain open.
+**Routing remains the immediate blocker.** The [Day 7 wrapper](../Day7.md) passed RTL and mapped simulation. The first 8×4 emulator job timed out during detailed routing. Moving both SRAMs to the right edge reduced global overflow from 7,940 to 362. This floorplan is now on main. The [physical report](../reports/day7_physical.json) records all three trials. Final timing, power connectivity, precheck and routed simulation remain open.
+
+The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, mailboxes, full protocol examples and hardware host driver remain open.
 
 ## Competition and submission requirements
 
@@ -70,7 +72,7 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Remaining checklist
 
-Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
+**11 items complete and 28 open.** Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -98,7 +100,7 @@ Check each item against evidence for a specific revision. Keep model, RTL, forma
 - [ ] Define clock, I/O and memory timing constraints; document corner mapping and explain every relevant warning.
 - [ ] Run matched one-core, two-core and diagnostics-inclusive builds; compare retained logic, memory, routing and timing under identical constraints.
 - [ ] Complete placement/routing and required checks within 8x4; record DRC/LVS/antenna/precheck results and setup/hold timing.
-- [ ] Run gate-level tests on the integrated result; resolve failures before adding further protocol scope or claiming operating rates.
+- [ ] Repeat the [passing local mapped test](../reports/day7_mapped_test.json) on the routed submission netlist. Resolve failures before adding further protocol scope or claiming operating rates.
 
 ### Gate 4 Complete coordination and diagnostics
 
@@ -131,6 +133,6 @@ Check each item against evidence for a specific revision. Keep model, RTL, forma
 
 ## Completion sequence and principal risks
 
-Review the first emulator build and resolve outstanding physical checks before expanding the design. Size realistic firmware and define monitor and mailbox behavior. Add diagnostics and full protocol tests, then repeat the physical checks on the final RTL. Reserve time for a clean rebuild before 18 January.
+Resolve local routing congestion first. Check the hold-buffer count, SRAM signal access and routing demand by layer as the floorplan changes. Require a completed route, final SRAM power and timing checks, precheck and a gate-level pin test before claiming physical feasibility. Size realistic firmware and define monitor and mailbox behavior in parallel. Repeat the physical checks after adding diagnostics and full protocol tests. Reserve time for a clean rebuild before 18 January.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.

@@ -1,0 +1,255 @@
+{
+  "scope": "Day 7 physical feasibility. No routed submission or final signoff.",
+  "top": "tt_um_saiikishen_mpe",
+  "footprint": "8x4",
+  "pdk": "ihp-sg13cmos5l",
+  "pdk_revision": "e73adb4045731ddec21634146d536380057f6a26",
+  "librelane": "3.1.0rc1",
+  "selected_config_from": "1931eb2a4ee703412e09eef751e0548ea1c76d19",
+  "global_overflow_reduction_pct": 95.441,
+  "runs": [
+    {
+      "source_sha": "c9dbd004c1cbc95b67f2be03c31f898cf1d63ce3",
+      "job_url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49086605151/job/150993361663",
+      "clock_period_ns": 50,
+      "target_placement_density_pct": 60,
+      "allow_global_congestion": true,
+      "sram_count": 2,
+      "synthesis_standard_cell_area_um2": 266657.4918,
+      "pre_pnr_clock_estimate_mhz": {
+        "nom_fast_1p32V_m40C": 33.6509,
+        "nom_slow_1p08V_125C": 15.3464,
+        "nom_typ_1p20V_25C": 22.2364
+      },
+      "pdn_generation_warnings": 212,
+      "extension_invoked": true,
+      "hold_buffers_inserted": 2301,
+      "last_placement_utilization_pct": 40.2,
+      "movable_area_um2": 326713.56,
+      "fixed_area_um2": 159439.8,
+      "global_routing": {
+        "Metal1": {
+          "resource": 0,
+          "demand": 0,
+          "usage_percent": 0.0,
+          "overflow": 0
+        },
+        "Metal2": {
+          "resource": 181267,
+          "demand": 96673,
+          "usage_percent": 53.33,
+          "overflow": 819
+        },
+        "Metal3": {
+          "resource": 226289,
+          "demand": 130304,
+          "usage_percent": 57.58,
+          "overflow": 6981
+        },
+        "Metal4": {
+          "resource": 176211,
+          "demand": 39119,
+          "usage_percent": 22.2,
+          "overflow": 140
+        },
+        "Total": {
+          "resource": 583767,
+          "demand": 266096,
+          "usage_percent": 45.58,
+          "overflow": 7940
+        }
+      },
+      "detailed_routing": {
+        "first_reported_violations": 43101,
+        "last_complete_count": 4794,
+        "last_iteration_started": 55,
+        "last_complete_breakdown": {
+          "Metal Spacing": {
+            "Metal2": 35,
+            "Metal3": 1,
+            "Metal4": 355
+          },
+          "Short": {
+            "Metal2": 102,
+            "Metal3": 227,
+            "Metal4": 4074
+          }
+        }
+      },
+      "conclusion": "cancelled",
+      "reason": "GitHub job reached its six-hour limit during detailed routing",
+      "artifacts": 0,
+      "precheck": "skipped",
+      "post_route_simulation": "skipped",
+      "macro_x_um": 677.76,
+      "started_utc": "2026-12-13T08:21:28Z",
+      "completed_utc": "2026-12-13T14:21:46Z",
+      "config_sha256": "85c1bcda6afce28646077446f698467d0b59d5b6c85536f878fbb7892e6f19da",
+      "global_wire_length_um": 2545639
+    },
+    {
+      "source_sha": "73cdb217bbc9d8f7ac038ae6b100335d9a6684bc",
+      "job_url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49121217461/job/151102736814",
+      "clock_period_ns": 50,
+      "target_placement_density_pct": 38,
+      "allow_global_congestion": false,
+      "sram_count": 2,
+      "synthesis_standard_cell_area_um2": 266657.4918,
+      "pre_pnr_clock_estimate_mhz": {
+        "nom_fast_1p32V_m40C": 33.6509,
+        "nom_slow_1p08V_125C": 15.3464,
+        "nom_typ_1p20V_25C": 22.2364
+      },
+      "pdn_generation_warnings": 212,
+      "extension_invoked": true,
+      "hold_buffers_inserted": 2216,
+      "last_placement_utilization_pct": 40.2,
+      "movable_area_um2": 325693.87,
+      "fixed_area_um2": 159439.8,
+      "global_routing": {
+        "Metal1": {
+          "resource": 0,
+          "demand": 0,
+          "usage_percent": 0.0,
+          "overflow": 0
+        },
+        "Metal2": {
+          "resource": 181267,
+          "demand": 120593,
+          "usage_percent": 66.53,
+          "overflow": 420
+        },
+        "Metal3": {
+          "resource": 226289,
+          "demand": 158866,
+          "usage_percent": 70.2,
+          "overflow": 7816
+        },
+        "Metal4": {
+          "resource": 176211,
+          "demand": 32663,
+          "usage_percent": 18.54,
+          "overflow": 110
+        },
+        "Total": {
+          "resource": 583767,
+          "demand": 312122,
+          "usage_percent": 53.47,
+          "overflow": 8346
+        }
+      },
+      "conclusion": "failure",
+      "reason": "GRT-0116. Diagnostic run stopped on unresolved global routing congestion.",
+      "precheck": "skipped",
+      "post_route_simulation": "skipped",
+      "logs_zip_sha256": "a7622f59626e6e5b304dc279eaab181828867d091df709765726f8e244745ef4",
+      "both_macro_power_assignments_before_routing": {
+        "VSS!": "VGND",
+        "VDD!": "VPWR",
+        "VDDARRAY!": "VPWR"
+      },
+      "macro_placement_verified_in_def": true,
+      "slow_pre_pnr_setup": {
+        "slack_ns": -21.51034256043416,
+        "net": "system_i.controller.rst_n",
+        "fanout": 2154,
+        "endpoint": "uo_out[1] (READY)"
+      },
+      "typical_post_cts_before_routing": {
+        "hold_slack_ns": 0.247413,
+        "setup_slack_ns": 27.5596
+      },
+      "macro_x_um": 677.76,
+      "started_utc": "2026-12-13T14:24:41Z",
+      "completed_utc": "2026-12-13T14:33:35Z",
+      "config_sha256": "b4f641579e862bb5756c0c4af73b75033b20d6a717b7225e4fdebf139ec7679b",
+      "global_wire_length_um": 2934360
+    },
+    {
+      "source_sha": "1931eb2a4ee703412e09eef751e0548ea1c76d19",
+      "job_url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49122704203/job/151107407388",
+      "clock_period_ns": 50,
+      "target_placement_density_pct": 60,
+      "allow_global_congestion": false,
+      "sram_count": 2,
+      "synthesis_standard_cell_area_um2": 266657.4918,
+      "pre_pnr_clock_estimate_mhz": {
+        "nom_fast_1p32V_m40C": 33.6509,
+        "nom_slow_1p08V_125C": 15.3464,
+        "nom_typ_1p20V_25C": 22.2364
+      },
+      "pdn_generation_warnings": 212,
+      "extension_invoked": true,
+      "hold_buffers_inserted": 2245,
+      "last_placement_utilization_pct": 40.0,
+      "movable_area_um2": 324113.53,
+      "fixed_area_um2": 159439.8,
+      "global_routing": {
+        "Metal1": {
+          "resource": 0,
+          "demand": 0,
+          "usage_percent": 0.0,
+          "overflow": 0
+        },
+        "Metal2": {
+          "resource": 180584,
+          "demand": 88880,
+          "usage_percent": 49.22,
+          "overflow": 2
+        },
+        "Metal3": {
+          "resource": 226849,
+          "demand": 122264,
+          "usage_percent": 53.9,
+          "overflow": 343
+        },
+        "Metal4": {
+          "resource": 175761,
+          "demand": 38320,
+          "usage_percent": 21.8,
+          "overflow": 17
+        },
+        "Total": {
+          "resource": 583194,
+          "demand": 249464,
+          "usage_percent": 42.78,
+          "overflow": 362
+        }
+      },
+      "both_macro_power_assignments_before_routing": {
+        "VSS!": "VGND",
+        "VDD!": "VPWR",
+        "VDDARRAY!": "VPWR"
+      },
+      "macro_placement_verified_in_def": true,
+      "slow_pre_pnr_setup": {
+        "slack_ns": -21.51034256043416,
+        "net": "system_i.controller.rst_n",
+        "fanout": 2154,
+        "endpoint": "uo_out[1] (READY)"
+      },
+      "typical_post_cts_before_routing": {
+        "hold_slack_ns": 0.252168,
+        "setup_slack_ns": 27.5368
+      },
+      "macro_x_um": 1304.64,
+      "conclusion": "failure",
+      "reason": "GRT-0116. Diagnostic run stopped on unresolved global routing congestion.",
+      "precheck": "skipped",
+      "post_route_simulation": "skipped",
+      "logs_zip_sha256": "63638f971dfe53aebfb6d1bcf09a38aea6dab2603dc1f7c261e8ffb2a66d50d7",
+      "started_utc": "2026-12-13T14:38:52Z",
+      "completed_utc": "2026-12-13T14:46:25Z",
+      "config_sha256": "d5c16bd34a3394ce8d27ddabc2ec144dc056de12365a1f6293428df3935c3423",
+      "global_wire_length_um": 2393143
+    }
+  ],
+  "limits": [
+    "Measurements come from each GitHub Actions job log. Only the diagnostic runs retained GDS_logs for inspection.",
+    "Global overflow is excess routing demand. Detailed violations count actual rule conflicts during wire geometry optimization.",
+    "The diagnostic jobs stop on congestion. Their 22-minute time limit applies only to the build branch.",
+    "Before routing, a powered netlist proves power-pin assignments only. Power integrity, final connectivity and LVS remain open.",
+    "Post-CTS metrics cover the typical corner before routing. Early frequency estimates are not guaranteed operating rates.",
+    "No final layout, post-route timing, precheck or post-route simulation passed in any of these runs."
+  ]
+}
