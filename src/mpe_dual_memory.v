@@ -39,32 +39,35 @@ module mpe_dual_memory (
             invalid_host_core <= host_req && host_core[1];
     end
 
-    genvar index;
-    generate
-        for (index = 0; index < 2; index = index + 1) begin : banks
-            mpe_core_memory bank (
-                .clk(clk),
-                .rst_n(rst_n),
-                .core_running(core_running[index]),
-                .core_req(core_req[index]),
-                .core_write(core_write[index]),
-                .core_data_space(core_data_space[index]),
-                .core_addr(core_addr[index*16 +: 16]),
-                .core_wdata(core_wdata[index*32 +: 32]),
-                .core_ack(core_ack[index]),
-                .core_error(core_error[index]),
-                .core_rdata(core_rdata[index*32 +: 32]),
-                .host_req(host_req && !host_core[1] && (host_core[0] == (index == 1))),
-                .host_write(host_write),
-                .host_data_space(host_data_space),
-                .host_addr(host_addr),
-                .host_wdata(host_wdata),
-                .host_ack(bank_host_ack[index]),
-                .host_error(bank_host_error[index]),
-                .host_rdata(bank_host_rdata[index*32 +: 32])
-            );
-        end
-    endgenerate
+    // Stable instance names keep the physical placement and power rules
+    // independent of synthesis-specific escaping of generate-array indices.
+    mpe_core_memory bank0 (
+        .clk(clk), .rst_n(rst_n), .core_running(core_running[0]),
+        .core_req(core_req[0]), .core_write(core_write[0]),
+        .core_data_space(core_data_space[0]),
+        .core_addr(core_addr[15:0]), .core_wdata(core_wdata[31:0]),
+        .core_ack(core_ack[0]), .core_error(core_error[0]),
+        .core_rdata(core_rdata[31:0]),
+        .host_req(host_req && host_core == 2'd0),
+        .host_write(host_write), .host_data_space(host_data_space),
+        .host_addr(host_addr), .host_wdata(host_wdata),
+        .host_ack(bank_host_ack[0]), .host_error(bank_host_error[0]),
+        .host_rdata(bank_host_rdata[31:0])
+    );
+
+    mpe_core_memory bank1 (
+        .clk(clk), .rst_n(rst_n), .core_running(core_running[1]),
+        .core_req(core_req[1]), .core_write(core_write[1]),
+        .core_data_space(core_data_space[1]),
+        .core_addr(core_addr[31:16]), .core_wdata(core_wdata[63:32]),
+        .core_ack(core_ack[1]), .core_error(core_error[1]),
+        .core_rdata(core_rdata[63:32]),
+        .host_req(host_req && host_core == 2'd1),
+        .host_write(host_write), .host_data_space(host_data_space),
+        .host_addr(host_addr), .host_wdata(host_wdata),
+        .host_ack(bank_host_ack[1]), .host_error(bank_host_error[1]),
+        .host_rdata(bank_host_rdata[63:32])
+    );
 
     assign host_ack = |bank_host_ack;
     assign host_error = invalid_host_core || (|bank_host_error);

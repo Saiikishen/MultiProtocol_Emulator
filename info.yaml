@@ -1,56 +1,48 @@
-# Tiny Tapeout project information
+# Tiny Tapeout IHP CMOS5L project
 project:
-  title:        "Protocol Emulator Toolchain Baseline"
-  author:       "Saiikishen"
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "Unmodified Tiny Tapeout adder RTL for CMOS5L flow validation; emulator implementation follows."
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
-
-  # Confirmed March 2027 competition allocation; fresh 8x4 validation is pending.
+  title: "Dual-core protocol emulator"
+  author: "Saiikishen"
+  discord: ""
+  description: "Two programmable I/O engines with private SRAM, an SPI loader, bounded pin waits and timestamped fault records."
+  language: "Verilog"
+  clock_hz: 20000000  # Initial 50 ns design constraint
   tiles: "8x4"
-
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
-
-  # List your project's source files here.
-  # Source files must be in ./src and you must list each source file separately, one per line.
-  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  top_module: "tt_um_saiikishen_mpe"
   source_files:
+    - "sram_bb.v"
+    - "mpe_core_memory.v"
+    - "mpe_dual_memory.v"
+    - "mpe_core.v"
+    - "mpe_dual_core.v"
+    - "mpe_spi_link.v"
+    - "mpe_host_controller.v"
+    - "mpe_system.v"
     - "project.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
-  # Inputs
-  ui[0]: "A0"
-  ui[1]: "A1"
-  ui[2]: "A2"
-  ui[3]: "A3"
-  ui[4]: "A4"
-  ui[5]: "A5"
-  ui[6]: "A6"
-  ui[7]: "A7"
+  ui[0]: "HOST_CS_N"
+  ui[1]: "HOST_SCK"
+  ui[2]: "HOST_MOSI"
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: ""
+  uo[0]: "HOST_MISO"
+  uo[1]: "HOST_READY"
+  uo[2]: ""
+  uo[3]: ""
+  uo[4]: ""
+  uo[5]: ""
+  uo[6]: ""
+  uo[7]: ""
+  uio[0]: "GPIO 0"
+  uio[1]: "GPIO 1"
+  uio[2]: "GPIO 2"
+  uio[3]: "GPIO 3"
+  uio[4]: "GPIO 4"
+  uio[5]: "GPIO 5"
+  uio[6]: "GPIO 6"
+  uio[7]: "GPIO 7"
 
-  # Outputs
-  uo[0]: "SUM0"
-  uo[1]: "SUM1"
-  uo[2]: "SUM2"
-  uo[3]: "SUM3"
-  uo[4]: "SUM4"
-  uo[5]: "SUM5"
-  uo[6]: "SUM6"
-  uo[7]: "SUM7"
-
-  # Bidirectional pins
-  uio[0]: "B0 (input only)"
-  uio[1]: "B1 (input only)"
-  uio[2]: "B2 (input only)"
-  uio[3]: "B3 (input only)"
-  uio[4]: "B4 (input only)"
-  uio[5]: "B5 (input only)"
-  uio[6]: "B6 (input only)"
-  uio[7]: "B7 (input only)"
-
-# Do not change!
 yaml_version: 6

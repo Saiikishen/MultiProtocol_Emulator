@@ -14,6 +14,7 @@ jobs:
           submodules: recursive
 
       - name: Build docs
-        uses: TinyTapeout/tt-gds-action/docs@e7a50f8f46f9f8df4b2c9935bfeb1cbc6b6ae4f6
+        uses: TinyTapeout/tt-gds-action/docs@715292c32fb10dbb8efe8e4378e66828e6977c05
         with:
-          tools-ref: 9d13ff3e3e6202090740110438c6a10c1d62ca0f
+          pdk: ihp-sg13cmos5l
+          tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd

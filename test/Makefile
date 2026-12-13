@@ -1,44 +1,50 @@
-# Makefile
-# See https://docs.cocotb.org/en/stable/quickstart.html for more info
-
-# defaults
+# Run from test/. Relative paths also work for a checkout with spaces in its name.
 SIM ?= icarus
-FST ?= -fst # Use more efficient FST format
+FST ?= -fst
 TOPLEVEL_LANG ?= verilog
-SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
+SRC_DIR = ../src
+SRAM_DIR = ../reports/local/pdk-sram
+SRAM_SOURCES = $(SRAM_DIR)/RM_IHPSG13_1P_core_behavioral_bm_bist.v \
+               $(SRAM_DIR)/RM_IHPSG13_1P_512x32_c2_bm_bist.v
+COMPILE_ARGS += -DFUNCTIONAL -DSIM
+VERILOG_SOURCES += $(SRAM_SOURCES)
+CUSTOM_COMPILE_DEPS += verify-sram ../info.yaml Makefile
 
 ifneq ($(GATES),yes)
 
-# RTL simulation:
-SIM_BUILD				= sim_build/rtl
+# Tiny Tapeout and RTL simulation use the same source list. This reads the
+# template's one-file-per-line YAML sequence without a second Python dependency.
+PROJECT_SOURCES := $(shell awk '/^  source_files:/ {src=1; next} src && /^    - / {gsub(/"/,"",$$2); print $$2; next} src {exit}' ../info.yaml)
+ifeq ($(strip $(PROJECT_SOURCES)),)
+$(error Missing project.source_files in ../info.yaml)
+endif
+SIM_BUILD = sim_build/rtl
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
 
 else
 
-# Gate level simulation:
-SIM_BUILD				= sim_build/gl
-COMPILE_ARGS    += -DGL_TEST
-COMPILE_ARGS    += -DFUNCTIONAL
-COMPILE_ARGS    += -DSIM
+# The pinned Tiny Tapeout action supplies the unpowered submission netlist.
+# Only it, the functional SRAM views and the PDK cell models enter this build.
+SIM_BUILD = sim_build/gl
+COMPILE_ARGS += -DGL_TEST
 VERILOG_SOURCES += $(PDK_ROOT)/ihp-sg13cmos5l/libs.ref/sg13cmos5l_io/verilog/sg13cmos5l_io.v
 VERILOG_SOURCES += $(PDK_ROOT)/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog/sg13cmos5l_udp.v
 VERILOG_SOURCES += $(PDK_ROOT)/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog/sg13cmos5l_stdcell.v
 
-# this gets copied in by the GDS action workflow
-VERILOG_SOURCES += $(PWD)/gate_level_netlist.v
+VERILOG_SOURCES += gate_level_netlist.v
 
 endif
 
-# Allow sharing configuration between design and testbench via `include`:
-COMPILE_ARGS 		+= -I$(SRC_DIR)
-
-# Include the testbench sources:
-VERILOG_SOURCES += $(PWD)/tb.v
-TOPLEVEL = tb
-
-# List test modules to run, separated by commas and without the .py suffix:
+VERILOG_SOURCES += tb.v
+COCOTB_TOPLEVEL = tb
 COCOTB_TEST_MODULES = test
 
-# include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim
+
+# Check both Git blob hashes on every build, even on a previously populated cache.
+# The order-only prerequisite also populates missing models on a fresh checkout.
+.PHONY: verify-sram
+verify-sram:
+	python3 ../tools/fetch_sram_models.py $(if $(filter yes,$(OFFLINE)),--offline)
+
+$(SRAM_SOURCES): | verify-sram

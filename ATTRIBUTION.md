@@ -32,3 +32,12 @@ files. The fetch tool checks the exact upstream Git blob IDs and stores them
 under ignored `reports/local/pdk-sram/`; these files are not original project RTL.
 The new memory adapters instantiate the IHP macro by its exact name. See the
 [memory study](docs/memory-plan.md) for upstream views and provenance.
+
+Day 7 uses the [Tiny Tapeout CMOS5L SRAM example](https://github.com/TinyTapeout/ttihp-cmos5l-sram-example/tree/15ac9bc8560384d1ca7b24e5df0b7b82357d98db)
+under Apache-2.0. The power-grid helpers `librelane_plugin_sram_pdn.py`,
+`odb_stripes.py` and `src/pdn_cfg.tcl` come from that revision. Their source
+notices credit Ken Pettit, LibreLane and Efabless. The SRAM black box and
+physical configuration are adapted to two 512 x 32 instances, the 8x4
+floorplan and this project's timing budget. The project wrapper and pin-level
+test replace the template's adder example. The template's original license,
+authorship and upstream history remain linked above.

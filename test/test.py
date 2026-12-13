@@ -1,40 +1,130 @@
 # SPDX-FileCopyrightText: © 2024 Tiny Tapeout
 # SPDX-License-Identifier: Apache-2.0
+"""Program the emulator through its external pins in both RTL and gate simulation."""
+from pathlib import Path
+import sys
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import FallingEdge, Timer
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from emulator.assembler import assemble
+from emulator.host import Command, Request, Status, crc16, decode_response, encode_request
+
+
+CLOCK_NS = 50
+HALF_SCK_NS = 8 * CLOCK_NS
+
+
+class PinHost:
+    """One outstanding command, mode 0 and an exact 40-byte response fetch."""
+
+    def __init__(self, dut):
+        self.dut = dut
+        self.seq = 0
+
+    def outputs(self):
+        value = int(self.dut.uo_out.value)
+        assert value & 0xfc == 0, f"Reserved outputs driven: {value:#04x}"
+        return value
+
+    async def window(self, data):
+        rx = bytearray()
+        for byte in data:
+            result = 0
+            for bit in range(7, -1, -1):
+                mosi = ((byte >> bit) & 1) << 2
+                self.dut.ui_in.value = mosi  # CS low, SCK low, MOSI stable
+                await Timer(HALF_SCK_NS, unit="ns")
+                self.dut.ui_in.value = mosi | 2
+                result = (result << 1) | (self.outputs() & 1)
+                await Timer(HALF_SCK_NS, unit="ns")
+            rx.append(result)
+        self.dut.ui_in.value = 0
+        await Timer(HALF_SCK_NS, unit="ns")
+        self.dut.ui_in.value = 1
+        await Timer(HALF_SCK_NS, unit="ns")
+        assert self.outputs() & 1 == 0, "MISO must idle low"
+        return bytes(rx)
+
+    async def command(self, command, core=0xff, *, address=0, count=0, payload=b"",
+                      status=Status.OK, observe_start=False):
+        assert self.outputs() == 0, "An earlier reply is still pending"
+        request = encode_request(Request(self.seq, command, core, address, count, payload))
+        assert await self.window(request) == bytes(len(request))
+        # Both first instructions enable their respective pins. Check every
+        # system cycle after CS rises through the first visible transition.
+        if observe_start:
+            for _ in range(128):
+                await FallingEdge(self.dut.clk)
+                enables = int(self.dut.uio_oe.value)
+                if enables:
+                    assert enables == 0x81, "The two programs did not enable together"
+                    assert int(self.dut.uio_out.value) == 0x01
+                    break
+            else:
+                raise AssertionError("No output after START_BOTH")
+        for _ in range(512):
+            if self.outputs() & 2:
+                break
+            await FallingEdge(self.dut.clk)
+        else:
+            raise AssertionError(f"No READY for {command.name}")
+        raw = await self.window(bytes(40))
+        assert raw[0] == 0 and raw[5] <= 32
+        end = 8 + raw[5]
+        response = decode_response(raw[1:end])
+        assert response.seq == self.seq
+        assert response.status == status, (command.name, response)
+        assert raw[end:] == bytes(40 - end)
+        assert self.outputs() == 0, "Exact response fetch must consume READY"
+        self.seq = (self.seq + 1) & 0xff
+        return response.payload
+
+    async def upload(self, core, source):
+        words = assemble(source)
+        assert 1 <= len(words) <= 8
+        image = b"".join(word.to_bytes(4, "little") for word in words)
+        await self.command(Command.BEGIN_PROGRAM, core, payload=len(words).to_bytes(4, "little"))
+        await self.command(Command.WRITE_PROGRAM, core, count=len(words), payload=image)
+        await self.command(Command.COMMIT_PROGRAM, core, payload=crc16(image).to_bytes(2, "little"))
 
 
 @cocotb.test()
-async def test_project(dut):
-    dut._log.info("Start")
-
-    # Set the clock period to 10 us (100 KHz)
-    clock = Clock(dut.clk, 10, unit="us")
-    cocotb.start_soon(clock.start())
-
-    # Reset
-    dut._log.info("Reset")
+async def test_serial_dual_core_pins(dut):
+    """Check both serially loaded programs, SRAM readback and destructive disable."""
+    dut.ui_in.value = 1
+    dut.uio_in.value = 0x5a
     dut.ena.value = 1
-    dut.ui_in.value = 0
-    dut.uio_in.value = 0
     dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 10)
+    cocotb.start_soon(Clock(dut.clk, CLOCK_NS, unit="ns").start())
+    host = PinHost(dut)
+    await Timer(12 * CLOCK_NS + 7, unit="ns")
+    assert host.outputs() == 0 and int(dut.uio_oe.value) == 0
     dut.rst_n.value = 1
+    await Timer(12 * CLOCK_NS, unit="ns")
 
-    dut._log.info("Test project behavior")
+    info = await host.command(Command.INFO)
+    assert info == bytes.fromhex("01 02 20 04 02 02 08 10 00 01 00 00 00 01 00 00")
+    await host.command(Command.CONFIG_PINS, 0, payload=b"\x01\x00")
+    await host.command(Command.CONFIG_PINS, 1, payload=b"\x80\x80")
+    await host.upload(0, "PIN 0,HIGH\nJMP 1")
+    # R1 starts at zero. Capture the synchronized physical lane inputs in
+    # data word zero while the other engine keeps driving GPIO 0.
+    await host.upload(1, "PIN 7,LOW\nIN R0\nST R0,R1\nJMP 3")
+    assert int(dut.uio_oe.value) == 0
+    await host.command(Command.START_BOTH, payload=bytes(4), observe_start=True)
+    assert int(dut.uio_oe.value) == 0x81 and int(dut.uio_out.value) == 0x01
 
-    # Set the input values you want to test
-    dut.ui_in.value = 20
-    dut.uio_in.value = 30
-
-    # Wait for one clock cycle to see the output values
-    await ClockCycles(dut.clk, 1)
-
-    # The following assersion is just an example of how to check the output values.
-    # Change it to match the actual expected output of your module:
-    assert dut.uo_out.value == 50
-
-    # Keep testing the module by changing the input values, waiting for
-    # one or more clock cycles, and asserting the expected output values.
+    await host.command(Command.STOP, 1)
+    assert int(dut.uio_oe.value) == 0x01 and int(dut.uio_out.value) == 0x01
+    assert await host.command(Command.READ_DATA, 1, count=1) == b"\x5a\x00"
+    dut.ena.value = 0
+    await Timer(CLOCK_NS, unit="ns")
+    assert host.outputs() == 0 and int(dut.uio_oe.value) == 0
+    assert int(dut.uio_out.value) == 0
+    dut.ena.value = 1
+    await Timer(12 * CLOCK_NS, unit="ns")
+    await host.command(Command.START, 0, status=Status.NO_PROGRAM)
+    assert int(dut.uio_oe.value) == 0

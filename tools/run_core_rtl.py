@@ -104,7 +104,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
                    'Control and memory requests are already synchronous; no serial SPI, CRC loader or CDC RTL is included.',
                    'COMMIT trusts the enclosing loader to validate complete image contents and CRC.',
                    'The timestamp is a shared external input; its final system counter is not integrated here.',
-                   'Tiny Tapeout top remains the adder. Mailboxes, independent monitor and full protocol firmware remain future work.']}
+                   'This run bypasses the serial host and Tiny Tapeout wrapper. Mailboxes and the independent monitor remain open.']}
     (output / 'core_rtl.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f"Core RTL PASS: {simulation['case_count']} cases, {simulation['clock_edges_compared']} edges, "
           f"{simulation['assertion_checks']} checks; all 29 opcodes; two SRAM macros")

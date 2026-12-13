@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: pip install -r test/requirements.txt
 
-      - name: Run tests
+      - name: Program both cores over the Tiny Tapeout wrapper pins
         run: |
           cd test
           make clean
@@ -45,4 +45,5 @@ jobs:
           path: |
             test/tb.fst
             test/results.xml
+            reports/local/pdk-sram/manifest.json
             test/output/*

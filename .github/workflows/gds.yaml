@@ -14,20 +14,20 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
-        uses: TinyTapeout/tt-gds-action@e7a50f8f46f9f8df4b2c9935bfeb1cbc6b6ae4f6 # ttihp27a
+        uses: TinyTapeout/tt-gds-action@715292c32fb10dbb8efe8e4378e66828e6977c05 # ttihp27a
         with:
           pdk: ihp-sg13cmos5l
-          tools-ref: 9d13ff3e3e6202090740110438c6a10c1d62ca0f # main, checked 2026-11-12
-          librelane-version: 3.1.0.dev4
+          tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd # main, checked 2026-12-13
+          librelane-version: 3.1.0rc1
 
   precheck:
     needs: gds
     runs-on: ubuntu-24.04
     steps:
       - name: Run Tiny Tapeout Precheck
-        uses: TinyTapeout/tt-gds-action/precheck@e7a50f8f46f9f8df4b2c9935bfeb1cbc6b6ae4f6
+        uses: TinyTapeout/tt-gds-action/precheck@715292c32fb10dbb8efe8e4378e66828e6977c05
         with:
-          tools-ref: 9d13ff3e3e6202090740110438c6a10c1d62ca0f
+          tools-ref: a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd
 
   gl_test:
     needs: gds
@@ -39,7 +39,7 @@ jobs:
           submodules: recursive
 
       - name: GL test
-        uses: TinyTapeout/tt-gds-action/gl_test@e7a50f8f46f9f8df4b2c9935bfeb1cbc6b6ae4f6
+        uses: TinyTapeout/tt-gds-action/gl_test@715292c32fb10dbb8efe8e4378e66828e6977c05
 
   viewer:
     needs: gds
@@ -49,4 +49,4 @@ jobs:
       pages: write # to deploy to Pages
       id-token: write # to verify the deployment originates from an appropriate source
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@e7a50f8f46f9f8df4b2c9935bfeb1cbc6b6ae4f6
+      - uses: TinyTapeout/tt-gds-action/viewer@715292c32fb10dbb8efe8e4378e66828e6977c05

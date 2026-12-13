@@ -1,25 +1,33 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-This is the unmodified CMOS5L template example used for our first toolchain
-baseline. It adds ui_in and uio_in modulo 256 and drives the result on uo_out.
-All bidirectional output enables are zero. It is not the dual-core emulator.
+Two programmable engines share a clock and a timestamp counter. Each engine
+has eight 16-bit registers, 256 instruction words and 256 data words in one
+private IHP SRAM. Programs can sample inputs, drive owned pins, wait for a
+level with a timeout and capture a first-failure record. Both engines can start
+on the same clock edge. The 20 MHz clock is the initial design target.
 
 ## How to test
 
-Run the upstream cocotb test: drive 20 and 30, then check that the output is 50.
-The project helper tools/run_baseline.sh runs that test, checks results.xml,
-lints the example and performs a technology-independent structural check.
-GDS, precheck and gate-level simulation are separate GitHub Actions gates.
+Set host CS high and SCK low, assert reset, then release reset with the system
+clock running. Use SPI mode 0, MSB first. Keep SCK high and low for at least
+eight system clock periods each. Allow the same interval for CS setup, hold
+and the gap between transfers.
+
+Read INFO, configure disjoint pin masks and load each engine with BEGIN,
+contiguous WRITE_PROGRAM chunks and COMMIT with the complete image CRC.
+Initialize any data the programs will read. Start the engines with START_BOTH.
+After each request, wait for READY and fetch the response in a separate transfer
+of exactly 40 zero bytes. Reset or deselection requires a fresh upload.
+
+The repository test in test/test.py loads two programs through the SPI pins.
+GPIO 0 drives high and GPIO 7 drives low together. Stopping engine 1 releases
+GPIO 7 while engine 0 keeps driving. The test reads the input sample stored
+in engine 1's SRAM over SPI.
 
 ## External hardware
 
-None for simulation or physical-flow validation.
+Connect a mode-0 SPI host to CS, SCK and MOSI on dedicated inputs 0 to 2.
+Connect MISO and READY to dedicated outputs 0 and 1. MISO drives zero when
+idle, so sharing this wire with another peripheral requires external gating.
+Use external pull-ups for open-drain lanes. Avoid driving a lane externally
+while an engine drives it.

@@ -210,16 +210,16 @@ module tb_memory;
             host_access(bank, 0, 1, 255, 0);
             check(host_rdata === (32'h00002000 + bank), "last data word reads zero extended");
         end
-        check(dut.banks[0].bank.sram.i_SRAM_1P_behavioral_bm_bist.memory[256][31:16] === 16'hxxxx,
+        check(dut.bank0.sram.i_SRAM_1P_behavioral_bm_bist.memory[256][31:16] === 16'hxxxx,
               "data writes preserve unknown upper half in bank zero");
-        check(dut.banks[1].bank.sram.i_SRAM_1P_behavioral_bm_bist.memory[511][31:16] === 16'hxxxx,
+        check(dut.bank1.sram.i_SRAM_1P_behavioral_bm_bist.memory[511][31:16] === 16'hxxxx,
               "data writes preserve unknown upper half in bank one");
         // Seed padding only to check preservation of a known sentinel. This is
         // a test-only deposit, not a proposed hardware initialization feature.
-        dut.banks[0].bank.sram.i_SRAM_1P_behavioral_bm_bist.memory[256][31:16] = 16'hbeef;
+        dut.bank0.sram.i_SRAM_1P_behavioral_bm_bist.memory[256][31:16] = 16'hbeef;
         reference_words[256][31:16] = 16'hbeef;
         host_access(0, 1, 1, 0, 32'hffff1234);
-        check(dut.banks[0].bank.sram.i_SRAM_1P_behavioral_bm_bist.memory[256] === 32'hbeef1234,
+        check(dut.bank0.sram.i_SRAM_1P_behavioral_bm_bist.memory[256] === 32'hbeef1234,
               "data bit mask preserves a known high-half sentinel");
         passed("program_data_boundaries_and_write_masks");
 

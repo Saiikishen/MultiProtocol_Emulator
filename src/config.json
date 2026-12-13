@@ -17,7 +17,7 @@
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",
-  "CLOCK_PERIOD": 20,
+  "CLOCK_PERIOD": 50,
 
   "//": "Hold slack margin - Increase them in case you are getting hold violations.",
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
@@ -30,6 +30,47 @@
   "//": "If you need a custom clock configuration, read the following documentation first:",
   "//": "https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios",
   "CLOCK_PORT": "clk",
+
+  "//": "20 MHz is a feasibility target. Use the same explicit IO and uncertainty budget in PnR and STA.",
+  "PNR_SDC_FILE": "dir::mpe.sdc",
+  "SIGNOFF_SDC_FILE": "dir::mpe.sdc",
+
+  "//": "The single-layer CMOS5L PDN needs the official SRAM extension after pdngen.",
+  "meta": {
+    "flow": "Classic",
+    "substituting_steps": { "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes" }
+  },
+  "//": "Stack on a shared Metal4 column grid, away from the upper-left pin cluster. Signals face the middle channel.",
+  "MACROS": {
+    "RM_IHPSG13_1P_512x32_c2_bm_bist": {
+      "instances": {
+        "system_i.engines.memory.bank0.sram": { "location": [677.76, 3.78], "orientation": "FS" },
+        "system_i.engines.memory.bank1.sram": { "location": [677.76, 514.08], "orientation": "N" }
+      },
+      "gds": ["pdk_dir::libs.ref/sg13cmos5l_sram/gds/RM_IHPSG13_1P_512x32_c2_bm_bist.gds"],
+      "lef": ["pdk_dir::libs.ref/sg13cmos5l_sram/lef/RM_IHPSG13_1P_512x32_c2_bm_bist.lef"],
+      "spice": ["pdk_dir::libs.ref/sg13cmos5l_sram/cdl/RM_IHPSG13_1P_512x32_c2_bm_bist.cdl"],
+      "lib": {
+        "nom_typ_1p20V_25C": ["pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_typ_1p20V_25C.lib"],
+        "nom_fast_1p32V_m40C": ["pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_fast_1p32V_m55C.lib"],
+        "nom_slow_1p08V_125C": ["pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib"]
+      }
+    }
+  },
+  "//": "Fast SRAM is characterized at -55 C. This is a proxy for the standard-cell -40 C corner.",
+  "PDN_MACRO_CONNECTIONS": [
+    "system_i\\.engines\\.memory\\.bank0\\.sram VPWR VGND VDD! VSS!",
+    "system_i\\.engines\\.memory\\.bank0\\.sram VPWR VGND VDDARRAY! VSS!",
+    "system_i\\.engines\\.memory\\.bank1\\.sram VPWR VGND VDD! VSS!",
+    "system_i\\.engines\\.memory\\.bank1\\.sram VPWR VGND VDDARRAY! VSS!"
+  ],
+  "PDN_CFG": "dir::pdn_cfg.tcl",
+  "EXTEND_STRIPES_SRAM_ARRAY_EVERY_OTHER": true,
+  "//": "pdngen checks before the SRAM extension. Inspect final stripe placement, IR connectivity and LVS.",
+  "ERROR_ON_PDN_VIOLATIONS": 0,
+  "//": "The SRAM LEF obstruction crosses the supply columns. Tiny Tapeout precheck runs KLayout on actual GDS.",
+  "RUN_MAGIC_DRC": 0,
+  "ERROR_ON_ILLEGAL_OVERLAPS": 0,
 
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 
@@ -58,8 +99,10 @@
   "FP_IO_HLENGTH": 2,
   "FP_IO_VLENGTH": 2,
 
-  "FP_PDN_VPITCH": 50.0,
+  "FP_PDN_VPITCH": 44.96,
   "FP_PDN_VWIDTH": 2.1,
+  "FP_PDN_VSPACING": 3.52,
+  "FP_PDN_VOFFSET": 6.15,
 
   "//": "Clock",
   "RUN_CTS": 1,

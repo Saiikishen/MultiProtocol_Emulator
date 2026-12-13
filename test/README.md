@@ -1,47 +1,49 @@
-# Sample testbench for a Tiny Tapeout project
+# Tiny Tapeout wrapper verification
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+The same cocotb test drives the eight Tiny Tapeout ports in RTL and gate-level
+simulation. It uses the project assembler and packet codec. All interaction with
+the design goes through the public pins, including program loading and readback.
 
-## Setting up
+The test resets the chip and checks INFO against the literal memory geometry.
+It loads different images into the two private SRAM banks and starts them with
+one START_BOTH request. The first instruction on each core must enable GPIO 0
+and GPIO 7 on the same system edge. GPIO 0 drives high and the open-drain GPIO 7
+drives low. Core 1 samples the input lanes and stores the value in data word 0.
+After stopping only that core, the host reads back the expected word over SPI
+while core 0 continues driving. Disabling the wrapper must release the pins and
+invalidate the images. An attempted start after re-enable must return NO_PROGRAM.
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+Each SPI window checks reserved outputs, the MISO preamble, response CRC,
+sequence, zero padding and READY consumption. The simulated clock period is
+50 ns and each serial half-cycle lasts eight clock periods. The simulation
+uses functional cell models and establishes no physical timing margin.
 
-## How to run
-
-To run the RTL simulation:
-
-```sh
-make -B
-```
-
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
-
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
+From the repository root, use a Linux Python environment with Icarus and Make.
 
 ```sh
-make -B FST=
+python3 -m pip install -r test/requirements.txt
+make -C test
+python3 -m cocotb_tools.check_results test/results.xml
 ```
 
-This will generate `tb.vcd` instead of `tb.fst`.
+The RTL build reads the source sequence directly from `info.yaml`. Both builds
+verify and cache the two pinned IHP SRAM simulation files under
+`reports/local/pdk-sram/`. Pass `OFFLINE=yes` to Make for a cached run.
+The first download requires network access. A missing or modified model fails
+the build. The separate [serial integration suite](host/README.md) checks
+adversarial packets, response replay and host timing isolation in more detail.
 
-## How to view the waveform file
-
-Using GTKWave
+For gate-level tests the pinned Tiny Tapeout action installs the CMOS5L PDK
+identified in the submission and copies the unpowered submission Verilog to
+`test/gate_level_netlist.v`. To reproduce with that netlist and matching
+`PDK_ROOT` already available, run the commands below.
 
 ```sh
-gtkwave tb.fst tb.gtkw
+make -C test GATES=yes
+python3 -m cocotb_tools.check_results test/results.xml
 ```
 
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+The GL build uses the submitted netlist, CMOS5L cell models and the two
+functional SRAM views. It excludes project RTL. Power connectivity needs
+separate checks on the powered netlist and layout. Inspect the pin-only waveform
+from the test directory with `gtkwave tb.fst tb.gtkw`.

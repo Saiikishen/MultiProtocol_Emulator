@@ -91,7 +91,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
         'limits': ['FUNCTIONAL omits macro timing checks; the test clock is not a supported chip frequency.',
                    'Requests are already synchronous; SPI pins, CRC loading and CDC are not implemented in this RTL.',
                    'The external core_running signal supplies ownership; no processor or upload-validity FSM is integrated.',
-                   'Tiny Tapeout top remains the adder; its passing GDS cannot validate these SRAM modules.']}
+                   'This test covers the memory adapters. See the separate Tiny Tapeout build for physical results.']}
     (output / 'memory_rtl.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f"Memory RTL PASS: {simulation['case_count']} cases, {simulation['assertion_checks']} checks; two retained SRAM macros")
     print(f'Wrote {output / "memory_rtl.json"}')

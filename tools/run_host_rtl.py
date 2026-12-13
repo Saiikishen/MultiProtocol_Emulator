@@ -119,7 +119,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
         'limits': [
             'FUNCTIONAL simulation and generic synthesis do not establish ASIC area, clock or pad timing.',
             'Digital asynchronous-phase tests do not model metastability or prove MTBF; physical CDC/reset/timing review remains required.',
-            'The serial emulator system is not yet the Tiny Tapeout fabrication top; existing GDS is still the adder.',
+            'This test exercises mpe_system directly. The Tiny Tapeout wrapper and physical flow have separate checks.',
             'Reset or disable invalidates programs and uploads without clearing SRAM; reinitialize required data.',
             'Uninitialized data has no hardware validity tracking; initialize it before reading.',
             'INTERNAL_ERROR signals a bus integration failure; reset/reload after it, since acknowledged writes cannot be rolled back.',
