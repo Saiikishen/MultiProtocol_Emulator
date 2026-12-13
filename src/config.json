@@ -13,7 +13,7 @@
 
   "//": "PL_TARGET_DENSITY_PCT - You can increase this if Global Placement fails with error GPL-0302.",
   "//": "Users have reported that values up to 80 worked well for them.",
-  "PL_TARGET_DENSITY_PCT": 38,
+  "PL_TARGET_DENSITY_PCT": 60,
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",
@@ -40,12 +40,12 @@
     "flow": "Classic",
     "substituting_steps": { "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes" }
   },
-  "//": "Stack on a shared Metal4 column grid, away from the upper-left pin cluster. Signals face the middle channel.",
+  "//": "Stack on the right core boundary to leave the center open for horizontal routes.",
   "MACROS": {
     "RM_IHPSG13_1P_512x32_c2_bm_bist": {
       "instances": {
-        "system_i.engines.memory.bank0.sram": { "location": [677.76, 3.78], "orientation": "FS" },
-        "system_i.engines.memory.bank1.sram": { "location": [677.76, 514.08], "orientation": "N" }
+        "system_i.engines.memory.bank0.sram": { "location": [1304.64, 3.78], "orientation": "FS" },
+        "system_i.engines.memory.bank1.sram": { "location": [1304.64, 514.08], "orientation": "N" }
       },
       "gds": ["pdk_dir::libs.ref/sg13cmos5l_sram/gds/RM_IHPSG13_1P_512x32_c2_bm_bist.gds"],
       "lef": ["pdk_dir::libs.ref/sg13cmos5l_sram/lef/RM_IHPSG13_1P_512x32_c2_bm_bist.lef"],
