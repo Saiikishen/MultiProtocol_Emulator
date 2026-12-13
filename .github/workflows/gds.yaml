@@ -14,6 +14,8 @@ jobs:
           submodules: recursive
 
       - name: Build GDS
+        # Limit this diagnostic branch run to the placement and routing trial.
+        timeout-minutes: 22
         uses: TinyTapeout/tt-gds-action@715292c32fb10dbb8efe8e4378e66828e6977c05 # ttihp27a
         with:
           pdk: ihp-sg13cmos5l
