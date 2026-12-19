@@ -1,4 +1,4 @@
-# Day 6 serial host verification
+# Serial host verification
 
 Run `python3 tools/run_host_rtl.py` from the repository root with Python 3.11+,
 Icarus Verilog and Yosys installed. Add `--offline` once the pinned IHP SRAM
@@ -21,9 +21,11 @@ words and the CRC result `01 03 00 00 00 0a -> 0xcdc5` provide independent
 checks beyond packet round trips. The test does not reuse the RTL's CRC logic or
 the Python host dispatcher to compute its expected errors.
 
-The **19 scenario groups** exercise all 14 supported host commands. The local
-run passed **18,147 checks**; the separate controller-fault run passed **6
-groups and 789 checks**.
+The [Day 8 run](../../reports/day8_host.json) covers all 14 host commands
+in **21 serial scenarios with 19,738 checks**, plus **seven controller fault
+scenarios with 924 checks**. The new fault case checks that a read failing
+after one acknowledged word returns an empty error response and leaves the
+next successful read clean.
 
 | Group | Acceptance checks |
 | --- | --- |
@@ -31,6 +33,8 @@ groups and 789 checks**.
 | SPI timing | Six combinations of clock phase and half-period, beginning with the declared minimum of eight system ticks per half-cycle |
 | Framing | Empty CS, partial first/final byte, truncation, bad magic/version/length, corrupt CRC, extra bytes and a 300-byte overflow without counter aliasing |
 | Transaction boundary | A complete valid packet held under asserted CS cannot create a response or change ownership before CS rises |
+| Adjacent windows | A deliberately short one-clock CS gap cannot overwrite a pending command or replay an already consumed reply. Hosts must still allow eight clocks. |
+| Read staging | Exercise all 16 read lengths in descending order, check the data and padding, and replay each interrupted fetch byte for byte |
 | Response recovery | Short, overlong and partial-bit fetches retain an identical response; only a complete 40-byte fetch consumes it |
 | Pending response | A new request or nonzero fetch marker cannot execute, replace or consume the saved response |
 | Rejection priority | Unknown command, wrong core, reserved fields, wrong payload sizes, bad counts, no upload and unloaded start |

@@ -1,6 +1,6 @@
-# Day 6 validated host controller
+# Serial host controller
 
-12 December 2026. `src/mpe_host_controller.v` implements all 14 commands from
+Updated 19 December 2026. `src/mpe_host_controller.v` implements all 14 commands from
 the [host byte contract](host-interface.md), with the fixed Day 5 geometry of
 256 instruction words and 256 data words per core. It sits between the
 [SPI link](spi-link.md) and `mpe_dual_core`. All controller and core state uses
@@ -11,7 +11,11 @@ request to the controller; no serial shift register can directly write SRAM.
 
 The request interface carries a pulse, up to 43 packed bytes, the count of
 complete bytes and a partial/overflow flag. Byte zero occupies bits 7:0.
-The controller captures those fields and becomes busy before checking:
+On `request_valid`, the controller captures the length, frame error and
+sequence number. It reads the packet directly from the link's register.
+Any standalone producer must hold `request_bytes` stable from that pulse
+through response retrieval, unless reset aborts the command. The controller
+becomes busy and performs these checks in order.
 
 1. Complete framing, magic, version, maximum payload and exact total length.
 2. Request CRC, one byte per system clock.
@@ -51,8 +55,11 @@ previous image immediately; this design has no second image bank or rollback.
 Raw instruction encodings are permitted in a valid image and are checked by
 the core during execution.
 
-WRITE_DATA validates its whole 1..16-word span before any write. READ_DATA waits
-for each SRAM response and freezes the returned low 16 bits into its payload.
+WRITE_DATA validates its whole 1..16-word span before any write. READ_DATA clears
+the response register, then stores the low 16 bits of each acknowledged word
+in its final payload slot. The last word is registered before READ_FINISH.
+READY stays low until the header and CRC are complete. An error replaces
+the partial read with a zero-length error response and clears padding.
 No data-validity bitmap is added: software must initialize words before reading
 them. The model-only UNINITIALIZED_DATA diagnostic is not a hardware promise;
 unknown SRAM data propagates as unknown bits in four-state simulation.

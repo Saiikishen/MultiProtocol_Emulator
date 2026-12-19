@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 674" role="img">
+<title>Global routing congestion on the 8×4 CMOS5L die</title>
+<rect width="1160" height="674" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" font-size="15" fill="#142f44">
+<text x="62" y="41" font-size="28" font-weight="bold">Global routing congestion</text>
+<text x="62" y="70">8 × 4 CMOS5L   /   1724.16 × 710.64 µm   /   coordinates in µm</text>
+<rect x="62.0" y="96.0" width="1040.00" height="428.65" fill="#f4f7fa" stroke="#8ba0b3"/>
+<path d="M62.0 96 V524.65" stroke="#d6dfe5"/>
+<text x="62.0" y="548" text-anchor="middle">0</text>
+<path d="M122.32 96 V524.65" stroke="#d6dfe5"/>
+<path d="M182.64 96 V524.65" stroke="#d6dfe5"/>
+<text x="182.64" y="548" text-anchor="middle">200</text>
+<path d="M242.96 96 V524.65" stroke="#d6dfe5"/>
+<path d="M303.28 96 V524.65" stroke="#d6dfe5"/>
+<text x="303.28" y="548" text-anchor="middle">400</text>
+<path d="M363.6 96 V524.65" stroke="#d6dfe5"/>
+<path d="M423.92 96 V524.65" stroke="#d6dfe5"/>
+<text x="423.92" y="548" text-anchor="middle">600</text>
+<path d="M484.23 96 V524.65" stroke="#d6dfe5"/>
+<path d="M544.55 96 V524.65" stroke="#d6dfe5"/>
+<text x="544.55" y="548" text-anchor="middle">800</text>
+<path d="M604.87 96 V524.65" stroke="#d6dfe5"/>
+<path d="M665.19 96 V524.65" stroke="#d6dfe5"/>
+<text x="665.19" y="548" text-anchor="middle">1000</text>
+<path d="M725.51 96 V524.65" stroke="#d6dfe5"/>
+<path d="M785.83 96 V524.65" stroke="#d6dfe5"/>
+<text x="785.83" y="548" text-anchor="middle">1200</text>
+<path d="M846.15 96 V524.65" stroke="#d6dfe5"/>
+<path d="M906.47 96 V524.65" stroke="#d6dfe5"/>
+<text x="906.47" y="548" text-anchor="middle">1400</text>
+<path d="M966.79 96 V524.65" stroke="#d6dfe5"/>
+<path d="M1027.11 96 V524.65" stroke="#d6dfe5"/>
+<text x="1027.11" y="548" text-anchor="middle">1600</text>
+<path d="M1087.43 96 V524.65" stroke="#d6dfe5"/>
+<path d="M62 524.65 H1102" stroke="#d6dfe5"/>
+<text x="52" y="529.65" text-anchor="end">0</text>
+<path d="M62 464.33 H1102" stroke="#d6dfe5"/>
+<text x="52" y="469.33" text-anchor="end">100</text>
+<path d="M62 404.01 H1102" stroke="#d6dfe5"/>
+<text x="52" y="409.01" text-anchor="end">200</text>
+<path d="M62 343.69 H1102" stroke="#d6dfe5"/>
+<text x="52" y="348.69" text-anchor="end">300</text>
+<path d="M62 283.38 H1102" stroke="#d6dfe5"/>
+<text x="52" y="288.38" text-anchor="end">400</text>
+<path d="M62 223.06 H1102" stroke="#d6dfe5"/>
+<text x="52" y="228.06" text-anchor="end">500</text>
+<path d="M62 162.74 H1102" stroke="#d6dfe5"/>
+<text x="52" y="167.74" text-anchor="end">600</text>
+<path d="M62 102.42 H1102" stroke="#d6dfe5"/>
+<text x="52" y="107.42" text-anchor="end">700</text>
+<rect x="848.95" y="406.96" width="251.31" height="115.41" fill="#d3dfe9" stroke="#6c889e"/>
+<text x="860.95" y="429.96">SRAM 0</text>
+<rect x="848.95" y="99.15" width="251.31" height="115.41" fill="#d3dfe9" stroke="#6c889e"/>
+<text x="860.95" y="122.15">SRAM 1</text>
+<text x="1102" y="41" text-anchor="end" font-weight="bold">280 of 362 excess units at x = 900–1000 µm</text>
+<text x="1102" y="70" text-anchor="end">Peak bin   /   52 at x = 900–1000, y = 0–100 µm</text>
+<g opacity="0.880"><title>Excess 52</title>
+<rect x="604.87" y="464.33" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.853"><title>Excess 50</title>
+<rect x="604.87" y="343.69" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.745"><title>Excess 42</title>
+<rect x="604.87" y="223.06" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.732"><title>Excess 41</title>
+<rect x="604.87" y="283.38" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.678"><title>Excess 37</title>
+<rect x="604.87" y="404.01" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.570"><title>Excess 29</title>
+<rect x="604.87" y="102.42" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.557"><title>Excess 28</title>
+<rect x="604.87" y="162.74" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.382"><title>Excess 15</title>
+<rect x="665.19" y="464.33" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.355"><title>Excess 13</title>
+<rect x="665.19" y="162.74" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.328"><title>Excess 11</title>
+<rect x="665.19" y="343.69" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.328"><title>Excess 11</title>
+<rect x="665.19" y="283.38" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.328"><title>Excess 11</title>
+<rect x="665.19" y="223.06" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.315"><title>Excess 10</title>
+<rect x="665.19" y="102.42" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.301"><title>Excess 9</title>
+<rect x="665.19" y="404.01" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.193"><title>Excess 1</title>
+<rect x="484.23" y="404.01" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.193"><title>Excess 1</title>
+<rect x="484.23" y="343.69" width="60.32" height="60.32" fill="#ffb83e" stroke="none"/></g>
+<g opacity="0.193"><title>Excess 1</title>
+<rect x="604.87" y="96.0" width="60.32" height="6.42" fill="#ffb83e" stroke="none"/></g>
+<path stroke="#104870" stroke-width="2" d="M638.79 444.31h6M638.79 274.93h6M656.16 201.1h6M673.53 231.5h6M621.42 261.9h6M656.16 122.93h6M643.13 374.82h6M664.85 348.76h6M647.47 261.9h6M643.13 118.58h6M690.9 135.96h6M630.1 509.45h6M647.47 444.31h6M638.79 287.96h6M651.82 214.13h6M630.1 253.22h6M634.45 244.53h6M634.45 235.84h6M638.79 400.88h6M638.79 487.74h6M647.47 322.7h6M651.82 270.59h6M643.13 188.07h6M664.85 483.39h6M660.5 387.85h6M651.82 175.04h6M638.79 370.48h6M686.56 287.96h6M651.82 105.55h6M643.13 235.84h6M630.1 448.65h6M656.16 396.53h6M664.85 157.67h6M638.79 192.41h6M660.5 426.94h6M669.19 452.99h6M660.5 322.7h6M656.16 457.34h6M647.47 448.65h6M638.79 452.99h6M660.5 175.04h6M651.82 340.08h6M664.85 114.24h6M651.82 522.48h6M638.79 518.14h6M630.1 444.31h6M651.82 179.39h6M617.07 387.85h6M643.13 257.56h6M664.85 509.45h6M669.19 196.76h6M664.85 214.13h6M673.53 357.45h6M660.5 470.37h6M638.79 196.76h6M660.5 300.99h6M634.45 335.73h6M647.47 344.42h6M660.5 479.05h6M651.82 231.5h6M651.82 148.98h6M617.07 439.96h6M638.79 335.73h6M651.82 227.16h6M686.56 331.39h6M682.22 201.1h6M651.82 240.19h6M664.85 305.33h6M643.13 405.22h6M660.5 214.13h6M638.79 522.48h6M643.13 240.19h6M660.5 466.02h6M625.76 244.53h6M634.45 300.99h6M643.13 318.36h6M634.45 305.33h6M664.85 218.47h6M651.82 300.99h6M604.04 452.99h6M638.79 353.1h6M664.85 235.84h6M651.82 509.45h6M651.82 413.91h6M625.76 431.28h6M651.82 466.02h6M643.13 483.39h6M638.79 314.02h6M634.45 166.36h6M647.47 461.68h6M621.42 496.42h6M660.5 357.45h6M608.39 314.02h6M664.85 466.02h6M647.47 118.58h6M625.76 383.51h6M669.19 222.82h6M625.76 240.19h6M651.82 422.59h6M690.9 466.02h6M638.79 279.27h6M686.56 300.99h6M643.13 366.13h6M643.13 348.76h6M643.13 266.24h6M677.88 505.11h6M625.76 405.22h6M651.82 309.67h6M617.07 470.37h6M621.42 513.8h6M651.82 487.74h6M647.47 240.19h6M621.42 300.99h6M673.53 244.53h6M638.79 396.53h6M673.53 513.8h6M660.5 509.45h6M638.79 179.39h6M664.85 296.65h6M660.5 131.61h6M638.79 366.13h6M664.85 162.01h6M617.07 522.48h6M664.85 448.65h6M638.79 413.91h6M630.1 353.1h6M664.85 400.88h6M664.85 131.61h6M634.45 209.79h6M625.76 500.77h6M660.5 218.47h6M638.79 114.24h6M647.47 105.55h6M638.79 300.99h6M656.16 361.79h6M638.79 483.39h6M625.76 496.42h6M651.82 418.25h6M682.22 292.3h6M686.56 188.07h6M621.42 379.16h6M621.42 522.48h6M647.47 162.01h6M656.16 309.67h6M673.53 188.07h6M634.45 105.55h6M651.82 131.61h6M686.56 292.3h6M638.79 122.93h6M638.79 392.19h6M634.45 274.93h6M660.5 422.59h6M660.5 231.5h6M634.45 322.7h6M677.88 392.19h6M656.16 192.41h6M660.5 522.48h6M660.5 487.74h6M647.47 513.8h6M677.88 435.62h6M690.9 170.7h6M612.73 387.85h6M660.5 227.16h6M647.47 183.73h6M664.85 409.56h6M677.88 201.1h6M656.16 287.96h6M673.53 496.42h6M651.82 383.51h6M625.76 487.74h6M638.79 457.34h6M647.47 335.73h6M638.79 166.36h6M651.82 292.3h6M638.79 248.87h6M647.47 374.82h6M656.16 170.7h6M634.45 392.19h6M634.45 162.01h6M638.79 409.56h6M643.13 109.9h6M625.76 327.05h6M677.88 439.96h6M638.79 361.79h6M638.79 131.61h6M651.82 331.39h6M669.19 392.19h6M638.79 235.84h6M630.1 348.76h6M677.88 500.77h6M608.39 261.9h6M677.88 205.44h6M656.16 366.13h6M634.45 118.58h6M638.79 266.24h6M673.53 392.19h6M647.47 379.16h6M647.47 205.44h6M617.07 474.71h6M638.79 170.7h6M669.19 227.16h6M651.82 518.14h6M612.73 500.77h6M656.16 479.05h6M643.13 135.96h6M664.85 327.05h6M643.13 305.33h6M686.56 201.1h6M660.5 361.79h6M625.76 474.71h6M647.47 366.13h6M673.53 283.62h6M499.81 387.85h6M656.16 500.77h6M625.76 461.68h6M634.45 135.96h6M647.47 400.88h6M656.16 357.45h6M651.82 201.1h6M664.85 231.5h6M612.73 426.94h6M621.42 270.59h6M669.19 496.42h6M634.45 448.65h6M621.42 479.05h6M634.45 496.42h6M638.79 257.56h6M673.53 344.42h6M690.9 470.37h6M651.82 118.58h6M660.5 296.65h6M660.5 305.33h6M673.53 426.94h6M669.19 353.1h6M634.45 470.37h6M660.5 248.87h6M673.53 387.85h6M660.5 270.59h6M634.45 266.24h6M656.16 431.28h6M608.39 387.85h6M673.53 435.62h6M690.9 474.71h6M643.13 500.77h6M612.73 148.98h6M634.45 231.5h6M656.16 474.71h6M669.19 483.39h6M643.13 322.7h6M656.16 405.22h6M651.82 99.69h6M638.79 418.25h6M656.16 353.1h6M682.22 140.3h6M651.82 400.88h6M651.82 209.79h6M660.5 492.08h6M608.39 487.74h6M660.5 192.41h6M643.13 335.73h6M643.13 413.91h6M686.56 266.24h6M686.56 118.58h6M638.79 331.39h6M634.45 179.39h6M651.82 374.82h6M647.47 266.24h6M682.22 287.96h6M634.45 357.45h6M638.79 387.85h6M656.16 109.9h6M625.76 379.16h6M608.39 479.05h6M656.16 470.37h6M638.79 118.58h6M647.47 392.19h6M621.42 366.13h6M669.19 379.16h6M638.79 261.9h6M634.45 435.62h6M651.82 457.34h6M634.45 452.99h6M669.19 253.22h6M604.04 470.37h6M634.45 131.61h6M638.79 344.42h6M656.16 400.88h6M647.47 505.11h6M664.85 487.74h6M660.5 170.7h6M660.5 105.55h6M604.04 483.39h6M612.73 331.39h6M638.79 157.67h6M625.76 257.56h6M673.53 118.58h6M647.47 214.13h6M660.5 400.88h6M612.73 522.48h6M669.19 240.19h6M647.47 248.87h6M664.85 153.33h6M686.56 240.19h6M638.79 305.33h6M630.1 266.24h6M651.82 500.77h6M677.88 418.25h6M617.07 135.96h6M643.13 487.74h6M634.45 327.05h6M638.79 322.7h6M669.19 396.53h6M638.79 496.42h6M612.73 518.14h6M625.76 439.96h6M638.79 231.5h6M651.82 435.62h6M647.47 431.28h6M638.79 492.08h6M604.04 318.36h6M643.13 509.45h6M604.04 487.74h6M647.47 383.51h6M651.82 396.53h6M638.79 431.28h6M651.82 366.13h6M677.88 513.8h6M673.53 222.82h6M630.1 335.73h6M499.81 448.65h6M634.45 353.1h6M669.19 201.1h6M664.85 518.14h6M656.16 209.79h6M673.53 227.16h6M612.73 383.51h6M604.04 405.22h6M651.82 135.96h6M656.16 279.27h6M625.76 340.08h6M651.82 327.05h6M638.79 318.36h6M664.85 135.96h6M643.13 170.7h6M612.73 287.96h6M621.42 340.08h6M686.56 235.84h6M643.13 209.79h6M630.1 496.42h6M651.82 283.62h6M651.82 248.87h6M660.5 135.96h6M660.5 366.13h6M634.45 457.34h6M682.22 300.99h6M664.85 431.28h6M638.79 148.98h6"/>
+<text x="62" y="585" fill="#104870" font-weight="bold">Horizontal excess   362</text>
+<text x="290" y="585" fill="#ae195d" font-weight="bold">Vertical excess   0</text>
+<rect x="540" y="572" width="18" height="14" fill="#ffb83e"/>
+<text x="569" y="585">Darker bins show greater 2D excess per 100 × 100 µm.</text>
+<path d="M62 607 H1102" stroke="#d6dfe5"/>
+<text x="62" y="642" font-weight="bold">Final layer overflow     /     Metal2   2     /     Metal3   343     /     Metal4   17     /     Total   362</text></g></svg>

@@ -229,6 +229,28 @@ module tb_host_faults;
     endtask
 
     initial begin
+        current_case="controller_partial_read_error_discards_payload";
+        reset_controller;
+        submit(8'h48,8'h21,0,16'd5,2,0,0);
+        await_memory;
+        @(negedge clk); host_rdata=32'hbeef1234; host_ack=1;
+        @(negedge clk); host_ack=0;
+        await_memory;
+        @(negedge clk); host_error=1;
+        @(negedge clk); host_error=0;
+        expect_response(8'h48,16);
+        no_more_requests(0,2);
+        consume;
+        submit(8'h49,8'h21,0,16'd8,1,0,0);
+        await_memory;
+        @(negedge clk); host_rdata=32'h5555deed; host_ack=1;
+        @(negedge clk); host_ack=0;
+        expect_response(8'h49,0);
+        check(response_bytes[32 +: 8]===2 && response_bytes[40 +: 16]===16'hdeed,
+              "clean one-word read after discarded partial response");
+        consume;
+        passed;
+
         // An unacknowledged STOP must time out without repeating its pulse.
         current_case="controller_missing_control_ack";
         reset_controller;

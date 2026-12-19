@@ -1,0 +1,407 @@
+{
+  "scope": "Local physical diagnostics through global routing. No extracted timing, full-chip DRC, LVS, power integrity or shuttle acceptance.",
+  "day7_source": "1931eb2a4ee703412e09eef751e0548ea1c76d19",
+  "day7_run": 49122704203,
+  "librelane": "3.1.0rc1",
+  "image": "ghcr.io/librelane/librelane@sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07",
+  "pdk_revision": "e73adb4045731ddec21634146d536380057f6a26",
+  "support_tools_revision": "a329b99ef7e38e8c7953c06e2a02fb94bf67dbdd",
+  "def_sha256": "64b52f2150f699edc7fb500c2f486a51eca66fd91d3efb7347200bd2cf83a2ee",
+  "input_files_sha256": {
+    "src/sram_bb.v": "5f2d23d0866f36699206a90756927c23e1e6e3353c88596552ac65b55a047252",
+    "src/mpe_core_memory.v": "85a4728d3a76a92f1853c91d744fbff59038d3c15034b52be122c34331e3112b",
+    "src/mpe_dual_memory.v": "d5432ef0691e5ce01c346078387810eb5e824d77dc2217c3d44a7b2052cf7dbc",
+    "src/mpe_core.v": "9f53faecd77bdb8d7c9c4d10586f02eb770ba0dc49bb099f26cfdd600e24df58",
+    "src/mpe_dual_core.v": "a01a78faa9a34981e50a6f0f65b64ab5075f8fcb98c6b66049da3ddfeff80daf",
+    "src/mpe_spi_link.v": "591ef528ed2895f6a39f74b91e54bd9276408e2da9f6408d3d633263c8f32e09",
+    "src/mpe_host_controller.v": "23282bf4e1a3f99b341337dceb268f0d9b7bbb3a6f4abbd9b1e1e9d25d4065ff",
+    "src/mpe_system.v": "8b89bda63888c891bf73fd9d6a5a523c6beea8d6f9f1698b9aa29a2a665e18c8",
+    "src/project.v": "5869ea75a06328f0a237ca700298aadf03b98e648bcc619363a5b4b760702363",
+    "info.yaml": "997206fdf837b3ac6f1aca9ee1dd2956d985ca53ce98b5d20b9bb3dac1a9c64f",
+    "src/config.json": "e8867c11bfcdd48410b6475924037fe18c5fa4171928ae0544a04746bff9ee88",
+    "src/mpe.sdc": "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54",
+    "src/pdn_cfg.tcl": "73b46e84d805e0fc4228aeded7c6c6065b5a90b1cc50297d3a9326710b12d094",
+    "librelane_plugin_sram_pdn.py": "d29be95d737b7151113248f071aa2e28fe929db0a11f3c89978bfb2199ed2d89",
+    "odb_stripes.py": "c063dcc45d375f23c25736def0ea2c3b535ea07a2fe178032270d2dab0582d8c"
+  },
+  "clock_ns": 50,
+  "signal_layers": [
+    "Metal2",
+    "Metal3",
+    "Metal4"
+  ],
+  "GRT_ALLOW_CONGESTION": false,
+  "day8_synthesis_area_um2": 239994.1278,
+  "power_after_stripes": {
+    "VGND": "pass",
+    "VPWR": "PSM-0069, 34 PSM-0043 markers. See day8_sram_stripes.json."
+  },
+  "placements": {
+    "day8v1": {
+      "placement_target_pct": 60,
+      "routing_adjustment": 0.3,
+      "soft_obstructions_um": null,
+      "odb_sha256": "2486619c0d568065fa91d873202b6cfc5f4b0fdd51e435669e6eeddcfa170f7f",
+      "post_cts_repair": {
+        "design__instance__count__hold_buffer": 1734,
+        "design__instance__count__macros": 2,
+        "design__instance__count__stdcell": 20649,
+        "design__instance__area__stdcell": 286490,
+        "design__instance__utilization": 0.369095
+      },
+      "pre_route_typical_sta_ns": {
+        "timing__hold__ws__corner:nom_typ_1p20V_25C": 0.245416,
+        "timing__setup__ws__corner:nom_typ_1p20V_25C": 27.5485,
+        "timing__hold_vio__count__corner:nom_typ_1p20V_25C": 0,
+        "timing__setup_vio__count__corner:nom_typ_1p20V_25C": 0
+      }
+    },
+    "day8p48": {
+      "placement_target_pct": 48,
+      "routing_adjustment": 0.3,
+      "soft_obstructions_um": null,
+      "odb_sha256": "87b5289b2a152de61a9f278d22d089fb08acda69e03e163005ab910bde6c82bd",
+      "post_cts_repair": {
+        "design__instance__count__hold_buffer": 1651,
+        "design__instance__count__macros": 2,
+        "design__instance__count__stdcell": 20577,
+        "design__instance__area__stdcell": 285289,
+        "design__instance__utilization": 0.3681
+      },
+      "pre_route_typical_sta_ns": {
+        "timing__hold__ws__corner:nom_typ_1p20V_25C": 0.250401,
+        "timing__setup__ws__corner:nom_typ_1p20V_25C": 27.8552,
+        "timing__hold_vio__count__corner:nom_typ_1p20V_25C": 0,
+        "timing__setup_vio__count__corner:nom_typ_1p20V_25C": 0
+      }
+    },
+    "day8gap": {
+      "placement_target_pct": 50,
+      "routing_adjustment": 0.24,
+      "soft_obstructions_um": [
+        [
+          1304.64,
+          195.12,
+          1721.28,
+          514.08
+        ]
+      ],
+      "odb_sha256": "6322a93f5f18c2ecd6c9c107a9b8e1181d2d604dea786749a59e463cb99dea6c",
+      "post_cts_repair": {
+        "design__instance__count__hold_buffer": 1608,
+        "design__instance__count__macros": 2,
+        "design__instance__count__stdcell": 20539,
+        "design__instance__area__stdcell": 284625,
+        "design__instance__utilization": 0.367551
+      },
+      "pre_route_typical_sta_ns": {
+        "timing__hold__ws__corner:nom_typ_1p20V_25C": 0.257455,
+        "timing__setup__ws__corner:nom_typ_1p20V_25C": 27.6579,
+        "timing__hold_vio__count__corner:nom_typ_1p20V_25C": 0,
+        "timing__setup_vio__count__corner:nom_typ_1p20V_25C": 0
+      }
+    }
+  },
+  "global_routing": [
+    {
+      "placement": "Day 7",
+      "target_density_pct": 60,
+      "reserve_pct": 30,
+      "source": "OpenROAD replay",
+      "log_sha256": "2d1143b310bf39f5ec39507c10eb7a57abcc21512dea951a2364e5c949ad5ca4",
+      "overflow": 362,
+      "overflow_by_layer": {
+        "Metal2": 2,
+        "Metal3": 343,
+        "Metal4": 17
+      },
+      "wire_um": 2393143,
+      "routed_nets": 21664,
+      "capacity": 583194,
+      "demand": 249464,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "Day 7",
+      "target_density_pct": 60,
+      "reserve_pct": 27,
+      "source": "OpenROAD replay",
+      "log_sha256": "a0c554c4efbc9f87d57cf44d347947bc8b5c3b33f46b4288e2c1ff978138340d",
+      "overflow": 61,
+      "overflow_by_layer": {
+        "Metal2": 1,
+        "Metal3": 60,
+        "Metal4": 0
+      },
+      "wire_um": 2252829,
+      "routed_nets": 21664,
+      "capacity": 604789,
+      "demand": 240411,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "Day 7",
+      "target_density_pct": 60,
+      "reserve_pct": 24,
+      "source": "OpenROAD replay",
+      "log_sha256": "5362ba54b7ade6f48327a0f56db372ee03a14ce61ccad42f4682c98b569340d2",
+      "overflow": 0,
+      "overflow_by_layer": {
+        "Metal2": 0,
+        "Metal3": 0,
+        "Metal4": 0
+      },
+      "wire_um": 2081563,
+      "routed_nets": 21664,
+      "capacity": 637664,
+      "demand": 225603,
+      "termination": "zero global overflow"
+    },
+    {
+      "placement": "Day 7",
+      "target_density_pct": 60,
+      "reserve_pct": 18,
+      "source": "OpenROAD replay",
+      "log_sha256": "70da6d3332002257e06a67f58ca002d6854385cc9ff840e510dcc0d83fe98072",
+      "overflow": 0,
+      "overflow_by_layer": {
+        "Metal2": 0,
+        "Metal3": 0,
+        "Metal4": 0
+      },
+      "wire_um": 2008036,
+      "routed_nets": 21664,
+      "capacity": 695324,
+      "demand": 217594,
+      "termination": "zero global overflow"
+    },
+    {
+      "placement": "Day 7",
+      "target_density_pct": 48,
+      "reserve_pct": 30,
+      "source": "OpenROAD replay",
+      "log_sha256": "208b229efd78ebdf49c6b55a28fd70ed385a3e7dea9905f6c81dcc69332e9b83",
+      "overflow": 6,
+      "overflow_by_layer": {
+        "Metal2": 0,
+        "Metal3": 6,
+        "Metal4": 0
+      },
+      "wire_um": 2457921,
+      "routed_nets": 21647,
+      "capacity": 583194,
+      "demand": 262681,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "day8v1",
+      "target_density_pct": 60,
+      "reserve_pct": 24,
+      "source": "OpenROAD replay",
+      "log_sha256": "d30d4d4d5d1006f8b4481e6a2bae72cadd2ef1e0285b78e131eea0de0b9d2c8f",
+      "overflow": 1787,
+      "overflow_by_layer": {
+        "Metal2": 531,
+        "Metal3": 1219,
+        "Metal4": 37
+      },
+      "wire_um": 2391667,
+      "routed_nets": 20703,
+      "capacity": 637664,
+      "demand": 253183,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "day8p48",
+      "target_density_pct": 48,
+      "reserve_pct": 24,
+      "source": "OpenROAD replay",
+      "log_sha256": "df6d82161e09856595661f2272f80057cf47800726a86bdfdcb330a27c0769a0",
+      "overflow": 483,
+      "overflow_by_layer": {
+        "Metal2": 104,
+        "Metal3": 374,
+        "Metal4": 5
+      },
+      "wire_um": 2497737,
+      "routed_nets": 20646,
+      "capacity": 637664,
+      "demand": 272205,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "day8p48",
+      "target_density_pct": 48,
+      "reserve_pct": 18,
+      "source": "OpenROAD replay",
+      "log_sha256": "eb9da806ab3dfcad1fd016d0681f31b0f360a0e4571a85a50d3d7e0c2cdf49f0",
+      "overflow": 51,
+      "overflow_by_layer": {
+        "Metal2": 7,
+        "Metal3": 42,
+        "Metal4": 2
+      },
+      "wire_um": 2335845,
+      "routed_nets": 20646,
+      "capacity": 695324,
+      "demand": 258284,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "day8p48",
+      "target_density_pct": 48,
+      "reserve_pct": 12,
+      "source": "OpenROAD replay",
+      "log_sha256": "fd150517aa759a2875c641ec3dbf9c4ecf81652b828ab04bd47a85eea5798374",
+      "overflow": 0,
+      "overflow_by_layer": {
+        "Metal2": 0,
+        "Metal3": 0,
+        "Metal4": 0
+      },
+      "wire_um": 2205878,
+      "routed_nets": 20646,
+      "capacity": 746124,
+      "demand": 246749,
+      "termination": "zero global overflow"
+    },
+    {
+      "placement": "day8p48",
+      "target_density_pct": 48,
+      "reserve_pct": 12,
+      "source": "LibreLane",
+      "log_sha256": "7953dc75d3dbf816a28a13abaa18be82854950efecefad93b7aa5c112753fcf9",
+      "overflow": 0,
+      "overflow_by_layer": {
+        "Metal2": 0,
+        "Metal3": 0,
+        "Metal4": 0
+      },
+      "wire_um": 2205878,
+      "routed_nets": 20646,
+      "capacity": 746124,
+      "demand": 246749,
+      "termination": "zero global overflow"
+    },
+    {
+      "placement": "day8gap",
+      "target_density_pct": 50,
+      "reserve_pct": 30,
+      "source": "OpenROAD replay",
+      "log_sha256": "f6d983cf77105215792260b19b4608e4e193cbdd748ff4841c3716155cf60552",
+      "overflow": 74,
+      "overflow_by_layer": {
+        "Metal2": 1,
+        "Metal3": 73,
+        "Metal4": 0
+      },
+      "wire_um": 2374740,
+      "routed_nets": 20599,
+      "capacity": 583194,
+      "demand": 255311,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "day8gap",
+      "target_density_pct": 50,
+      "reserve_pct": 18,
+      "source": "OpenROAD replay",
+      "log_sha256": "ed4d80a790e7c6f4aec09c8c4f87140e06cc85b5fcd897e7b4e22a30f8613647",
+      "overflow": 0,
+      "overflow_by_layer": {
+        "Metal2": 0,
+        "Metal3": 0,
+        "Metal4": 0
+      },
+      "wire_um": 2050588,
+      "routed_nets": 20599,
+      "capacity": 695324,
+      "demand": 225208,
+      "termination": "zero global overflow"
+    },
+    {
+      "placement": "day8v1",
+      "target_density_pct": 60,
+      "reserve_pct": 30,
+      "source": "LibreLane",
+      "log_sha256": "69991a0b7bc28eea8e392e9f9aa27627909b01f0835737b18d02a4579ef780b8",
+      "overflow": 4903,
+      "overflow_by_layer": {
+        "Metal2": 913,
+        "Metal3": 3932,
+        "Metal4": 58
+      },
+      "wire_um": 2517559,
+      "routed_nets": 20703,
+      "capacity": 583194,
+      "demand": 260839,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "day8p48",
+      "target_density_pct": 48,
+      "reserve_pct": 30,
+      "source": "LibreLane",
+      "log_sha256": "3121fb82e622063fb975cc149d39a95714d48c218b124ed58c5b9e25939a34cc",
+      "overflow": 3160,
+      "overflow_by_layer": {
+        "Metal2": 593,
+        "Metal3": 2519,
+        "Metal4": 48
+      },
+      "wire_um": 2729563,
+      "routed_nets": 20646,
+      "capacity": 583194,
+      "demand": 287419,
+      "termination": "GRT-0116"
+    },
+    {
+      "placement": "day8gap",
+      "target_density_pct": 50,
+      "reserve_pct": 24,
+      "source": "LibreLane",
+      "log_sha256": "7f0802876b2171872ee9cb7db02957c5bf93d349c6361d9b875fb8a4f562d238",
+      "overflow": 0,
+      "overflow_by_layer": {
+        "Metal2": 0,
+        "Metal3": 0,
+        "Metal4": 0
+      },
+      "wire_um": 2142864,
+      "routed_nets": 20599,
+      "capacity": 637664,
+      "demand": 236276,
+      "termination": "zero global overflow"
+    }
+  ],
+  "selected": "day8gap",
+  "selected_checkpoint": {
+    "scope": "Resumed after common synthesis and pre-placement timing at OpenROAD.Floorplan. Strict zero-overflow, 4 OpenROAD threads. Detailed routing started, final results pending.",
+    "pre_antenna_repair": {
+      "nets": 81,
+      "pins": 89
+    },
+    "diodes_inserted": 139,
+    "post_antenna_repair": {
+      "nets": 0,
+      "pins": 0
+    },
+    "global_route_typical_sta_ns": {
+      "timing__hold__ws__corner:nom_typ_1p20V_25C": 0.163896,
+      "timing__setup__ws__corner:nom_typ_1p20V_25C": 27.6147,
+      "timing__hold_vio__count__corner:nom_typ_1p20V_25C": 0,
+      "timing__setup_vio__count__corner:nom_typ_1p20V_25C": 0
+    },
+    "warnings": [
+      "OpenROAD PSM-0069 on VPWR, concentrated at the macro supply bridges.",
+      "OpenROAD DRT-0349 skipped LEF58_ENCLOSURE entries without CUTCLASS.",
+      "Fast SRAM at -55 C is a proxy for -40 C standard cells."
+    ],
+    "evidence_sha256": {
+      "29-openroad-checkantennas/openroad-checkantennas.log": "c1bfff4bfc6d69b98ef1d0fd0e88c36946cc736adbd0c90ed88da8791d3f5066",
+      "31-openroad-repairantennas/1-openroad-diodeinsertion/openroad-diodeinsertion.log": "21898ebcb21d6b8deda2c0c2d7d4ae0d06a023d5cea94545d9ff6263ea9c9725",
+      "31-openroad-repairantennas/2-openroad-checkantennas/openroad-checkantennas.log": "f212f04f332b56f9169d3b06ba33d0ae0cfb2ca8aaff7e7515e6fd3048073899",
+      "32-openroad-stamidpnr-3/or_metrics_out.json": "1ccd3125e9a51180989c8edc1a2e929994e6b238028894408260ae357548b0a1"
+    }
+  }
+}

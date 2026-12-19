@@ -1,4 +1,5 @@
 [
+  "controller_partial_read_error_discards_payload",
   "controller_missing_control_ack",
   "controller_control_error",
   "controller_missing_memory_ack",

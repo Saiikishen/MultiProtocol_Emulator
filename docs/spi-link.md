@@ -1,6 +1,6 @@
 # SPI transport RTL contract
 
-12 December 2026. `src/mpe_spi_link.v` implements the serial transport for the
+Updated 19 December 2026. `src/mpe_spi_link.v` implements the serial transport for the
 [host command protocol](host-interface.md). It receives complete CS-framed
 requests and fetches frozen responses. The separate host controller checks
 packet fields and CRC and executes commands; the transport never writes SRAM
@@ -35,9 +35,12 @@ asynchronous phase testing remain necessary for the integrated implementation.
 
 ## Request boundary
 
-At synchronized CS assertion the link latches one of three window types:
-response fetch if `response_valid` is already high; ignored traffic if the
-controller is busy; otherwise a request. That decision cannot change midway
+At synchronized CS assertion the link first checks whether the prior
+`request_valid` or `response_take` pulse is being consumed on this edge.
+If so, it ignores the whole new window. This guards against an unusually
+short CS gap without changing the eight-clock minimum. Otherwise it selects
+a fetch if `response_valid` is high, ignores traffic if the controller is
+busy, or starts a request when idle. That decision cannot change midway
 through a window. A response becoming available while an ignored window is in
 progress is neither exposed nor consumed.
 
@@ -55,14 +58,15 @@ errors rather than transport commands. The transport stores no more than the
 first 43 bytes even if the host clocks indefinitely; the saturating count
 prevents a long frame from wrapping into a valid short one.
 
-The request buffer remains unchanged while a request is processed or a response
-is pending. It can be cleared/overwritten when the next idle request window
-begins. The controller captures the request on `request_valid`; it must not
-treat the buffer as an independent queued command.
+The link holds `request_bytes` stable from `request_valid` through the edge
+that consumes `response_take`, unless reset aborts the command. The controller
+reads this register directly throughout validation and execution. Only a new
+idle request window may overwrite it. There is no second request queue.
 
 ## Frozen response and replay
 
-The controller owns `response_valid` and `response_bytes[311:0]`. The buffer
+The controller owns `response_valid` and `response_bytes[311:0]`. It can stage
+read data in that register while `response_valid` is low. Once valid, the buffer
 contains the complete encoded response, padded with zeros to 39 bytes, with
 byte zero in bits 7:0. It must remain immutable until `response_take` or reset.
 

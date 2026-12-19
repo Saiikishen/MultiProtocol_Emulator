@@ -13,7 +13,12 @@
 
   "//": "PL_TARGET_DENSITY_PCT - You can increase this if Global Placement fails with error GPL-0302.",
   "//": "Users have reported that values up to 80 worked well for them.",
-  "PL_TARGET_DENSITY_PCT": 60,
+  "//": "Day 8. Keep the space between the facing SRAMs clear during initial placement.",
+  "//": "The soft blockage uses the inner Y edges and the common X span of both banks.",
+  "PL_SOFT_OBSTRUCTIONS": [[1304.64, 195.12, 1721.28, 514.08]],
+  "PL_TARGET_DENSITY_PCT": 50,
+  "//": "Reserve 24% of global routing capacity. Keep the strict zero-overflow check.",
+  "GRT_ADJUSTMENT": 0.24,
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",

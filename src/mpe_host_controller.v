@@ -65,7 +65,10 @@ module mpe_host_controller (
                READ_SNAPSHOT=8'h40, ACK_SNAPSHOT=8'h41;
 
     reg [3:0] state;
-    reg [343:0] packet;
+    // The link owns the request register. It holds all bytes from the valid
+    // pulse through processing and response fetch, including a same-cycle
+    // CS reassertion. Standalone producers must honor the same contract.
+    wire [343:0] packet = request_bytes;
     reg [5:0] packet_length;
     reg packet_bad;
     reg [7:0] response_sequence;
@@ -75,7 +78,6 @@ module mpe_host_controller (
     reg [5:0] response_length;
     reg [4:0] word_index;
     reg [3:0] response_deadline;
-    reg [255:0] read_payload;
     reg [1:0] tracking_active;
     reg [8:0] expected_words [0:1];
     reg [8:0] accepted_words [0:1];
@@ -228,11 +230,10 @@ module mpe_host_controller (
     endtask
 
     reg [255:0] captured_payload;
-    integer core_index;
+    integer core_index, read_index, crc_offset;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state <= IDLE;
-            packet <= 0;
             packet_length <= 0;
             packet_bad <= 0;
             response_sequence <= 8'hff;
@@ -244,7 +245,6 @@ module mpe_host_controller (
             response_bytes <= 0;
             word_index <= 0;
             response_deadline <= 0;
-            read_payload <= 0;
             captured_payload = 0;
             tracking_active <= 0;
             control_req <= 0;
@@ -267,7 +267,6 @@ module mpe_host_controller (
             host_req <= 0;
             case (state)
                 IDLE: if (request_valid) begin
-                    packet <= request_bytes;
                     packet_length <= request_length;
                     packet_bad <= request_bad;
                     response_sequence <= request_length>=3 ? request_bytes[16 +: 8] : 8'hff;
@@ -354,7 +353,9 @@ module mpe_host_controller (
                             end
                             WRITE_DATA, READ_DATA: begin
                                 word_index <= 0;
-                                read_payload <= 0;
+                                // No pending response is visible during a read.
+                                // Clear unused payload bytes for short replies.
+                                if (command==READ_DATA) response_bytes <= 0;
                                 state <= MEMORY_ISSUE;
                             end
                             default: make_response(BAD_COMMAND,0,0);
@@ -403,8 +404,11 @@ module mpe_host_controller (
                 MEMORY_WAIT: begin
                     if (host_error) internal_error();
                     else if (host_ack) begin
+                        // Decode individual 16-bit slots without a wide variable shift.
                         if (command==READ_DATA)
-                            read_payload[word_index*16 +: 16] <= host_rdata[15:0];
+                            for (read_index=0; read_index<16; read_index=read_index+1)
+                                if (word_index==read_index[4:0])
+                                    response_bytes[40+read_index*16 +: 16] <= host_rdata[15:0];
                         if ({3'd0,word_index}+8'd1==count) begin
                             if (command==WRITE_PROGRAM) begin
                                 accepted_words[selected] <= accepted_words[selected]+{1'b0,count};
@@ -420,7 +424,8 @@ module mpe_host_controller (
                     end else if (response_deadline==15) internal_error();
                     else response_deadline <= response_deadline+1'b1;
                 end
-                READ_FINISH: make_response(OK,{count[4:0],1'b0},read_payload);
+                // Keep the existing one-cycle boundary after the final ACK.
+                READ_FINISH: make_response(OK,{count[4:0],1'b0},response_bytes[40 +: 256]);
                 RESPONSE_CRC: begin
                     crc <= crc_next;
                     if (crc_index==response_length+6'd4)
@@ -428,7 +433,9 @@ module mpe_host_controller (
                     else crc_index <= crc_index+1'b1;
                 end
                 RESPONSE_FINISH: begin
-                    response_bytes[(response_length+6'd5)*8 +: 16] <= crc;
+                    for (crc_offset=0; crc_offset<=32; crc_offset=crc_offset+1)
+                        if (response_length==crc_offset[5:0])
+                            response_bytes[(crc_offset+5)*8 +: 16] <= crc;
                     response_valid <= 1'b1;
                     state <= RESPONSE_WAIT;
                 end

@@ -1,0 +1,371 @@
+{
+  "die_um": [
+    1724.16,
+    710.64
+  ],
+  "configured_sram_boxes_um": {
+    "bank0": [
+      1304.64,
+      3.78,
+      1721.28,
+      195.12
+    ],
+    "bank1": [
+      1304.64,
+      514.08,
+      1721.28,
+      705.42
+    ]
+  },
+  "bin_um": 100,
+  "method": "Each 2D marker contributes usage minus capacity to the bin containing its center. Bounds are [left, bottom, right, top] from the lower-left die corner. Source counts show associations only. Layer totals come from a separate routing table.",
+  "marker_count": 357,
+  "marker_overflow": 362,
+  "marker_overflow_by_direction": {
+    "Horizontal": 362,
+    "Vertical": 0
+  },
+  "marker_overflow_by_x_strip": [
+    {
+      "x_um": [
+        900,
+        1000
+      ],
+      "overflow": 280
+    },
+    {
+      "x_um": [
+        1000,
+        1100
+      ],
+      "overflow": 80
+    },
+    {
+      "x_um": [
+        700,
+        800
+      ],
+      "overflow": 2
+    }
+  ],
+  "final_layer_overflow": {
+    "Metal1": 0,
+    "Metal2": 2,
+    "Metal3": 343,
+    "Metal4": 17,
+    "Total": 362
+  },
+  "regions": [
+    {
+      "bounds_um": [
+        900,
+        0,
+        1000,
+        100
+      ],
+      "markers": 52,
+      "overflow": 52,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02183_": 9,
+        "_03572_": 9,
+        "_03242_": 8,
+        "net805": 8,
+        "_02917_": 7
+      }
+    },
+    {
+      "bounds_um": [
+        900,
+        200,
+        1000,
+        300
+      ],
+      "markers": 48,
+      "overflow": 50,
+      "peak_marker_overflow": 2,
+      "top_source_net_marker_counts": {
+        "_04758_": 7,
+        "_04876_": 7,
+        "net900": 7,
+        "_02178_": 6,
+        "_02217_": 6
+      }
+    },
+    {
+      "bounds_um": [
+        900,
+        400,
+        1000,
+        500
+      ],
+      "markers": 39,
+      "overflow": 42,
+      "peak_marker_overflow": 2,
+      "top_source_net_marker_counts": {
+        "_02192_": 6,
+        "_03516_": 6,
+        "clknet_6_37_0_clk_regs": 6,
+        "_02188_": 5,
+        "_02452_": 5
+      }
+    },
+    {
+      "bounds_um": [
+        900,
+        300,
+        1000,
+        400
+      ],
+      "markers": 41,
+      "overflow": 41,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_14987_": 7,
+        "_02229_": 6,
+        "_02260_": 6,
+        "_04977_": 6,
+        "net1132": 6
+      }
+    },
+    {
+      "bounds_um": [
+        900,
+        100,
+        1000,
+        200
+      ],
+      "markers": 37,
+      "overflow": 37,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_03754_": 6,
+        "_04655_": 6,
+        "_03251_": 5,
+        "_03793_": 5,
+        "_04628_": 5
+      }
+    },
+    {
+      "bounds_um": [
+        900,
+        600,
+        1000,
+        700
+      ],
+      "markers": 29,
+      "overflow": 29,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02225_": 5,
+        "_06131_": 5,
+        "net114": 5,
+        "net597": 5,
+        "system_i.engines.cores\\[1\\].engine.registers\\[119\\]": 5
+      }
+    },
+    {
+      "bounds_um": [
+        900,
+        500,
+        1000,
+        600
+      ],
+      "markers": 28,
+      "overflow": 28,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02899_": 5,
+        "net240": 5,
+        "_03955_": 4,
+        "_10775_": 4,
+        "_11585_": 4
+      }
+    },
+    {
+      "bounds_um": [
+        1000,
+        0,
+        1100,
+        100
+      ],
+      "markers": 15,
+      "overflow": 15,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02180_": 4,
+        "_03243_": 3,
+        "_03998_": 3,
+        "_04112_": 3,
+        "_05824_": 3
+      }
+    },
+    {
+      "bounds_um": [
+        1000,
+        500,
+        1100,
+        600
+      ],
+      "markers": 13,
+      "overflow": 13,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_10772_": 4,
+        "_10952_": 4,
+        "_11820_": 4,
+        "_12015_": 4,
+        "_02226_": 3
+      }
+    },
+    {
+      "bounds_um": [
+        1000,
+        200,
+        1100,
+        300
+      ],
+      "markers": 11,
+      "overflow": 11,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_03493_": 3,
+        "_03971_": 3,
+        "net785": 3,
+        "net904": 3,
+        "net975": 3
+      }
+    },
+    {
+      "bounds_um": [
+        1000,
+        300,
+        1100,
+        400
+      ],
+      "markers": 11,
+      "overflow": 11,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02400_": 3,
+        "_02730_": 3,
+        "_06030_": 3,
+        "net925": 3,
+        "system_i.controller.owner_mask\\[15\\]": 3
+      }
+    },
+    {
+      "bounds_um": [
+        1000,
+        400,
+        1100,
+        500
+      ],
+      "markers": 11,
+      "overflow": 11,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02307_": 3,
+        "_03003_": 3,
+        "_10051_": 3,
+        "_11912_": 3,
+        "_12052_": 3
+      }
+    },
+    {
+      "bounds_um": [
+        1000,
+        600,
+        1100,
+        700
+      ],
+      "markers": 10,
+      "overflow": 10,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02412_": 3,
+        "_02271_": 2,
+        "_07291_": 2,
+        "_11162_": 2,
+        "_11260_": 2
+      }
+    },
+    {
+      "bounds_um": [
+        1000,
+        100,
+        1100,
+        200
+      ],
+      "markers": 9,
+      "overflow": 9,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_03771_": 3,
+        "_04639_": 3,
+        "_02201_": 2,
+        "_02303_": 2,
+        "_03251_": 2
+      }
+    },
+    {
+      "bounds_um": [
+        700,
+        100,
+        800,
+        200
+      ],
+      "markers": 1,
+      "overflow": 1,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_03237_": 1,
+        "_03465_": 1,
+        "_04144_": 1,
+        "_04288_": 1,
+        "_04310_": 1
+      }
+    },
+    {
+      "bounds_um": [
+        700,
+        200,
+        800,
+        300
+      ],
+      "markers": 1,
+      "overflow": 1,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02178_": 1,
+        "_02806_": 1,
+        "_03635_": 1,
+        "_03659_": 1,
+        "_03664_": 1
+      }
+    },
+    {
+      "bounds_um": [
+        900,
+        700,
+        1000,
+        710.64
+      ],
+      "markers": 1,
+      "overflow": 1,
+      "peak_marker_overflow": 1,
+      "top_source_net_marker_counts": {
+        "_02175_": 1,
+        "_02412_": 1,
+        "_02946_": 1,
+        "_05486_": 1,
+        "_06512_": 1
+      }
+    }
+  ],
+  "sha256": {
+    "report": "24528d99f57935570178b0b5e42e80b51fb5d950c98899eadf18298c77ed017a",
+    "config": "d5c16bd34a3394ce8d27ddabc2ec144dc056de12365a1f6293428df3935c3423",
+    "log": "2d1143b310bf39f5ec39507c10eb7a57abcc21512dea951a2364e5c949ad5ca4"
+  }
+}

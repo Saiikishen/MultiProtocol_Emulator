@@ -1,0 +1,52 @@
+{
+  "scope": "Post-extension DEF stripes versus SRAM GDS Metal4 (50/0), Via3 (49/0) and LEF",
+  "limits": "PSM reported shorts. This geometry check does not establish full-chip continuity, DRC, LVS or IR drop.",
+  "klayout": "KLayout 0.30.14",
+  "input_sha256": {
+    "def": "9a9a7ffac454766bc757f020db2fc45963208f0cf0faa8c2a6752ba68b716e09",
+    "vpwr_rpt": "2ac2f274b1610a70fc0aafe86c48c89f745b34384f5ee2991fe7669e2c54c591",
+    "lef": "6e483caff960deaeb97e69a205bbb811b94b4aba15d27d48658e9d5248733cfd",
+    "gds": "c0da50c3e63190f49776e0f5127ae241500605f2f6c9cf6000b625a0772560d1"
+  },
+  "macro": "RM_IHPSG13_1P_512x32_c2_bm_bist",
+  "gds_metal4_components": 104,
+  "gds_via3_components": 40975,
+  "metal4_vs_lef_supply_xor_nm2": 0,
+  "psm_boxes_explained": 34,
+  "opposite_supply_clearance_checked_um": 0.24,
+  "instances": {
+    "system_i.engines.memory.bank0.sram": {
+      "orientation": "FS",
+      "vpwr_stripes": 19,
+      "vgnd_stripes": 19,
+      "vpwr_pin_overlaps": {
+        "VDD!": 19,
+        "VDDARRAY!": 17,
+        "VSS!": 0
+      },
+      "vgnd_vss_overlaps": 19,
+      "psm_boxes": 17,
+      "lef_obs_intersections": 17,
+      "psm_vs_obs_xor_nm2": 0,
+      "bridge_metal4_overlap_nm2": 0,
+      "bridge_via3_overlap_nm2": 0
+    },
+    "system_i.engines.memory.bank1.sram": {
+      "orientation": "N",
+      "vpwr_stripes": 19,
+      "vgnd_stripes": 19,
+      "vpwr_pin_overlaps": {
+        "VDD!": 19,
+        "VDDARRAY!": 17,
+        "VSS!": 0
+      },
+      "vgnd_vss_overlaps": 19,
+      "psm_boxes": 17,
+      "lef_obs_intersections": 17,
+      "psm_vs_obs_xor_nm2": 0,
+      "bridge_metal4_overlap_nm2": 0,
+      "bridge_via3_overlap_nm2": 0
+    }
+  },
+  "geometry_check": "pass"
+}

@@ -207,7 +207,8 @@ python3 tools/map_emulator.py
 
 The first run fetches pinned PDK model and library files. With the caches in
 place, use `OFFLINE=yes bash tools/run_baseline.sh` and add `--offline` to
-the RTL and area runners. The area command regenerates the tracked estimate.
+the RTL and area runners. As of Day 8, the area estimate defaults to the local
+work directory. Use `--output` to save a named result for the current RTL.
 The wrapper runner stores logs under `reports/local`.
 
 To repeat the local gate test, use a fresh checkout with Icarus 13 on PATH

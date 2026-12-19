@@ -1,0 +1,63 @@
+{
+  "archive_sha256": "63638f971dfe53aebfb6d1bcf09a38aea6dab2603dc1f7c261e8ffb2a66d50d7",
+  "scope": "Pre-route standard-cell reset topology and whole-design STA, slack in ns",
+  "synthesis": {
+    "release_q": "system_i.controller.rst_n",
+    "direct_standard_cell_loads": 2154,
+    "max_branch_fanout": 2154,
+    "distribution_buffers_and_delays": 1,
+    "async_flop_pins": 2153,
+    "other_leaf_pins": 5,
+    "buffer_stages_to_async_pins": [
+      0,
+      0
+    ],
+    "hold_cells_total": 0,
+    "hold_cells_between_release_flops": 0,
+    "hold_cells_in_distribution_tree": 0,
+    "hold_cells_directly_driven_by_flops": 0,
+    "top_five_direct_q_groups": {}
+  },
+  "after_hold_repair": {
+    "release_q": "system_i.controller.rst_n",
+    "direct_standard_cell_loads": 1,
+    "max_branch_fanout": 8,
+    "distribution_buffers_and_delays": 378,
+    "async_flop_pins": 2153,
+    "other_leaf_pins": 5,
+    "buffer_stages_to_async_pins": [
+      2,
+      8
+    ],
+    "hold_cells_total": 2245,
+    "hold_cells_between_release_flops": 1,
+    "hold_cells_in_distribution_tree": 0,
+    "hold_cells_directly_driven_by_flops": 1743,
+    "top_five_direct_q_groups": {
+      "system_i.controller.request_bytes": 344,
+      "system_i.engines.cores": 312,
+      "system_i.controller.response_bytes": 294,
+      "system_i.controller.read_payload": 256,
+      "system_i.controller.snapshot_timestamp": 63
+    }
+  },
+  "resizer_corners": [
+    "nom_fast_1p32V_m40C",
+    "nom_slow_1p08V_125C",
+    "nom_typ_1p20V_25C"
+  ],
+  "mid_pnr_sta": {
+    "after_cts": {
+      "timing__hold__ws__corner:nom_typ_1p20V_25C": -0.892262,
+      "timing__setup__ws__corner:nom_typ_1p20V_25C": 28.67,
+      "timing__hold_vio__count__corner:nom_typ_1p20V_25C": 140,
+      "timing__setup_vio__count__corner:nom_typ_1p20V_25C": 0
+    },
+    "after_hold_repair": {
+      "timing__hold__ws__corner:nom_typ_1p20V_25C": 0.252168,
+      "timing__setup__ws__corner:nom_typ_1p20V_25C": 27.5368,
+      "timing__hold_vio__count__corner:nom_typ_1p20V_25C": 0,
+      "timing__setup_vio__count__corner:nom_typ_1p20V_25C": 0
+    }
+  }
+}

@@ -106,7 +106,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
                           'tools/fetch_sram_models.py', 'tools/report_memory.py',
                           *[p.relative_to(ROOT).as_posix() for p in ROOT.glob('emulator/*.py')]]))
     report = {
-        'scope': 'Day 6 serial host, validated image loader and dual-core RTL with actual SRAM functional models',
+        'scope': 'Serial host, validated image loader and dual-core RTL with actual SRAM functional models',
         'ci_source_sha': os.environ.get('GITHUB_SHA'),
         'source_files_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in tracked},
         'pdk_models': manifest, 'tools': versions,

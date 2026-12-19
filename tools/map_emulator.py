@@ -11,7 +11,6 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = Path('reports/local/day7-audit')
-REPORT = ROOT / 'reports/day7_area_screen.json'
 # LibreLane 3.1.0rc1's IHP pin. Both files match the earlier 8x4 baseline too.
 REVISION = 'e73adb4045731ddec21634146d536380057f6a26'
 BASE = f'https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/{REVISION}/ihp-sg13cmos5l'
@@ -55,6 +54,8 @@ def manifest():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--offline', action='store_true', help='Use cached PDK files only')
+    parser.add_argument('--output', type=Path, default=ROOT / WORK / 'area_screen.json',
+                        help='Write the estimate here. Defaults to the local work directory.')
     args = parser.parse_args()
     work = ROOT / WORK
     work.mkdir(exist_ok=True, parents=True)
@@ -115,9 +116,10 @@ def main():
             'No physical, timing, DRC, LVS or shuttle acceptance claim.',
         ],
     }
-    REPORT.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f"{sum(counts.values())} standard cells + {len(macros)} SRAMs occupy "
-          f"{result['mapped_plus_sram_percent_die']}% of the die by outline. See {REPORT.name}")
+          f"{result['mapped_plus_sram_percent_die']}% of the die by outline. See {args.output}")
 
 
 if __name__ == '__main__':

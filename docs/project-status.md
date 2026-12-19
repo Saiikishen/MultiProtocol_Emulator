@@ -1,10 +1,10 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 13 December 2026
+Updated 19 December 2026
 
 The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 29 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 14 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
 
-**Routing remains the immediate blocker.** The [Day 7 wrapper](../Day7.md) passed RTL and mapped simulation. The first 8×4 emulator job timed out during detailed routing. Moving both SRAMs to the right edge reduced global overflow from 7,940 to 362. This floorplan is now on main. The [physical report](../reports/day7_physical.json) records all three trials. Final timing, power connectivity, precheck and routed simulation remain open.
+**Global routing passed locally on Day 8.** The revised SPI host removes 600 flip-flops. A soft placement obstruction between the right-edge SRAMs and a 50% placement target reduced overflow from 362 to 74 at the original routing reserve. The selected 24% reserve brought overflow to zero and the build reached detailed routing. The 34 VPWR warnings line up with LEF obstructions at the SRAM bridges. Final timing, supply integrity, DRC, LVS, Tiny Tapeout precheck and routed gate simulation remain open. See the [Day 8 walkthrough](../Day8.md) and [physical results](../reports/day8_physical.json).
 
 The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, mailboxes, full protocol examples and hardware host driver remain open.
 
@@ -25,6 +25,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 5, 7 December | Reusable 29-operation RTL core, dual-core SRAM integration, direct synchronous controls and differential regression | Local: 73 Python tests; 369 RTL cases, 200,827 edges and 602,481 comparisons; Yosys checks pass with two retained SRAM instances. No serial loader or emulator physical build. |
 | Day 6, 12 December | Mode-0 SPI link, 14-command controller, packet/image CRC validation, shared timestamp and reset/input integration | 19 serial scenarios/18,147 checks; 6 controller-fault scenarios/789 checks; 369 core scenarios and 76 Python tests pass locally and on GitHub. Physical CDC/timing, final fabrication wrapper and SRAM physical implementation remain open. |
 | Day 7, 13 December | Fabrication wrapper, shared simulation and synthesis manifest, two CMOS5L SRAMs, power-stripe extension and 50 ns timing constraints | [Pin test and regressions](../reports/day7_ci.json), [mapped area estimate](../reports/day7_area_screen.json) and [physical results and limitations](../Day7.md) |
+| Day 8, 19 December | Single SPI request buffer, in-place read responses, congestion map and revised SRAM floorplan | [Serial and fault tests](../reports/day8_host.json), [mapped estimate](../reports/day8_area_screen.json), [stripe checks](../reports/day8_sram_stripes.json) and [local global route](../reports/day8_physical.json). Detailed routing and signoff remain open. |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -133,6 +134,6 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Completion sequence and principal risks
 
-Resolve local routing congestion first. Check the hold-buffer count, SRAM signal access and routing demand by layer as the floorplan changes. Require a completed route, final SRAM power and timing checks, precheck and a gate-level pin test before claiming physical feasibility. Size realistic firmware and define monitor and mailbox behavior in parallel. Repeat the physical checks after adding diagnostics and full protocol tests. Reserve time for a clean rebuild before 18 January.
+Inspect the detailed router's violation counts and final geometry on the Day 8 placement. Confirm supply continuity across the SRAM bridges and recheck antenna violations after detailed routing. Require a completed route, final SRAM power and timing checks, precheck and a gate-level pin test before claiming physical feasibility. Size realistic firmware and define monitor and mailbox behavior in parallel. Repeat the physical checks after adding diagnostics and full protocol tests. Reserve time for a clean rebuild before 18 January.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.

@@ -35,6 +35,7 @@ module mpe_spi_link (
     reg first_zero;
     reg overflow;
     reg miso_bit;
+    integer request_index;
 
     wire [7:0] received_byte = {receive_shift[6:0], mosi_sync[1]};
     wire [5:0] response_index = byte_count - 6'd1;
@@ -90,7 +91,12 @@ module mpe_spi_link (
                 miso_bit <= 1'b0;
                 // This decision is frozen until CS rises, even if the
                 // controller produces a response partway through a window.
-                if (response_valid)
+                // Pulses from the previous CS rise are consumed on this edge.
+                // A one-cycle CS gap must neither overwrite the in-flight
+                // request nor expose a reply that is being consumed.
+                if (request_valid || response_take)
+                    window_mode <= IGNORE_WINDOW;
+                else if (response_valid)
                     window_mode <= RESPONSE_WINDOW;
                 else if (request_busy)
                     window_mode <= IGNORE_WINDOW;
@@ -118,8 +124,10 @@ module mpe_spi_link (
                         bit_count <= 0;
                         if (byte_count==0)
                             first_zero <= received_byte==0;
-                        if (window_mode==REQUEST_WINDOW && byte_count<6'd43)
-                            request_bytes[byte_count*8 +: 8] <= received_byte;
+                        if (window_mode==REQUEST_WINDOW)
+                            for (request_index=0; request_index<43; request_index=request_index+1)
+                                if (byte_count==request_index[5:0])
+                                    request_bytes[request_index*8 +: 8] <= received_byte;
                         // Saturation prevents an extremely long window from
                         // wrapping into an apparently valid request/fetch.
                         if (byte_count<6'd44)

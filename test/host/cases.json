@@ -1,4 +1,6 @@
 [
+  "request_valid_and_response_take_adjacent_cs",
+  "read_payload_staging_replay_and_padding",
   "reset_info_and_idle_poll",
   "spi_phase_and_rate_sweeps",
   "empty_partial_and_truncated_frames",

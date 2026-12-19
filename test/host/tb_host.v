@@ -321,6 +321,57 @@ module tb_host;
     end
 
     initial begin
+        current_case="request_valid_and_response_take_adjacent_cs";
+        reset_system();
+        // Deliberately violate the CS idle interval. One clock of CS high
+        // aliases the next CS assertion with consumption of the link pulse.
+        for (i=0;i<32;i=i+1) payload[i]=8'h53+i;
+        make_packet(8'h20,1,16'd240,16,32);
+        start_window();
+        for (i=0;i<packet_length;i=i+1) transfer_byte(tx[i],rx[i]);
+        #80; host_cs_n=1; host_mosi=0;
+        #10; host_cs_n=0;
+        #80;
+        for (i=0;i<40;i=i+1) begin
+            transfer_byte(8'h00,rx[i]);
+            check(rx[i]===0,"one-cycle CS gap cannot expose the new reply");
+        end
+        end_window();
+        check(host_ready===1,"request survived CS handoff");
+        start_window();
+        for (i=0;i<40;i=i+1) transfer_byte(8'h00,rx[i]);
+        check_response(0,0);
+        #80; host_cs_n=1; host_mosi=0;
+        #10; host_cs_n=0;
+        #80;
+        for (i=0;i<40;i=i+1) begin
+            transfer_byte(8'h00,rx[i]);
+            check(rx[i]===0,"one-cycle CS gap cannot replay an already consumed reply");
+        end
+        end_window();
+        check(host_ready===0,"consumed reply remains cleared");
+        transact(8'h21,1,240,16,0,0,32);
+        for (i=0;i<32;i=i+1) check(rx[6+i]===payload[i],"full write survived CS handoff");
+        finish_case();
+
+        current_case="read_payload_staging_replay_and_padding";
+        reset_system();
+        for (i=0;i<32;i=i+1) payload[i]=8'h95-i;
+        transact(8'h20,0,240,16,32,0,0);
+        for (k=16;k>=1;k=k-1) begin
+            make_packet(8'h21,0,240,k,0);
+            exchange_window(packet_length,0);
+            wait_ready();
+            for (i=0;i<40;i=i+1) tx[i]=0;
+            exchange_window(39,0);
+            check(host_ready===1,"short fetch retains the full response");
+            for (i=0;i<39;i=i+1) saved[i]=rx[i];
+            fetch_response(0,2*k);
+            for (i=0;i<39;i=i+1) check(rx[i]===saved[i],"read reply replay is immutable");
+            for (i=0;i<2*k;i=i+1) check(rx[6+i]===payload[i],"read returned current payload");
+        end
+        finish_case();
+
         current_case="reset_info_and_idle_poll";
         reset_system();
         value_crc=16'hffff;
