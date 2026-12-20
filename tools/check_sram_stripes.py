@@ -64,7 +64,36 @@ def stripes(nets, net, ox, oy, width, height):
     return region.merged()
 
 
-def check(files):
+def write_ir_abstract(lef, obs, bridges, destination):
+    """Carve only the proven-empty VPWR crossings out of the Metal4 OBS.
+
+    This temporary LEF is for power analysis only. The router, stream-out,
+    extraction and LVS retain the unmodified foundry views.
+    """
+    head, block = lef.split("OBS\n")
+    before, metal4 = block.split("LAYER Metal4 ")
+    rule, tail = metal4.split(";", 1)
+    body = re.match(r"(?:\s+RECT [\d.]+ [\d.]+ [\d.]+ [\d.]+ ;)+", tail)
+    require(body and tail[body.end():].lstrip().startswith("END"),
+            "Unexpected SRAM Metal4 OBS syntax")
+    remaining = obs - bridges
+    lines = []
+    for polygon in remaining.decompose_trapezoids_to_region().each():
+        box = polygon.bbox()
+        require(polygon.is_box(), "Non-rectangular metal obstruction")
+        coords = (box.left, box.bottom, box.right, box.top)
+        lines.append("      RECT " + " ".join(f"{x / 1000:.3f}" for x in coords) + " ;")
+    rendered = "\n".join(lines)
+    check_obs = rectangles(rendered)
+    require((check_obs ^ remaining).is_empty() and ((obs ^ check_obs) ^ bridges).is_empty(),
+            "Generated obstruction delta differs from verified bridges")
+    abstract = head + "OBS\n" + before + "LAYER Metal4 " + rule + ";\n" + rendered + tail[body.end():]
+    with destination.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(abstract)
+    return hashlib.sha256(destination.read_bytes()).hexdigest()
+
+
+def check(files, analysis_lef=None):
     design = files["def"].read_text()
     report = files["vpwr_rpt"].read_text()
     lef = files["lef"].read_text()
@@ -88,6 +117,7 @@ def check(files):
     placements = re.findall(r"(\S+) " + MACRO + r" \+ FIXED \( (\d+) (\d+) \) (N|FS) ;", design)
     require(len(placements) == 2, "Expected two fixed SRAMs in N or FS orientation")
     results = {}
+    bridges = None
     total = 0
     for inst, x, y, orient in placements:
         ox, oy = int(x), int(y)
@@ -110,6 +140,12 @@ def check(files):
                 f"{inst}: PSM boxes differ from the LEF obstructions at the VPWR bridges")
         require((vgnd - ground).is_empty() and (vgnd & obs).is_empty(), f"{inst}: VGND off VSS!")
         require((gap & metal).is_empty() and (gap & via).is_empty(), f"{inst}: occupied VPWR bridge")
+        require((overlap - gap).is_empty(), "Obstruction extends beyond the verified empty bridge")
+        if analysis_lef is not None:
+            require(vpwr.count() == vgnd.count() == 19, "Expected 19 stripes per rail and instance")
+        require(bridges is None or (bridges ^ overlap).is_empty(),
+                "Both instances must have the same VPWR bridges in macro coordinates")
+        bridges = overlap
         require((vpwr.sized(240) & ground).is_empty() and (vgnd.sized(240) & power).is_empty(),
                 f"{inst}: opposite supply metal within 0.24 um")
         contacts = {name: (vpwr & pin).count() for name, pin in pins.items()}
@@ -124,7 +160,7 @@ def check(files):
             "bridge_via3_overlap_nm2": (gap & via).area(),
         }
     require(total == report.count("violation type:"), "Unexpected or unparsed PSM violations")
-    return {
+    result = {
         "scope": "Post-extension DEF stripes versus SRAM GDS Metal4 (50/0), Via3 (49/0) and LEF",
         "limits": "PSM reported shorts. This geometry check does not establish full-chip continuity, DRC, LVS or IR drop.",
         "klayout": pya.Application.instance().version(),
@@ -134,11 +170,17 @@ def check(files):
         "opposite_supply_clearance_checked_um": 0.24, "instances": results, "geometry_check": "pass",
     }
 
+    if analysis_lef is not None:
+        require(total == 34 and bridges.count() == 17, "Unexpected SRAM bridge pattern")
+        result["ir_only_lef_sha256"] = write_ir_abstract(lef, obs, bridges, analysis_lef)
+        result["removed_obs_per_master_nm2"] = bridges.area()
+    return result
 
-# KLayout injects the four -rd parameters into the script's global namespace.
+
+# KLayout injects the -rd parameters into the script's global namespace.
 inputs = {"def": Path(design_def), "vpwr_rpt": Path(vpwr_rpt),
           "lef": Path(sram_dir) / "lef" / (MACRO + ".lef"),
           "gds": Path(sram_dir) / "gds" / (MACRO + ".gds")}
-summary = check(inputs)
+summary = check(inputs, Path(ir_lef) if "ir_lef" in globals() else None)
 Path(out).write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 print(f"Matched {summary['psm_boxes_explained']} PSM boxes to SRAM LEF obstructions.")

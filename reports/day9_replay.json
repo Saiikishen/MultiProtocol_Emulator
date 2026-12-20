@@ -1,0 +1,32 @@
+{
+  "scope": "Isolated LibreLane repair replay after stage 33. The four output files match the inputs to the downstream verified flow exactly.",
+  "config": "8x4 CMOS5L, 50 ns clock, Metal2 to Metal4, global adjustment 0.24",
+  "inputs_sha256": {
+    "src/config.json": "8c09f04406abf9705d22e688b3a6be0d906307eb2478eb2a42cc5738a80f380a",
+    "src/mpe.sdc": "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54",
+    "librelane_plugin_input_hold.py": "e90de4484cb904ebd0553ca9ead70627b12d5cd1a9d364a482da7fa49e71e4a9",
+    "tools/replay_input_eco.py": "e763eae2407bfd9912aa8a88fc60ad4f4d685b0f4796b1d2ca801b3990f4c414",
+    "librelane_plugin_sram_ir.py": "2ad233b56b1bb675d67b832b7784fbaae6e99c3881ba337aaeadc0656612d213",
+    "tools/check_sram_stripes.py": "403a155ed1102f3e06c417a6dd5ea535f89fee8c5d3356fa964f8c4a2e2f6be3"
+  },
+  "day8_odb_sha256": "3f58230ffe49ffd472535767edea2ca6b77f957d39b40fb6f4f0b69ff3a1a50a",
+  "output_sha256": {
+    "odb": "619e1cdcee3f769857893ba2ec80b24e1df1b5c2fdf3cd2cad6c886a4358eb6f",
+    "def": "192ca065b908deb24276a291348e09c1adaf8446f34fd57f3e0a968bca194a84",
+    "nl.v": "22726e66815957005bad42edc90eed108a2cfba581fb5639e2fe5c541c1c3bb9",
+    "pnl.v": "db3d18a405348e33382a42cc6b2adfcab72342150c4e4d088ecb33857a7d30c5"
+  },
+  "incremental_drt_errors": [
+    47,
+    40,
+    40,
+    0
+  ],
+  "original_eco_log_sha256": "f27158c9e4d3beea4081dbe10a04dc89942416e6e56a77f3faaa0cba996abc86",
+  "plugin_drt_log_sha256": "66876fddd14cd2a04144cca23b52ef39b02f28e738b333b202357c893c0cbd25",
+  "negative_test": "KLayout rejected an incomplete report with one of 34 VPWR markers removed before generating the temporary IR abstract.",
+  "limits": [
+    "Stage replay on this placement only. A fresh CI run and Tiny Tapeout precheck remain outstanding.",
+    "Different placement, cell naming, clock or PDK revisions require revalidation."
+  ]
+}

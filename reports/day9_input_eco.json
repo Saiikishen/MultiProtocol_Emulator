@@ -1,0 +1,156 @@
+{
+  "scope": "Isolated incremental ECO on the Day 8 pre-fill routed database, after detailed routing, before adding filler cells. No automatic changes to the production flow.",
+  "source_commit": "f500fe8",
+  "step33_odb_sha256": "3f58230ffe49ffd472535767edea2ca6b77f957d39b40fb6f4f0b69ff3a1a50a",
+  "image": "ghcr.io/librelane/librelane@sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07",
+  "tool": "tools/replay_input_eco.py",
+  "clock_ns": 50,
+  "sdc_sha256": "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54",
+  "modification": "Insert one sg13cmos5l_dlygate4sd3_1 before each listed load pin A. Both rst_n and ena feed the asynchronous reset release logic and require removal checks.",
+  "instances": {
+    "day9delay0": {
+      "port": "uio_in[7]",
+      "load": "hold3345",
+      "x_nm": 112800,
+      "y_nm": 703080,
+      "orientation": "FS"
+    },
+    "day9delay1": {
+      "port": "uio_in[3]",
+      "load": "hold3342",
+      "x_nm": 133440,
+      "y_nm": 691740,
+      "orientation": "N"
+    },
+    "day9delay2": {
+      "port": "uio_in[1]",
+      "load": "hold3343",
+      "x_nm": 145920,
+      "y_nm": 695520,
+      "orientation": "FS"
+    },
+    "day9delay3": {
+      "port": "ui_in[0]",
+      "load": "hold1765",
+      "x_nm": 179040,
+      "y_nm": 687960,
+      "orientation": "FS"
+    },
+    "day9delay4": {
+      "port": "uio_in[0]",
+      "load": "hold3344",
+      "x_nm": 150240,
+      "y_nm": 695520,
+      "orientation": "FS"
+    },
+    "day9delay5": {
+      "port": "uio_in[5]",
+      "load": "hold3346",
+      "x_nm": 129120,
+      "y_nm": 691740,
+      "orientation": "N"
+    },
+    "day9delay6": {
+      "port": "uio_in[2]",
+      "load": "hold3347",
+      "x_nm": 142080,
+      "y_nm": 691740,
+      "orientation": "N"
+    },
+    "day9delay7": {
+      "port": "rst_n",
+      "load": "hold1772",
+      "x_nm": 183360,
+      "y_nm": 687960,
+      "orientation": "FS"
+    },
+    "day9delay8": {
+      "port": "ena",
+      "load": "hold1775",
+      "x_nm": 195840,
+      "y_nm": 691740,
+      "orientation": "N"
+    }
+  },
+  "incremental_global_routing": {
+    "reported_nets": 17,
+    "overflow": 0
+  },
+  "incremental_detailed_routing": {
+    "seed": 42,
+    "iterations": 3,
+    "violations_by_iteration": [
+      47,
+      40,
+      40,
+      0
+    ],
+    "final_report_bytes": 0,
+    "antenna_nets": 0,
+    "antenna_pins": 0
+  },
+  "extraction": "OpenRCX with the pinned nominal IHP rules and merged via resistance, 20613 nets. OpenSTA with unchanged SDC and extracted SPEF.",
+  "corners": {
+    "fast": {
+      "hold_ws_ns": 0.008317,
+      "setup_ws_ns": 28.008047,
+      "hold_tns_ns": 0,
+      "setup_tns_ns": 0,
+      "worst_hold_startpoint": "ui_in[2]",
+      "electrical_violations": {
+        "max slew": 17,
+        "max fanout": 32,
+        "max capacitance": 27
+      },
+      "unannotated_drivers": 23
+    },
+    "typ": {
+      "hold_ws_ns": 0.227743,
+      "setup_ws_ns": 27.163204,
+      "hold_tns_ns": 0,
+      "setup_tns_ns": 0,
+      "worst_hold_startpoint": "ui_in[2]",
+      "electrical_violations": {
+        "max slew": 27,
+        "max fanout": 32,
+        "max capacitance": 27
+      },
+      "unannotated_drivers": 23
+    },
+    "slow": {
+      "hold_ws_ns": 0.597676,
+      "setup_ws_ns": 25.641861,
+      "hold_tns_ns": 0,
+      "setup_tns_ns": 0,
+      "worst_hold_startpoint": "_30956_",
+      "electrical_violations": {
+        "max slew": 151,
+        "max fanout": 32,
+        "max capacitance": 26
+      },
+      "unannotated_drivers": 23
+    }
+  },
+  "limitations": [
+    "The fast SRAM model uses -55 C with -40 C logic. The 8.317 ps hold margin warrants further review.",
+    "Electrical violations remain. Only unused ui_in ports and unloaded clock drivers lack parasitics.",
+    "Repeat with fillers, supply verification, DRC, LVS, Tiny Tapeout precheck and gate-level tests before signoff."
+  ],
+  "sha256": {
+    "eco.odb": "55068044ea99b867ec6405721c683cb38d5dab41207eda16f94b43504fc04dba",
+    "eco.def": "c1afa0cf3fff476f3fee5b0081d946fd9a255310a3bd219a317d497eea3a6315",
+    "eco.guide": "c5d43214679e55b45980ba9186d27f1d3ffac7159a1d5e0275fb0609b51ca1d7",
+    "drt.log": "f27158c9e4d3beea4081dbe10a04dc89942416e6e56a77f3faaa0cba996abc86",
+    "routed.odb": "d54003e0bb51faf44adad87c3e16750f006e9dc143b8b870667b6b613aaa8553",
+    "routed.def": "655747057fc0514564e58e868cede19703680a900e0fafa6d2a1f72c28d97d04",
+    "routed.v": "22726e66815957005bad42edc90eed108a2cfba581fb5639e2fe5c541c1c3bb9",
+    "rcx.log": "1f3312658d04b4b683f95ae8d6930d16a4fbab829fb5702543dad214a928bd28",
+    "eco.spef": "8c6cfe0690e748bca0cf22fafd30f9e4452d410223c562b1d6c29bf8946a486e",
+    "fast_ex.max": "245013e1d819aabc55113dee89ceeaad87c58bb9503f2782fd65e4c3890f1077",
+    "fast_ex.min": "53ddc56a94f35b73c2fdf861a04bba509ef630806cb8f00b6637137bfaf721a3",
+    "slow_ex.max": "bd5dd8d013ee1af04f8d8c6ee57171196007fb7d089a58a236060a8f061065be",
+    "slow_ex.min": "e204d4114ce0da7244a73b0d09d3ffc6a7f28cdd17ae4bd6597438d794be5005",
+    "typ_ex.max": "053678bcd794431376254e8b5bb5a16959a04462ef9bf051cefe8c8d44d413cc",
+    "typ_ex.min": "1ee39a868c4faeb094780217037bb0713fa66ae9cae845aa51701bb534262fdb"
+  }
+}

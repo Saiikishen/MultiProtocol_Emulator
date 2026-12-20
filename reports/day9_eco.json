@@ -1,0 +1,218 @@
+{
+  "scope": "Local CMOS5L repair after detailed routing. Original SRAM obstruction warnings retained.",
+  "design": "tt_um_saiikishen_mpe",
+  "clock_ns": 50,
+  "route": {
+    "input_delays": [
+      "uio_in[7]",
+      "uio_in[3]",
+      "uio_in[1]",
+      "ui_in[0]",
+      "uio_in[0]",
+      "uio_in[5]",
+      "uio_in[2]",
+      "rst_n",
+      "ena"
+    ],
+    "passes": [
+      {
+        "router_violations": [
+          47,
+          40,
+          40,
+          0
+        ],
+        "antenna_nets": 0,
+        "antenna_pins": 0
+      }
+    ],
+    "router_violations": 0,
+    "wire_length_um": 1718523,
+    "vias": 164637,
+    "skipped_enclosure_warnings_DRT_0349": 7
+  },
+  "final_antenna": {
+    "nets": 0,
+    "pins": 0
+  },
+  "extracted_timing": {
+    "nom_fast_1p32V_m40C": {
+      "hold": {
+        "worst_slack_ns": 0.008317,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 0.091201,
+        "paths": []
+      },
+      "setup": {
+        "worst_slack_ns": 28.008046,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 42.777985,
+        "paths": []
+      },
+      "check_setup_diagnostics": [],
+      "max_cap_violations": 27,
+      "max_slew_violations": 17,
+      "max_fanout_violations": 32,
+      "unannotated_net_count": 23,
+      "unannotated_net_filtered_count": 0,
+      "max_slew_sram_pin_violations": 17,
+      "max_slew_worst_pin": "system_i.engines.memory.bank1.sram/A_DIN[18]",
+      "max_fanout_sram_pin_violations": 0,
+      "max_fanout_worst_pin": "fanout673/X",
+      "max_cap_sram_pin_violations": 13,
+      "max_cap_worst_pin": "_26384_/X"
+    },
+    "nom_slow_1p08V_125C": {
+      "hold": {
+        "worst_slack_ns": 0.597676,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 0.597676,
+        "paths": []
+      },
+      "setup": {
+        "worst_slack_ns": 25.641861,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 31.820776,
+        "paths": []
+      },
+      "check_setup_diagnostics": [],
+      "max_cap_violations": 26,
+      "max_slew_violations": 151,
+      "max_fanout_violations": 32,
+      "unannotated_net_count": 23,
+      "unannotated_net_filtered_count": 0,
+      "max_slew_sram_pin_violations": 65,
+      "max_slew_worst_pin": "_19638_/B",
+      "max_fanout_sram_pin_violations": 0,
+      "max_fanout_worst_pin": "fanout673/X",
+      "max_cap_sram_pin_violations": 13,
+      "max_cap_worst_pin": "_26384_/X"
+    },
+    "nom_typ_1p20V_25C": {
+      "hold": {
+        "worst_slack_ns": 0.227743,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 0.281454,
+        "paths": []
+      },
+      "setup": {
+        "worst_slack_ns": 27.163204,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 38.759537,
+        "paths": []
+      },
+      "check_setup_diagnostics": [],
+      "max_cap_violations": 27,
+      "max_slew_violations": 27,
+      "max_fanout_violations": 32,
+      "unannotated_net_count": 23,
+      "unannotated_net_filtered_count": 0,
+      "max_slew_sram_pin_violations": 25,
+      "max_slew_worst_pin": "system_i.engines.memory.bank1.sram/A_DIN[18]",
+      "max_fanout_sram_pin_violations": 0,
+      "max_fanout_worst_pin": "fanout673/X",
+      "max_cap_sram_pin_violations": 13,
+      "max_cap_worst_pin": "_26384_/X"
+    }
+  },
+  "power": {
+    "original_vpwr_warnings": 34,
+    "sram_geometry": {
+      "system_i.engines.memory.bank0.sram": {
+        "orientation": "FS",
+        "vpwr_stripes": 19,
+        "vgnd_stripes": 19,
+        "vpwr_pin_overlaps": {
+          "VDD!": 19,
+          "VDDARRAY!": 17,
+          "VSS!": 0
+        },
+        "vgnd_vss_overlaps": 19,
+        "psm_boxes": 17,
+        "lef_obs_intersections": 17,
+        "psm_vs_obs_xor_nm2": 0,
+        "bridge_metal4_overlap_nm2": 0,
+        "bridge_via3_overlap_nm2": 0
+      },
+      "system_i.engines.memory.bank1.sram": {
+        "orientation": "N",
+        "vpwr_stripes": 19,
+        "vgnd_stripes": 19,
+        "vpwr_pin_overlaps": {
+          "VDD!": 19,
+          "VDDARRAY!": 17,
+          "VSS!": 0
+        },
+        "vgnd_vss_overlaps": 19,
+        "psm_boxes": 17,
+        "lef_obs_intersections": 17,
+        "psm_vs_obs_xor_nm2": 0,
+        "bridge_metal4_overlap_nm2": 0,
+        "bridge_via3_overlap_nm2": 0
+      }
+    },
+    "analysis_model": "SRAM LEF with verified obstruction openings for IR only. Routed DEF round-trip identical.",
+    "analysis_lef_sha256": "dbcfad5270d2f38de6f304dd7e8558d9c127c40aa5cce92d5c6ef3ede7d8511f",
+    "worst_drop_v_typical": {
+      "VPWR": 0.000121347,
+      "VGND": 0.000111057
+    }
+  },
+  "explicit_voltage_sources": false,
+  "magic_overlap_check": {
+    "cif_scale_um": 0.005,
+    "obsm4_metal4_fragments": 96,
+    "matched_vpwr_boxes": 34,
+    "symmetric_difference_um2": 0
+  },
+  "netgen_lvs": {
+    "errors": 0,
+    "unique_match": true
+  },
+  "limits": [
+    "Max capacitance, slew and fanout warnings remain. Nominal RC only. Fast SRAM uses the -55 C proxy.",
+    "Router checks and overlap comparison do not establish full GDS DRC or Tiny Tapeout precheck.",
+    "Typical static drop uses the analysis-only LEF and default source locations. Dynamic margins remain unverified."
+  ],
+  "run_sha256": {
+    "resolved.json": "6f02bd7a66981a1a27cdf4d8f31b27a922a78f8f58073e370ec1a8155cd44b2e",
+    "09-odb-cellfrequencytables/tt_um_saiikishen_mpe.def": "ef4db6cd2babd1c5129b7d933ccd27bcc515ebb348d9e53ea6472bb1415e2300",
+    "08-openroad-fillinsertion/tt_um_saiikishen_mpe.nl.v": "ba482f3b7fcd983fdcc66874fb88a9883bda8da49959b6b5bd1dc1b7592e1517",
+    "10-openroad-rcx/nom/tt_um_saiikishen_mpe.nom.spef": "e955e91f345cf48d312127672c39f8ba94781620f080e6663f48e1fe695f5514",
+    "11-openroad-stapostpnr/state_out.json": "8300081e828af4f98dc5e2433f796d928f69143b98e17d6790b8a6fb90f73134",
+    "02-openroad-checkantennas-1/or_metrics_out.json": "3d4b227e662278a621fda0131aaefd786fd7ebe30a4d00f1bf707a88b019818d",
+    "12-project-sramirdropreport/bridge-check/geometry.json": "29f4185d18de2191cb26e185893190fd8f1ab234f3eda4d9c227e50463782fb0",
+    "12-project-sramirdropreport/bridge-check/VPWR.rpt": "2ac2f274b1610a70fc0aafe86c48c89f745b34384f5ee2991fe7669e2c54c591",
+    "12-project-sramirdropreport/or_metrics_out.json": "6225b47dc2d9ee6e5ee63a7385eaa219d2c8f80b761916b056e65aa3acce1db7",
+    "12-project-sramirdropreport/irdrop.rpt": "77cc49b626f7c25d8ac7da1d3457110e12b2b9e54592e4b44b10c1760ed9999d",
+    "18-magic-spiceextraction/feedback.txt": "ad45539fe1e7a0994e9a5cd1911738c6eb43db5696bcb1c024f5fd356b2905ed",
+    "18-magic-spiceextraction/cif_scale.txt": "c5dd55c5035e64f42cc16360e8b882ebbd846d7d56e816dcafd40f02093ee678",
+    "20-netgen-lvs/netgen-lvs.log": "449936d9f8cef291a4e9175ea7aeabcd9fc932d85b35fcce590dc803a0a6d38d",
+    "20-netgen-lvs/state_out.json": "307bb418e02af7f68c6889319b55fd50966af1576837f2c259e96dce7fa36576",
+    "14-klayout-streamout/tt_um_saiikishen_mpe.gds": "dd1680e01b5271a45ecda5c992575a40bb7f7eceefbe291fe91bbd1ab73c8e74",
+    "11-openroad-stapostpnr/nom_fast_1p32V_m40C/checks.rpt": "1aba3340a8f05ca11a46fbd11f9e799d4b736acf07435da56b2496b46a419dcf",
+    "11-openroad-stapostpnr/nom_slow_1p08V_125C/checks.rpt": "233a01c29257d08ffbcdd18f57a3cf71d86fc3d781885d48e1332981989b46a5",
+    "11-openroad-stapostpnr/nom_typ_1p20V_25C/checks.rpt": "1a1109c4eb4b709cf6192dd109d899a41109af43cfe420eac6283c29be5febdc"
+  },
+  "eco_sha256": {
+    "day9-timing/nine/drt.log": "f27158c9e4d3beea4081dbe10a04dc89942416e6e56a77f3faaa0cba996abc86",
+    "day9-timing/nine/targets.json": "7d74ca590a8c56793935748de4ee4cf92fdeaaa00d08c5a057e8aab7479ce7c3",
+    "day9-timing/nine/routed.def": "655747057fc0514564e58e868cede19703680a900e0fafa6d2a1f72c28d97d04",
+    "day9-timing/nine/routed.v": "22726e66815957005bad42edc90eed108a2cfba581fb5639e2fe5c541c1c3bb9",
+    "day9-timing/nine/routed.pnl.v": "db3d18a405348e33382a42cc6b2adfcab72342150c4e4d088ecb33857a7d30c5",
+    "day9/fixed.odb": "619e1cdcee3f769857893ba2ec80b24e1df1b5c2fdf3cd2cad6c886a4358eb6f",
+    "day9/fixed.def": "192ca065b908deb24276a291348e09c1adaf8446f34fd57f3e0a968bca194a84"
+  }
+}

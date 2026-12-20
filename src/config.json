@@ -40,10 +40,14 @@
   "PNR_SDC_FILE": "dir::mpe.sdc",
   "SIGNOFF_SDC_FILE": "dir::mpe.sdc",
 
-  "//": "The single-layer CMOS5L PDN needs the official SRAM extension after pdngen.",
+  "//": "Extend the power stripes, repair short input paths after routing and verify the SRAM bridges before IR analysis.",
   "meta": {
     "flow": "Classic",
-    "substituting_steps": { "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes" }
+    "substituting_steps": {
+      "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
+      "+OpenROAD.DetailedRouting": "Project.InputHoldRepair",
+      "OpenROAD.IRDropReport": "Project.SramIRDropReport"
+    }
   },
   "//": "Stack on the right core boundary to leave the center open for horizontal routes.",
   "MACROS": {

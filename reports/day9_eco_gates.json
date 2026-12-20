@@ -1,0 +1,35 @@
+{
+  "scope": "Functional external-pin simulation of the unpowered routed netlist after fill insertion",
+  "stage": "08-openroad-fillinsertion",
+  "netlist": "tt_um_saiikishen_mpe.nl.v",
+  "netlist_sha256": "ba482f3b7fcd983fdcc66874fb88a9883bda8da49959b6b5bd1dc1b7592e1517",
+  "instances_in_flow_report": 91501,
+  "sram_instances": 2,
+  "test": "test_serial_dual_core_pins",
+  "result": "pass",
+  "simulated_ns": 4562125.0,
+  "simulator": "Icarus Verilog version 13.0 (stable)",
+  "cocotb": "2.0.1",
+  "pdk_models_sha256": {
+    "sg13cmos5l_io.v": "ae986803821a9d6c3af9c221c33c3aa58ca23c283d3ad93ed4b3a2c45d6ccb4d",
+    "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+    "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735",
+    "RM_IHPSG13_1P_512x32_c2_bm_bist.v": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+    "RM_IHPSG13_1P_core_behavioral_bm_bist.v": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12"
+  },
+  "source_files_sha256": {
+    "info.yaml": "997206fdf837b3ac6f1aca9ee1dd2956d985ca53ce98b5d20b9bb3dac1a9c64f",
+    "test/Makefile": "1641b8a2eab5cdcd80524469f0a57e214c2ea61c7345b2daf16978ac5d55065b",
+    "test/tb.v": "94977f48fbd4fea69e41b8101f4f65086481f7b3213d3cbe0501be40bc61f99d",
+    "test/test.py": "01a63bec5a541270c2cdd234daee1b2d558ce945a3790dbe9f48b446cb7954ad",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/run_routed_gates.py": "955cbeaccd0e0e94e27ed02e362cd8489fa16dd50c0e950699c0161ab470ca73",
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "136d4efe727ffb23b830f2bb708e3c47e91e3ad71b88b02f6dd8503f50b2b09e",
+    "emulator/host.py": "b5e3ff6694db3c14c588416241720b4ba1ae96dc659ddcb1d6ada47e64c119d5",
+    "emulator/isa.py": "057bca87634dbe326e4c27fe1ff2bc5c397eed51e11fabedd6bf8d162a6eff91",
+    "emulator/model.py": "589ad2c574ce8cdeb8b7d4c5e53418c63e00bd5f41ddf446028186339cc836cb"
+  },
+  "limits": "Functional cell and SRAM views, no SDF. Omits supply integrity and pad timing."
+}

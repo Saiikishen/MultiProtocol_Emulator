@@ -1,0 +1,60 @@
+{
+  "scope": "Standalone KLayout CMOS5L minimum rule decks on the verified local GDS. Not a full foundry DRC or Tiny Tapeout precheck.",
+  "top": "tt_um_saiikishen_mpe",
+  "gds_sha256": "dd1680e01b5271a45ecda5c992575a40bb7f7eceefbe291fe91bbd1ab73c8e74",
+  "pdk_revision": "e73adb4045731ddec21634146d536380057f6a26",
+  "image": "ghcr.io/librelane/librelane@sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07",
+  "switches": {
+    "run_mode": "deep",
+    "threads": 2,
+    "precheck_drc": true,
+    "disable_extra_rules": true,
+    "no_offgrid": true,
+    "no_angle": true,
+    "density": true,
+    "density_sanity": false
+  },
+  "checks": {
+    "min": {
+      "entry": "ihp-sg13cmos5l.drc",
+      "entry_sha256": "44956c78b4e66b495e830d4b58fe062bd6af8d7f593c0c183f0f72f2b8d288b6",
+      "report_sha256": "efeb2e3a2beefde48500ba6572c67bc34c42696cc81467da7f259b5f684131bd",
+      "log_sha256": "d5b55efd8d2473b02de9ac05a07645eb3209d598af564f16383195f8b60a468b",
+      "categories": 71,
+      "markers": 0,
+      "by_rule": {}
+    },
+    "density": {
+      "entry": "rule_decks/density.drc",
+      "entry_sha256": "a469f0c0a7650371b0c0d9f4ed4bf732318f1e380e3b9b31f591e010004a77ad",
+      "report_sha256": "38f80600c0cb0ef9aed4596aca5097076c6fc6289a44c4863ddd4e1cbbf2fb19",
+      "log_sha256": "6ab9f9d25e84e9cf1de60c9855c43bb979a337d6b5eedeb92546dd96664cfee1",
+      "categories": 4,
+      "markers": 4,
+      "by_rule": {
+        "M2.j": 1,
+        "M3.j": 1,
+        "M4.j": 1,
+        "TM1.c": 1
+      }
+    }
+  },
+  "density_percent": {
+    "Metal2": {
+      "coverage": 14.5,
+      "minimum": 35.0
+    },
+    "Metal3": {
+      "coverage": 20.95,
+      "minimum": 35.0
+    },
+    "Metal4": {
+      "coverage": 20.11,
+      "minimum": 35.0
+    },
+    "TopMetal1": {
+      "coverage": 0.0,
+      "minimum": 25.0
+    }
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "scope": "Local routed design through IR analysis. No foundry DRC, LVS or shuttle acceptance claim.",
+  "source": {
+    "design": "tt_um_saiikishen_mpe",
+    "clock_ns": 50,
+    "pdk": "ihp-sg13cmos5l",
+    "librelane": "3.1.0rc1",
+    "run": "day8gap",
+    "spef_pattern": "nom_*",
+    "baseline": "day8_physical.json",
+    "baseline_sha256": "642c8702c7b925a9a0a06b693182d9062aa0d7253e296909cafb6dda79be338b",
+    "pdk_revision": "e73adb4045731ddec21634146d536380057f6a26",
+    "image": "ghcr.io/librelane/librelane@sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07"
+  },
+  "detailed_routing": {
+    "runtime": "00:30:49.982",
+    "passes": [
+      {
+        "router_violations": [
+          20089,
+          12503,
+          11673,
+          446,
+          33,
+          9,
+          9,
+          0
+        ],
+        "antenna_nets": 44,
+        "antenna_pins": 47,
+        "diodes_added": 55
+      },
+      {
+        "router_violations": [
+          2861,
+          566,
+          540,
+          14,
+          0
+        ],
+        "antenna_nets": 4,
+        "antenna_pins": 4,
+        "diodes_added": 8
+      },
+      {
+        "router_violations": [
+          763,
+          210,
+          160,
+          10,
+          0
+        ],
+        "antenna_nets": 1,
+        "antenna_pins": 2,
+        "diodes_added": 4
+      },
+      {
+        "router_violations": [
+          244,
+          80,
+          61,
+          10,
+          10,
+          0
+        ]
+      }
+    ],
+    "router_violations": 0,
+    "wire_length_um": 1718411,
+    "vias": 164600,
+    "skipped_enclosure_warnings_DRT_0349": 7,
+    "antenna_nets_final": 0,
+    "antenna_pins_final": 0,
+    "disconnected_pins": 5,
+    "critical_disconnected_pins": 0
+  },
+  "extracted_timing": {
+    "nom_fast_1p32V_m40C": {
+      "hold": {
+        "worst_slack_ns": -0.196405,
+        "total_negative_slack_ns": -1.453262,
+        "violations": 9,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 0.091242,
+        "paths": [
+          {
+            "class": "in-reg",
+            "start": "uio_in[7]",
+            "end": "_30956_/D",
+            "slack_ns": -0.196405
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[3]",
+            "end": "_30952_/D",
+            "slack_ns": -0.195625
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[1]",
+            "end": "_30950_/D",
+            "slack_ns": -0.19231
+          },
+          {
+            "class": "in-reg",
+            "start": "ui_in[0]",
+            "end": "_30907_/D",
+            "slack_ns": -0.180141
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[0]",
+            "end": "_30949_/D",
+            "slack_ns": -0.179215
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[5]",
+            "end": "_30954_/D",
+            "slack_ns": -0.15369
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[2]",
+            "end": "_30951_/D",
+            "slack_ns": -0.147623
+          },
+          {
+            "class": "in-reg",
+            "start": "rst_n",
+            "end": "_30957_/RESET_B",
+            "slack_ns": -0.104216
+          },
+          {
+            "class": "in-reg",
+            "start": "rst_n",
+            "end": "_30958_/RESET_B",
+            "slack_ns": -0.104037
+          }
+        ]
+      },
+      "setup": {
+        "worst_slack_ns": 28.264986,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 42.777985,
+        "paths": []
+      },
+      "check_setup_diagnostics": [],
+      "max_cap_violations": 27,
+      "max_slew_violations": 17,
+      "max_fanout_violations": 32,
+      "unannotated_net_count": 23,
+      "unannotated_net_filtered_count": 0
+    },
+    "nom_slow_1p08V_125C": {
+      "hold": {
+        "worst_slack_ns": 0.2297,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 0.597676,
+        "paths": []
+      },
+      "setup": {
+        "worst_slack_ns": 26.233647,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 31.820776,
+        "paths": []
+      },
+      "check_setup_diagnostics": [],
+      "max_cap_violations": 26,
+      "max_slew_violations": 151,
+      "max_fanout_violations": 32,
+      "unannotated_net_count": 23,
+      "unannotated_net_filtered_count": 0
+    },
+    "nom_typ_1p20V_25C": {
+      "hold": {
+        "worst_slack_ns": -0.055735,
+        "total_negative_slack_ns": -0.216672,
+        "violations": 5,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 0.281454,
+        "paths": [
+          {
+            "class": "in-reg",
+            "start": "uio_in[7]",
+            "end": "_30956_/D",
+            "slack_ns": -0.055735
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[3]",
+            "end": "_30952_/D",
+            "slack_ns": -0.054609
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[1]",
+            "end": "_30950_/D",
+            "slack_ns": -0.048574
+          },
+          {
+            "class": "in-reg",
+            "start": "ui_in[0]",
+            "end": "_30907_/D",
+            "slack_ns": -0.031505
+          },
+          {
+            "class": "in-reg",
+            "start": "uio_in[0]",
+            "end": "_30949_/D",
+            "slack_ns": -0.026249
+          }
+        ]
+      },
+      "setup": {
+        "worst_slack_ns": 27.537017,
+        "total_negative_slack_ns": 0,
+        "violations": 0,
+        "register_to_register_violations": 0,
+        "register_to_register_worst_slack_ns": 38.759533,
+        "paths": []
+      },
+      "check_setup_diagnostics": [],
+      "max_cap_violations": 27,
+      "max_slew_violations": 27,
+      "max_fanout_violations": 32,
+      "unannotated_net_count": 23,
+      "unannotated_net_filtered_count": 0
+    }
+  },
+  "ir_analysis": {
+    "errors": 1,
+    "short_warnings_PSM_0043": 34,
+    "connectivity_failures": [
+      {
+        "code": "PSM-0069",
+        "net": "VPWR"
+      }
+    ],
+    "state_out_present": false
+  },
+  "sha256": {
+    "43-openroad-rcx/nom/tt_um_saiikishen_mpe.nom.spef": "7f91ddb196880147052387d0510d2d97620ddb4162857d10a554c9b40d2ec9d3",
+    "41-openroad-fillinsertion/tt_um_saiikishen_mpe.nl.v": "199f6c0dc7981f11c89f29bd109ab4a7db3492640d17160591b10982f7621d37",
+    "41-openroad-fillinsertion/tt_um_saiikishen_mpe.pnl.v": "086e46ce6afa8c5aaf6f6a33c88b2f2b19d18f6a8e19bbe9268d62cd6715ed7d",
+    "42-odb-cellfrequencytables/tt_um_saiikishen_mpe.def": "2d512bb29d393553b30ed14577b2949212b4a526c9521374c7812e0cd7402ea5",
+    "26-openroad-resizertimingpostcts/tt_um_saiikishen_mpe.odb": "6322a93f5f18c2ecd6c9c107a9b8e1181d2d604dea786749a59e463cb99dea6c",
+    "resolved.json": "93571da7cefd05f2e3f66340bc506853096d3b9dd74f3f528125b9cf837800e7",
+    "33-openroad-detailedrouting/or_metrics_out.json": "4fdbd791460b159c0a52c4a84c09d237a27d76adbcf46285022a6e1f15df5017",
+    "33-openroad-detailedrouting/openroad-detailedrouting.log": "48d2fb176a8f699fce79a82fc8a1ad4f63ee38d1796439c0ef1ce97232ede55d",
+    "35-openroad-checkantennas-1/or_metrics_out.json": "3d4b227e662278a621fda0131aaefd786fd7ebe30a4d00f1bf707a88b019818d",
+    "44-openroad-stapostpnr/state_in.json": "0bd93b7510a02187fddd260cf70eb1b5804cff33a12e96acc17d070c1713a37d",
+    "44-openroad-stapostpnr/state_out.json": "44337b2dda3d64cf908e3c40ee90963d396683a81bb91303d1eecf7874d4ed28",
+    "45-openroad-irdropreport/openroad-irdropreport.log": "ac9e2f9d173271742fd8e3274be605fd251cf2f45ae92aa1464922ac8cb11877",
+    "45-openroad-irdropreport/or_metrics_out.json": "53a8520ac5db4017292aa639828955a1477c2f3ecd9ac906f5ba5d27fe91c1e6",
+    "44-openroad-stapostpnr/nom_fast_1p32V_m40C/ws.min.rpt": "5e3ee613ba4df5913f387813a06a1e636f6b4232b3280ff0099930c77a24f0ca",
+    "44-openroad-stapostpnr/nom_fast_1p32V_m40C/ws.max.rpt": "17b08bbb1d6b29323f77a923ed4e26f8122a5e84071883057b0f37a2658c1042",
+    "44-openroad-stapostpnr/nom_fast_1p32V_m40C/checks.rpt": "9182feadf5a53faf4183cb12faebe633bb031900215fb2d21608ea9c24cb8370",
+    "44-openroad-stapostpnr/nom_fast_1p32V_m40C/violator_list.rpt": "4362c1364e04d29d8fa2f8416b71713a36aa9b03f3f99a8a5099c16aea3bb1db",
+    "44-openroad-stapostpnr/nom_slow_1p08V_125C/ws.min.rpt": "06d8b3b5b0f7f9e28ea4d30e794cbccdfcefcee6f8b129b0aa4b109f1b6ca7eb",
+    "44-openroad-stapostpnr/nom_slow_1p08V_125C/ws.max.rpt": "c4ce84957fca93e69a947695dc7288f1763f312082e1ed5b8481e582dfaf18be",
+    "44-openroad-stapostpnr/nom_slow_1p08V_125C/checks.rpt": "b57a67eecde9dcf9a091768bc833a628834d55639ad1461558c40ae81124edd6",
+    "44-openroad-stapostpnr/nom_slow_1p08V_125C/violator_list.rpt": "ad509148993d884e4fbf3729f30640d97ff8d99713fef0ad5813096f1f83b9d7",
+    "44-openroad-stapostpnr/nom_typ_1p20V_25C/ws.min.rpt": "a26e56c5bdade8bdfc500461a6f1d79fa9c70f351bf563e695ef956d775563e7",
+    "44-openroad-stapostpnr/nom_typ_1p20V_25C/ws.max.rpt": "604ba534bbfdf88934eeae3ca7c81b33ba7f5c1b8f017661d8f50d84af78a8c8",
+    "44-openroad-stapostpnr/nom_typ_1p20V_25C/checks.rpt": "aa24d48184c6329ac3737394d36a1f4e08c3aac7c0f7fc6bfbe1e6490a11e076",
+    "44-openroad-stapostpnr/nom_typ_1p20V_25C/violator_list.rpt": "bc8ee0fa5e94473e47e5b346b7cee28ec3c987b1307f6941cd1524542b919e02"
+  }
+}
