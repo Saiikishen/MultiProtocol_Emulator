@@ -11,40 +11,40 @@ with a processor, serial SPI loader or SRAM-containing physical build.
 
 ## What changed
 
-- [Single-bank adapter](src/mpe_core_memory.v): bounds checking, separate
+- [Single-bank adapter](../src/mpe_core_memory.v): bounds checking, separate
   instruction/data windows, write masks, core/host ownership, synchronous read
   responses and reset suppression without erasing RAM.
-- [Dual-bank wrapper](src/mpe_dual_memory.v): two independent macro instances,
+- [Dual-bank wrapper](../src/mpe_dual_memory.v): two independent macro instances,
   simultaneous core accesses and one host port with checked core selection.
-- [Interface contract](docs/memory-rtl.md): exact ports, edge timing, ownership
+- [Interface contract](../docs/memory-rtl.md): exact ports, edge timing, ownership
   handoff, reset behavior and integration obligations.
-- [Independent testbench](test/memory/tb_memory.v): directed scenarios,
+- [Independent testbench](../test/memory/tb_memory.v): directed scenarios,
   unknown-value checks, a seeded reference scoreboard and complete bank readback.
-- [Pinned model fetcher](tools/fetch_sram_models.py) and
-  [test runner](tools/run_memory_rtl.py): exact upstream blob verification,
+- [Pinned model fetcher](../tools/fetch_sram_models.py) and
+  [test runner](../tools/run_memory_rtl.py): exact upstream blob verification,
   simulation, generic synthesis and reproducible evidence.
-- [Memory CI workflow](.github/workflows/memory.yaml): reruns the hardware checks
+- [Memory CI workflow](../.github/workflows/memory.yaml): reruns the hardware checks
   and uploads reports and logs. The existing model workflow covers the new
   evidence-tool tests as well.
 
 The fetched IHP files retain their license notices and remain outside tracked
-source. [Attribution](ATTRIBUTION.md) records their origin. Our adapter does not
+source. [Attribution](../ATTRIBUTION.md) records their origin. Our adapter does not
 substitute a project-written RAM model for the vendor model.
 
 ## Verified behavior
 
 The local run passed **10 scenarios and 16,209 assertion checks**, including
 **500 deterministic randomized cycles** and a full readback of 1,024 physical
-words across both banks. The [saved result](reports/memory_rtl_v0.1.json) records
+words across both banks. The [saved result](../reports/memory_rtl_v0.1.json) records
 source hashes, exact vendor file hashes, tool versions, commands and case names.
 All **71 Python tests** also pass: the previous 68 plus three evidence-tool tests.
 
 Both [memory CI](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386324859)
 and [model CI](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386329699)
 passed at source `c6e435eb6d543d17bc61b02452f24889ad7ab82d`. Downloaded results
-match the local source hashes and test outputs. [CI evidence](reports/day4_ci.json)
-records those runs. The [project summary](docs/project-status.md) and
-[interactive PDF checklist](output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
+match the local source hashes and test outputs. [CI evidence](../reports/day4_ci.json)
+records those runs. The [project summary](../docs/project-status.md) and
+[interactive PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
 cover all work through Day 4 and the remaining acceptance tasks.
 
 | Check | Observed result |
@@ -107,8 +107,8 @@ netlist. This does not synthesize the vendor's functional RAM array into flops.
 5. Inspect `simulation.log` and `structural.log`, then compare their scope with
    the Day 1 physical report. They answer different questions.
 
-The [SRAM contract](docs/memory-rtl.md) links the exact IHP source views; the
-[memory study](docs/memory-plan.md) explains capacity, macro dimensions and
+The [SRAM contract](../docs/memory-rtl.md) links the exact IHP source views; the
+[memory study](../docs/memory-plan.md) explains capacity, macro dimensions and
 physical integration requirements.
 
 ## Next milestone

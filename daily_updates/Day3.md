@@ -14,18 +14,18 @@ SRAM integration, ASIC clock speed or complete protocol support.
 
 | Deliverable | Purpose |
 | --- | --- |
-| [Host contract](docs/host-interface.md) | Exact request/response bytes, CRC, READY handshake, command codes, error codes and recovery rules |
-| [Host endpoint and client](emulator/host.py) | Executable command model and a client that uploads images in bounded chunks |
-| [Proposed pin map](docs/pin-map.md) | Dedicated host SPI/READY plus eight programmable protocol lanes |
-| [Memory study](docs/memory-plan.md) | Actual pinned IHP macro views, logical-to-physical mapping, read timing and integration gates |
-| [Capacity report](reports/memory_plan_v0.1.json) | Reproducible storage calculations, example occupancy and source provenance |
-| [Dual-core host demo](tools/run_host_demo.py) | Load UART TX and CRC programs through packets, start together, verify both results |
-| [Host tests](tests/test_host.py) and [memory tests](tests/test_memory.py) | Corrupt/partial transfers, reset, bounds, concurrent operation and capacity evidence |
+| [Host contract](../docs/host-interface.md) | Exact request/response bytes, CRC, READY handshake, command codes, error codes and recovery rules |
+| [Host endpoint and client](../emulator/host.py) | Executable command model and a client that uploads images in bounded chunks |
+| [Proposed pin map](../docs/pin-map.md) | Dedicated host SPI/READY plus eight programmable protocol lanes |
+| [Memory study](../docs/memory-plan.md) | Actual pinned IHP macro views, logical-to-physical mapping, read timing and integration gates |
+| [Capacity report](../reports/memory_plan_v0.1.json) | Reproducible storage calculations, example occupancy and source provenance |
+| [Dual-core host demo](../tools/run_host_demo.py) | Load UART TX and CRC programs through packets, start together, verify both results |
+| [Host tests](../tests/test_host.py) and [memory tests](../tests/test_memory.py) | Corrupt/partial transfers, reset, bounds, concurrent operation and capacity evidence |
 
 The model workflow now runs all tests, the host demo and both reports, then
 saves their JSON results as the `model-results` artifact. It can be started
 manually for a software-only contribution without rerunning the adder's physical
-build. The existing [physical baseline evidence](reports/baseline_results_8x4.json)
+build. The existing [physical baseline evidence](../reports/baseline_results_8x4.json)
 continues to apply only to the adder.
 
 ## Decisions to understand
@@ -56,7 +56,7 @@ START_BOTH checks both targets first so a failure cannot start only one.
 **Outline area is only an initial screen.** The pinned LEF gives each candidate
 macro a 416.64 by 191.34 micrometer outline. Two outlines occupy about 13.01% of
 the measured 8x4 boundary before halos, routing, power, cores and diagnostics.
-The [memory study](docs/memory-plan.md#candidate-macro-source-evidence) links the
+The [memory study](../docs/memory-plan.md#candidate-macro-source-evidence) links the
 primary sources and lists unvalidated physical checks. Complete firmware size
 also remains unknown; the existing examples are small fragments.
 
@@ -97,7 +97,7 @@ python tools/report_memory.py --model-report reports/local/model_examples.json -
 
 ## Walkthrough and learning goals
 
-1. Read the [wire contract](docs/host-interface.md#request-response-and-recovery).
+1. Read the [wire contract](../docs/host-interface.md#request-response-and-recovery).
    Identify byte order, word addresses, byte lengths and the CRC coverage. In
    `test_literal_frames_byte_order_and_known_crc`, compare a fixed packet with
    the encoder. Be able to explain why SPI bit order and payload endianness are
@@ -113,11 +113,11 @@ python tools/report_memory.py --model-report reports/local/model_examples.json -
 4. Run the demo, then inspect `gpio_changes` and `halt_ticks` in its JSON output.
    Read the peer-loading test to see how it compares every subsequent core
    state and output against a reference run.
-5. Read the [SRAM scheduling table](docs/memory-plan.md#why-one-port-per-core-can-work)
+5. Read the [SRAM scheduling table](../docs/memory-plan.md#why-one-port-per-core-can-work)
    and the linked IHP datasheet/model. Draw FETCH, EXEC, LD/LOAD and ST on clock
    edges. Explain which address must be ready before each edge and why an
    additional instruction register could change the promised cycle count.
-6. Review [reset and timing obligations](docs/pin-map.md#reset-and-timing-obligations-for-rtl).
+6. Review [reset and timing obligations](../docs/pin-map.md#reset-and-timing-obligations-for-rtl).
    List the properties the byte model cannot test: partial final bits, CS/SCK
    synchronization, first response-bit setup, memory-port handoff and pad timing.
    These become the next RTL verification tasks.

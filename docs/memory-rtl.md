@@ -3,9 +3,9 @@
 30 November 2026. `src/mpe_core_memory.v` connects one core and its stopped-core
 host access to the exact IHP `RM_IHPSG13_1P_512x32_c2_bm_bist` macro.
 `src/mpe_dual_memory.v` instantiates two independent banks and decodes one host
-request to core 0 or 1. [Day 5](../Day5.md) integrated the execution cores
-and [Day 6](../Day6.md) added serial host access. The [fabrication wrapper](../src/project.v)
-now instantiates that system. [Day 7](../Day7.md) records its physical build
+request to core 0 or 1. [Day 5](../daily_updates/Day5.md) integrated the execution cores
+and [Day 6](../daily_updates/Day6.md) added serial host access. The [fabrication wrapper](../src/project.v)
+now instantiates that system. [Day 7](../daily_updates/Day7.md) records its physical build
 status. The original adder GDS result applies only to the baseline.
 
 ## Address spaces and macro signals
@@ -138,7 +138,7 @@ against the model. The [serial suite](../test/host/README.md) exercises
 stopped-image validity and upload behavior. The [wrapper test](../test/README.md)
 also reads a core's stored input sample back through the public SPI pins.
 
-Review the following physical evidence against [Day 7](../Day7.md).
+Review the following physical evidence against [Day 7](../daily_updates/Day7.md).
 
 - Check the exact GDS/LEF/CDL/Liberty views and verify the connections to
   `VDD!`, `VDDARRAY!` and `VSS!` in the physical power network. The functional

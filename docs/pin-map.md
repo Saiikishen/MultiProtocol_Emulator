@@ -4,7 +4,7 @@ The [Day 7 fabrication wrapper](../src/project.v) implements the pin map first
 proposed on 28 November 2026. It connects the [Day 6 system](../src/mpe_system.v)
 to the user port assignments in [info.yaml](../info.yaml). The local
 [wrapper test](../test/README.md) exercises this interface using only external
-pins. See [Day 7](../Day7.md) for the physical build status and decisions.
+pins. See [Day 7](../daily_updates/Day7.md) for the physical build status and decisions.
 
 | Tiny Tapeout port | Function | Direction at the chip |
 | --- | --- | --- |

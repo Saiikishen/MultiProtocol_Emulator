@@ -1,6 +1,6 @@
 # Day 3 memory capacity study
 
-[Day 7](../Day7.md) integrates this memory organization in the fabrication top. The study below records the original sizing decision.
+[Day 7](../daily_updates/Day7.md) integrates this memory organization in the fabrication top. The study below records the original sizing decision.
 
 Checked 2026-11-28. The candidate is **one private 512 x 32 single-port SRAM per core**, with disjoint program and data windows. Keep the software contract at **256 x 32-bit instructions and 256 x 16-bit data words per core** until real firmware and a routed SRAM prototype justify a change. Two cores need 3 KiB of logical storage; this mapping allocates 4 KiB physically. At the time of this study the SRAM and processor RTL were still pending.
 

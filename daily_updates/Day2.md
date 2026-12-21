@@ -8,18 +8,18 @@ Tiny Tapeout adder. Model results below do not describe fabricated hardware.
 
 The [8x4 CMOS5L run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500)
 passed GDS generation, all 10 precheck cases and its gate-level test. The
-[saved summary](reports/baseline_results_8x4.json) records source, PDK, GDS hash
+[saved summary](../reports/baseline_results_8x4.json) records source, PDK, GDS hash
 and warnings. Logic/buffer standard cells occupy 821.923 square micrometers;
 the much larger filler area is reported separately. This adder has no sequential
 clock path, so its passing checks establish neither a core frequency nor SRAM fit.
 
 ## What we built
 
-- A provisional [ISA/cycle contract](docs/isa-v0.1.md): 29 operations, eight
+- A provisional [ISA/cycle contract](../docs/isa-v0.1.md): 29 operations, eight
   16-bit registers and fixed 32-bit instructions.
-- A [two-pass assembler](emulator/assembler.py) with labels, strict input
+- A [two-pass assembler](../emulator/assembler.py) with labels, strict input
   validation, hexadecimal output and little-endian binary export.
-- A [two-engine model](emulator/model.py) with explicit fetch/execute/load
+- A [two-engine model](../emulator/model.py) with explicit fetch/execute/load
   timing, independent state, pin ownership, bounded waits and first-failure records.
 - Independent tests for instruction boundaries, raw malformed encodings,
   reset/reload, timeout ties, snapshot retention and peer timing isolation.
@@ -37,7 +37,7 @@ trap. Logical host APIs are not verification of the future SPI loader.
 | Open-drain SCL release/wait primitive | 9 | 36 | 26 |
 | Modbus CRC kernel: six input bytes | 22 | 88 | 731 |
 
-See [the reproducible measurement report](reports/model_examples_v0.1.json) for
+See [the reproducible measurement report](../reports/model_examples_v0.1.json) for
 file hashes, GPIO transitions and initialized data locations. Default memories
 are candidate model capacities, not measured requirements for complete stacks.
 The CRC result's address255 is a fixture choice, not a minimum-memory argument.

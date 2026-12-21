@@ -5,7 +5,7 @@
 The two engines can now exchange data without SPI traffic or access to each
 other's SRAM. One engine can sample a device while its peer processes an
 earlier sample. If the peer stops responding, firmware gets a deadline and
-can take a recovery branch. The [checklist](docs/project-status.md) now
+can take a recovery branch. The [checklist](../docs/project-status.md) now
 records 16 of 39 items complete.
 
 ## What changed
@@ -23,9 +23,9 @@ directions. The private SRAM allocations and external pin map stay unchanged.
   and preserves the receive register. The first failure records MAILBOX_FULL
   (8) or MAILBOX_EMPTY (9) with the PC, tick and sampled pins.
 
-The [RTL](src/mpe_dual_core.v) uses registered counts to decide which transfers
+The [RTL](../src/mpe_dual_core.v) uses registered counts to decide which transfers
 can complete. This keeps either engine's request out of its peer's ready logic.
-The [cycle model](emulator/model.py) stages both cores' changes before committing.
+The [cycle model](../emulator/model.py) stages both cores' changes before committing.
 
 | Words before the edge | SEND and RECV attempted together on that FIFO | Words afterward |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The [cycle model](emulator/model.py) stages both cores' changes before committin
 
 ## Measured response time
 
-The [direct tests](tools/generate_core_vectors.py) start RECV at execution edge
+The [direct tests](../tools/generate_core_vectors.py) start RECV at execution edge
 C. The sender loads a register and sends 0x2468 at C+2. The receiver first
 sees the word at C+3. Both directions produced the following results.
 
@@ -51,10 +51,10 @@ transfer. Already queued messages survive a stop, halt, fault or reload.
 
 ## Try the two-program example
 
-1. Reset, configure GPIO 0 as push-pull for [core 0](firmware/examples/mailbox_worker.asm)
-   and GPIO 7 as open-drain for [core 1](firmware/examples/mailbox_client.asm).
+1. Reset, configure GPIO 0 as push-pull for [core 0](../firmware/examples/mailbox_worker.asm)
+   and GPIO 7 as open-drain for [core 1](../firmware/examples/mailbox_client.asm).
    Load each eight-instruction program and issue START_BOTH at entry zero.
-2. In the [pin test](test/test.py) the harness holds the input byte at 0x5A.
+2. In the [pin test](../test/test.py) the harness holds the input byte at 0x5A.
    Core 1 stores it and sends it to core 0. Core 0 XORs it with 0xBEEF, sends
    back 0xBEB5 and leaves 0xD00E queued. Core 1 stores the reply in data word 1.
 3. Read MAILBOX_STATUS (0x50). The two bytes are `01 00`, in sender order.
@@ -65,7 +65,7 @@ transfer. Already queued messages survive a stop, halt, fault or reload.
 5. To reuse the device without resetting, stop both cores and send
    CLEAR_MAILBOXES (0x51) before loading unrelated work. This preserves
    snapshots. Both global commands use target 0xff and empty fields.
-   See the [host contract](docs/host-interface.md).
+   See the [host contract](../docs/host-interface.md).
 
 ## Local verification
 
@@ -78,7 +78,7 @@ transfer. Already queued messages survive a stop, halt, fault or reload.
 | Wrapper | Pin test passed in RTL and mapped functional gates at 6,797,275 ns simulated time each. Lint and structural checks passed. |
 
 Run in Linux or WSL with Python 3.11+, Make, Icarus, Yosys and Verilator.
-Set ASIC_VENV to the environment containing the [test dependencies](test/requirements.txt).
+Set ASIC_VENV to the environment containing the [test dependencies](../test/requirements.txt).
 The first run fetches pinned models. Use `--offline` for the Python hardware
 runners and `OFFLINE=yes` for the wrapper after caching them.
 
@@ -94,16 +94,16 @@ python3 tools/map_emulator.py --output reports/local/day11_area.json
 For the mapped check, use a fresh checkout with Icarus 13, cocotb 2.0.1 and
 PDK_ROOT pointing at the pinned CMOS5L PDK. After mapping, copy
 `reports/local/day7-audit/gate_level_netlist.v` into `test/` and follow
-the [gate test commands](test/README.md). Keep this netlist separate from
-any routed submission netlist. The [verification report](reports/day11_verification.json)
-records source and model hashes. The [SAT report](reports/day11_formal.json)
+the [gate test commands](../test/README.md). Keep this netlist separate from
+any routed submission netlist. The [verification report](../reports/day11_verification.json)
+records source and model hashes. The [SAT report](../reports/day11_formal.json)
 explains the expected witness from the second query and the ten-step limit.
 
 ## Physical cost and next work
 
-The [mapped estimate](reports/day11_area.json) counts 17,448 standard cells
+The [mapped estimate](../reports/day11_area.json) counts 17,448 standard cells
 plus two SRAMs, or 32.9754% of the die by outline. The
-[earlier estimate](reports/day8_area_screen.json) was 31.2745%, an increase
+[earlier estimate](../reports/day8_area_screen.json) was 31.2745%, an increase
 of 1.7009 percentage points. Routing, clock trees, power and placement margins
 still need evaluation. The [Day 10 repair](Day10.md) depends on its original
 placement. Repeat routing, extraction, timing, layout and precheck on changed RTL.

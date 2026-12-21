@@ -2,8 +2,8 @@
 
 13 December 2026
 
-The [fabrication top](src/project.v) now instantiates the complete
-[serial emulator](src/mpe_system.v). Both cores, two private SRAMs, the SPI
+The [fabrication top](../src/project.v) now instantiates the complete
+[serial emulator](../src/mpe_system.v). Both cores, two private SRAMs, the SPI
 loader and the shared timestamp are present in the design sent for hardening.
 **The wrapper passes RTL and pre-layout gate simulation. Routing remains
 open.** Moving both SRAMs to the right edge reduced global overflow by
@@ -12,7 +12,7 @@ remain historical.
 
 ## What the external pins prove
 
-The [wrapper test](test/test.py) uses only chip pins. It holds CS high during
+The [wrapper test](../test/test.py) uses only chip pins. It holds CS high during
 reset, reads INFO and allocates GPIO 0 to core 0 and open-drain GPIO 7 to core 1.
 Each program goes through BEGIN, WRITE_PROGRAM and COMMIT with a checked CRC.
 
@@ -26,14 +26,14 @@ Each program goes through BEGIN, WRITE_PROGRAM and COMMIT with a checked CRC.
 
 The testbench drives the input vector separately from the output and enable
 signals. A board needs pull-ups on open-drain lines and safe external drive
-ownership. The [pin map](docs/pin-map.md) assigns dedicated inputs 0–2 to
+ownership. The [pin map](../docs/pin-map.md) assigns dedicated inputs 0–2 to
 CS, SCK and MOSI and dedicated outputs 0–1 to MISO and READY. MISO drives zero
-while idle. See the [serial contract](docs/spi-link.md) before sharing a bus.
+while idle. See the [serial contract](../docs/spi-link.md) before sharing a bus.
 
 ## Local and GitHub verification
 
 [Source c9dbd00](https://github.com/Saiikishen/MultiProtocol_Emulator/commit/c9dbd004c1cbc95b67f2be03c31f898cf1d63ce3)
-passed the following checks. The [CI record](reports/day7_ci.json) links
+passed the following checks. The [CI record](../reports/day7_ci.json) links
 each workflow and includes file hashes for the initial configuration. The memory, core and host simulations
 and structural results agree between the local and downloaded reports.
 
@@ -53,15 +53,15 @@ The same pin test passed on the local Yosys/ABC netlist with two functional
 SRAMs. Icarus 12 initially produced unknown values on reset release with
 the standard-cell models. Repeating the check with the flow's Icarus 13.0
 and cocotb 2.0.1 passed without editing those models. The [simulation
-record](reports/day7_mapped_test.json) identifies the netlist and inputs.
+record](../reports/day7_mapped_test.json) identifies the netlist and inputs.
 This checks mapped logic before physical synthesis and clock-tree insertion.
 The routed design has a separate gate-level test.
 
 ## Physical design decisions
 
-The [project manifest](info.yaml) supplies the same nine Verilog files to the
+The [project manifest](../info.yaml) supplies the same nine Verilog files to the
 RTL test and the 8×4 CMOS5L flow. For simulation the vendor functional models
-replace the SRAM black box. The [physical configuration](src/config.json)
+replace the SRAM black box. The [physical configuration](../src/config.json)
 uses GDS, LEF, CDL and three Liberty views for each 512×32 macro. Stable
 instance names allow the flow to match each bank to its power connections.
 
@@ -72,7 +72,7 @@ instance names allow the flow to match each bank to its power connections.
 
 Both banks line up with the same Metal4 columns. Each bank connects VDD! and
 VDDARRAY! to VPWR and VSS! to VGND. The [Tiny Tapeout SRAM example](https://github.com/TinyTapeout/ttihp-cmos5l-sram-example/tree/15ac9bc8560384d1ca7b24e5df0b7b82357d98db)
-provides the grid and post-PDN stripe extension. [Attribution](ATTRIBUTION.md)
+provides the grid and post-PDN stripe extension. [Attribution](../ATTRIBUTION.md)
 records its origin. The [competition FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
 explains why SRAM power needs special attention.
 
@@ -85,7 +85,7 @@ before accepting the layout.
 
 ### Timing assumptions
 
-I chose **20 MHz** as an initial feasibility target. The same [constraints](src/mpe.sdc)
+I chose **20 MHz** as an initial feasibility target. The same [constraints](../src/mpe.sdc)
 apply during place and route and final timing analysis. The 50 ns clock budget
 includes 0.25 ns uncertainty, a 0.15 ns clock transition, 0–10 ns input and
 output delays, a 6 fF output load and 0.95/1.05 early and late derates.
@@ -99,7 +99,7 @@ behavior. The test's eight-clock minimum half-period is 400 ns at this target.
 
 ### Area estimate before routing
 
-The [Yosys/ABC area report](reports/day7_area_screen.json) maps the wrapper
+The [Yosys/ABC area report](../reports/day7_area_screen.json) maps the wrapper
 to 17,355 nominal CMOS5L standard cells. It verifies the two SRAM instance
 names against the floorplan and checks the library and exclusions by SHA-256.
 
@@ -117,7 +117,7 @@ can choose a different mapping. Use the physical results for the routed design.
 ## Physical results
 
 The [first 8×4 emulator job](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49086605151/job/150993361663)
-hit GitHub's six-hour limit during detailed routing. The [saved measurements](reports/day7_physical.json)
+hit GitHub's six-hour limit during detailed routing. The [saved measurements](../reports/day7_physical.json)
 come from its console log and the two follow-up trials. GitHub cancelled the first
 job before artifact upload. No final GDS, extracted timing, LVS, IR connectivity
 report, Tiny Tapeout precheck or post-route gate test is available for that run.
@@ -176,7 +176,7 @@ run. OpenROAD still stopped with `GRT-0116`. Metal3 accounted for 343 of
 the 362 remaining overflow units. No detailed-routing result exists for
 this floorplan.
 
-The selected [configuration](src/config.json) matches the right-edge trial
+The selected [configuration](../src/config.json) matches the right-edge trial
 at [1931eb2](https://github.com/Saiikishen/MultiProtocol_Emulator/commit/1931eb2a4ee703412e09eef751e0548ea1c76d19).
 Its placement file and powered netlist confirm the coordinates and supply
 assignments above. The [wrapper test](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49122704249)
@@ -233,7 +233,7 @@ Use the same clock and layer constraints to compare changes against 362 units
 of overflow. Require zero overflow, then inspect detailed routing, power and
 extracted timing. The current logs localize demand by layer only.
 
-Review the [project checklist](docs/project-status.md) before adding hardware.
+Review the [project checklist](../docs/project-status.md) before adding hardware.
 The one-core comparison, diagnostics overhead, hardware host driver, complete
 protocol firmware and independent monitor remain open. AI assisted the
 integration and tests. Separate simulations, the reference model, pinned

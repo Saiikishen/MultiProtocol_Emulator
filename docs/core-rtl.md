@@ -6,9 +6,9 @@ them to the Day 4 private SRAM banks. The integration has a direct, synchronous
 control and memory interface for verification and bring-up. It is not the serial
 SPI host interface described by the separate byte-level host contract.
 
-[Day 5](../Day5.md) records the direct-interface tests. The [Day 6 controller](host-rtl.md)
+[Day 5](../daily_updates/Day5.md) records the direct-interface tests. The [Day 6 controller](host-rtl.md)
 drives these internal ports from serial commands. The [Day 7 wrapper](../src/project.v)
-exposes the combined system through the Tiny Tapeout pins. See [Day 7](../Day7.md)
+exposes the combined system through the Tiny Tapeout pins. See [Day 7](../daily_updates/Day7.md)
 for the wrapper tests and physical build status.
 
 ## Engine state and execution
@@ -59,7 +59,7 @@ SEND and RECV reuse the WAIT phase and countdown. The engine saves a register
 index and wait kind so the SRAM response can expire. Legal EXEC or pending
 WAIT can issue a transfer. An accepted STOP suppresses it. Timeout causes
 MAILBOX_FULL (8) and MAILBOX_EMPTY (9) are nonfatal. The host can read live
-counts separately from the first-failure record. See [Day 11](../Day11.md)
+counts separately from the first-failure record. See [Day 11](../daily_updates/Day11.md)
 for timing and [bounded FIFO checks](../reports/day11_formal.json).
 
 ## Direct synchronous control port
@@ -173,4 +173,4 @@ The host reads selected fields through STATUS and READ_SNAPSHOT.
 
 The independent timing monitor and complete protocol firmware remain
 open. Physical clock rates, SRAM power connectivity and routed area require
-evidence from the integrated build described in [Day 7](../Day7.md).
+evidence from the integrated build described in [Day 7](../daily_updates/Day7.md).

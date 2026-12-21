@@ -12,7 +12,7 @@ map, clock period and timing constraints stayed the same.
 [Day 9 commit `53224a3`](https://github.com/Saiikishen/MultiProtocol_Emulator/commit/53224a3deefa6a70437aef097a2a1bd318c79d02)
 passed all six push workflows. The [GDS run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099418)
 includes ten passing Tiny Tapeout prechecks and the gate-level pin test.
-The [downloaded submission comparison](reports/day9_ci.json) matched
+The [downloaded submission comparison](../reports/day9_ci.json) matched
 all 21 selected metrics against the local Day 9 build. The netlist and
 LEF match byte for byte. The GDS and parasitic file match after removing
 only their timestamps.
@@ -24,10 +24,10 @@ precheck of this revision remain to be done.
 
 ## What caused the warnings
 
-The [three-corner comparison](reports/day10_electrical.json) counts pins
+The [three-corner comparison](../reports/day10_electrical.json) counts pins
 for each check. Several pins can share a net, and the same net can fail at
 multiple corners. Mapping the failing pins back to the routed DEF gave
-[97 distinct signal nets](tools/electrical_targets.json).
+[97 distinct signal nets](../tools/electrical_targets.json).
 
 - **Slew** measures the time it takes a signal to change logic level. At the
   slow corner, 65 SRAM inputs exceeded the 0.5952 ns transition limit.
@@ -49,11 +49,11 @@ GPIO inputs. The clock, reset and enable received no extra delay on Day 10.
 
 | Route | New cells relative to Day 9 | Result |
 | --- | --- | --- |
-| [SRAM trial](reports/day10_sram.json) | 50 buffers and 11 delays | Cleared SRAM input slew. Three other SRAM outputs exceeded capacitance. Slow corner still had 86 slew, 16 capacitance and 30 fanout failures. |
+| [SRAM trial](../reports/day10_sram.json) | 50 buffers and 11 delays | Cleared SRAM input slew. Three other SRAM outputs exceeded capacitance. Slow corner still had 86 slew, 16 capacitance and 30 fanout failures. |
 | First pass on all 97 nets | 131 buffers and 11 delays | Reached zero router violations. Nine nets with ten pins failed antenna checks. Four distinct pins still failed electrical limits before fill. |
-| [Selected route](reports/day10_physical.json) | 136 buffers, 11 delays and 10 diodes in total | Five additional buffers and ten protection diodes cleared the remaining electrical and antenna failures. |
+| [Selected route](../reports/day10_physical.json) | 136 buffers, 11 delays and 10 diodes in total | Five additional buffers and ten protection diodes cleared the remaining electrical and antenna failures. |
 
-The [repair tool](tools/replay_electrical.py) splits loads along the longest
+The [repair tool](../tools/replay_electrical.py) splits loads along the longest
 axis into groups of at most eight and reserves free placement sites. It
 accounts for the mirrored lower bank and the upper bank's different pin
 orientation. The second pass separates a distant load before adding
@@ -81,8 +81,8 @@ zero routing violations. Antenna checks finished with zero violating nets
 and pins. OpenROAD still reports seven unsupported enclosure warnings
 per detailed route.
 
-- The [selected gate simulation](reports/day10_gates.json) and
-  [SRAM trial](reports/day10_sram_gates.json) each passed 4,562,125 ns of
+- The [selected gate simulation](../reports/day10_gates.json) and
+  [SRAM trial](../reports/day10_sram_gates.json) each passed 4,562,125 ns of
   external-pin testing. The test uses both SRAMs and checks simultaneous
   execution, isolation, readback and disable recovery. It uses functional
   models without SDF delays.
@@ -99,14 +99,14 @@ per detailed route.
   project-level TopMetal1 fill without verifying shuttle rules.
 
 The abstract antenna-property check warns about five input pins with no
-gate information. The [wrapper](src/project.v) leaves `ui_in[7:3]` unused,
+gate information. The [wrapper](../src/project.v) leaves `ui_in[7:3]` unused,
 and each of those five DEF nets has only its top-level pin. The flow
 also skips the optional long-wire threshold check. Neither the minimum
 decks nor the local routing checks establish full foundry signoff.
 
 ## Reproduction and safeguards
 
-The [LibreLane step](librelane_plugin_input_hold.py) compares the post-hold
+The [LibreLane step](../librelane_plugin_input_hold.py) compares the post-hold
 ODB, DEF and both netlists with the measured checkpoint. If any input
 differs, it identifies the changed file, skips the fixed edits and records
 `project__electrical_repair__applied = 0`. Changes to the floorplan or RTL
@@ -117,7 +117,7 @@ For the local integration test, all three incremental global routes ran again.
 The detailed-route inputs matched the actual experiments byte for byte for
 ODB and DEF, with only input file locations normalized in the Tcl comparison.
 The test reused the measured detailed routes and checked the four resulting
-views. The [replay record](reports/day10_physical.json) includes the hashes.
+views. The [replay record](../reports/day10_physical.json) includes the hashes.
 The next GitHub run should show `project__electrical_repair__applied = 1`,
 the selected wire and via totals, and zero electrical counts at each corner.
 

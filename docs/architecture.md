@@ -3,8 +3,8 @@
 Updated **21 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
 cores, their private SRAM banks and the validated serial loader through
-`mpe_system`. [Day 11](../Day11.md) adds inter-core transfers. Its area
-estimate predates routing. The [Day 10 route](../Day10.md) covers the earlier
+`mpe_system`. [Day 11](../daily_updates/Day11.md) adds inter-core transfers. Its area
+estimate predates routing. The [Day 10 route](../daily_updates/Day10.md) covers the earlier
 RTL and needs repeating for the new logic.
 
 Update, 25 November: the separate [v0.1 instruction contract](isa-v0.1.md),
@@ -20,12 +20,12 @@ SRAM per core, split into 256 instruction words and 256 low-half data words.
 At that milestone, neither SPI RTL nor SRAM integration had been implemented
 or physically tested.
 
-Update, 30 November: [Day 4](../Day4.md) implements and tests standalone
+Update, 30 November: [Day 4](../daily_updates/Day4.md) implements and tests standalone
 single-bank and dual-bank SRAM adapters using the exact pinned functional PDK
 model. Generic synthesis retained two real macro instances. At this milestone
 the Tiny Tapeout top still contained the original adder.
 
-Update, 7 December: [Day 5](../Day5.md) connects two reusable cores to those SRAM
+Update, 7 December: [Day 5](../daily_updates/Day5.md) connects two reusable cores to those SRAM
 banks through a direct synchronous control interface. All 29 operations, pin
 waits, per-core first-failure records and independent run control are implemented.
 Local differential tests pass 369 cases and 200,827 edges against the Python
@@ -34,7 +34,7 @@ model; generic synthesis retains both SRAM instances. See the
 At that milestone, serial loading/CDC, mailboxes, the independent monitor,
 complete firmware and emulator physical integration remained open.
 
-Update, 12 December: [Day 6](../Day6.md) adds a mode-0 SPI transport, all 14 host
+Update, 12 December: [Day 6](../daily_updates/Day6.md) adds a mode-0 SPI transport, all 14 host
 commands, complete-image length/order/CRC validation and immutable responses.
 `mpe_system` also supplies the shared timestamp, input synchronizers and reset/
 disable handling. See the [host RTL contract](host-rtl.md), [SPI timing contract](spi-link.md)
@@ -187,7 +187,7 @@ CMOS5L boundary using the real memories and constraints.
 ## Next decision sequence
 
 Recheck routing, power and timing for the mailbox RTL. Use the
-[Day 10 physical evidence](../Day10.md) as the baseline for comparison.
+[Day 10 physical evidence](../daily_updates/Day10.md) as the baseline for comparison.
 In parallel, size complete protocol programs and buffers. Feed measured timing
 and storage needs back into the contracts before freezing capacities and rates.
 

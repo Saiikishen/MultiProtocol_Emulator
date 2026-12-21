@@ -117,10 +117,10 @@ after this timeout lies outside the fixed-latency adapter contract.
 
 The Day 6 serial tests exercise this controller through SPI pins and actual IHP
 functional SRAM models, with independent packet CRC/response checks and software
-oracle fixtures. Read [Day 6](../Day6.md) for measured results and reproduction.
+oracle fixtures. Read [Day 6](../daily_updates/Day6.md) for measured results and reproduction.
 Simulation does not prove metastability performance, physical clock margins,
 SRAM power connectivity or placement/routing. The [Tiny Tapeout wrapper](../src/project.v)
 now exposes the serial link through the [implemented pin map](pin-map.md).
 The [Day 11 wrapper test](../test/README.md) uploads two programs over SPI,
 checks the live FIFO counts and reads back the sample and reply from SRAM.
-[Day 11](../Day11.md) records the local functional checks and physical limits.
+[Day 11](../daily_updates/Day11.md) records the local functional checks and physical limits.

@@ -1,7 +1,7 @@
 # Provisional ISA and cycle contract v0.1
 
 First published 25 November 2026. The [processor RTL](core-rtl.md) implements
-all 31 instructions, including the [Day 11 extension](../Day11.md). The
+all 31 instructions, including the [Day 11 extension](../daily_updates/Day11.md). The
 [Tiny Tapeout wrapper](../src/project.v) connects both cores to private SRAMs
 and a serial loader. This ISA remains provisional while firmware sizing
 and physical timing are evaluated.
@@ -86,7 +86,7 @@ for RECV. Firmware should branch before executing another wait or transfer.
 Readiness uses occupancy immediately before the sampling edge. When empty, a
 concurrent SEND becomes readable on the next edge. When full, a concurrent
 RECV frees space for the next edge. At occupancy one both may succeed and the
-receiver gets the original head. See [the timing examples](../Day11.md).
+receiver gets the original head. See [the timing examples](../daily_updates/Day11.md).
 
 STOP cancels the selected core's pending transfer even on a ready edge.
 Queued words survive STOP, HALT, faults, START and image replacement.

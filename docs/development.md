@@ -1,6 +1,6 @@
 # Development checklist
 
-Updated 13 December 2026. Historical starting notes remain in Day1.md.
+Updated 13 December 2026. Historical starting notes remain in [Day 1](../daily_updates/Day1.md).
 
 See the [complete progress summary and remaining checklist](project-status.md)
 for current status. The [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
@@ -56,10 +56,10 @@ CRC kernel and independent behavioral tests. See [ISA v0.1](isa-v0.1.md) and
 Day 3 adds the [host command contract](host-interface.md), byte-level loader
 model/client, [pin map](pin-map.md), [candidate SRAM mapping](memory-plan.md),
 adversarial transfer tests and a host-loaded two-core demo. Read the
-[Day 3 walkthrough](../Day3.md) for the commands and expected results.
+[Day 3 walkthrough](../daily_updates/Day3.md) for the commands and expected results.
 
 Review physical SPI/CDC timing, SRAM placement and power, complete firmware
-capacity and monitor parameters as logic grows. [Day 11](../Day11.md)
+capacity and monitor parameters as logic grows. [Day 11](../daily_updates/Day11.md)
 sets the FIFO depth at two 16-bit words in each direction.
 The integrated design uses one SRAM macro per core. Physical feasibility
 depends on the implementation evidence for the actual emulator.
@@ -68,26 +68,26 @@ depends on the implementation evidence for the actual emulator.
 
 Day 4 completes the standalone SRAM adapters and their functional/structural
 checks: 10 scenarios, 16,209 checks, 500 seeded cycles and two retained macro
-instances. See [Day 4](../Day4.md) and the [memory interface](memory-rtl.md).
+instances. See [Day 4](../daily_updates/Day4.md) and the [memory interface](memory-rtl.md).
 At that milestone there was no integrated processor or SRAM physical build.
 
 Day 5 adds one reusable core implementing all 29 provisional operations and two
 instances connected to the private SRAM adapters. Local checks pass 369 cases,
 200,827 clock edges and 602,481 comparisons against the Python oracle, plus
 73 Python tests. Yosys structural checks pass and retain two SRAM instances.
-See [Day 5](../Day5.md), the [core/control contract](core-rtl.md) and
+See [Day 5](../daily_updates/Day5.md), the [core/control contract](core-rtl.md) and
 [saved results](../reports/core_rtl_v0.1.json). These are functional and generic
 synthesis results, not emulator placement, routing or clock-rate evidence.
 
 Day 6 adds `mpe_system`: serial SPI framing, all host commands, packet/image CRC,
 complete-image loading, frozen responses, a shared timestamp and synchronized
-inputs/reset release. Read [Day 6](../Day6.md), [host RTL](host-rtl.md),
+inputs/reset release. Read [Day 6](../daily_updates/Day6.md), [host RTL](host-rtl.md),
 [SPI timing assumptions](spi-link.md) and the [serial report](../reports/host_rtl_v0.1.json).
 Its serial acceptance checks are recorded separately from the Day 5 core tests.
 The eight-system-tick SPI interval assumptions are digital functional limits;
 physical CDC, pad timing and operating frequency still require validation.
 
-[Day 7](../Day7.md) connects this system to the Tiny Tapeout wrapper. Its
+[Day 7](../daily_updates/Day7.md) connects this system to the Tiny Tapeout wrapper. Its
 [pin-level test](../test/README.md) passed locally using the project source
 list in [info.yaml](../info.yaml). The test loads both cores through SPI,
 observes simultaneous GPIO activation, reads back a sampled input from SRAM

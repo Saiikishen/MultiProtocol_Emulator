@@ -6,18 +6,18 @@
 corners. The smallest hold margin is 8.317 ps.** Electrical limits remain
 open, and Tiny Tapeout has yet to run precheck on this version.
 
-![KLayout rendering of the repaired dual-core layout, with two SRAM banks on the right](reports/day9_layout.png)
+![KLayout rendering of the repaired dual-core layout, with two SRAM banks on the right](../reports/day9_layout.png)
 
 ## What finished overnight
 
 The [Day 8](Day8.md) design advanced from a global route to a detailed
 route. OpenROAD reported 1,718,411 µm of wire, 164,600 vias, zero final
 routing violations and zero antenna violations. The [original routed
-pin test](reports/day9_gates.json) passed. Extraction then exposed nine
+pin test](../reports/day9_gates.json) passed. Extraction then exposed nine
 fast-corner and five typical-corner hold failures on paths from chip
 inputs. No register-to-register hold failures were reported. The power
 analysis stopped at 34 VPWR warnings. The [original run
-report](reports/day9_routed.json) preserves both the successes and failures.
+report](../reports/day9_routed.json) preserves both the successes and failures.
 
 ## Why a short path matters
 
@@ -25,7 +25,7 @@ A delayed clock can reach the receiving register after new input data has
 already arrived. The register needs the previous value to remain stable
 through its hold interval. Lowering the clock frequency generally does
 little for a same-edge hold check. The repair adds intentional delay to
-the affected input paths and leaves [the original SDC](src/mpe.sdc)
+the affected input paths and leaves [the original SDC](../src/mpe.sdc)
 unchanged, including its zero minimum input delay.
 
 The first experiment delayed seven data inputs and reset. That exposed
@@ -38,7 +38,7 @@ final repair uses one `sg13cmos5l_dlygate4sd3_1` on each of these nine inputs.
 | `ui_in[0]` | Active-low serial chip select |
 | `rst_n` and `ena` | Both sides of the asynchronous reset qualification logic |
 
-[The repair step](librelane_plugin_input_hold.py) finds unused sites near the
+[The repair step](../librelane_plugin_input_hold.py) finds unused sites near the
 existing input delays after detailed routing, adds nine cells, and reroutes
 the changed nets. The incremental router reported **47 → 40 → 40 → 0**
 violations and no antenna violations. The result has 1,718,523 µm of wire
@@ -78,12 +78,12 @@ Counts in different corners may include the same pins.
 
 ## SRAM power and layout
 
-The [power step](librelane_plugin_sram_ir.py) first checks the unmodified
+The [power step](../librelane_plugin_sram_ir.py) first checks the unmodified
 routed database. OpenROAD treats each crossing of the SRAM's abstract
 Metal4 obstruction as a potential short. The 17 bridges per bank deliberately
 join VDD! to VDDARRAY! on VPWR.
 
-1. [KLayout checks](tools/check_sram_stripes.py) compare each reported
+1. [KLayout checks](../tools/check_sram_stripes.py) compare each reported
    crossing with the SRAM LEF and actual GDS. The checker requires matching
    supply shapes, 19 stripes per supply per bank, clear bridge areas on
    Metal4 and Via3, and no overlap with the opposite supply.
@@ -106,7 +106,7 @@ Their geometric union matches the same 34 SRAM warning boxes exactly.
 The original abstract still triggers PSM and Magic warnings. The geometric
 check explains those locations without changing the candidate GDS.
 
-[Standalone KLayout checks](reports/day9_drc.json) used the pinned
+[Standalone KLayout checks](../reports/day9_drc.json) used the pinned
 CMOS5L minimum rule set. The main deck reported zero markers across 71
 categories. The separate block-level density deck reported four minimum-density
 markers.
@@ -131,14 +131,14 @@ Tiny Tapeout precheck remain separate release tasks.
 
 ## Verification and build scope
 
-- The [repaired gate test](reports/day9_eco_gates.json) ran the external SPI
+- The [repaired gate test](../reports/day9_eco_gates.json) ran the external SPI
   pin test for 4,562,125 simulated ns, with both SRAMs and the post-fill
   gate netlist. It checks simultaneous execution, memory readback, isolation
   and disable recovery. This is a functional simulation without SDF delays.
-- [Initial repair measurements](reports/day9_input_eco.json) describe the
-  pre-fill experiment. [The final report](reports/day9_eco.json) covers the
+- [Initial repair measurements](../reports/day9_input_eco.json) describe the
+  pre-fill experiment. [The final report](../reports/day9_eco.json) covers the
   downstream checks after correcting the supply attributes.
-- [The replay record](reports/day9_replay.json) compares the automatic repair
+- [The replay record](../reports/day9_replay.json) compares the automatic repair
   with the exact four inputs used for downstream verification. The ODB,
   DEF, powered netlist and unpowered netlist all matched byte for byte.
   Removing one VPWR warning from a test report caused the geometry checker
@@ -149,7 +149,7 @@ Tiny Tapeout precheck remain separate release tasks.
 The local runs used pinned LibreLane 3.1.0rc1 and the Day 8 CMOS5L PDK.
 The repair was replayed from the original routed database. The downstream
 flow resumed before fill, then ran extraction, timing, power and layout
-verification. A fresh [GitHub Actions build](.github/workflows/gds.yaml)
+verification. A fresh [GitHub Actions build](../.github/workflows/gds.yaml)
 still needs to exercise both new steps together from RTL. The steps depend
 on this floorplan, PDK views and input topology. Revalidate after any
 implementation change.

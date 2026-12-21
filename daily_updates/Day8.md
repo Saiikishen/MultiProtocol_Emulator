@@ -11,16 +11,16 @@ ran out of tracks in one part of the chip. Global routing chooses corridors
 for nets. Detailed routing must still find legal metal shapes and vias in
 those corridors. The two checks measure different things.
 
-![Day 7 congestion by location](reports/day8_congestion.svg)
+![Day 7 congestion by location](../reports/day8_congestion.svg)
 
-The [reference replay](reports/day8_congestion.json) matched the
+The [reference replay](../reports/day8_congestion.json) matched the
 [Day 7 run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/49122704203)
 at 362 overflow units and 2,393,143 µm estimated wire length. **360 of 362**
 units lie between x = 900 and 1100 µm. All 357 markers indicate horizontal
 demand. The separate layer report assigns 343 excess units to Metal3, 17
 to Metal4 and two to Metal2. Individual markers do not identify a layer.
 
-The [reset audit](reports/day8_reset.json) found 2,154 loads on the reset
+The [reset audit](../reports/day8_reset.json) found 2,154 loads on the reset
 release signal immediately after synthesis. By the end of hold repair,
 OpenROAD had distributed that load through 378 buffers with maximum branch
 fanout eight. None of the 2,245 hold cells was in that distribution tree.
@@ -29,15 +29,15 @@ host data registers, including 344 on request bytes and 256 on read payload
 outputs. That made the SPI buffers worth investigating. The reset and clock
 constraints are unchanged.
 
-The host accepts one transaction at a time. [The SPI link](src/mpe_spi_link.v)
+The host accepts one transaction at a time. [The SPI link](../src/mpe_spi_link.v)
 now owns the only 43-byte request register. The controller keeps length,
 sequence and framing metadata and reads bytes from the link until the
 response is fetched. The link ignores a new CS assertion on the exact edge
 that consumes a previous request or response pulse. A standalone producer
-must honor the [new internal lifetime rule](docs/host-rtl.md). Hosts still
-need the [eight-clock CS gap](docs/spi-link.md).
+must honor the [new internal lifetime rule](../docs/host-rtl.md). Hosts still
+need the [eight-clock CS gap](../docs/spi-link.md).
 
-[READ_DATA](src/mpe_host_controller.v) fills the response payload in place,
+[READ_DATA](../src/mpe_host_controller.v) fills the response payload in place,
 one 16-bit word per acknowledgment. Clearing the register at the start of
 a read ensures that short replies have zero padding. An error discards the
 partial payload. The existing finish cycle includes the last word in the
@@ -56,7 +56,7 @@ slots replace variable part-select writes in the affected paths.
 | LibreLane hold buffers after clock-tree synthesis | 2,245 | 1,608 |
 | LibreLane core utilization after hold repair | 40.02% | 36.76% |
 
-The [Day 7](reports/day7_area_screen.json) and [Day 8](reports/day8_area_screen.json)
+The [Day 7](../reports/day7_area_screen.json) and [Day 8](../reports/day8_area_screen.json)
 local estimates use the same Yosys mapping method. The 344-bit packet copy
 and 256-bit read buffer account for the 600 fewer flip-flops. Mapped logic
 area fell 14.38%. The independent LibreLane run used its own mapping and
@@ -89,7 +89,7 @@ router more capacity to plan with. It does not add physical tracks.
 **The smaller host alone made congestion worse.** At the original placement
 target and a 24% reserve, 1,365 of the 1,787 excess units fell in bins
 starting at x ≥ 1300 µm, around the SRAMs. This led to the change in
-[src/config.json](src/config.json). A soft placement obstruction covers
+[src/config.json](../src/config.json). A soft placement obstruction covers
 x = 1304.64–1721.28 µm and y = 195.12–514.08 µm, exactly the gap between
 the two SRAMs. It discourages initial cell placement there while leaving
 routing and later buffer insertion available. Update that rectangle if
@@ -117,11 +117,11 @@ GDS build, precheck, routed gate test or signoff from this checkpoint.
 ## Power and timing
 
 The 212 initial power-grid warnings occurred during PDN generation, before
-the [Tiny Tapeout stripe extension](librelane_plugin_sram_pdn.py). On the
+the [Tiny Tapeout stripe extension](../librelane_plugin_sram_pdn.py). On the
 database immediately after that step, OpenROAD's floorplanning check passed
 VGND but **failed VPWR** with 34 Metal4 warnings.
 
-[KLayout geometry results](reports/day8_sram_stripes.json) account for all
+[KLayout geometry results](../reports/day8_sram_stripes.json) account for all
 34 warnings. Each bank has 17 bridges where VPWR connects VDD! to VDDARRAY!.
 The flagged shapes match the overlaps with LEF obstructions exactly. The
 bridges overlap no existing Metal4 or Via3 in the SRAM GDS, and no VPWR
@@ -140,7 +140,7 @@ post-route extracted timing at all corners before claiming 20 MHz.
 
 ## Regression results
 
-- [Serial host](reports/day8_host.json) passed 21 scenarios and 19,738 checks.
+- [Serial host](../reports/day8_host.json) passed 21 scenarios and 19,738 checks.
   Fault injection passed seven scenarios and 924 checks. New coverage includes
   adjacent CS windows, interrupted fetches at every read length, and a
   partial read followed by an error and a clean retry.
@@ -194,12 +194,12 @@ python3 tools/plot_congestion.py reports/local/day8-replay/congestion.rpt \
   --svg reports/local/day8-replay/map.svg --json reports/local/day8-replay/map.json
 ```
 
-For the **current RTL**, use the [pinned GDS workflow](.github/workflows/gds.yaml).
+For the **current RTL**, use the [pinned GDS workflow](../.github/workflows/gds.yaml).
 The selected local trial resumed at floorplanning from the same Day 8
 synthesis and pre-placement timing outputs, using four OpenROAD threads.
 It used the pinned LibreLane 3.1.0rc1 image, PDK revision,
 8×4 DEF and Tiny Tapeout wrapper configuration. It ran outside GitHub
-Actions. The [physical report](reports/day8_physical.json) records the exact
+Actions. The [physical report](../reports/day8_physical.json) records the exact
 inputs and the limits of these results.
 
 For this checkout, the selected run writes to

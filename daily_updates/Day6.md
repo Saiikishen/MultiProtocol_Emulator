@@ -13,18 +13,18 @@ clock constraints; the existing passing GDS does not validate this new system.
 
 ## What changed
 
-- [SPI transport](src/mpe_spi_link.v): mode 0, MSB-first requests, READY,
+- [SPI transport](../src/mpe_spi_link.v): mode 0, MSB-first requests, READY,
   complete-byte checking, saturating length checks and response replay.
-- [Host controller](src/mpe_host_controller.v): all 14 host commands,
+- [Host controller](../src/mpe_host_controller.v): all 14 host commands,
   packet CRC, sequential image uploads, complete-image CRC, coherent status
   and snapshots, and acknowledged SRAM operations.
-- [System integration](src/mpe_system.v): connects the serial path to both
+- [System integration](../src/mpe_system.v): connects the serial path to both
   cores, adds the timestamp and input synchronizers, and releases outputs on
   reset or disable.
-- [Serial regression](test/host/README.md): independently checks bytes,
+- [Serial regression](../test/host/README.md): independently checks bytes,
   CRCs, state changes and execution through the external SPI pins.
-- [Reproducible runner](tools/run_host_rtl.py) and
-  [GitHub workflow](.github/workflows/host.yaml): actual pinned SRAM models,
+- [Reproducible runner](../tools/run_host_rtl.py) and
+  [GitHub workflow](../.github/workflows/host.yaml): actual pinned SRAM models,
   simulation, generic synthesis and source/artifact provenance.
 
 ## Loading is now validated in hardware
@@ -87,7 +87,7 @@ For the functional serial contract, keep each SCK high/low interval and each
 CS setup/hold/high-gap interval at least **eight system-clock periods**. Keep
 CS high and SCK low through reset/re-enable, then allow reset release and the
 idle interval before sending a request. MOSI must meet the setup/hold rules in
-the [SPI transport contract](docs/spi-link.md). These ratios are digital test
+the [SPI transport contract](../docs/spi-link.md). These ratios are digital test
 assumptions, not a characterized ASIC SPI frequency. Metastability, pad timing,
 synchronizer placement and extracted timing still require physical review.
 
@@ -117,8 +117,8 @@ The local results are:
 | Python model, host and evidence tests | 76 tests passed |
 | Generic system synthesis | Two SRAM macros retained; 33,512 generic cells including 2,156 flip-flop cells; no inferred memory or latches; all flip-flops use `clk` |
 
-[The host report](reports/host_rtl_v0.1.json) and
-[core regression report](reports/day6_core_regression.json) identify the tested
+[The host report](../reports/host_rtl_v0.1.json) and
+[core regression report](../reports/day6_core_regression.json) identify the tested
 source files, tools, PDK models and exact results. Runtime checks include repeated
 pin intervals and packet bytes; they are not independent formal properties.
 The instruction regression complements the serial tests by comparing individual
@@ -138,7 +138,7 @@ GitHub reproduced these results at source commit
 and [Python model](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940166094)
 workflows all passed. Downloaded artifacts match the local source hashes,
 simulation results, core vectors and generic synthesis structures.
-[Saved CI evidence](reports/day6_ci.json) records the tested revision, run links
+[Saved CI evidence](../reports/day6_ci.json) records the tested revision, run links
 and artifact checksums.
 
 ## Learning walkthrough
@@ -167,7 +167,7 @@ and timing before claiming fit or supported protocol rates.
 
 Complete the real host adapter/driver, mailboxes, independent timing monitor,
 full protocol firmware and stateful I2C fault demonstration afterward as their
-dependencies permit. The [project checklist](docs/project-status.md) tracks
+dependencies permit. The [project checklist](../docs/project-status.md) tracks
 those remaining acceptance gates. The existing PDF remains the historical
 Day 4 snapshot. AI assisted implementation and tests; independent CRC checks,
 fault injection and the separate model regression provide the saved evidence,

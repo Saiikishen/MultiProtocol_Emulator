@@ -17,9 +17,9 @@ GDS/precheck/gate-level acceptance is still pending.
 
 Only this repository's own Actions runs establish its validation status.
 Results from the deleted repository are historical and are not current evidence.
-See [the baseline manifest](reports/baseline_manifest.json) and
-[the development checklist](docs/development.md). The
-[architecture contract](docs/architecture.md) records agreed behavior and open
+See [the baseline manifest](../reports/baseline_manifest.json) and
+[the development checklist](../docs/development.md). The
+[architecture contract](../docs/architecture.md) records agreed behavior and open
 decisions for the next development stage.
 
 ## Planned architecture
@@ -75,7 +75,7 @@ Do not mix artifacts from different runs in the same directory.
 ## Source attribution
 
 This project incorporates the Tiny Tapeout IHP Verilog template. The original
-Apache-2.0 [license](LICENSE), source notices and [attribution](ATTRIBUTION.md)
+Apache-2.0 [license](../LICENSE), source notices and [attribution](../ATTRIBUTION.md)
 are retained. The fresh Git history does not include upstream commit ancestry;
 it does not claim the template as original work.
 
@@ -88,4 +88,4 @@ how AI was used and what independent checks were performed.
 - [Competition and FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
 - [Tiny Tapeout IHP template](https://github.com/TinyTapeout/ttihp-verilog-template)
 - [Tiny Tapeout documentation](https://tinytapeout.com/)
-- [Baseline datasheet](docs/info.md)
+- [Baseline datasheet](../docs/info.md)

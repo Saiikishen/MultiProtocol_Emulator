@@ -12,17 +12,17 @@ physical integration are still required before it can become the submitted chip.
 
 ## What changed
 
-- [Processor core](src/mpe_core.v): instruction decode, eight 16-bit registers,
+- [Processor core](../src/mpe_core.v): instruction decode, eight 16-bit registers,
   fetch/execute/load phases, GPIO, bounded waits, delays and first-failure state.
-- [Two-core integration](src/mpe_dual_core.v): shared controls and inputs,
+- [Two-core integration](../src/mpe_dual_core.v): shared controls and inputs,
   checked pin ownership, two private SRAM banks and simultaneous start.
-- [Core contract](docs/core-rtl.md): synchronous control operations, acceptance
+- [Core contract](../docs/core-rtl.md): synchronous control operations, acceptance
   rules, state outputs, reset and host/core handoff behavior.
-- [Differential vectors](tools/generate_core_vectors.py) and
-  [RTL testbench](test/core/tb_core.v): compare the hardware's state with the
+- [Differential vectors](../tools/generate_core_vectors.py) and
+  [RTL testbench](../test/core/tb_core.v): compare the hardware's state with the
   existing executable model rather than substituting a new software ISA engine.
-- [Verification runner](tools/run_core_rtl.py) and
-  [core workflow](.github/workflows/core.yaml): pinned memory models, simulation,
+- [Verification runner](../tools/run_core_rtl.py) and
+  [core workflow](../.github/workflows/core.yaml): pinned memory models, simulation,
   source hashes and generic synthesis checks.
 
 ## Timing and control decisions
@@ -65,7 +65,7 @@ intended; it does not replace the SRAM banks. Structural checks reported zero
 problems, and Icarus compilation emitted no warnings. Generic cells and the
 testbench clock are not mapped ASIC area or an operating-frequency claim.
 
-[The core RTL report](reports/core_rtl_v0.1.json) records every case, tool version,
+[The core RTL report](../reports/core_rtl_v0.1.json) records every case, tool version,
 clock count, source hash, generated-vector checksum and pinned PDK model. During
 verification, a reload case exposed a test-controller closure that invalidated
 the wrong expected core. Correcting that oracle-side control bug restored the
@@ -76,7 +76,7 @@ GitHub reproduced these results at commit
 [core workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767529740)
 and [Python workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767534352)
 passed. Downloaded artifacts match the local source hashes, vector manifest,
-simulation results and generic structure. [Saved CI evidence](reports/day5_ci.json)
+simulation results and generic structure. [Saved CI evidence](../reports/day5_ci.json)
 records the tested revision and artifact checksums.
 
 ## Reproduce the contribution

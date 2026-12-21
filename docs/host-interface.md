@@ -7,15 +7,15 @@ interface is SPI mode 0, MSB first within each byte, with active-low CS and a
 separate READY output. Multi-byte numbers inside packets are little-endian.
 See the [pin map](pin-map.md).
 
-Update, 12 December: [Day 6](../Day6.md) implements this serial command path in
+Update, 12 December: [Day 6](../daily_updates/Day6.md) implements this serial command path in
 `mpe_spi_link`, `mpe_host_controller` and `mpe_system`. The byte model remains a
 transaction-level oracle; it does not model wire or internal processing time.
 See the [controller contract](host-rtl.md) and [serial timing contract](spi-link.md)
-for RTL acceptance, synchronization and reset details. The [Day 7](../Day7.md)
+for RTL acceptance, synchronization and reset details. The [Day 7](../daily_updates/Day7.md)
 fabrication wrapper connects the SPI link to the Tiny Tapeout pins. A local
 [wrapper test](../test/README.md) verifies loading and readback over those pins.
 
-[Day 11](../Day11.md) adds two global mailbox commands and two snapshot
+[Day 11](../daily_updates/Day11.md) adds two global mailbox commands and two snapshot
 causes. Version 1 framing, INFO and all earlier response layouts are unchanged.
 
 ## Request, response and recovery
@@ -193,4 +193,4 @@ initialized-word tracking. Initialize data before issuing a hardware read.
 
 `HostClient` implements the request/fetch exchange, sequence correlation and
 chunked loading against `HostEndpoint`; it is a simulation client, not a USB/SPI
-hardware driver. Follow [Day 3](../Day3.md) to run the complete software demo.
+hardware driver. Follow [Day 3](../daily_updates/Day3.md) to run the complete software demo.
