@@ -1,0 +1,336 @@
+{
+  "scope": "Post-fill STA with nominal RC. Worst pin has the largest absolute excess over its limit.",
+  "units": {
+    "max_slew": "ns",
+    "max_cap": "pF",
+    "max_fanout": "loads"
+  },
+  "candidate_minus_baseline": {
+    "nom_fast_1p32V_m40C": {
+      "max_slew_violations": -17,
+      "max_cap_violations": -10,
+      "max_fanout_violations": -2,
+      "setup_violations": 0,
+      "hold_violations": 0,
+      "setup_worst_slack_ns": -0.000323,
+      "hold_worst_slack_ns": 0.082848
+    },
+    "nom_typ_1p20V_25C": {
+      "max_slew_violations": -25,
+      "max_cap_violations": -10,
+      "max_fanout_violations": -2,
+      "setup_violations": 0,
+      "hold_violations": 0,
+      "setup_worst_slack_ns": -0.00051,
+      "hold_worst_slack_ns": 0.053711
+    },
+    "nom_slow_1p08V_125C": {
+      "max_slew_violations": -65,
+      "max_cap_violations": -10,
+      "max_fanout_violations": -2,
+      "setup_violations": 0,
+      "hold_violations": 0,
+      "setup_worst_slack_ns": -0.000796,
+      "hold_worst_slack_ns": 0.0
+    }
+  },
+  "baseline": {
+    "design": "tt_um_saiikishen_mpe",
+    "clock_ns": 50,
+    "pdk": "ihp-sg13cmos5l",
+    "run": "day9verified",
+    "netlist_sha256": "ba482f3b7fcd983fdcc66874fb88a9883bda8da49959b6b5bd1dc1b7592e1517",
+    "spef_sha256": "e955e91f345cf48d312127672c39f8ba94781620f080e6663f48e1fe695f5514",
+    "sta_state_sha256": "8300081e828af4f98dc5e2433f796d928f69143b98e17d6790b8a6fb90f73134",
+    "corners": {
+      "nom_fast_1p32V_m40C": {
+        "max_slew": {
+          "violations": 17,
+          "sram_pins": 17,
+          "sram_pin_classes": {
+            "A_ADDR": 5,
+            "A_DIN": 9,
+            "A_REN": 1,
+            "A_WEN": 2
+          },
+          "worst": {
+            "pin": "system_i.engines.memory.bank1.sram/A_DIN[18]",
+            "limit": 0.38,
+            "actual": 0.751781
+          }
+        },
+        "max_cap": {
+          "violations": 27,
+          "sram_pins": 13,
+          "sram_pin_classes": {
+            "A_DOUT": 13
+          },
+          "worst": {
+            "pin": "_26384_/X",
+            "limit": 0.3,
+            "actual": 0.409007
+          }
+        },
+        "max_fanout": {
+          "violations": 32,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "fanout673/X",
+            "limit": 8,
+            "actual": 20
+          }
+        },
+        "setup": {
+          "violations": 0,
+          "worst_slack_ns": 28.008046
+        },
+        "hold": {
+          "violations": 0,
+          "worst_slack_ns": 0.008317
+        },
+        "check_setup_diagnostics": [],
+        "unannotated_net_filtered_count": 0
+      },
+      "nom_typ_1p20V_25C": {
+        "max_slew": {
+          "violations": 27,
+          "sram_pins": 25,
+          "sram_pin_classes": {
+            "A_ADDR": 8,
+            "A_DIN": 14,
+            "A_REN": 1,
+            "A_WEN": 2
+          },
+          "worst": {
+            "pin": "system_i.engines.memory.bank1.sram/A_DIN[18]",
+            "limit": 0.476,
+            "actual": 1.169449
+          }
+        },
+        "max_cap": {
+          "violations": 27,
+          "sram_pins": 13,
+          "sram_pin_classes": {
+            "A_DOUT": 13
+          },
+          "worst": {
+            "pin": "_26384_/X",
+            "limit": 0.3,
+            "actual": 0.407272
+          }
+        },
+        "max_fanout": {
+          "violations": 32,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "fanout673/X",
+            "limit": 8,
+            "actual": 20
+          }
+        },
+        "setup": {
+          "violations": 0,
+          "worst_slack_ns": 27.163204
+        },
+        "hold": {
+          "violations": 0,
+          "worst_slack_ns": 0.227743
+        },
+        "check_setup_diagnostics": [],
+        "unannotated_net_filtered_count": 0
+      },
+      "nom_slow_1p08V_125C": {
+        "max_slew": {
+          "violations": 151,
+          "sram_pins": 65,
+          "sram_pin_classes": {
+            "A_ADDR": 9,
+            "A_BM": 32,
+            "A_DIN": 18,
+            "A_MEN": 2,
+            "A_REN": 2,
+            "A_WEN": 2
+          },
+          "worst": {
+            "pin": "_19638_/B",
+            "limit": 2.5074,
+            "actual": 3.958971
+          }
+        },
+        "max_cap": {
+          "violations": 26,
+          "sram_pins": 13,
+          "sram_pin_classes": {
+            "A_DOUT": 13
+          },
+          "worst": {
+            "pin": "_26384_/X",
+            "limit": 0.3,
+            "actual": 0.406129
+          }
+        },
+        "max_fanout": {
+          "violations": 32,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "fanout673/X",
+            "limit": 8,
+            "actual": 20
+          }
+        },
+        "setup": {
+          "violations": 0,
+          "worst_slack_ns": 25.641861
+        },
+        "hold": {
+          "violations": 0,
+          "worst_slack_ns": 0.597676
+        },
+        "check_setup_diagnostics": [],
+        "unannotated_net_filtered_count": 0
+      }
+    }
+  },
+  "candidate": {
+    "design": "tt_um_saiikishen_mpe",
+    "clock_ns": 50,
+    "pdk": "ihp-sg13cmos5l",
+    "run": "day10sram",
+    "netlist_sha256": "1ca55d9fcbf7cbd69e06ecc7bbdfd5491cf39afae425c8a771483e09cf6b0f8f",
+    "spef_sha256": "820923befbf3a237bc52f0c4ddbbef6d41f4a7c47951a4fa087a0e83d3d7ffbe",
+    "sta_state_sha256": "203ab85bd6faa1cae4942d8840c6941fee841e0e1fab65776923d21bf58cebcc",
+    "corners": {
+      "nom_fast_1p32V_m40C": {
+        "max_slew": {
+          "violations": 0,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": null
+        },
+        "max_cap": {
+          "violations": 17,
+          "sram_pins": 3,
+          "sram_pin_classes": {
+            "A_DOUT": 3
+          },
+          "worst": {
+            "pin": "_26384_/X",
+            "limit": 0.3,
+            "actual": 0.408331
+          }
+        },
+        "max_fanout": {
+          "violations": 30,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "fanout673/X",
+            "limit": 8,
+            "actual": 20
+          }
+        },
+        "setup": {
+          "violations": 0,
+          "worst_slack_ns": 28.007723
+        },
+        "hold": {
+          "violations": 0,
+          "worst_slack_ns": 0.091165
+        },
+        "check_setup_diagnostics": [],
+        "unannotated_net_filtered_count": 0
+      },
+      "nom_typ_1p20V_25C": {
+        "max_slew": {
+          "violations": 2,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "_19638_/B",
+            "limit": 2.5074,
+            "actual": 2.563535
+          }
+        },
+        "max_cap": {
+          "violations": 17,
+          "sram_pins": 3,
+          "sram_pin_classes": {
+            "A_DOUT": 3
+          },
+          "worst": {
+            "pin": "_26384_/X",
+            "limit": 0.3,
+            "actual": 0.406597
+          }
+        },
+        "max_fanout": {
+          "violations": 30,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "fanout673/X",
+            "limit": 8,
+            "actual": 20
+          }
+        },
+        "setup": {
+          "violations": 0,
+          "worst_slack_ns": 27.162694
+        },
+        "hold": {
+          "violations": 0,
+          "worst_slack_ns": 0.281454
+        },
+        "check_setup_diagnostics": [],
+        "unannotated_net_filtered_count": 0
+      },
+      "nom_slow_1p08V_125C": {
+        "max_slew": {
+          "violations": 86,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "_19638_/B",
+            "limit": 2.5074,
+            "actual": 3.958971
+          }
+        },
+        "max_cap": {
+          "violations": 16,
+          "sram_pins": 3,
+          "sram_pin_classes": {
+            "A_DOUT": 3
+          },
+          "worst": {
+            "pin": "_26384_/X",
+            "limit": 0.3,
+            "actual": 0.405454
+          }
+        },
+        "max_fanout": {
+          "violations": 30,
+          "sram_pins": 0,
+          "sram_pin_classes": {},
+          "worst": {
+            "pin": "fanout673/X",
+            "limit": 8,
+            "actual": 20
+          }
+        },
+        "setup": {
+          "violations": 0,
+          "worst_slack_ns": 25.641065
+        },
+        "hold": {
+          "violations": 0,
+          "worst_slack_ns": 0.597676
+        },
+        "check_setup_diagnostics": [],
+        "unannotated_net_filtered_count": 0
+      }
+    }
+  }
+}

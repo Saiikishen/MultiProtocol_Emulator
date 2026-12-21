@@ -32,7 +32,7 @@ LIBS = {
 def verified(path, expected):
     data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != expected:
-        raise ValueError(f"Input does not match the Day 8 checkpoint: {path}")
+        raise ValueError(f"Input differs from the pinned file: {path}")
     return data
 
 
@@ -78,20 +78,8 @@ def prepare(run, pdk, out):
     generate(odb, design, pdk, out)
 
 
-def generate(odb, design, pdk, out):
-    """Prepare a fresh repair from this build's routed checkpoint and pinned models."""
-    libs = pdk / "libs.ref"
-    lef = verified(libs / "sg13cmos5l_stdcell/lef/sg13cmos5l_stdcell.lef",
-                   "c47c436758ae87288324aa1f5a84fcc8faf813bf19df1a400b32258fff4e1219")
-    sdc = verified(Path(__file__).resolve().parents[1] / "src/mpe.sdc",
-                   "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54")
-    models = {Path(k).name: verified(libs / k, v) for k, v in LIBS.items()}
-    edits = targets(design.decode(), lef.decode())
-    out.mkdir(parents=True, exist_ok=False)
-    for name, data in {"original.odb": odb, "mpe.sdc": sdc, **models}.items():
-        (out / name).write_bytes(data)
-    (out / "targets.json").write_text(json.dumps(edits, indent=2) + "\n")
-
+def routing_header(models):
+    """Common design, timing and routing constraints for both post-route repairs."""
     header = """set_cmd_units -time ns -capacitance pF -current mA -voltage V -resistance kOhm -distance um
 define_corners nom_fast_1p32V_m40C
 """
@@ -106,6 +94,24 @@ set_wire_rc -signal -layers {Metal2 Metal3 Metal4}
 set_routing_layers -signal Metal2-Metal4 -clock Metal2-Metal4
 set_global_routing_layer_adjustment * 0.24
 """
+    return header
+
+
+def generate(odb, design, pdk, out):
+    """Prepare a fresh repair from this build's routed checkpoint and pinned models."""
+    libs = pdk / "libs.ref"
+    lef = verified(libs / "sg13cmos5l_stdcell/lef/sg13cmos5l_stdcell.lef",
+                   "c47c436758ae87288324aa1f5a84fcc8faf813bf19df1a400b32258fff4e1219")
+    sdc = verified(Path(__file__).resolve().parents[1] / "src/mpe.sdc",
+                   "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54")
+    models = {Path(k).name: verified(libs / k, v) for k, v in LIBS.items()}
+    edits = targets(design.decode(), lef.decode())
+    out.mkdir(parents=True, exist_ok=False)
+    for name, data in {"original.odb": odb, "mpe.sdc": sdc, **models}.items():
+        (out / name).write_bytes(data)
+    (out / "targets.json").write_text(json.dumps(edits, indent=2) + "\n")
+
+    header = routing_header(models)
     script = header.replace("DATABASE", "original.odb") + "set block [ord::get_db_block]\n"
     for port in edits:
         script += f"set net [$block findNet {{{port}}}]\nodb::dbWire_destroy [$net getWire]\n"

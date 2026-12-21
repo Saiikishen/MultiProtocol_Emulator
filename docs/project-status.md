@@ -1,10 +1,12 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 20 December 2026
+Updated 21 December 2026
 
 The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 29 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 14 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
 
-**Day 9 produced a locally verified GDS candidate.** The [repaired route](../Day9.md) passed the routed functional gate test, setup and hold at three corners, the final antenna check and Netgen LVS. The fast-corner hold margin is only 8.317 ps. Maximum slew, capacitance and fanout violations remain. The standalone [minimum-rule checks](../reports/day9_drc.json) found no main-deck markers and four low-density markers. The SRAM bridge check used a temporary abstract for static power analysis. A clean build from RTL and the official Tiny Tapeout precheck remain open.
+**Day 10 cleared all measured electrical violations on the local 8×4 route.** The [new route](../Day10.md) passed setup, hold, slew, capacitance and fanout checks at all three tested corners. Minimum hold slack rose from 8.317 ps to 90.552 ps. The routed pin simulation, antenna checks and Netgen LVS passed. The separate [layout checks](../reports/day10_physical.json) found zero main-deck markers and four block-level density markers. The temporary SRAM model remains limited to static power analysis.
+
+[Day 9](../reports/day9_ci.json) is the latest revision verified on GitHub. Its fresh RTL build passed the official Tiny Tapeout precheck and gate simulation. The Day 10 build needs its own GitHub verification. Check the repair-applied metric and electrical counts because the fixed edits only run on the measured placement.
 
 The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, mailboxes, full protocol examples and hardware host driver remain open.
 
@@ -27,6 +29,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 7, 13 December | Fabrication wrapper, shared simulation and synthesis manifest, two CMOS5L SRAMs, power-stripe extension and 50 ns timing constraints | [Pin test and regressions](../reports/day7_ci.json), [mapped area estimate](../reports/day7_area_screen.json) and [physical results and limitations](../Day7.md) |
 | Day 8, 19 December | Single SPI request buffer, in-place read responses, congestion map and revised SRAM floorplan | [Serial and fault tests](../reports/day8_host.json), [mapped estimate](../reports/day8_area_screen.json), [stripe checks](../reports/day8_sram_stripes.json) and [local global route](../reports/day8_physical.json). Detailed routing and signoff remain open. |
 | Day 9, 20 December | Nine-cell input delay repair, SRAM power verification, post-fill extraction, layout and gate simulation | [Original route](../reports/day9_routed.json), [repair replay](../reports/day9_replay.json), [post-repair checks](../reports/day9_eco.json) and [pin test](../reports/day9_eco_gates.json). See [remaining limits](../Day9.md). |
+| Day 10, 21 December | Confirmed Day 9 on GitHub, compared two load-splitting strategies and repaired electrical and antenna violations | [Walkthrough](../Day10.md), [extracted comparison](../reports/day10_electrical.json), [physical checks](../reports/day10_physical.json) and [routed simulation](../reports/day10_gates.json). Local results only. |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -74,7 +77,7 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Remaining checklist
 
-**13 items complete and 26 open.** Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
+**14 items complete and 25 open.** Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -101,7 +104,7 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 - [x] Connect both SRAMs to the intended supplies. [Geometry, rail connectivity and LVS](../reports/day9_eco.json) cover both VDD! and VDDARRAY! on VPWR and VSS! on VGND. Repeat these checks when the floorplan changes.
 - [ ] Define clock, I/O and memory timing constraints; document corner mapping and explain every relevant warning.
 - [ ] Run matched one-core, two-core and diagnostics-inclusive builds; compare retained logic, memory, routing and timing under identical constraints.
-- [ ] Complete placement/routing and required checks within 8x4; record DRC/LVS/antenna/precheck results and setup/hold timing.
+- [x] Demonstrate 8×4 placement and routing with documented layout, LVS, antenna and timing checks. The [Day 9 build](../reports/day9_ci.json) passed all ten official precheck cases. Repeat on the final revision under Gate 6.
 - [x] Repeat the pin test on the [routed local candidate](../reports/day9_eco_gates.json) with both SRAMs. Repeat on the exact release netlist after the workflow build.
 
 ### Gate 4 Complete coordination and diagnostics
@@ -135,6 +138,6 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Completion sequence and principal risks
 
-Check how shuttle integration handles the four metal-density markers. Resolve excessive slew, load capacitance and fanout on the SRAM and control paths. Recheck the 8.317 ps input hold margin after each placement or timing change. Repeat the physical checks on a fresh build and run Tiny Tapeout precheck before claiming feasibility. Size firmware and specify the monitor and mailboxes in parallel. Reserve time to repeat the checks with the final features before 18 January.
+Verify the Day 10 revision on GitHub and check the applied flag, all three electrical reports and the official precheck. Confirm how shuttle integration handles the four metal-density markers. Re-extract after any design change. A different placement requires a new repair plan. Size the protocol firmware and specify the monitor and mailboxes in parallel. Reserve time to repeat the checks with the final features before 18 January.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.

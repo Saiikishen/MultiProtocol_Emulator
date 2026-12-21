@@ -1,0 +1,146 @@
+{
+  "scope": "GitHub Actions on the Day 9 RTL and physical flow, before Day 10 experiments.",
+  "repository": "Saiikishen/MultiProtocol_Emulator",
+  "commit": "53224a3deefa6a70437aef097a2a1bd318c79d02",
+  "event": "push",
+  "workflows": [
+    {
+      "name": "gds",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099418"
+    },
+    {
+      "name": "core",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099419"
+    },
+    {
+      "name": "host",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099446"
+    },
+    {
+      "name": "test",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099425"
+    },
+    {
+      "name": "model",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099389"
+    },
+    {
+      "name": "docs",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099420"
+    }
+  ],
+  "gds_jobs": [
+    {
+      "name": "gds",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099418/job/156258125623"
+    },
+    {
+      "name": "gl_test",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099418/job/156286886491"
+    },
+    {
+      "name": "precheck",
+      "result": "success",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099418/job/156286886518"
+    },
+    {
+      "name": "viewer",
+      "result": "skipped",
+      "url": "https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50640099418/job/156286888399"
+    }
+  ],
+  "gate_test": {
+    "name": "test_serial_dual_core_pins",
+    "simulated_ns": 4562125
+  },
+  "limits": [
+    "All three corners still have max slew, capacitance and fanout violations. Route totals come from the submission metrics after the repair.",
+    "The successful Tiny Tapeout precheck is separate from the standalone block density measurements.",
+    "The optional layout viewer was skipped. No Day 10 change was in this build."
+  ],
+  "precheck_passes": [
+    "KLayout pin label overlapping drawing",
+    "KLayout SG13CMOS5L DRC",
+    "KLayout zero area",
+    "KLayout Checks",
+    "Pin check",
+    "Boundary check",
+    "Layer check",
+    "Cell name check",
+    "Analog pin check",
+    "Verilog syntax check"
+  ],
+  "matched_source_files": [
+    "src/config.json",
+    "src/mpe.sdc",
+    "src/mpe_core.v",
+    "src/mpe_core_memory.v",
+    "src/mpe_dual_core.v",
+    "src/mpe_dual_memory.v",
+    "src/mpe_host_controller.v",
+    "src/mpe_spi_link.v",
+    "src/mpe_system.v",
+    "src/pdn_cfg.tcl",
+    "src/project.v",
+    "src/sram_bb.v",
+    "info.yaml"
+  ],
+  "submission_comparison": {
+    "method": "Byte comparison by SHA-256 against day9verified. For the additional normalized comparison, zero only the 24 time bytes of each GDSII BGNLIB/BGNSTR record and clear only the SPEF *DATE value.",
+    "gds": {
+      "artifact_sha256": "113295be84599721058278e94e1c630828c0a853c1bbe49ac60e7c74d39dc32c",
+      "local_sha256": "dd1680e01b5271a45ecda5c992575a40bb7f7eceefbe291fe91bbd1ab73c8e74",
+      "byte_match": false,
+      "normalized_match": true,
+      "normalized_local_sha256": "ecd8d31a10333b9fdc183287c5624b5e2f2f66e599a0915ceab29ab05046d53a"
+    },
+    "lef": {
+      "artifact_sha256": "0630b58da8b3a71ecae725b62822981c81ee82f15c68389cc829ca176761c830",
+      "local_sha256": "0630b58da8b3a71ecae725b62822981c81ee82f15c68389cc829ca176761c830",
+      "byte_match": true
+    },
+    "nom.spef": {
+      "artifact_sha256": "7e55e491e04e518d67f399e881937f5c311ea79ee8497a1e4281e1e7a2427174",
+      "local_sha256": "e955e91f345cf48d312127672c39f8ba94781620f080e6663f48e1fe695f5514",
+      "byte_match": false,
+      "normalized_match": true,
+      "normalized_local_sha256": "44436d445507ac7ca15df1cfe5aec32390fe0bbefec535ec3b8f9f5b854493c5"
+    },
+    "v": {
+      "artifact_sha256": "ba482f3b7fcd983fdcc66874fb88a9883bda8da49959b6b5bd1dc1b7592e1517",
+      "local_sha256": "ba482f3b7fcd983fdcc66874fb88a9883bda8da49959b6b5bd1dc1b7592e1517",
+      "byte_match": true
+    }
+  },
+  "cloud_metrics": {
+    "design__max_slew_violation__count__corner:nom_fast_1p32V_m40C": 17.0,
+    "design__max_fanout_violation__count__corner:nom_fast_1p32V_m40C": 32.0,
+    "design__max_cap_violation__count__corner:nom_fast_1p32V_m40C": 27.0,
+    "timing__hold__ws__corner:nom_fast_1p32V_m40C": 0.008316902957290052,
+    "timing__setup__ws__corner:nom_fast_1p32V_m40C": 28.008046452620842,
+    "design__max_slew_violation__count__corner:nom_slow_1p08V_125C": 151.0,
+    "design__max_fanout_violation__count__corner:nom_slow_1p08V_125C": 32.0,
+    "design__max_cap_violation__count__corner:nom_slow_1p08V_125C": 26.0,
+    "timing__hold__ws__corner:nom_slow_1p08V_125C": 0.5976763697571242,
+    "timing__setup__ws__corner:nom_slow_1p08V_125C": 25.64186091591848,
+    "design__max_slew_violation__count__corner:nom_typ_1p20V_25C": 27.0,
+    "design__max_fanout_violation__count__corner:nom_typ_1p20V_25C": 32.0,
+    "design__max_cap_violation__count__corner:nom_typ_1p20V_25C": 27.0,
+    "timing__hold__ws__corner:nom_typ_1p20V_25C": 0.22774294206223267,
+    "timing__setup__ws__corner:nom_typ_1p20V_25C": 27.16320401048095,
+    "antenna__violating__nets": 0.0,
+    "antenna__violating__pins": 0.0,
+    "route__drc_errors": 0.0,
+    "route__wirelength": 1718523.0,
+    "route__vias": 164637.0,
+    "design__lvs_error__count": 0.0
+  }
+}

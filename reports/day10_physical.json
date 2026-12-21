@@ -1,0 +1,327 @@
+{
+  "scope": "Local Day 10 post-route comparisons on the pinned Day 9 placement. No fresh GitHub build or official precheck for these candidates.",
+  "design": "tt_um_saiikishen_mpe",
+  "clock_ns": 50,
+  "tiles": "8x4",
+  "pdk_revision": "e73adb4045731ddec21634146d536380057f6a26",
+  "image": "ghcr.io/librelane/librelane@sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07",
+  "klayout_switches": {
+    "run_mode": "deep",
+    "threads": 2,
+    "precheck_drc": true,
+    "disable_extra_rules": true,
+    "no_offgrid": true,
+    "no_angle": true,
+    "density": true,
+    "density_sanity": false
+  },
+  "hold_inputs": [
+    "ui_in[2]",
+    "ui_in[1]",
+    "uio_in[0]",
+    "uio_in[1]",
+    "uio_in[2]",
+    "uio_in[3]",
+    "uio_in[4]",
+    "uio_in[5]",
+    "uio_in[6]",
+    "uio_in[7]",
+    "ui_in[0]"
+  ],
+  "original_signal_nets": 20368,
+  "sram_trial": {
+    "routing": {
+      "additions": {
+        "buf_4": 50,
+        "dlygate4sd3_1": 11
+      },
+      "diodes": 0,
+      "signal_nets": 20429,
+      "routing": [
+        {
+          "router_violations": [
+            559,
+            83,
+            92,
+            0
+          ],
+          "antenna_nets": 0,
+          "antenna_pins": 0
+        }
+      ],
+      "wire_length_um": 1718810,
+      "vias": 164919,
+      "DRT_0349_enclosure_warnings": 7,
+      "sha256": {
+        "drt.log": "1b29e858d7cda850175efb1b1c76ef48256d6f8af668cbb59bc4957cfbf9ad70",
+        "ant.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "routed.odb": "3d60aca60ec61c13c659c2ca78f4dbf4719014c21ad7b7b8e7110d3e851a4e0b",
+        "routed.def": "04a3fd2da50ad9ac0c2f88afabd95fdb6488dfdc17d87ad34c84bf2fc60387a7",
+        "routed.v": "74c961691a20c0b69868795e074c1992e3dfee17662f921c523ceecd8df2f286",
+        "routed.pnl.v": "3e8960da1665ff18a1dc0ed833634d5ae11ea6ab36a9297b53d04e80dc862780"
+      }
+    },
+    "postfill_comparison": "day10_sram.json",
+    "functional_simulation": "day10_sram_gates.json",
+    "gds_sha256": "f1e5eeb3c834bdfd01e4c5715e8e3be7a9f37d8f387a8c9b3410abc4ad21c536",
+    "gate_netlist_sha256": "1ca55d9fcbf7cbd69e06ecc7bbdfd5491cf39afae425c8a771483e09cf6b0f8f",
+    "antenna_violations": {
+      "nets": 0,
+      "pins": 0
+    },
+    "netgen_lvs": {
+      "errors": 0,
+      "unique_match": true,
+      "log_sha256": "ad50a58c639e9742323184f081b0870593abca73ab04ea639286d5dacb1c8ed7"
+    },
+    "magic_abstract_overlaps": {
+      "cif_scale_um": 0.005,
+      "obsm4_metal4_fragments": 96,
+      "matched_vpwr_boxes": 34,
+      "symmetric_difference_um2": 0
+    },
+    "power_model": "SRAM LEF with verified obstruction openings for IR only. Routed DEF round-trip identical.",
+    "worst_drop_v_typical": {
+      "VPWR": 0.000121347,
+      "VGND": 0.000111057
+    },
+    "static_ir_sha256": "85f804b180fe0af44696419ac7b703852c5b88bb5e21d028b0414987443aa1e1",
+    "standalone_minimum_decks": {
+      "ihp-sg13cmos5l": {
+        "categories": 71,
+        "markers": 0,
+        "by_rule": {},
+        "rule_file_sha256": "44956c78b4e66b495e830d4b58fe062bd6af8d7f593c0c183f0f72f2b8d288b6",
+        "report_sha256": "efeb2e3a2beefde48500ba6572c67bc34c42696cc81467da7f259b5f684131bd",
+        "log_sha256": "2141bbe7f41eca5a2773ebe39e093ca4684defbe446ad83fd160d17342fce7bb"
+      },
+      "density": {
+        "categories": 4,
+        "markers": 4,
+        "by_rule": {
+          "M2.j": 1,
+          "M3.j": 1,
+          "M4.j": 1,
+          "TM1.c": 1
+        },
+        "rule_file_sha256": "a469f0c0a7650371b0c0d9f4ed4bf732318f1e380e3b9b31f591e010004a77ad",
+        "report_sha256": "f5a242089c8ad321744dd7274255e8e7535b57d46bf0e54867439f50aa1d78ab",
+        "log_sha256": "b26b19ce462b0bb5fc7a64f87a4089a62bcc0989834563c62b7d53f3f6a33dc5"
+      },
+      "coverage_percent": {
+        "Metal2": {
+          "measured": 14.49,
+          "minimum": 35.0
+        },
+        "Metal3": {
+          "measured": 20.96,
+          "minimum": 35.0
+        },
+        "Metal4": {
+          "measured": 20.12,
+          "minimum": 35.0
+        },
+        "TopMetal1": {
+          "measured": 0.0,
+          "minimum": 25.0
+        }
+      }
+    }
+  },
+  "wide_first_pass": {
+    "additions": {
+      "buf_4": 131,
+      "dlygate4sd3_1": 11
+    },
+    "diodes": 0,
+    "signal_nets": 20510,
+    "routing": [
+      {
+        "router_violations": [
+          4684,
+          1309,
+          1026,
+          81,
+          1,
+          1,
+          0
+        ],
+        "antenna_nets": 9,
+        "antenna_pins": 10
+      }
+    ],
+    "wire_length_um": 1724726,
+    "vias": 167064,
+    "DRT_0349_enclosure_warnings": 7,
+    "sha256": {
+      "drt.log": "2fe6c130ea77963ff223b8ade7fee72f6c9b2302fa2849ce27a6033510004275",
+      "ant.rpt": "57eff7ea20c0660081ab8f609bfa84cb845299fd32eb8d12a3e20374af769adc",
+      "routed.odb": "5d388d6eb3dd8ef339b3a14ed405fa8e636ee608e4c7733c500752ba3a99b6c9",
+      "routed.def": "f321817376f464055b9ac73c0e1e550d4a4b79c52da6ccadc2c809ec8903dfd8",
+      "routed.v": "13dd4ccee29db64c676f53bab96a4049f083196018cf9308b793fe3372918256",
+      "routed.pnl.v": "712b8e3f37aa8b3d15bd71a4281942babc530766213a80d4dd4c28e8d69bd39f"
+    },
+    "prefill_electrical": {
+      "fast": [
+        "system_i.engines.memory.bank1.sram/A_DOUT[20]",
+        "system_i.engines.memory.bank0.sram/A_DOUT[25]",
+        "fanout1091/X"
+      ],
+      "typ": [
+        "system_i.engines.memory.bank1.sram/A_DOUT[20]",
+        "system_i.engines.memory.bank0.sram/A_DOUT[25]"
+      ],
+      "slow": [
+        "system_i.engines.memory.bank0.sram/A_DIN[8]",
+        "system_i.engines.memory.bank1.sram/A_DOUT[20]",
+        "system_i.engines.memory.bank0.sram/A_DOUT[25]"
+      ]
+    }
+  },
+  "selected_final_pass": {
+    "routing": {
+      "additions": {
+        "buf_4": 5
+      },
+      "diodes": 10,
+      "signal_nets": 20515,
+      "routing": [
+        {
+          "router_violations": [
+            549,
+            172,
+            144,
+            0
+          ],
+          "antenna_nets": 0,
+          "antenna_pins": 0
+        }
+      ],
+      "wire_length_um": 1724818,
+      "vias": 167312,
+      "DRT_0349_enclosure_warnings": 7,
+      "sha256": {
+        "drt.log": "b8d79d40466839f1fdf77382aedf3c04a1f616c99b0d093ba87711eba28f998c",
+        "ant.rpt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "routed.odb": "91bcb6873357a75b2760e6394bc03d89802fc534c6447a46c734f352dfade062",
+        "routed.def": "f00bd50d620d3849d71d6feaaf145a9bf9805c72b6a93de4b100fa0adaf07eed",
+        "routed.v": "9a36b496d471ec4866a8ab6b1b639faba1a51d62b6ef7deddf97da3eb6dff3ad",
+        "routed.pnl.v": "5aa39f5b9f38453c30efc8969ebff35454afbfd2685e6a58f6650d53d94b4f70"
+      }
+    },
+    "postfill_comparison": "day10_electrical.json",
+    "functional_simulation": "day10_gates.json",
+    "gds_sha256": "43df20c8c5ad840b90080d2c9f886eb71bf369620b57b058d20bb9d9d1d0f687",
+    "gate_netlist_sha256": "a69bb4fd494ce1913ba7a8761ee81d4687b784d4deb90de2640ab5d9e295f95a",
+    "antenna_violations": {
+      "nets": 0,
+      "pins": 0
+    },
+    "netgen_lvs": {
+      "errors": 0,
+      "unique_match": true,
+      "log_sha256": "afc5efdffecc08e93bb669127983b40dc955d4d805fee7a63802710924e9c614"
+    },
+    "magic_abstract_overlaps": {
+      "cif_scale_um": 0.005,
+      "obsm4_metal4_fragments": 96,
+      "matched_vpwr_boxes": 34,
+      "symmetric_difference_um2": 0
+    },
+    "power_model": "SRAM LEF with verified obstruction openings for IR only. Routed DEF round-trip identical.",
+    "worst_drop_v_typical": {
+      "VPWR": 0.000121152,
+      "VGND": 0.000110777
+    },
+    "static_ir_sha256": "d1db6f68c96f47cc21509b90aed059aeff7455c534fad8101472716311cb65af",
+    "standalone_minimum_decks": {
+      "ihp-sg13cmos5l": {
+        "categories": 71,
+        "markers": 0,
+        "by_rule": {},
+        "rule_file_sha256": "44956c78b4e66b495e830d4b58fe062bd6af8d7f593c0c183f0f72f2b8d288b6",
+        "report_sha256": "efeb2e3a2beefde48500ba6572c67bc34c42696cc81467da7f259b5f684131bd",
+        "log_sha256": "652c107871eb4a9dcaaccf781794e67247440168714fbf7e88b0f989ca2c8dcb"
+      },
+      "density": {
+        "categories": 4,
+        "markers": 4,
+        "by_rule": {
+          "M2.j": 1,
+          "M3.j": 1,
+          "M4.j": 1,
+          "TM1.c": 1
+        },
+        "rule_file_sha256": "a469f0c0a7650371b0c0d9f4ed4bf732318f1e380e3b9b31f591e010004a77ad",
+        "report_sha256": "8cbac48fb4f05f561df62b8eecf5b590496587bf0d1ddd02b9577a37ee9a9da4",
+        "log_sha256": "87899d4bd2576ad13c8b5840c861d2e4ebde6f41ce821a6ab61c68accea719d8"
+      },
+      "coverage_percent": {
+        "Metal2": {
+          "measured": 14.55,
+          "minimum": 35.0
+        },
+        "Metal3": {
+          "measured": 21.11,
+          "minimum": 35.0
+        },
+        "Metal4": {
+          "measured": 20.02,
+          "minimum": 35.0
+        },
+        "TopMetal1": {
+          "measured": 0.0,
+          "minimum": 25.0
+        }
+      }
+    }
+  },
+  "integration": {
+    "scope": "LibreLane step replay. Fresh incremental global routes. Reuse measured detailed routes only after matching their ODB, DEF and Tcl, normalizing the locations of verified input files.",
+    "matched_detailed_route_inputs": {
+      "incremental": {
+        "eco.odb": "55068044ea99b867ec6405721c683cb38d5dab41207eda16f94b43504fc04dba",
+        "eco.def": "c1afa0cf3fff476f3fee5b0081d946fd9a255310a3bd219a317d497eea3a6315",
+        "eco.tcl": "52991e4ead2d42560c3f6a5d447296ec7b57a655dd12c1e08c093d84ab78f33b",
+        "drt.tcl": "b34915bfdefea881b8475468a86739f3e04c1bd69a56c901b8bb790fc1bdfffb"
+      },
+      "electrical-first": {
+        "eco.odb": "99516c82e4e5a396c5f1b3463120db29a1efe665e87045c4f1a1834a7b18e974",
+        "eco.def": "29a504c1f5041c7d010e9280bb8d1ccf19c99b54158cdf12954533dc08380f3a",
+        "eco.tcl": "37678b917bccde197d162bffe313e6be542d968cea02b37857229d973119c5e5",
+        "drt.tcl": "f0201228c9e5c9751595b840a4ed170606de9fd5bab47522b4d3c3bdbc3d3722"
+      },
+      "electrical": {
+        "eco.odb": "a2a74ca029c3b71766052277107877e1adb0c90dd86681d6972142a5f5d72f0a",
+        "eco.def": "bd2f01c6c2cac77eaf9a4e175e7d0f2f065b66fd2b355411a6b825cf1322470d",
+        "eco.tcl": "8fee0e18c4b7a0a0705bdc9b4fe7fdbcc92ee9733284a7e28179d8364e75829a",
+        "drt.tcl": "f0201228c9e5c9751595b840a4ed170606de9fd5bab47522b4d3c3bdbc3d3722"
+      }
+    },
+    "metrics": {
+      "route__drc_errors": 0,
+      "route__wirelength": 1724818,
+      "route__vias": 167312,
+      "project__electrical_repair__applied": 1
+    },
+    "outputs": {
+      "odb": "91bcb6873357a75b2760e6394bc03d89802fc534c6447a46c734f352dfade062",
+      "def": "f00bd50d620d3849d71d6feaaf145a9bf9805c72b6a93de4b100fa0adaf07eed",
+      "nl.v": "9a36b496d471ec4866a8ab6b1b639faba1a51d62b6ef7deddf97da3eb6dff3ad",
+      "pnl.v": "5aa39f5b9f38453c30efc8969ebff35454afbfd2685e6a58f6650d53d94b4f70"
+    }
+  },
+  "source_sha256": {
+    "tools/replay_electrical.py": "3d2226eb1fc4ad1924b8851b59f690c16430efd5cf1d25ed3cd4a70568068cb5",
+    "tools/electrical_targets.json": "ee70761ffb9bbc518c1cfd3c98aa08cac8c19b85b20ada82e408e67fb7230c7e",
+    "tools/replay_input_eco.py": "68e0abc87c9e123890f0de366634497b1876abc244b4b601af6c8ed43adb9b0d",
+    "librelane_plugin_input_hold.py": "104450dde05f80e059cd32b7069316cfb906d19eba08f843a1b06fdf28229e33",
+    "src/config.json": "8c09f04406abf9705d22e688b3a6be0d906307eb2478eb2a42cc5738a80f380a",
+    "src/mpe.sdc": "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54"
+  },
+  "limits": [
+    "Three corners with nominal RC. Fast SRAM uses the -55 C proxy for -40 C standard cells.",
+    "Seven DRT-0349 unsupported enclosure warnings per routing run. Separate KLayout minimum decks do not constitute full foundry DRC.",
+    "Static IR uses the Day 9 analysis-only SRAM abstract and default source locations. Functional gate simulations omit SDF."
+  ]
+}
