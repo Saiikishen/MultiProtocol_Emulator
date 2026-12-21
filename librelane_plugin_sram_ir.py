@@ -10,9 +10,13 @@ from pathlib import Path
 import subprocess
 
 from librelane.common import Path as LanePath
+from librelane.logging import info
 from librelane.state import DesignFormat, State
 from librelane.steps import Step, StepError
 from librelane.steps.openroad import IRDropReport
+
+from tools.collect_day9 import check_overlaps
+from tools.collect_routed import unique
 
 
 HERE = Path(__file__).resolve().parent
@@ -93,3 +97,26 @@ write_db power.odb
             raise StepError("Power model did not reproduce the routed DEF byte for byte")
         analysis = State(state_in, overrides={DesignFormat.ODB: LanePath(str(work / "power.odb"))})
         return super().run(analysis, **kwargs)
+
+
+@Step.factory.register()
+class SramOverlapCheck(Step):
+    """Keep every Magic finding visible and reject anything outside the verified bridges."""
+
+    id = "Project.SramOverlapCheck"
+    name = "Check Magic overlaps against verified SRAM power connections"
+    inputs = [DesignFormat.DEF, DesignFormat.SPICE]
+    outputs = []
+
+    def run(self, state_in, **kwargs):
+        magic = Path(state_in[DesignFormat.SPICE]).parent
+        try:
+            ir = unique(magic.parent, "[0-9]*-project-sramirdropreport")
+            match = check_overlaps(ir, magic, Path(state_in[DesignFormat.DEF]),
+                                   state_in.metrics.get("magic__illegal_overlap__count"))
+        except (OSError, ValueError, KeyError, ArithmeticError) as exc:
+            raise StepError(f"SRAM overlap verification failed: {exc}") from exc
+        if match:
+            info(f"Matched {match['obsm4_metal4_fragments']} Magic fragments to "
+                 f"{match['matched_vpwr_boxes']} verified SRAM power crossings.")
+        return {}, {}

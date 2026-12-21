@@ -148,8 +148,23 @@ density deck still flagged Metal2, Metal3, Metal4 and TopMetal1, as on Day 10.
 The [assembly preview](../docs/density.md) reproduced all four global minimum
 markers and cleared them on an experimental copy. The submitted macro must
 remain free of assembly fill. Final density requires the filled shuttle GDS.
-Require a fresh GitHub build, Tiny Tapeout precheck and gate test before
-treating the change as verified on GitHub.
+
+The [repaired GitHub build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50765913625)
+passed GDS, Tiny Tapeout precheck and gate simulation at `bc4b02b`. Both repair
+flags were set. The extracted timing matched the selected repair above.
+
+The subsequent local checks keep the same routed circuit. The build now
+compares every Magic overlap against the verified SRAM crossings and checks
+continuity on both supply rails. Moving a single edge by 5 nm in a copy of
+the report failed the check even with the original 96 fragments. The routed
+report collector now reads the SRAM power analysis and separates the router's
+initial counts from the final counts after the input repair.
+
+The corrected SPI testbench drives the first SCK edge one simulator tick
+before and after a sampling edge in separate transactions. It exercises the
+eight-clock minimum CS setup. All 23 serial and eight controller fault cases
+passed. Shorter windows reduced the number of sampled GPIO checks, giving
+21,513 serial checks and 1,107 controller checks on rerun.
 
 To reproduce, extract `GDS_logs` from run 50740383890 and set `run` to its
 `runs/wokwi` folder. Use the pinned LibreLane image and CMOS5L PDK in the

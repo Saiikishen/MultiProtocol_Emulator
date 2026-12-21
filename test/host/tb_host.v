@@ -23,7 +23,10 @@ module tb_host;
     reg [7:0] saved [0:39];
     reg [31:0] program_words [0:255];
     integer sequence_number = 0, packet_sequence = 0, packet_length = 0;
-    integer checks = 0, cases = 0, half_period = 80, phase_offset = 1;
+    integer checks = 0, cases = 0, half_period = 80;
+    // The rising clk edge is 5 ns after the falling edge. Keep the serial
+    // stimulus one simulator tick away from coincident sampling edges.
+    realtime phase_offset = 4.999;
     integer i, j, k, before_starts0, before_starts1;
     integer start_count0 = 0, start_count1 = 0;
     integer edge_count = 0, last_edge_tick = 0, interval;
@@ -152,8 +155,8 @@ module tb_host;
         begin
             host_sck=0; host_mosi=0;
             @(negedge clk); #(phase_offset);
+            // transfer_bit already waits a full half-period before SCK rises.
             host_cs_n=0;
-            #80;
         end
     endtask
 
@@ -395,11 +398,13 @@ module tb_host;
         finish_case();
 
         current_case="spi_phase_and_rate_sweeps";
+        // INFO above ran 1 ps before a rising clk edge. Repeat 1 ps after
+        // it at the same eight-tick CS setup, then vary both phase and rate.
         for (i=0;i<6;i=i+1) begin
-            phase_offset=1+i; half_period=80+7*i;
+            phase_offset=5.001-i; half_period=80+7*i;
             transact(0,8'hff,0,0,0,0,16);
         end
-        phase_offset=3; half_period=80;
+        phase_offset=3.001; half_period=80;
         finish_case();
 
         current_case="empty_partial_and_truncated_frames";

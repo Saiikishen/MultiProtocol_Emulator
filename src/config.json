@@ -46,7 +46,8 @@
     "substituting_steps": {
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
       "+OpenROAD.DetailedRouting": "Project.InputHoldRepair",
-      "OpenROAD.IRDropReport": "Project.SramIRDropReport"
+      "OpenROAD.IRDropReport": "Project.SramIRDropReport",
+      "Checker.IllegalOverlap": "Project.SramOverlapCheck"
     }
   },
   "//": "Stack on the right core boundary to leave the center open for horizontal routes.",
@@ -77,9 +78,8 @@
   "EXTEND_STRIPES_SRAM_ARRAY_EVERY_OTHER": true,
   "//": "pdngen checks before the SRAM extension. Inspect final stripe placement, IR connectivity and LVS.",
   "ERROR_ON_PDN_VIOLATIONS": 0,
-  "//": "The SRAM LEF obstruction crosses the supply columns. Tiny Tapeout precheck runs KLayout on actual GDS.",
+  "//": "Check every Magic overlap against the verified SRAM crossings. Tiny Tapeout runs KLayout on the GDS.",
   "RUN_MAGIC_DRC": 0,
-  "ERROR_ON_ILLEGAL_OVERLAPS": 0,
 
   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
 

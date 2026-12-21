@@ -10,9 +10,9 @@ from pathlib import Path
 import re
 
 if __package__:
-    from .collect_routed import digest, routing_passes, timing, unique
+    from .collect_routed import digest, routing_passes, timing, unique, verified_bridges
 else:
-    from collect_routed import digest, routing_passes, timing, unique
+    from collect_routed import digest, routing_passes, timing, unique, verified_bridges
 
 
 def read(path):
@@ -83,15 +83,7 @@ def check_def_update(before, after):
     require(normalized == after, "Unexpected DEF change outside the two redundant supply entries")
 
 
-def power(ir, design_def):
-    bridge = ir / "bridge-check"
-    original = bridge / "VPWR.rpt"
-    geometry = load(bridge / "geometry.json")
-    hashes = geometry["input_sha256"]
-    require(geometry["geometry_check"] == "pass" and hashes["vpwr_rpt"] == digest(original)
-            and geometry["ir_only_lef_sha256"] == digest(bridge / "power.lef")
-            and hashes["def"] == digest(design_def) == digest(bridge / "original.def")
-            == digest(bridge / "roundtrip.def"), "Mismatched SRAM geometry or analysis DEF")
+def connected_rails(ir):
     metrics = load(ir / "or_metrics_out.json")
     report = read(ir / "irdrop.rpt")
     require(metrics["flow__errors__count"] == 0 and (ir / "state_out.json").exists(),
@@ -100,13 +92,34 @@ def power(ir, design_def):
     for net in ("VPWR", "VGND"):
         require(f"All shapes on net {net} are connected." in report, f"Missing {net} continuity")
         drops[net] = metrics[f"design_powergrid__drop__worst__net:{net}__corner:nom_typ_1p20V_25C"]
+    return drops
+
+
+def power(ir, design_def):
+    geometry = verified_bridges(ir / "bridge-check", design_def)
     return {
         "original_vpwr_warnings": geometry["psm_boxes_explained"],
         "sram_geometry": geometry["instances"],
         "analysis_model": "SRAM LEF with verified obstruction openings for IR only. Routed DEF round-trip identical.",
         "analysis_lef_sha256": geometry["ir_only_lef_sha256"],
-        "worst_drop_v_typical": drops,
+        "worst_drop_v_typical": connected_rails(ir),
     }
+
+
+def check_overlaps(ir, magic, design_def, count):
+    """Accept only the exact overlap set explained by this route's SRAM geometry."""
+    require(count is not None and count >= 0, "Missing Magic overlap count")
+    bridge = ir / "bridge-check"
+    if not (bridge / "needs-geometry-check").exists():
+        require(count == 0, "Magic overlaps without verified SRAM crossings")
+        connected_rails(ir)
+        return None
+    analysis = power(ir, design_def)
+    overlaps = match_overlaps(read(magic / "feedback.txt"), Decimal(read(magic / "cif_scale.txt").strip()),
+                              read(bridge / "VPWR.rpt"))
+    require(overlaps["obsm4_metal4_fragments"] == count, "Magic overlap count mismatch")
+    require(overlaps["matched_vpwr_boxes"] == analysis["original_vpwr_warnings"], "PSM count mismatch")
+    return overlaps
 
 
 def corner_report(folder, metrics):
@@ -146,12 +159,8 @@ def collect(run, eco):
     magic = step("magic-spiceextraction")
     lvs = step("netgen-lvs")
     lvs_state = load(lvs / "state_out.json")
-    overlaps = match_overlaps(read(magic / "feedback.txt"), Decimal(read(magic / "cif_scale.txt").strip()),
-                              read(bridge / "VPWR.rpt"))
-    require(overlaps["obsm4_metal4_fragments"] == lvs_state["metrics"]["magic__illegal_overlap__count"],
-            "Magic overlap count mismatch")
+    overlaps = check_overlaps(ir, magic, design_def, lvs_state["metrics"]["magic__illegal_overlap__count"])
     analysis = power(ir, design_def)
-    require(overlaps["matched_vpwr_boxes"] == analysis["original_vpwr_warnings"], "PSM count mismatch")
     gds = step("klayout-streamout") / Path(lvs_state["gds"]).name
     files = [run / "resolved.json", design_def, netlist, extracted, sta / "state_out.json", antenna,
              bridge / "geometry.json", bridge / "VPWR.rpt", ir / "or_metrics_out.json", ir / "irdrop.rpt",

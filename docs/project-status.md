@@ -8,7 +8,7 @@ The Tiny Tapeout project now builds the dual-core emulator. Its two programmable
 
 **Day 10 cleared all measured electrical violations on the local 8×4 route.** The [Day 10 route](../daily_updates/Day10.md) passed setup, hold, slew, capacitance and fanout checks at all three tested corners. Minimum hold slack rose from 8.317 ps to 90.552 ps. The routed pin simulation, antenna checks and Netgen LVS passed. The separate [layout checks](../reports/day10_physical.json) found zero main-deck markers and four block-level density markers. The temporary SRAM model remains limited to static power analysis.
 
-The [Day 10 physical workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50736128530) passed GDS, Tiny Tapeout precheck and gate simulation. Repeat these checks for the repaired mailbox design. Verify that both the input delay and electrical repairs ran.
+The [repaired Day 11 build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50765913625) passed GDS, Tiny Tapeout precheck and gate simulation. The archived metrics confirm that both the sampled input delays and the layout-specific electrical repair ran. The stricter SRAM overlap check was tested locally against that build.
 
 The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, occupancy at failure, full protocol examples and hardware host driver remain open.
 
@@ -141,6 +141,6 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Completion sequence and principal risks
 
-Check both Day 11 repair flags on GitHub, all three electrical reports and the official precheck. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. Re-extract after any design change. A different placement requires a new repair plan. Capture FIFO occupancy with first failures, specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
+Repeat the official workflow for the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. Re-extract after any design change. A different placement requires a new repair plan. Capture FIFO occupancy with first failures, specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.

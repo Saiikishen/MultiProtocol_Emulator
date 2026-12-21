@@ -100,6 +100,53 @@ def timing(folder, metrics):
     return result
 
 
+def verified_bridges(bridge, design_def):
+    """Bind the checked SRAM crossings to the current extraction and IR model."""
+    geometry = json.loads((bridge / "geometry.json").read_bytes())
+    inputs = geometry["input_sha256"]
+    if (geometry["geometry_check"] != "pass"
+            or inputs["def"] != digest(design_def)
+            or inputs["def"] != digest(bridge / "original.def")
+            or inputs["def"] != digest(bridge / "roundtrip.def")
+            or inputs["vpwr_rpt"] != digest(bridge / "VPWR.rpt")
+            or geometry["ir_only_lef_sha256"] != digest(bridge / "power.lef")):
+        raise ValueError("SRAM bridge evidence differs from the routed design or IR model")
+    return geometry
+
+
+def ir_evidence(ir, design_def):
+    """Distinguish the analysis-only SRAM model from a direct power check."""
+    name = ir.name.split("-", 1)[1]
+    if name not in ("openroad-irdropreport", "project-sramirdropreport"):
+        raise ValueError(f"Unsupported IR step {ir.name}")
+    files = [ir / f"{name}.log", ir / "or_metrics_out.json"]
+    log = files[0].read_text(encoding="utf-8")
+    power = json.loads(files[1].read_bytes())
+    errors = re.findall(r"^\[ERROR (PSM-\d+)\] Check connectivity failed on (\S+)\.$", log, re.M)
+    result = {
+        "errors": power["flow__errors__count"],
+        "short_warnings_PSM_0043": power.get("flow__warnings__count:PSM-0043", 0),
+        "connectivity_failures": [{"code": code, "net": net} for code, net in errors],
+        "state_out_present": (ir / "state_out.json").is_file(),
+    }
+    if not result["errors"] and not result["state_out_present"]:
+        raise ValueError("Incomplete IR analysis")
+
+    bridge = ir / "bridge-check"
+    used_model = "bridge-check/power.odb" in log
+    if used_model != (bridge / "needs-geometry-check").is_file():
+        raise ValueError("SRAM power model and IR log disagree")
+    if used_model:
+        geometry = verified_bridges(bridge, design_def)
+        result["sram_bridge_model"] = {
+            "scope": "Temporary SRAM LEF for IR analysis only",
+            "psm_boxes_explained": geometry["psm_boxes_explained"],
+            "ir_only_lef_sha256": geometry["ir_only_lef_sha256"],
+        }
+        files.extend(bridge / f for f in ("geometry.json", "VPWR.rpt", "power.lef", "original.def", "roundtrip.def"))
+    return result, files
+
+
 def collect(run, baseline=None):
     def step(name):
         return unique(run, f"[0-9]*-{name}")
@@ -107,7 +154,7 @@ def collect(run, baseline=None):
     drt = step("openroad-detailedrouting")
     ant = step("openroad-checkantennas-1")
     sta = step("openroad-stapostpnr")
-    ir = step("openroad-irdropreport")
+    ir = step("*irdropreport")
     if not drt < ant < sta < ir:
         raise ValueError("Expected a dedicated post-route antenna check before STA and IR")
 
@@ -117,11 +164,6 @@ def collect(run, baseline=None):
     sta_in = json.loads((sta / "state_in.json").read_bytes())
     metrics = json.loads((sta / "state_out.json").read_bytes())["metrics"]
     log = (drt / "openroad-detailedrouting.log").read_text(encoding="utf-8")
-    power = json.loads((ir / "or_metrics_out.json").read_bytes())
-    ir_log = (ir / "openroad-irdropreport.log").read_text(encoding="utf-8")
-    errors = re.findall(r"^\[ERROR (PSM-\d+)\] Check connectivity failed on (\S+)\.$", ir_log, re.M)
-    if not power["flow__errors__count"] and not (ir / "state_out.json").is_file():
-        raise ValueError("Incomplete IR analysis")
 
     # Bind timing to the actual parasitics and netlist used by post-route STA.
     spef = sta_in["spef"]
@@ -133,6 +175,29 @@ def collect(run, baseline=None):
         if tail == filename or Path(tail).is_absolute() or ".." in Path(tail).parts:
             raise ValueError(f"Unexpected STA input path {filename}")
         artifacts.append(run / tail)
+    ir_analysis, ir_files = ir_evidence(ir, artifacts[-1])
+
+    routing = {
+        "runtime": (drt / "runtime.txt").read_text().strip(),
+        "passes": routing_passes(log, route),
+        "router_violations": route["route__drc_errors"],
+        "wire_length_um": route["route__wirelength"], "vias": route["route__vias"],
+        "skipped_enclosure_warnings_DRT_0349": route.get("flow__warnings__count:DRT-0349", 0),
+    }
+    # The original router's iteration history ends before the post-route edits.
+    if list(run.glob("[0-9]*-project-inputholdrepair")):
+        eco = step("project-inputholdrepair")
+        state = eco / "state_out.json"
+        final = json.loads(state.read_bytes())["metrics"]
+        keys = ("route__drc_errors", "route__wirelength", "route__vias")
+        if not drt < eco < ant or any(final[k] != sta_in["metrics"][k] for k in keys):
+            raise ValueError("Input hold repair and STA route metrics disagree")
+        artifacts.append(state)
+        routing = {
+            "pre_eco": routing, "final_step": eco.name,
+            "router_violations": final["route__drc_errors"],
+            "wire_length_um": final["route__wirelength"], "vias": final["route__vias"],
+        }
     sources = {
         "design": config["DESIGN_NAME"], "clock_ns": config["CLOCK_PERIOD"],
         "pdk": config["PDK"], "librelane": config["meta"]["librelane_version"],
@@ -151,7 +216,7 @@ def collect(run, baseline=None):
     files = artifacts + [
         run / "resolved.json", drt / "or_metrics_out.json", drt / "openroad-detailedrouting.log",
         ant / "or_metrics_out.json", sta / "state_in.json", sta / "state_out.json",
-        ir / "openroad-irdropreport.log", ir / "or_metrics_out.json",
+        *ir_files,
     ]
     corners = config["STA_CORNERS"]
     for corner in corners:
@@ -160,23 +225,14 @@ def collect(run, baseline=None):
         "scope": "Local routed design through IR analysis. No foundry DRC, LVS or shuttle acceptance claim.",
         "source": sources,
         "detailed_routing": {
-            "runtime": (drt / "runtime.txt").read_text().strip(),
-            "passes": routing_passes(log, route),
-            "router_violations": route["route__drc_errors"],
-            "wire_length_um": route["route__wirelength"], "vias": route["route__vias"],
-            "skipped_enclosure_warnings_DRT_0349": route.get("flow__warnings__count:DRT-0349", 0),
+            **routing,
             "antenna_nets_final": antenna["antenna__violating__nets"],
             "antenna_pins_final": antenna["antenna__violating__pins"],
             "disconnected_pins": metrics["design__disconnected_pin__count"],
             "critical_disconnected_pins": metrics["design__critical_disconnected_pin__count"],
         },
         "extracted_timing": {c: timing(sta / c, metrics) for c in corners},
-        "ir_analysis": {
-            "errors": power["flow__errors__count"],
-            "short_warnings_PSM_0043": power.get("flow__warnings__count:PSM-0043", 0),
-            "connectivity_failures": [{"code": code, "net": net} for code, net in errors],
-            "state_out_present": (ir / "state_out.json").is_file(),
-        },
+        "ir_analysis": ir_analysis,
         "sha256": {p.relative_to(run).as_posix(): digest(p) for p in files},
     }
 
