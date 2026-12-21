@@ -1,0 +1,59 @@
+{
+  "scope": "Offline block preview with nominal TT27a stripes. Final chip density unverified.",
+  "source_sha256": "088148ee8e2492afac6a13b35791beb151864aca298db2c632d2553c5762a542",
+  "density_deck_sha256": "a469f0c0a7650371b0c0d9f4ed4bf732318f1e380e3b9b31f591e010004a77ad",
+  "boost_sha256": "eb565725e54fa7d932ff05b06c059a8f0002eabb9ef9d63eea70373e76e12d5d",
+  "macro": {
+    "markers": 4,
+    "categories": {
+      "M2.j": 1,
+      "M3.j": 1,
+      "M4.j": 1,
+      "TM1.c": 1
+    },
+    "percent": {
+      "Metal1": 41.44,
+      "Metal2": 15.67,
+      "Metal3": 22.36,
+      "Metal4": 19.72,
+      "TopMetal1": 0.0
+    }
+  },
+  "reference": {
+    "markers": 3,
+    "categories": {
+      "M2.j": 1,
+      "M3.j": 1,
+      "M4.j": 1
+    },
+    "percent": {
+      "Metal1": 41.86,
+      "Metal2": 24.7,
+      "Metal3": 26.81,
+      "Metal4": 30.38,
+      "TopMetal1": 45.59
+    }
+  },
+  "candidate": {
+    "markers": 0,
+    "categories": {},
+    "percent": {
+      "Metal1": 41.86,
+      "Metal2": 35.45,
+      "Metal3": 35.72,
+      "Metal4": 43.47,
+      "TopMetal1": 45.59
+    }
+  },
+  "candidate_minimum_drc": {
+    "markers": 0,
+    "categories": {}
+  },
+  "candidate_fill_counts": {
+    "M1": 2103,
+    "M2": 24536,
+    "M3": 8496,
+    "M4": 11637
+  },
+  "result": "preview passed"
+}

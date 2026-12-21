@@ -141,6 +141,6 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Completion sequence and principal risks
 
-Check both Day 11 repair flags on GitHub, all three electrical reports and the official precheck. Confirm how shuttle integration handles the four metal-density markers. Re-extract after any design change. A different placement requires a new repair plan. Capture FIFO occupancy with first failures, specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
+Check both Day 11 repair flags on GitHub, all three electrical reports and the official precheck. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. Re-extract after any design change. A different placement requires a new repair plan. Capture FIFO occupancy with first failures, specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.

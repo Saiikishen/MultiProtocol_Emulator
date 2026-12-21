@@ -145,8 +145,11 @@ analysis-only SRAM model.
 
 KLayout reported zero markers in the main minimum-rule deck. The separate
 density deck still flagged Metal2, Metal3, Metal4 and TopMetal1, as on Day 10.
-Shuttle fill handling remains open. Require a fresh GitHub build, Tiny Tapeout
-precheck and gate test before treating the change as verified on GitHub.
+The [assembly preview](../docs/density.md) reproduced all four global minimum
+markers and cleared them on an experimental copy. The submitted macro must
+remain free of assembly fill. Final density requires the filled shuttle GDS.
+Require a fresh GitHub build, Tiny Tapeout precheck and gate test before
+treating the change as verified on GitHub.
 
 To reproduce, extract `GDS_logs` from run 50740383890 and set `run` to its
 `runs/wokwi` folder. Use the pinned LibreLane image and CMOS5L PDK in the
