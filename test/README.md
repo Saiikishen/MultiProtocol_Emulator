@@ -9,9 +9,13 @@ It loads different images into the two private SRAM banks and starts them with
 one START_BOTH request. The first instruction on each core must enable GPIO 0
 and GPIO 7 on the same system edge. GPIO 0 drives high and the open-drain GPIO 7
 drives low. Core 1 samples the input lanes and stores the value in data word 0.
-After stopping only that core, the host reads back the expected word over SPI
-while core 0 continues driving. Disabling the wrapper must release the pins and
-invalidate the images. An attempted start after re-enable must return NO_PROGRAM.
+The [client](../firmware/examples/mailbox_client.asm) sends the sample to
+the [worker](../firmware/examples/mailbox_worker.asm). The worker XORs the
+sample with 0xBEEF, replies and queues a completion token. A live clear must
+fail with CORE_RUNNING. Both snapshots must be empty. After stopping core 1,
+the host reads 0x005A and 0xBEB5 from its data words while core 0 keeps driving.
+Counts must still be [1, 0]. Disabling the wrapper must release the pins, empty
+both queues and invalidate the images. Restart must return NO_PROGRAM.
 
 Each SPI window checks reserved outputs, the MISO preamble, response CRC,
 sequence, zero padding and READY consumption. The simulated clock period is

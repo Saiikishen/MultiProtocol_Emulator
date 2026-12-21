@@ -69,7 +69,7 @@ module mpe_system (
     wire [33:0] pc, snapshot_pc;
     wire [255:0] registers;
     wire [15:0] out_latch, output_enable, owner_mask, open_drain_mask;
-    wire [3:0] wait_result;
+    wire [3:0] wait_result, mailbox_counts;
     wire [7:0] snapshot_cause;
     wire [63:0] snapshot_timestamp;
     wire [15:0] snapshot_pins;
@@ -91,7 +91,8 @@ module mpe_system (
         .upload_active(upload_active), .loaded_words(loaded_words),
         .phase(phase), .pc(pc), .out_latch(out_latch), .output_enable(output_enable),
         .owner_mask(owner_mask), .open_drain_mask(open_drain_mask),
-        .wait_result(wait_result), .snapshot_valid(snapshot_valid),
+        .wait_result(wait_result), .mailbox_counts(mailbox_counts),
+        .snapshot_valid(snapshot_valid),
         .snapshot_cause(snapshot_cause), .snapshot_pc(snapshot_pc),
         .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins)
     );
@@ -109,6 +110,7 @@ module mpe_system (
         .loaded_words(loaded_words), .phase(phase), .pc(pc), .registers(registers),
         .out_latch(out_latch), .output_enable(output_enable), .owner_mask(owner_mask),
         .open_drain_mask(open_drain_mask), .wait_result(wait_result),
+        .mailbox_counts(mailbox_counts),
         .snapshot_valid(snapshot_valid), .snapshot_cause(snapshot_cause),
         .snapshot_pc(snapshot_pc), .snapshot_timestamp(snapshot_timestamp),
         .snapshot_pins(snapshot_pins)

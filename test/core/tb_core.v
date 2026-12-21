@@ -23,7 +23,7 @@ module tb_core;
     wire [33:0] pc, snapshot_pc;
     wire [255:0] registers;
     wire [15:0] out_latch, output_enable, owner_mask, open_drain_mask, snapshot_pins;
-    wire [3:0] wait_result;
+    wire [3:0] wait_result, mailbox_counts;
     wire [7:0] snapshot_cause, pins_out, pins_oe;
     wire [63:0] snapshot_timestamp;
     mpe_dual_core dut (
@@ -36,7 +36,7 @@ module tb_core;
         .running(running), .program_valid(program_valid), .upload_active(upload_active),
         .loaded_words(loaded_words), .phase(phase), .pc(pc), .registers(registers),
         .out_latch(out_latch), .output_enable(output_enable), .owner_mask(owner_mask),
-        .open_drain_mask(open_drain_mask), .wait_result(wait_result),
+        .open_drain_mask(open_drain_mask), .wait_result(wait_result), .mailbox_counts(mailbox_counts),
         .snapshot_valid(snapshot_valid), .snapshot_cause(snapshot_cause),
         .snapshot_pc(snapshot_pc), .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins),
         .pins_out(pins_out), .pins_oe(pins_oe)
@@ -97,7 +97,7 @@ module tb_core;
                     $fatal(1);
                 end
             end
-            other = {12'b0, pins_oe, pins_out, host_rdata, host_error, host_ack, control_error, control_ack};
+            other = {8'b0, mailbox_counts, pins_oe, pins_out, host_rdata, host_error, host_ack, control_error, control_ack};
             checks = checks + 1;
             if (other !== vector[735:672]) begin
                 $display("CORE_RTL_FAIL responses case=%0s tick=%0d expected=%016h actual=%016h",

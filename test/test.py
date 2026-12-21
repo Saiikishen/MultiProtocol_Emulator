@@ -13,6 +13,7 @@ from emulator.assembler import assemble
 from emulator.host import Command, Request, Status, crc16, decode_response, encode_request
 
 
+EXAMPLES = Path(__file__).resolve().parents[1] / "firmware/examples"
 CLOCK_NS = 50
 HALF_SCK_NS = 8 * CLOCK_NS
 
@@ -109,22 +110,28 @@ async def test_serial_dual_core_pins(dut):
     assert info == bytes.fromhex("01 02 20 04 02 02 08 10 00 01 00 00 00 01 00 00")
     await host.command(Command.CONFIG_PINS, 0, payload=b"\x01\x00")
     await host.command(Command.CONFIG_PINS, 1, payload=b"\x80\x80")
-    await host.upload(0, "PIN 0,HIGH\nJMP 1")
-    # R1 starts at zero. Capture the synchronized physical lane inputs in
-    # data word zero while the other engine keeps driving GPIO 0.
-    await host.upload(1, "PIN 7,LOW\nIN R0\nST R0,R1\nJMP 3")
+    for core, role in enumerate(("worker", "client")):
+        await host.upload(core, (EXAMPLES / f"mailbox_{role}.asm").read_text(encoding="utf-8"))
     assert int(dut.uio_oe.value) == 0
     await host.command(Command.START_BOTH, payload=bytes(4), observe_start=True)
     assert int(dut.uio_oe.value) == 0x81 and int(dut.uio_out.value) == 0x01
 
+    # Client requests a transform of the sampled byte. Worker replies and
+    # leaves one completion token queued. Refused clear must retain that token.
+    assert await host.command(Command.MAILBOX_STATUS) == bytes([1, 0])
+    await host.command(Command.CLEAR_MAILBOXES, status=Status.CORE_RUNNING)
+    for core in (0, 1):
+        assert await host.command(Command.READ_SNAPSHOT, core) == bytes(12)
     await host.command(Command.STOP, 1)
     assert int(dut.uio_oe.value) == 0x01 and int(dut.uio_out.value) == 0x01
-    assert await host.command(Command.READ_DATA, 1, count=1) == b"\x5a\x00"
+    assert await host.command(Command.READ_DATA, 1, count=2) == bytes.fromhex("5a 00 b5 be")
+    assert await host.command(Command.MAILBOX_STATUS) == bytes([1, 0])
     dut.ena.value = 0
     await Timer(CLOCK_NS, unit="ns")
     assert host.outputs() == 0 and int(dut.uio_oe.value) == 0
     assert int(dut.uio_out.value) == 0
     dut.ena.value = 1
     await Timer(12 * CLOCK_NS, unit="ns")
+    assert await host.command(Command.MAILBOX_STATUS) == bytes(2)
     await host.command(Command.START, 0, status=Status.NO_PROGRAM)
     assert int(dut.uio_oe.value) == 0

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Provisional 29-operation engine. All inputs are synchronous to clk.
+// Provisional 31-operation engine. All inputs are synchronous to clk.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -9,6 +9,12 @@ module mpe_core (
     input wire [7:0] pins_in,
     input wire [31:0] timestamp,
     input wire [7:0] peer_owner_mask,
+    input wire tx_ready,
+    output wire tx_push,
+    output wire [15:0] tx_data,
+    input wire rx_valid,
+    input wire [15:0] rx_data,
+    output wire rx_pop,
     input wire control_req,
     input wire [2:0] control_op,
     input wire [31:0] control_value,
@@ -43,16 +49,19 @@ module mpe_core (
     localparam STOPPED=3'd0, FETCH=3'd1, EXEC=3'd2,
                LOAD=3'd3, WAITING=3'd4, SLEEPING=3'd5;
     localparam NONE=2'd0, EVENT=2'd1, TIMEOUT=2'd2;
+    localparam SEND=8'h1d, RECV=8'h1e;
+    // Wait kinds 0 and 1 encode the desired input level.
+    localparam WAIT_SEND=2'd2, WAIT_RECV=2'd3;
     localparam BEGIN_IMAGE=3'd0, COMMIT_IMAGE=3'd1, CONFIG_PINS=3'd2,
                START=3'd3, STOP=3'd4, ACK_RECORD=3'd5;
     localparam WAIT_TIMEOUT=4'd1, PC_RANGE=4'd2, ILLEGAL_ENCODING=4'd3,
                DATA_RANGE=4'd4, OPEN_DRAIN_HIGH=4'd5, PIN_OWNERSHIP=4'd6,
-               MEMORY_RESPONSE=4'd7;
+               MEMORY_RESPONSE=4'd7, MAILBOX_FULL=4'd8, MAILBOX_EMPTY=4'd9;
 
     reg [15:0] regs [0:7];
     reg [15:0] remaining;
-    reg [2:0] wait_pin;
-    reg wait_level;
+    reg [2:0] wait_index;
+    reg [1:0] wait_kind;
     reg [2:0] load_register;
     integer i;
     genvar reg_index;
@@ -66,7 +75,9 @@ module mpe_core (
     wire [3:0] a = mem_rdata[23:20];
     wire [3:0] b = mem_rdata[19:16];
     wire [15:0] immediate = mem_rdata[15:0];
-    wire [15:0] ra = regs[a[2:0]];
+    // Preserve the operand throughout a wait without holding the SRAM read port.
+    wire [2:0] operand = phase==WAITING ? wait_index : a[2:0];
+    wire [15:0] ra = regs[operand];
     wire [15:0] rb = regs[b[2:0]];
     wire [7:0] pin_bit = 8'h01 << a[2:0];
     reg encoding_valid;
@@ -78,7 +89,7 @@ module mpe_core (
         encoding_valid = 1'b0;
         case (opcode)
             8'h00,8'h01,8'h1a: encoding_valid = (a==0 && b==0 && immediate==0);
-            8'h02,8'h05,8'h08,8'h0b: encoding_valid = (!a[3] && b==0);
+            8'h02,8'h05,8'h08,8'h0b,SEND,RECV: encoding_valid = (!a[3] && b==0);
             8'h0c,8'h0d: encoding_valid = (!a[3] && b==0 && immediate<=16'd15);
             8'h03,8'h04,8'h06,8'h07,8'h09,8'h0a,8'h0e,8'h0f:
                 encoding_valid = (!a[3] && !b[3] && immediate==0);
@@ -116,6 +127,17 @@ module mpe_core (
     wire stopping = accepted_control && control_op==STOP;
     wire acknowledging = accepted_control && control_op==ACK_RECORD;
 
+    // A transfer is accepted only on a live, valid EXEC or a pending wait.
+    // Both ready signals come from pre-edge FIFO counts, never the peer's request.
+    wire [1:0] condition = phase==WAITING ? wait_kind :
+                           opcode==SEND ? WAIT_SEND :
+                           opcode==RECV ? WAIT_RECV : {1'b0,b[0]};
+    wire can_transfer = rst_n && running && !stopping &&
+        (phase==WAITING || (phase==EXEC && mem_ack && !mem_error && encoding_valid));
+    assign tx_data = ra;
+    assign tx_push = can_transfer && condition==WAIT_SEND && tx_ready;
+    assign rx_pop = can_transfer && condition==WAIT_RECV && rx_valid;
+
     // Gate a canceled store before its sampling edge; clearing running by NBA
     // alone would still allow the old EXEC request to write the SRAM.
     always @* begin
@@ -140,8 +162,8 @@ module mpe_core (
     task clear_pending;
         begin
             remaining <= 0;
-            wait_pin <= 0;
-            wait_level <= 0;
+            wait_index <= 0;
+            wait_kind <= 0;
             load_register <= 0;
         end
     endtask
@@ -177,6 +199,34 @@ module mpe_core (
             phase <= STOPPED;
             output_enable <= 0;
             clear_pending;
+        end
+    endtask
+
+    // EXEC checks the event immediately. For a blocked operation, N additional
+    // samples follow, including the deadline. Only a successful RECV writes Rd.
+    task check_wait;
+        begin
+            if (tx_push || rx_pop || (!condition[1] && pins_in[operand]==condition[0])) begin
+                if (rx_pop) regs[operand] <= rx_data;
+                wait_result <= EVENT;
+                finish_instruction;
+            end else if (phase==WAITING ? remaining==16'd1 : immediate==0) begin
+                wait_result <= TIMEOUT;
+                case (condition)
+                    WAIT_SEND: capture(MAILBOX_FULL);
+                    WAIT_RECV: capture(MAILBOX_EMPTY);
+                    default: capture(WAIT_TIMEOUT);
+                endcase
+                finish_instruction;
+            end else if (phase==WAITING) begin
+                remaining <= remaining-16'd1;
+            end else begin
+                wait_result <= NONE;
+                remaining <= immediate;
+                wait_index <= operand;
+                wait_kind <= condition;
+                phase <= WAITING;
+            end
         end
     endtask
 
@@ -267,16 +317,7 @@ module mpe_core (
                             finish_instruction;
                         end
                     end
-                    WAITING: begin
-                        if (pins_in[wait_pin]==wait_level) begin
-                            wait_result <= EVENT;
-                            finish_instruction;
-                        end else if (remaining==16'd1) begin
-                            wait_result <= TIMEOUT;
-                            capture(WAIT_TIMEOUT);
-                            finish_instruction;
-                        end else remaining <= remaining-16'd1;
-                    end
+                    WAITING: check_wait;
                     SLEEPING: begin
                         if (remaining==16'd1) finish_instruction;
                         else remaining <= remaining-16'd1;
@@ -334,22 +375,7 @@ module mpe_core (
                                         if (branch_taken) pc <= {1'b0,immediate};
                                     end
                                 end
-                                8'h16: begin
-                                    if (pins_in[a[2:0]]==b[0]) begin
-                                        wait_result <= EVENT;
-                                        finish_instruction;
-                                    end else if (immediate==0) begin
-                                        wait_result <= TIMEOUT;
-                                        capture(WAIT_TIMEOUT);
-                                        finish_instruction;
-                                    end else begin
-                                        wait_result <= NONE;
-                                        remaining <= immediate;
-                                        wait_pin <= a[2:0];
-                                        wait_level <= b[0];
-                                        phase <= WAITING;
-                                    end
-                                end
+                                8'h16,SEND,RECV: check_wait;
                                 8'h19: begin
                                     if (immediate==0) finish_instruction;
                                     else begin remaining <= immediate; phase <= SLEEPING; end

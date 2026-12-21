@@ -33,10 +33,13 @@ class Opcode(IntEnum):
     ACK = 26
     PIN = 27
     BLTU = 28
+    SEND = 29
+    RECV = 30
 
 
 NOARG = {Opcode.NOP, Opcode.HALT, Opcode.ACK}
-REGIMM = {Opcode.LDI, Opcode.ADDI, Opcode.ANDI, Opcode.XORI, Opcode.SHL, Opcode.SHR}
+REGIMM = {Opcode.LDI, Opcode.ADDI, Opcode.ANDI, Opcode.XORI, Opcode.SHL, Opcode.SHR,
+          Opcode.SEND, Opcode.RECV}
 REGREG = {Opcode.MOV, Opcode.ADD, Opcode.SUB, Opcode.AND, Opcode.OR, Opcode.XOR, Opcode.LD, Opcode.ST}
 REG = {Opcode.IN, Opcode.OUT, Opcode.DIR}
 TARGET = {Opcode.JMP, Opcode.JEV, Opcode.JTO}

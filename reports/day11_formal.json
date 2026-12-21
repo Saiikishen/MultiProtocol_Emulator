@@ -1,0 +1,31 @@
+{
+  "scope": "Bounded verification of one production mpe_mailbox instance against an independent two-slot ring buffer.",
+  "command": "yosys -s test/core/mailbox_formal.ys",
+  "tool": "Yosys 0.33 (git sha1 2584903a060)",
+  "source_files_sha256": {
+    "src/mpe_dual_core.v": "4ebd32e283309b1bc964b548250f26d743631296239bb7fb82e1a3b2a8ad3da2",
+    "test/core/mailbox_formal.v": "c5ec01ff12ff1dbdd9dfdc119bffb369555f5892ba8ab8a817d0e7f3a87f5220",
+    "test/core/mailbox_formal.ys": "3443235fb5b0c2db2d126064baa066e5c09227f525c5089b3ac7e1708e67f749"
+  },
+  "sat_steps": 10,
+  "assumptions": "Single clock, async2sync reset model, rst_n low at step 1. Subsequent reset, clear, push, pop and all 16 data bits are unconstrained.",
+  "safety": {
+    "result": "pass",
+    "properties": [
+      "Occupancy never exceeds two.",
+      "Occupancy equals the ring write pointer minus read pointer modulo four.",
+      "Whenever nonempty, the head equals the oldest unread ring entry."
+    ],
+    "solver_result": "No counterexample in the bounded search."
+  },
+  "reachability": {
+    "result": "pass",
+    "simultaneous_request_steps_by_pre_edge_occupancy": {
+      "empty": 6,
+      "one": 9,
+      "full": 4
+    },
+    "solver_result": "The second SAT command intentionally falsifies exercised == 0. Its model found message confirms a witness covering all three occupancies. Yosys exits with status 0."
+  },
+  "limits": "This is not an unbounded proof. The harness verifies FIFO state and ordering in isolation. Core issue, STOP, deadlines and host access require separate integration tests."
+}

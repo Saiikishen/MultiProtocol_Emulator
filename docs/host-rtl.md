@@ -1,6 +1,6 @@
 # Serial host controller
 
-Updated 19 December 2026. `src/mpe_host_controller.v` implements all 14 commands from
+Updated 21 December 2026. `src/mpe_host_controller.v` implements all 16 commands from
 the [host byte contract](host-interface.md), with the fixed Day 5 geometry of
 256 instruction words and 256 data words per core. It sits between the
 [SPI link](spi-link.md) and `mpe_dual_core`. All controller and core state uses
@@ -23,7 +23,7 @@ becomes busy and performs these checks in order.
 4. The complete upload chunk's order and range before issuing its first write.
 
 The rejection order follows `emulator/host.py`. For example, unknown commands
-return BAD_COMMAND before target validation, while mutation commands reject a
+return BAD_COMMAND before target validation, while per-core memory writes reject a
 running target before inspecting their remaining fields. START_BOTH checks
 core 0 and then core 1 before issuing one simultaneous-start control pulse.
 Frame errors use the sequence byte if three complete bytes arrived, otherwise
@@ -35,6 +35,14 @@ requests are never asserted together. The private memory port remains with a
 running core; host data access and image programming require a stopped target.
 The other core continues executing during packet checks, data movement, CRC
 calculation and response reads.
+
+The global MAILBOX_STATUS command samples both direction counts on a single
+dispatch edge. The response remains frozen through retries. CLEAR_MAILBOXES
+checks the global target and empty fields before checking both running flags.
+The controller then issues control code 7 with target 3 and value zero.
+The dual-core block checks the stopped condition again and acknowledges the
+clear. An unexpected error or missing acknowledgment returns INTERNAL_ERROR.
+See [the wire formats](host-interface.md) for commands 0x50 and 0x51.
 
 ## Complete-image validation
 
@@ -113,6 +121,6 @@ oracle fixtures. Read [Day 6](../Day6.md) for measured results and reproduction.
 Simulation does not prove metastability performance, physical clock margins,
 SRAM power connectivity or placement/routing. The [Tiny Tapeout wrapper](../src/project.v)
 now exposes the serial link through the [implemented pin map](pin-map.md).
-The local wrapper test loaded two distinct programs over SPI and read back an
-input sample stored in SRAM. [Day 7](../Day7.md) records the physical build
-status and decisions for this integrated design.
+The [Day 11 wrapper test](../test/README.md) uploads two programs over SPI,
+checks the live FIFO counts and reads back the sample and reply from SRAM.
+[Day 11](../Day11.md) records the local functional checks and physical limits.

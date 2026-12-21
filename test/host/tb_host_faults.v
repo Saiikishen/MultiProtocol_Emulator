@@ -53,7 +53,7 @@ module tb_host_faults;
         .upload_active(upload_active), .loaded_words(loaded_words), .phase(phase),
         .pc(pc), .out_latch(out_latch), .output_enable(output_enable),
         .owner_mask(owner_mask), .open_drain_mask(open_drain_mask),
-        .wait_result(wait_result), .snapshot_valid(snapshot_valid),
+        .wait_result(wait_result), .mailbox_counts(4'd0), .snapshot_valid(snapshot_valid),
         .snapshot_cause(snapshot_cause), .snapshot_pc(snapshot_pc),
         .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins)
     );
@@ -364,6 +364,23 @@ module tb_host_faults;
         reset_controller;
         submit(8'h62,8'h00,8'hff,0,0,0,0);
         expect_response(8'h62,0);
+        consume;
+        passed;
+
+        current_case="controller_mailbox_clear_requires_ack";
+        reset_controller;
+        running=2'b10;
+        submit(8'h70,8'h51,8'hff,0,0,0,0);
+        expect_response(8'h70,6);
+        no_more_requests(0,0);
+        consume;
+        running=0;
+        submit(8'h71,8'h51,8'hff,0,0,0,0);
+        await_control;
+        check(control_op===7 && control_core===3 && control_value===0,"global clear bus fields");
+        expect_response(8'h71,16);
+        check(response_wait_ticks<=24,"mailbox clear did not report missing ACK in time");
+        no_more_requests(1,0);
         consume;
         passed;
 

@@ -44,6 +44,8 @@ class AssemblerTests(unittest.TestCase):
             ACK
             PIN 7, Z
             BLTU R5, R6, 7
+            SEND R7, 0xffff
+            RECV R0, 0
         """
         expected = [
             0x00000000, 0x01000000, 0x02201234, 0x03310000,
@@ -53,7 +55,7 @@ class AssemblerTests(unittest.TestCase):
             0x10700000, 0x11000000, 0x12100000, 0x13000000,
             0x14200001, 0x15300002, 0x1641ffff, 0x17000003,
             0x18000004, 0x19001234, 0x1a000000, 0x1b720000,
-            0x1c560007,
+            0x1c560007, 0x1d70ffff, 0x1e000000,
         ]
         words = assemble(source)
         self.assertEqual(words, expected)
@@ -95,6 +97,8 @@ class AssemblerTests(unittest.TestCase):
             "PIN -1, LOW", "SLEEP -1", "SLEEP 65536", "JMP missing",
             "JMP 2", "JMP -1", "JZ R0, 2", "JEV 2", "JTO 2",
             "BLTU R0, R8, 0", "BLTU R0, R1, 2", "label-with-dash: NOP",
+            "SEND R8, 1", "SEND R1, -1", "SEND R0", "RECV R0, 65536",
+            "RECV R8, 1", "RECV R0, 0, 1",
             "LDI R0, 1+2", "LDI R0, __import__('os')", "LDI R0, 1.0",
             "LDI R0, 0b102", "LDI R0, 0xg", "LDI R0, 1_000",
         ]

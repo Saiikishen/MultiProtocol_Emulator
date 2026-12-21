@@ -1,22 +1,35 @@
 """Evidence guards for differential core verification, without external tools."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+
+from emulator.assembler import assemble
+from tools.run_routed_gates import stage_inputs
 
 from tools.run_core_rtl import inspect_structure, parse_simulation
 from tools.report_memory import MACRO
 
 
 class CoreEvidenceTests(unittest.TestCase):
+    def test_gate_stage_includes_both_firmware_sources(self):
+        with TemporaryDirectory() as directory:
+            stage = Path(directory)
+            stage_inputs(stage)
+            for role in ('worker', 'client'):
+                source = stage / 'firmware/examples' / f'mailbox_{role}.asm'
+                self.assertTrue(assemble(source.read_text(encoding='utf-8')))
+
     def test_complete_expected_cases_edges_and_opcode_coverage_are_required(self):
         manifest = {'cases': [{'name': 'arithmetic'}, {'name': 'timing'}],
-                    'total_ticks': 42, 'executed_opcodes': list(range(29))}
-        log = 'CASE_PASS arithmetic\nCASE_PASS timing\nCORE_RTL_PASS cases=2 ticks=42 checks=84\n'
+                    'total_ticks': 42, 'executed_opcodes': list(range(31))}
+        log = 'CASE_PASS arithmetic\nCASE_PASS timing\nCORE_RTL_PASS cases=2 ticks=42 checks=126\n'
         self.assertEqual(parse_simulation(log, manifest)['clock_edges_compared'], 42)
-        for bad in ('', log + log, log.replace('ticks=42', 'ticks=41'),
+        for bad in ('', log + log, log.replace("checks=126", "checks=125"), log.replace('ticks=42', 'ticks=41'),
                     log.replace('CASE_PASS timing', 'CASE_PASS arithmetic'), log + 'CORE_RTL_FAIL\n'):
             with self.subTest(log=bad), self.assertRaises(RuntimeError):
                 parse_simulation(bad, manifest)
-        with self.assertRaisesRegex(RuntimeError, '29 ISA'):
-            parse_simulation(log, {**manifest, 'executed_opcodes': list(range(28))})
+        with self.assertRaisesRegex(RuntimeError, '31 ISA'):
+            parse_simulation(log, {**manifest, 'executed_opcodes': list(range(30))})
 
     def test_two_macros_and_substantial_sequential_state_survive_synthesis(self):
         def fixture(types):

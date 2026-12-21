@@ -43,6 +43,7 @@ module mpe_host_controller (
     input wire [15:0] owner_mask,
     input wire [15:0] open_drain_mask,
     input wire [3:0] wait_result,
+    input wire [3:0] mailbox_counts,
     input wire [1:0] snapshot_valid,
     input wire [7:0] snapshot_cause,
     input wire [33:0] snapshot_pc,
@@ -62,7 +63,8 @@ module mpe_host_controller (
                WRITE_PROGRAM=8'h11, COMMIT_PROGRAM=8'h12, PROGRAM_STATUS=8'h13,
                WRITE_DATA=8'h20, READ_DATA=8'h21, CONFIG_PINS=8'h30,
                START=8'h31, STOP=8'h32, START_BOTH=8'h33,
-               READ_SNAPSHOT=8'h40, ACK_SNAPSHOT=8'h41;
+               READ_SNAPSHOT=8'h40, ACK_SNAPSHOT=8'h41,
+               MAILBOX_STATUS=8'h50, CLEAR_MAILBOXES=8'h51;
 
     reg [3:0] state;
     // The link owns the request register. It holds all bytes from the valid
@@ -95,6 +97,8 @@ module mpe_host_controller (
     wire [8:0] selected_length = selected ? loaded_words[17:9] : loaded_words[8:0];
     wire [7:0] peer_owner = selected ? owner_mask[7:0] : owner_mask[15:8];
     wire shape_empty = address==0 && count==0 && payload_length==0;
+    wire global_command = command==INFO || command==START_BOTH ||
+                          command==MAILBOX_STATUS || command==CLEAR_MAILBOXES;
 
     function [15:0] crc_byte;
         input [15:0] old_crc;
@@ -127,16 +131,18 @@ module mpe_host_controller (
         case (command)
             INFO, STATUS, BEGIN_PROGRAM, WRITE_PROGRAM, COMMIT_PROGRAM,
             PROGRAM_STATUS, WRITE_DATA, READ_DATA, CONFIG_PINS, START,
-            STOP, START_BOTH, READ_SNAPSHOT, ACK_SNAPSHOT: ;
+            STOP, START_BOTH, READ_SNAPSHOT, ACK_SNAPSHOT,
+            MAILBOX_STATUS, CLEAR_MAILBOXES: ;
             default: known_command = 1'b0;
         endcase
         validation_status = OK;
         if (!known_command)
             validation_status = BAD_COMMAND;
-        else if ((command==INFO || command==START_BOTH) ? target!=8'hff : target>1)
+        else if (global_command ? target!=8'hff : target>1)
             validation_status = BAD_CORE;
-        else if (command==INFO) begin
+        else if (command==INFO || command==MAILBOX_STATUS || command==CLEAR_MAILBOXES) begin
             if (!shape_empty) validation_status = BAD_FIELDS;
+            else if (command==CLEAR_MAILBOXES && running!=0) validation_status = CORE_RUNNING;
         end else if (command==START_BOTH) begin
             if (address!=0 || count!=0 || payload_length!=4) validation_status = BAD_FIELDS;
             else if (running[0]) validation_status = CORE_RUNNING;
@@ -303,6 +309,12 @@ module mpe_host_controller (
                                 captured_payload[96 +: 32] = 32'd256;
                                 make_response(OK,16,captured_payload);
                             end
+                            MAILBOX_STATUS: begin
+                                // A single observation edge for both lanes, indexed by sender.
+                                captured_payload[0 +: 8] = {6'd0,mailbox_counts[1:0]};
+                                captured_payload[8 +: 8] = {6'd0,mailbox_counts[3:2]};
+                                make_response(OK,2,captured_payload);
+                            end
                             STATUS: begin
                                 captured_payload[0 +: 8] = {7'd0,running[selected]};
                                 captured_payload[8 +: 8] = {7'd0,program_valid[selected]};
@@ -346,6 +358,7 @@ module mpe_host_controller (
                             STOP: issue_control(3'd4,{1'b0,selected},0);
                             ACK_SNAPSHOT: issue_control(3'd5,{1'b0,selected},0);
                             START_BOTH: issue_control(3'd6,2'd3,first_payload);
+                            CLEAR_MAILBOXES: issue_control(3'd7,2'd3,0);
                             WRITE_PROGRAM: begin
                                 crc <= image_crc[selected];
                                 crc_index <= 0;

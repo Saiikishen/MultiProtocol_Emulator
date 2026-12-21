@@ -15,6 +15,9 @@ for RTL acceptance, synchronization and reset details. The [Day 7](../Day7.md)
 fabrication wrapper connects the SPI link to the Tiny Tapeout pins. A local
 [wrapper test](../test/README.md) verifies loading and readback over those pins.
 
+[Day 11](../Day11.md) adds two global mailbox commands and two snapshot
+causes. Version 1 framing, INFO and all earlier response layouts are unchanged.
+
 ## Request, response and recovery
 
 One request occupies one CS window while READY is low and no command is already
@@ -88,6 +91,14 @@ core 0 or 1. Unused nonzero fields are errors, not ignored extensions.
 | `33` | START_BOTH | Global `ff`, payload: core-0 and core-1 entry addresses as two u16 |
 | `40` | READ_SNAPSHOT | Core; captures its existing first-failure record |
 | `41` | ACK_SNAPSHOT | Core; unconditionally clears its current first-failure record |
+| `50` | MAILBOX_STATUS | Global `ff`, read both counts even while programs are running |
+| `51` | CLEAR_MAILBOXES | Global `ff`, empty both FIFOs only while both engines are stopped |
+
+Both mailbox requests require zero address, zero count and no payload. A wrong
+target returns BAD_CORE. Bad fields take precedence over CORE_RUNNING for a
+clear. A successful clear returns no payload and preserves fault records.
+Stopping or reloading a single engine retains queued data. For a fresh session
+after an earlier run, stop both and clear before starting the new firmware.
 
 Program and data addresses are in separate logical spaces. Check bounds before
 truncating an address. The model permits capacities up to 65,536 words; INFO,
@@ -143,11 +154,17 @@ words. Fixed layouts are:
 | STATUS, 24 bytes | running, program_valid, phase, wait_result; PC u32; loaded length u32; timestamp u32; owner, open_drain, output_latch, output_enable, upload_active, snapshot_valid, zero, zero |
 | PROGRAM_STATUS, 10 bytes | expected words u32, accepted words u32, rolling CRC u16; inactive means `0, 0, ffff` |
 | READ_SNAPSHOT, 12 bytes | valid, cause, source_core, sampled_pins; PC u32; timestamp u32; absent record is twelve zero bytes |
+| MAILBOX_STATUS, 2 bytes | `[count from core 0 to 1, count from core 1 to 0]`, each 0..2 |
+
+The controller samples both counts together at command dispatch. A delayed
+fetch reads that same pair. These counts describe the queues at dispatch,
+which can differ from their state at an earlier failure.
 
 Phase values: STOPPED=0, FETCH=1, EXEC=2, LOAD=3, WAIT=4, SLEEP=5.
 Wait values: none=0, EVENT=1, TIMEOUT=2. Timestamp is the low 32 bits of the shared
 tick count. Snapshot causes: WAIT_TIMEOUT=1, PC_RANGE=2, ILLEGAL_ENCODING=3,
-DATA_RANGE=4, OPEN_DRAIN_HIGH=5, PIN_OWNERSHIP=6. Once captured into a pending
+DATA_RANGE=4, OPEN_DRAIN_HIGH=5, PIN_OWNERSHIP=6, MAILBOX_FULL=8 and
+MAILBOX_EMPTY=9. Once captured into a pending
 response, these bytes stay unchanged even if a core executes or its record is
 acknowledged before the response is fetched. RTL additionally uses
 `MEMORY_RESPONSE=7` for an unexpected instruction/data response failure; the

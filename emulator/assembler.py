@@ -117,7 +117,8 @@ def assemble(source: str, capacity: int = 256) -> list[int]:
             a = _register(operands[0], line)
             minimum = -32768 if op == Opcode.ADDI else 0
             maximum = 15 if op in (Opcode.SHL, Opcode.SHR) else 65535
-            imm = _bounded(operands[1], line, minimum, maximum, "immediate") & 65535
+            field = "timeout" if op in (Opcode.SEND, Opcode.RECV) else "immediate"
+            imm = _bounded(operands[1], line, minimum, maximum, field) & 65535
         elif op in REGREG:
             a, b = (_register(value, line) for value in operands)
         elif op in REG:

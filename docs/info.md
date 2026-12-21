@@ -3,8 +3,10 @@
 Two programmable engines share a clock and a timestamp counter. Each engine
 has eight 16-bit registers, 256 instruction words and 256 data words in one
 private IHP SRAM. Programs can sample inputs, drive owned pins, wait for a
-level with a timeout and capture a first-failure record. Both engines can start
-on the same clock edge. The 20 MHz clock is the initial design target.
+level with a timeout and capture a first-failure record. The engines exchange
+16-bit words through two directional FIFOs, each two words deep. SEND and RECV
+have bounded waits. Both engines can start on the same clock edge. The initial
+clock target is 20 MHz.
 
 ## How to test
 
@@ -15,14 +17,17 @@ and the gap between transfers.
 
 Read INFO, configure disjoint pin masks and load each engine with BEGIN,
 contiguous WRITE_PROGRAM chunks and COMMIT with the complete image CRC.
-Initialize any data the programs will read. Start the engines with START_BOTH.
+Initialize any data the programs will read. Queued words survive a program
+reload. Use CLEAR_MAILBOXES with both engines stopped before an unrelated run.
+Start the engines with START_BOTH.
 After each request, wait for READY and fetch the response in a separate transfer
 of exactly 40 zero bytes. Reset or deselection requires a fresh upload.
 
 The repository test in test/test.py loads two programs through the SPI pins.
-GPIO 0 drives high and GPIO 7 drives low together. Stopping engine 1 releases
-GPIO 7 while engine 0 keeps driving. The test reads the input sample stored
-in engine 1's SRAM over SPI.
+GPIO 0 drives high and GPIO 7 drives low together. Engine 1 sends sample
+0x005A to engine 0 and stores its reply 0xBEB5. MAILBOX_STATUS reports one
+queued completion token from engine 0. Stopping engine 1 releases GPIO 7.
+The test reads both words from its SRAM while engine 0 keeps driving GPIO 0.
 
 ## External hardware
 

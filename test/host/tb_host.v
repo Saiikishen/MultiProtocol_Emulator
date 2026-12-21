@@ -735,6 +735,72 @@ module tb_host;
         monitor_gpio=0; transact(8'h32,0,0,0,0,0,0);
         finish_case();
 
+        current_case="mailbox_directional_counts_errors_and_clear";
+        reset_system();
+        transact(8'h50,8'hff,0,0,0,0,2);
+        check({rx[7],rx[6]}===16'h0000,"reset empties both mailboxes");
+        // A receive on the first send edge observes the old empty FIFO.
+        program_words[0]=32'h1e000000; // RECV R0,0
+        program_words[1]=32'h01000000;
+        upload_program(0,2);
+        program_words[0]=32'h1d000000; // SEND R0,0
+        program_words[1]=32'h1d000000;
+        program_words[2]=32'h1d000001; // SEND R0,1 times out on full
+        program_words[3]=32'h01000000;
+        upload_program(1,4);
+        clear_payload(); transact(8'h33,8'hff,0,0,4,0,0);
+        transact(8'h50,0,0,0,0,4,0);
+        transact(8'h50,8'hff,0,1,0,5,0);
+        transact(8'h51,1,0,0,0,4,0);
+        transact(8'h51,8'hff,1,0,0,5,0);
+        transact(8'h51,8'hff,0,0,1,5,0);
+        make_packet(8'h51,8'hff,0,0,0);
+        tx[packet_length-1]=tx[packet_length-1]^1;
+        exchange_window(packet_length,0); fetch_response(2,0);
+        transact(8'h50,8'hff,0,0,0,0,2);
+        check(rx[6]===0 && rx[7]===2,"invalid clears retain both words from core 1");
+        transact(8'h51,8'hff,0,0,0,0,0);
+        transact(8'h50,8'hff,0,0,0,0,2);
+        check({rx[7],rx[6]}===0,"valid stopped clear empties the FIFOs");
+        transact(8'h40,0,0,0,0,0,12);
+        check(rx[6]===1 && rx[7]===9 && rx[8]===0 && rx[10]===0,"empty timeout record survives clear");
+        captured_timestamp={rx[17],rx[16],rx[15],rx[14]};
+        transact(8'h40,1,0,0,0,0,12);
+        check(rx[6]===1 && rx[7]===8 && rx[8]===1 && rx[10]===2,"full timeout record survives clear");
+        check({rx[17],rx[16],rx[15],rx[14]}===captured_timestamp+32'd5,"faults separated by five ticks");
+        finish_case();
+
+        current_case="mailbox_live_replay_and_stopped_only_clear";
+        reset_system(); pins_in=0;
+        program_words[0]=32'h1d000000; // SEND R0,0
+        program_words[1]=32'h1601ffff; // WAIT 0,HIGH,65535
+        program_words[2]=32'h1d000000; // SEND R0,0
+        program_words[3]=32'h13000003; // JMP 3
+        upload_program(0,4);
+        program_words[0]=32'h1d000000;
+        program_words[1]=32'h01000000;
+        upload_program(1,2);
+        clear_payload(); transact(8'h33,8'hff,0,0,4,0,0);
+        transact(8'h51,8'hff,0,0,0,6,0);
+        make_packet(8'h50,8'hff,0,0,0);
+        exchange_window(packet_length,0); wait_ready();
+        for (i=0;i<40;i=i+1) tx[i]=0;
+        exchange_window(8,0);
+        check(host_ready===1 && rx[6]===1 && rx[7]===1,"both directions reported in short fetch");
+        pins_in=1;
+        repeat (16) @(negedge clk);
+        fetch_response(0,2);
+        check(rx[6]===1 && rx[7]===1,"replay is frozen across second send");
+        transact(8'h50,8'hff,0,0,0,0,2);
+        check(rx[6]===2 && rx[7]===1,"fresh count reports live queues in sender order");
+        transact(8'h32,0,0,0,0,0,0);
+        transact(8'h50,8'hff,0,0,0,0,2);
+        check(rx[6]===2 && rx[7]===1,"STOP preserves pending words");
+        transact(8'h51,8'hff,0,0,0,0,0);
+        transact(8'h50,8'hff,0,0,0,0,2);
+        check({rx[7],rx[6]}===0,"stopped clear discards both directions");
+        finish_case();
+
         $display("HOST_RTL_PASS cases=%0d checks=%0d",cases,checks);
         $finish;
     end

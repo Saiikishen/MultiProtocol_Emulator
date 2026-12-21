@@ -1,10 +1,11 @@
 # Architecture contract: provisional implementation
 
-Updated **13 December 2026**. The Tiny Tapeout fabrication top
+Updated **21 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
 cores, their private SRAM banks and the validated serial loader through
-`mpe_system`. [Day 7](../Day7.md) records the physical build status and
-decisions. The earlier adder results apply only to the original baseline.
+`mpe_system`. [Day 11](../Day11.md) adds inter-core transfers. Its area
+estimate predates routing. The [Day 10 route](../Day10.md) covers the earlier
+RTL and needs repeating for the new logic.
 
 Update, 25 November: the separate [v0.1 instruction contract](isa-v0.1.md),
 Python model, assembler and small firmware examples are now available. They
@@ -59,7 +60,7 @@ fault evidence. Core count alone is not a performance or novelty result.
 | Engines | Two instances of one reusable core design, with independent PCs, registers, timers and working state. Both use a common system clock. |
 | Program access | Private, independently writable program banks with independent fetch access sufficient for the documented instruction timing. No hidden shared-memory stall may invalidate that timing. |
 | Host interface | SPI loading/control with explicit core selection. Program writes are allowed only to the selected stopped core; prohibited writes are rejected. The loader is distinct from firmware SPI emulation. |
-| Coordination | Two directional mailboxes/FIFOs, independent run/stop control, a simultaneous-start operation and a shared timestamp. |
+| Coordination | Two directional FIFOs (two 16-bit words each), independent run/stop control, a simultaneous-start operation and a shared timestamp. |
 | Pin ownership | One engine owns each driven output. Both may observe inputs. Ownership changes require the affected engines to be stopped; conflicts are rejected. |
 | I2C pins | Open-drain behavior through output enables, with external pull-ups. The design must never actively drive the bus high. |
 | Diagnostics | Per-core wait and failure logic, plus an independent two-signal timing monitor with its own failure record. |
@@ -67,7 +68,8 @@ fault evidence. Core count alone is not a performance or novelty result.
 The timing-isolation requirement applies to independent programs using private
 state and disjoint driven pins, under a defined host-access policy. Starting,
 stopping or stalling the peer must not change scheduled pin transitions. Shared
-mailbox interactions need their own explicitly documented timing. Day 5 tests
+mailbox interactions follow the [transfer timing rules](isa-v0.1.md#inter-core-transfers).
+Day 5 tests
 exercise private execution while the peer runs, waits, stops and reloads. This
 is functional RTL evidence under the direct synchronous interface. Day 6 adds
 serial host traffic around the same private core ports. Its supported cases are
@@ -112,15 +114,16 @@ passes `ena` and `rst_n` through to this reset and output control logic.
 selected pin condition or supported FIFO/mailbox-ready condition. Firmware
 chooses the recovery path. Pin waits are implemented and tested in both model
 and RTL, including immediate events, zero timeout, event-wins deadline ties,
-maximum timeout, timestamp wrap and peer execution. FIFO/mailbox conditions and
-their timing remain open. Backpressure must not introduce an indefinite stall
-that defeats a promised bound.
+maximum timeout, timestamp wrap and peer execution. SEND and RECV use the same
+counter. The tested receiver sees a peer write one tick later. A branch directly
+after resolution executes two ticks later. Timeouts do not transfer data.
 
-**F2: coherent first-failure records.** Each core and the monitor have separate
-records. Per-core RTL records now capture cause, PC, shared timestamp and pin
-levels; the selected record bank identifies the source. Tests cover retention,
+**F2: coherent first-failure records.** The two cores have separate
+records. Each captures cause, PC, shared timestamp and pin levels. The selected
+record bank identifies the source. Tests cover retention,
 independent clearing, wrap and same-edge acknowledgment/capture: new capture
-wins. Monitor records, rule/interval fields and FIFO occupancy remain planned.
+wins. MAILBOX_STATUS returns live counts. Saving occupancy on a failure edge,
+monitor records and rule/interval fields remain planned.
 The standalone cores receive a shared timestamp input; Day 6's enclosing system
 now supplies its 32-bit tick counter. Serial status/snapshot responses capture
 their fields together before response CRC and transmission.
@@ -145,12 +148,11 @@ and RTL implementations. They remain provisional until complete firmware and
 physical evidence justify freezing them. Resolve the following:
 
 - Complete-program needs and any resulting ISA/capacity changes, including
-  mailbox operations and arithmetic needed for full protocol parsing.
+  arithmetic needed for full protocol parsing.
 - Physical integration of the selected SRAMs, including power connections,
   timing views and available placement/routing margin. Functional read latency
   is tested; macro retention in generic synthesis is not a physical fit result.
-- Mailbox/FIFO widths and depths, monitor rule count, extended snapshot layout
-  and priority rules.
+- Monitor rule count, extended snapshot layout and priority rules.
 - Establish physical synchronization margins and external timing constraints
   for the [implemented pin map](pin-map.md).
 - Supply a real host transport driver and validate it against hardware; the
@@ -184,8 +186,8 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-Use the [Day 7 physical evidence](../Day7.md) to identify the remaining routing,
-power and timing risks before comparing core and diagnostic configurations.
+Recheck routing, power and timing for the mailbox RTL. Use the
+[Day 10 physical evidence](../Day10.md) as the baseline for comparison.
 In parallel, size complete protocol programs and buffers. Feed measured timing
 and storage needs back into the contracts before freezing capacities and rates.
 

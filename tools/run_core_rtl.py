@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.fetch_sram_models import DEFAULT_DIRECTORY, FILES, fetch_models
 from tools.report_memory import MACRO
+from emulator.isa import Opcode
 
 
 def parse_simulation(log, manifest):
@@ -23,10 +24,10 @@ def parse_simulation(log, manifest):
     expected = [case['name'] for case in manifest['cases']]
     if count != len(cases) or len(set(cases)) != count or cases != expected:
         raise RuntimeError('core simulation did not complete the expected cases in order')
-    if ticks != manifest['total_ticks'] or ticks < 1 or checks < ticks:
+    if ticks != manifest['total_ticks'] or ticks < 1 or checks != 3 * ticks:
         raise RuntimeError('core simulation tick/check totals are inconsistent')
-    if set(manifest['executed_opcodes']) != set(range(29)):
-        raise RuntimeError('core vectors do not cover all 29 ISA opcodes')
+    if set(manifest['executed_opcodes']) != set(Opcode):
+        raise RuntimeError(f'core vectors do not cover all {len(Opcode)} ISA opcodes')
     return {'status': 'pass', 'case_count': count, 'cases': cases,
             'clock_edges_compared': ticks, 'assertion_checks': checks,
             'executed_opcodes': manifest['executed_opcodes']}
@@ -95,7 +96,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
                           *[str(path.relative_to(ROOT)).replace('\\', '/') for path in ROOT.glob('emulator/*.py')],
                           *[str(path.relative_to(ROOT)).replace('\\', '/') for path in ROOT.glob('firmware/examples/*.asm')]]))
     report = {
-        'scope': 'Day 5 two processor cores with actual SRAM functional models; direct synchronous control only',
+        'scope': 'Two processor cores and directional mailboxes with actual SRAM functional models; direct synchronous control only',
         'ci_source_sha': os.environ.get('GITHUB_SHA'),
         'source_files_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in tracked},
         'pdk_models': manifest, 'tools': versions, 'simulation': simulation, 'structure': structure,
@@ -104,10 +105,10 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
                    'Control and memory requests are already synchronous; no serial SPI, CRC loader or CDC RTL is included.',
                    'COMMIT trusts the enclosing loader to validate complete image contents and CRC.',
                    'The timestamp is a shared external input; its final system counter is not integrated here.',
-                   'This run bypasses the serial host and Tiny Tapeout wrapper. Mailboxes and the independent monitor remain open.']}
+                   'This run bypasses the serial host and Tiny Tapeout wrapper. The independent monitor remains open.']}
     (output / 'core_rtl.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f"Core RTL PASS: {simulation['case_count']} cases, {simulation['clock_edges_compared']} edges, "
-          f"{simulation['assertion_checks']} checks; all 29 opcodes; two SRAM macros")
+          f"{simulation['assertion_checks']} checks; all {len(Opcode)} opcodes; two SRAM macros")
     print(f'Wrote {output / "core_rtl.json"}')
     return report
 

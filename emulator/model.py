@@ -5,7 +5,10 @@ It is not RTL, a pad/synchronizer model, or an implementation of the SPI loader.
 """
 from dataclasses import dataclass, field, replace
 
-from .isa import Opcode, decode
+from .isa import Instruction, Opcode, decode
+
+
+MAILBOX_DEPTH = 2
 
 
 class ModelError(RuntimeError):
@@ -48,8 +51,7 @@ class CoreState:
     _word: int | None = None
     _load_reg: int | None = None
     _load_value: int | None = None
-    _wait_pin: int | None = None
-    _wait_level: int | None = None
+    _waiting: Instruction | None = None
     _deadline: int | None = None
 
 
@@ -63,8 +65,7 @@ def _clear_pending(core):
     core._word = None
     core._load_reg = None
     core._load_value = None
-    core._wait_pin = None
-    core._wait_level = None
+    core._waiting = None
     core._deadline = None
 
 
@@ -87,6 +88,8 @@ class Machine:
         self.program_words = _integer('program_words', program_words, 1, 65536)
         self.data_words = _integer('data_words', data_words, 1, 65536)
         self.cores = [CoreState(data=[None] * data_words) for _ in range(2)]
+        # Indexed by sender. The other core is the sole reader of each FIFO.
+        self.mailboxes = [[], []]
         self.cycle = 0
 
     def _core(self, index):
@@ -99,10 +102,18 @@ class Machine:
         return core
 
     def reset(self):
-        """Invalidate both programs, clear control state and forget RAM contents."""
+        """Invalidate both programs, empty the FIFOs and forget RAM contents."""
         for core in self.cores:
             core.__dict__.update(CoreState(data=[None] * self.data_words).__dict__)
+        self.clear_mailboxes()
         self.cycle = 0
+
+    def clear_mailboxes(self):
+        """Discard queued messages only when neither engine is running."""
+        if any(core.running for core in self.cores):
+            raise ValueError('both cores must be stopped to clear mailboxes')
+        for queue in self.mailboxes:
+            queue.clear()
 
     def load(self, index, words):
         """Load a stopped core; malformed encodings remain available for tests."""
@@ -176,17 +187,34 @@ class Machine:
         core.oe = 0
         _clear_pending(core)
 
-    def _wait(self, core, index, inputs):
+    def _wait(self, core, index, inputs, next_mailboxes):
+        insn = core._waiting
+        # Both readiness tests use the queues at the start of this edge. A
+        # simultaneous push and pop are allowed only on a partially full FIFO.
+        if insn.op == Opcode.SEND:
+            ready = len(self.mailboxes[index]) < MAILBOX_DEPTH
+            cause = 'MAILBOX_FULL'
+            if ready:
+                next_mailboxes[index].append(core.regs[insn.a])
+        elif insn.op == Opcode.RECV:
+            peer = 1 - index
+            ready = bool(self.mailboxes[peer])
+            cause = 'MAILBOX_EMPTY'
+            if ready:
+                core.regs[insn.a] = next_mailboxes[peer].pop(0)
+        else:
+            ready = ((inputs >> insn.a) & 1) == insn.b
+            cause = 'WAIT_TIMEOUT'
         # Check the event before the deadline, including an exact-deadline tie.
-        if ((inputs >> core._wait_pin) & 1) == core._wait_level:
+        if ready:
             core.wait_result = 'EVENT'
             _finish(core)
         elif self.cycle >= core._deadline:
             core.wait_result = 'TIMEOUT'
-            self._capture(core, index, 'WAIT_TIMEOUT', inputs)
+            self._capture(core, index, cause, inputs)
             _finish(core)
 
-    def _advance(self, original, index, inputs):
+    def _advance(self, original, index, inputs, next_mailboxes):
         # RAM is shared with the old state until an ST copies it. Registers are
         # small and copied each step; program tuples and snapshots are immutable.
         core = replace(original, regs=list(original.regs))
@@ -204,7 +232,7 @@ class Machine:
             _finish(core)
             return core
         if core.phase == 'WAIT':
-            self._wait(core, index, inputs)
+            self._wait(core, index, inputs, next_mailboxes)
             return core
         if core.phase == 'SLEEP':
             if self.cycle >= core._deadline:
@@ -297,13 +325,12 @@ class Machine:
                     self._fault(core, index, 'PC_RANGE', inputs)
                     return core
                 next_pc = imm
-        elif op == Opcode.WAIT:
+        elif op in (Opcode.WAIT, Opcode.SEND, Opcode.RECV):
             core.wait_result = None
-            core._wait_pin = a
-            core._wait_level = b
+            core._waiting = insn
             core._deadline = self.cycle + imm
             core.phase = 'WAIT'
-            self._wait(core, index, inputs)
+            self._wait(core, index, inputs, next_mailboxes)
             return core
         elif op == Opcode.SLEEP:
             if imm:
@@ -334,9 +361,11 @@ class Machine:
         _integer('inputs', inputs, 0, 255)
         if isinstance(self.cycle, bool) or not isinstance(self.cycle, int) or self.cycle < 0:
             raise ValueError('cycle must be a nonnegative integer')
-        # Neither proposal observes another proposal's outputs or mutable state.
-        proposals = [self._advance(core, index, inputs)
+        # Stage FIFO edits so a ModelError in either core rolls back the edge.
+        next_mailboxes = [queue.copy() for queue in self.mailboxes]
+        proposals = [self._advance(core, index, inputs, next_mailboxes)
                      for index, core in enumerate(self.cores)]
+        self.mailboxes = next_mailboxes
         for core, proposal in zip(self.cores, proposals):
             core.__dict__.update(proposal.__dict__)
         output = 0

@@ -21,12 +21,20 @@ ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / 'reports/local/day9-gates'
 MACRO = 'RM_IHPSG13_1P_512x32_c2_bm_bist'
 INPUTS = ('info.yaml', 'test/Makefile', 'test/tb.v', 'test/test.py',
+          'firmware/examples/mailbox_worker.asm', 'firmware/examples/mailbox_client.asm',
           'tools/fetch_sram_models.py', 'tools/report_memory.py')
 TEST = 'test_serial_dual_core_pins'
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def stage_inputs(stage):
+    """Mirror the relative paths used by the testbench and its assembly files."""
+    for name in INPUTS:
+        (stage / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, stage / name)
 
 
 def run(args):
@@ -46,9 +54,7 @@ def run(args):
     # an earlier results.xml, netlist or simulation build from being reused.
     WORK.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(dir=WORK, prefix='run-'))
-    for name in INPUTS:
-        (stage / name).parent.mkdir(exist_ok=True)
-        shutil.copyfile(ROOT / name, stage / name)
+    stage_inputs(stage)
     test = stage / 'test'
     shutil.copyfile(netlist, test / 'gate_level_netlist.v')
     refs = args.pdk_root / 'ihp-sg13cmos5l/libs.ref'

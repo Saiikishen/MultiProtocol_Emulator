@@ -91,6 +91,10 @@ class Vectors:
                                                  for i, c in enumerate(machine.cores))
                     if valid:
                         deferred = lambda: [machine.start(i, entry) for i, entry in enumerate(entries)]
+                elif op == 7:
+                    valid = target == 3 and value == 0 and not any(c.running for c in machine.cores)
+                    if valid:
+                        deferred = machine.clear_mailboxes
                 elif legal_target:
                     if op == 0:
                         valid = not core.running and value == 0
@@ -172,7 +176,8 @@ class Vectors:
         stimulus = pack([(not reset, 1), (control is not None, 1), (op, 3), (target, 2), (value, 32),
                          (host is not None, 1), (htarget, 2), (write, 1), (space, 1), (address, 16),
                          (hvalue, 32), (pins, 8), (self.time & 0xffffffff, 32)])
-        other = pack([(ca, 1), (ce, 1), (ha, 1), (he, 1), (hr, 32), (output, 8), (enables, 8)])
+        other = pack([(ca, 1), (ce, 1), (ha, 1), (he, 1), (hr, 32), (output, 8), (enables, 8),
+                      (len(machine.mailboxes[0]), 2), (len(machine.mailboxes[1]), 2)])
         record = stimulus | (self.state(0) << 160) | (self.state(1) << 416) | (other << 672)
         record |= len(self.cases) << 736
         if self.previous_line is not None:
@@ -231,6 +236,145 @@ class Vectors:
                 'limits': ['Trusted COMMIT assumes complete image validation by the caller; no CRC loader is claimed.',
                            'Inputs are synchronized samples; timestamps are provided externally by the harness.',
                            'Uninitialized-memory values are excluded from this oracle and tested in the Day 4 four-state suite.']}
+
+
+def mailbox_cases(v):
+    """Exercise both directions with independent checks of the boundary cycles."""
+    def expect(condition, message):
+        if not condition:
+            raise RuntimeError(f'{v.name}: {message}')
+
+    def fill(sender, count):
+        v.load(sender, 'LDI R0,0x1234\nSEND R0,0\n' +
+               ('LDI R0,0x5678\nSEND R0,0\n' if count == 2 else '') + 'HALT')
+        v.command(3, sender)
+        v.until_halt()
+
+    for tx in (0, 1):
+        rx = 1 - tx
+        for count in (0, 1, 2):
+            for timeout in (0, 1):
+                v.begin_case(f'mailbox_pair_tx{tx}_count{count}_timeout{timeout}')
+                if count:
+                    fill(tx, count)
+                v.load(tx, f'LDI R7,0xaaaa\nSEND R7,{timeout}\nHALT')
+                v.load(rx, f'LDI R6,0xbbbb\nRECV R6,{timeout}\nHALT')
+                v.command(6, 3)
+                v.until_halt()
+                # Empty cannot bypass a push. Full cannot reuse a popped slot
+                # until the next edge. At one item the old head is returned.
+                word, expected = {
+                    (0, 0): (0xbbbb, [0xaaaa]),
+                    (0, 1): (0xaaaa, []),
+                    (1, 0): (0x1234, [0xaaaa]),
+                    (1, 1): (0x1234, [0xaaaa]),
+                    (2, 0): (0x1234, [0x5678]),
+                    (2, 1): (0x1234, [0x5678, 0xaaaa]),
+                }[count, timeout]
+                expect(v.machine.cores[rx].regs[6] == word, 'wrong received word')
+                expect(list(v.machine.mailboxes[tx]) == expected, 'wrong queue order')
+                if expected:
+                    v.load(rx, 'RECV R0,0\n' * len(expected) + 'HALT')
+                    v.command(3, rx)
+                    v.until_halt()
+
+        # A write at C+2 is visible at C+3. Vary the deadline on either side
+        # and check that an immediately following taken branch retires at R+2.
+        for timeout in (0, 2, 3, 4, 65535):
+            v.begin_case(f'mailbox_deadline_rx{rx}_{timeout}')
+            if timeout != 65535:
+                v.load(tx, 'LDI R7,0x2468\nSEND R7,0\nHALT')
+            success = timeout in (3, 4)
+            branch = 'JEV' if success else 'JTO'
+            v.load(rx, f'RECV R5,{timeout}\n{branch} done\nLDI R5,0xbad\ndone: HALT')
+            v.time = 0xfffffffd
+            if timeout == 65535:
+                v.command(3, rx)
+            else:
+                v.command(6, 3)
+            start = v.time + 1
+            resolution = start + (3 if success else timeout)
+            core = v.machine.cores[rx]
+            while v.time < resolution:
+                v.row()
+                expect(core.wait_result is None, 'wait resolved too early')
+            v.row()
+            expect(core.wait_result == ('EVENT' if success else 'TIMEOUT'), 'wrong result or tick')
+            if success:
+                expect(core.regs[5] == 0x2468 and core.snapshot is None, 'failed transfer')
+            else:
+                expect(core.snapshot.cause == 'MAILBOX_EMPTY' and
+                       core.snapshot.timestamp == resolution & 0xffffffff, 'bad timeout record')
+            v.row()
+            v.row()
+            expect(core.pc == 3 and core.phase == 'FETCH', 'recovery branch latency')
+            v.until_halt()
+
+    for action in ('stop_send', 'stop_recv', 'reset', 'reject_clear', 'collision'):
+        v.begin_case('mailbox_edge_' + action)
+        v.load(0, 'SEND R1,0\nHALT')
+        v.load(1, 'RECV R7,5\nHALT')
+        v.command(6, 3)
+        v.row()
+        if action == 'stop_send':
+            v.command(4, 0)  # Cancel the write at EXEC.
+        elif action == 'stop_recv':
+            v.row()          # Word is now available to the waiting peer.
+            v.command(4, 1)  # Cancel the pop at its first possible edge.
+        elif action == 'reset':
+            v.row()
+            v.row(reset=True)
+        elif action == 'reject_clear':
+            v.command(7, 3)
+        else:
+            v.row(control=(7, 3, 0), host=(0, 0, 1, 0, 0))
+        v.until_halt()
+
+    v.begin_case('mailbox_clear_and_independent_records')
+    for tx in (0, 1):
+        fill(tx, 2)
+    for target, value in [(0, 0), (2, 0), (3, 1)]:
+        v.command(7, target, value)
+    for tx in (0, 1):
+        v.load(tx, 'SEND R0,0\nSEND R1,1\nHALT')
+    v.command(6, 3)
+    for _ in range(4):
+        v.row()
+    v.command(5, 1)  # ACK collides with the second full timeout.
+    v.until_halt()
+    v.command(7, 3)
+    expect(not any(v.machine.mailboxes), 'global clear failed')
+    expect(all(c.snapshot.cause == 'MAILBOX_FULL' for c in v.machine.cores),
+           'clear changed the fault records')
+
+    v.begin_case('mailbox_sensor_request_reply')
+    for lane, role in enumerate(('worker', 'client')):
+        source = (ROOT / 'firmware/examples' / f'mailbox_{role}.asm').read_text(encoding='utf-8')
+        v.load(lane, source, owner=(1, 128)[lane], od=(0, 128)[lane])
+    v.command(6, 3)
+    for _ in range(32):
+        v.row(pins=0x5a)
+    v.command(4, 1)
+    v.memory(1, 0, 1, 0)
+    v.memory(1, 0, 1, 1)
+    expect(v.machine.cores[1].data[:2] == [0x5a, 0xbeb5], 'wrong SRAM round trip')
+    expect(list(v.machine.mailboxes[0]) == [0xd00e], 'missing completion token')
+    v.command(4, 0)
+    v.command(7, 3)
+
+    rng = random.Random(0x5a17)
+    for index in range(12):
+        v.begin_case(f'mailbox_seeded_duplex_{index:02d}')
+        for lane in (0, 1):
+            words = [encode(Opcode.LDI, a=i, imm=rng.randrange(65536)) for i in range(8)]
+            for _ in range(96):
+                op = rng.choice([Opcode.SEND, Opcode.RECV, Opcode.SEND, Opcode.RECV,
+                                 Opcode.SLEEP, Opcode.ACK, Opcode.ADDI])
+                a = rng.randrange(8) if op not in (Opcode.ACK, Opcode.SLEEP) else 0
+                words.append(encode(op, a=a, imm=rng.randrange(6) if op != Opcode.ACK else 0))
+            v.load(lane, words + [encode(Opcode.HALT)])
+        v.command(6, 3)
+        v.until_halt()
 
 
 def generate(output_dir):
@@ -296,7 +440,7 @@ HALT''', owner=255)
                  0x03800000, 0x03080000, 0x03000001, 0x0c000010, 0x10000001,
                  0x10010000, 0x13800000, 0x14010000, 0x16800000, 0x16020000,
                  0x19010000, 0x1a000001, 0x1b030000, 0x1b000001, 0x1c080000,
-                 0x0f000001, 0x1b800000]
+                 0x0f000001, 0x1b800000, 0x1d800000, 0x1d010000, 0x1e800000, 0x1e010000]
     for i, word in enumerate(malformed):
         v.begin_case(f'illegal_encoding_{i:02d}')
         v.load(0, [word], owner=255, data={0: 0x4321})
@@ -495,8 +639,9 @@ HALT''', owner=255)
         v.load(0, words)
         v.command(3)
         v.until_halt()
+    mailbox_cases(v)
     manifest = v.finish()
-    if manifest['executed_opcodes'] != list(range(29)):
+    if manifest['executed_opcodes'] != [int(op) for op in Opcode]:
         raise RuntimeError(f'incomplete valid opcode coverage: {manifest["executed_opcodes"]}')
     (Path(output_dir) / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')
     return manifest
@@ -507,4 +652,4 @@ if __name__ == '__main__':
     parser.add_argument('--output-dir', type=Path, default=ROOT / 'reports/local/core-vectors')
     args = parser.parse_args()
     result = generate(args.output_dir)
-    print(f"Generated {len(result['cases'])} cases and {result['total_ticks']} clock rows; all 29 opcodes covered")
+    print(f"Generated {len(result['cases'])} cases and {result['total_ticks']} clock rows; all {len(Opcode)} opcodes covered")

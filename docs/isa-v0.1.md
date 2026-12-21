@@ -1,9 +1,9 @@
 # Provisional ISA and cycle contract v0.1
 
 First published 25 November 2026. The [processor RTL](core-rtl.md) implements
-all 29 instructions. The [Tiny Tapeout wrapper](../src/project.v) connects two
-cores to private SRAMs and a serial loader. See [Day 7](../Day7.md) for the
-integrated build status. This ISA remains provisional while firmware sizing
+all 31 instructions, including the [Day 11 extension](../Day11.md). The
+[Tiny Tapeout wrapper](../src/project.v) connects both cores to private SRAMs
+and a serial loader. This ISA remains provisional while firmware sizing
 and physical timing are evaluated.
 
 ## Candidate state and encoding
@@ -14,7 +14,7 @@ Arithmetic wraps modulo 65536; no arithmetic flags or hidden carry state exist.
 Each RTL core stores 256 32-bit instructions and 256 16-bit data words.
 The Python model defaults to these capacities and allows 1 to 65,536 words
 per space. Both cores together expose 24,576 logical storage bits, excluding
-registers and diagnostics. The [SRAM mapping](memory-rtl.md) explains how the
+registers, mailbox storage and diagnostics. The [SRAM mapping](memory-rtl.md) explains how the
 two 512x32 physical banks provide that storage.
 
 Each instruction is `[opcode:8, a:4, b:4, immediate:16]`. The opcode values are
@@ -36,10 +36,12 @@ defines how those bytes are framed, checked and loaded over SPI.
 | 10-12 | IN Rd; OUT Rs; DIR Rs | Sample input byte; set output latch; set enable mask |
 | 13-15 | JMP target; JZ Rs, target; JNZ Rs, target | Absolute branches |
 | 16 | WAIT pin, level, timeout | Bounded wait for a sampled pin level |
-| 17-18 | JEV target; JTO target | Branch on the most recent WAIT result |
+| 17-18 | JEV target; JTO target | Branch on the latest WAIT, SEND or RECV result |
 | 19-1A | SLEEP ticks; ACK | Delay; acknowledge this engine's first-failure record |
 | 1B | PIN pin, LOW/HIGH/Z | Atomic output value/enable change for one pin |
 | 1C | BLTU Ra, Rb, target | Branch if Ra is unsigned-less-than Rb |
+| 1D | SEND Rs, timeout | Append Rs to this core's outgoing FIFO if space is available |
+| 1E | RECV Rd, timeout | Remove the oldest incoming word and copy it to Rd if available |
 
 LD/ST use a=destination/source register and b=address register. BLTU uses a/b
 for compared registers and immediate for target. WAIT uses a=pin, b=level0/1
@@ -72,13 +74,32 @@ Data RAM is uninitialized after reset. Reading a never-written location raises
 trap. Firmware must initialize memory it reads. Raw loader words may be malformed
 so illegal-encoding behavior can be exercised by the model.
 
+## Inter-core transfers
+
+Each direction has its own two-entry FIFO of 16-bit words. SEND and RECV use
+a=register (0..7), b=0 and immediate=timeout (0..65535). Both use the same
+result and deadline rule as WAIT. A successful transfer sets EVENT. A failed
+operation sets TIMEOUT without transferring a word or writing the destination.
+The first such failure records MAILBOX_FULL (8) for SEND or MAILBOX_EMPTY (9)
+for RECV. Firmware should branch before executing another wait or transfer.
+
+Readiness uses occupancy immediately before the sampling edge. When empty, a
+concurrent SEND becomes readable on the next edge. When full, a concurrent
+RECV frees space for the next edge. At occupancy one both may succeed and the
+receiver gets the original head. See [the timing examples](../Day11.md).
+
+STOP cancels the selected core's pending transfer even on a ready edge.
+Queued words survive STOP, HALT, faults, START and image replacement.
+Reset, device disable or a successful global CLEAR_MAILBOXES empties both
+queues. Clear them before starting an unrelated pair of programs.
+
 ## Wait and delay boundaries
 
-WAIT checks its condition first on EXEC at cycle C. The deadline is C+timeout.
+WAIT, SEND and RECV first check readiness on EXEC at cycle C. The deadline is C+timeout.
 While waiting it samples on every system tick, without blocking the peer. An
 event sampled exactly on the deadline wins. Timeout zero is an immediate poll.
-WAIT sets a separate result EVENT or TIMEOUT; JEV/JTO inspect it without clearing
-it. Before any WAIT, both predicates are false. Timeout is nonfatal and captures
+WAIT, SEND and RECV set a shared result EVENT or TIMEOUT. JEV/JTO inspect it
+without clearing it. Before the first such operation both predicates are false. Timeout is nonfatal and captures
 a first-failure record. Subsequent execution continues on the next FETCH edge.
 An immediately following JEV/JTO therefore executes two ticks after resolution.
 Output latches/enables hold during WAIT and SLEEP.
@@ -122,9 +143,9 @@ faults stop only the affected engine. HALT and explicit stop are not faults.
 
 The Python load/start/stop APIs provide direct model controls. The separate
 [serial loader](host-rtl.md) validates the image before starting an RTL core.
-Mailboxes/FIFOs, monitor rules, full snapshot occupancy fields, UART RX, complete
+Monitor rules, full snapshot occupancy fields, UART RX, complete
 SPI/I2C stacks and the Modbus server are not implemented in this milestone.
-This model covers instruction timing, bounded GPIO waits, basic fault capture
+This model covers instruction timing, bounded GPIO and mailbox waits, basic fault capture
 and independent execution. Change/version this contract if real memory latency
 or physical costs require it; do not claim it is frozen for fabrication.
 
@@ -144,7 +165,9 @@ python tools/report_model.py --output reports/local/model_examples.json
 ```
 
 Create `reports/local` before writing the assembler output on a fresh checkout.
-`Machine.load`, `configure_pins`, `write_data`, `start`, `stop`, `acknowledge`
+`Machine.mailboxes` holds the two queues indexed by sender. `clear_mailboxes()`
+requires both engines stopped. `load`, `configure_pins`, `write_data`, `start`,
+`stop`, `acknowledge`
 and `reset` are host-model methods. `tick(inputs)` returns a frame containing
 cycle, wrapped timestamp, input sample, driven output value and enable mask.
 Frame output bits outside the enable mask are zero; the harness supplies

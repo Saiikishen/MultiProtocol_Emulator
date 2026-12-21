@@ -35,6 +35,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog yosys
       - name: Compare both cores with the Python model and inspect synthesis
         run: python tools/run_core_rtl.py
+      - name: Check FIFO ordering and reachability over ten steps
+        run: yosys -q -l reports/local/core-rtl/mailbox-formal.log -s test/core/mailbox_formal.ys
       - uses: actions/upload-artifact@v7
         if: always()
         with:

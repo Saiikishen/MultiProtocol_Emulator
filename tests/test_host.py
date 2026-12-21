@@ -358,6 +358,57 @@ class HostTests(unittest.TestCase):
         self.assertEqual(self.ok(Command.READ_SNAPSHOT, core=1), bytes(12))
         self.ok(Command.ACK_SNAPSHOT, core=1)
 
+    def test_global_mailbox_status_is_directional_and_replayed_without_resampling(self):
+        self.assertEqual(self.ok(0x50), b'\x00\x00')
+        self.client.load_program(0, assemble('SEND R0,0\nSEND R0,0\nHALT'))
+        self.client.load_program(1, assemble('SEND R0,0\nHALT'))
+        self.ok(Command.START_BOTH, payload=bytes(4))
+        for _ in range(2):
+            self.machine.tick()
+        self.endpoint.exchange(raw_request(Command.MAILBOX_STATUS, seq=7))
+        prefix = self.endpoint.exchange(bytes(8))
+        self.assertEqual(prefix[6:8], b'\x01\x01')
+        for _ in range(4):
+            self.machine.tick()
+        self.assertEqual(self.fetch(), Response(7, Status.OK, b'\x01\x01'))
+        self.assertEqual(self.ok(Command.MAILBOX_STATUS), b'\x02\x01')
+        self.assertEqual(self.ok(0x51), b'')
+        self.assertEqual(self.ok(Command.MAILBOX_STATUS), bytes(2))
+
+    def test_invalid_mailbox_commands_or_running_peer_cannot_flush(self):
+        self.client.load_program(0, assemble('SEND R0,0\nHALT'))
+        self.client.load_program(1, assemble('HALT'))
+        self.ok(Command.START, core=0)
+        for _ in range(2):
+            self.machine.tick()
+        self.assert_rejected_without_mutation(Command.CLEAR_MAILBOXES, Status.CORE_RUNNING)
+        self.ok(Command.STOP, core=0)
+        self.ok(Command.START, core=1)
+        self.assert_rejected_without_mutation(Command.CLEAR_MAILBOXES, Status.CORE_RUNNING)
+        self.ok(Command.STOP, core=1)
+        for op in (Command.MAILBOX_STATUS, Command.CLEAR_MAILBOXES):
+            self.assert_rejected_without_mutation(op, Status.BAD_CORE, core=0)
+            for args in ({'address': 1}, {'count': 1}, {'payload': b'\x00'}):
+                self.assert_rejected_without_mutation(op, Status.BAD_FIELDS, **args)
+        self.assertEqual(self.ok(Command.MAILBOX_STATUS), b'\x01\x00')
+        self.endpoint.reset()
+        self.assertEqual(self.ok(Command.MAILBOX_STATUS), bytes(2))
+
+    def test_mailbox_timeouts_visible_to_host_and_clear_preserves_records(self):
+        # Core 0 polls an empty inbox on the same edge as the first push by core 1.
+        self.client.load_program(0, assemble('RECV R0,0\nHALT'))
+        self.client.load_program(1, assemble('SEND R0,0\nSEND R0,0\nSEND R0,1\nHALT'))
+        self.ok(Command.START_BOTH, payload=bytes(4))
+        for _ in range(9):
+            self.machine.tick(0xa5)
+        self.assertEqual(self.ok(Command.MAILBOX_STATUS), b'\x00\x02')
+        self.ok(Command.CLEAR_MAILBOXES)
+        self.assertEqual(self.ok(Command.MAILBOX_STATUS), bytes(2))
+        for core, cause, pc, timestamp in ((0, 9, 0, 1), (1, 8, 2, 6)):
+            record = self.ok(Command.READ_SNAPSHOT, core=core)
+            self.assertEqual(record, bytes([1, cause, core, 0xa5]) +
+                             pc.to_bytes(4, 'little') + timestamp.to_bytes(4, 'little'))
+
     def test_reset_discards_pending_response_and_invalidates_partial_upload(self):
         self.client.load_program(0, assemble('PIN 0,HIGH\nJMP 1'))
         self.ok(Command.CONFIG_PINS, core=0, payload=b'\x01\0')

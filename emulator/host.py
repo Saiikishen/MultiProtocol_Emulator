@@ -29,6 +29,8 @@ class Command(IntEnum):
     START_BOTH = 0x33
     READ_SNAPSHOT = 0x40
     ACK_SNAPSHOT = 0x41
+    MAILBOX_STATUS = 0x50
+    CLEAR_MAILBOXES = 0x51
 
 
 class Status(IntEnum):
@@ -56,7 +58,7 @@ PHASE_CODES = {'STOPPED': 0, 'FETCH': 1, 'EXEC': 2, 'LOAD': 3,
 WAIT_CODES = {None: 0, 'EVENT': 1, 'TIMEOUT': 2}
 CAUSE_CODES = {'WAIT_TIMEOUT': 1, 'PC_RANGE': 2, 'ILLEGAL_ENCODING': 3,
                'DATA_RANGE': 4, 'OPEN_DRAIN_HIGH': 5, 'PIN_OWNERSHIP': 6,
-               'MEMORY_RESPONSE': 7}
+               'MEMORY_RESPONSE': 7, 'MAILBOX_FULL': 8, 'MAILBOX_EMPTY': 9}
 
 
 @dataclass(frozen=True)
@@ -246,7 +248,8 @@ class HostEndpoint:
         except ValueError as exc:
             raise _CommandError(Status.BAD_COMMAND) from exc
         machine = self.machine
-        if command in (Command.INFO, Command.START_BOTH):
+        if command in (Command.INFO, Command.START_BOTH, Command.MAILBOX_STATUS,
+                       Command.CLEAR_MAILBOXES):
             _require(request.core == GLOBAL_CORE, Status.BAD_CORE)
         else:
             _require(request.core in (0, 1), Status.BAD_CORE)
@@ -254,6 +257,15 @@ class HostEndpoint:
             _shape(request)
             return bytes([VERSION, 2, MAX_PAYLOAD, 4, 2, 2, 8, 16]) + \
                 machine.program_words.to_bytes(4, 'little') + machine.data_words.to_bytes(4, 'little')
+        if command == Command.MAILBOX_STATUS:
+            _shape(request)
+            # Capture both counts now, including for a delayed or retried fetch.
+            return bytes(len(queue) for queue in machine.mailboxes)
+        if command == Command.CLEAR_MAILBOXES:
+            _shape(request)
+            _require(not any(core.running for core in machine.cores), Status.CORE_RUNNING)
+            machine.clear_mailboxes()
+            return b''
         if command == Command.START_BOTH:
             _shape(request, 4)
             entries = [int.from_bytes(request.payload[i:i + 2], 'little') for i in (0, 2)]

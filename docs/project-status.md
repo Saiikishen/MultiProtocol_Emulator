@@ -2,13 +2,15 @@
 
 Updated 21 December 2026
 
-The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 29 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 14 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
+The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 16 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
 
-**Day 10 cleared all measured electrical violations on the local 8×4 route.** The [new route](../Day10.md) passed setup, hold, slew, capacitance and fanout checks at all three tested corners. Minimum hold slack rose from 8.317 ps to 90.552 ps. The routed pin simulation, antenna checks and Netgen LVS passed. The separate [layout checks](../reports/day10_physical.json) found zero main-deck markers and four block-level density markers. The temporary SRAM model remains limited to static power analysis.
+**[Day 11](../Day11.md) adds two inter-core FIFOs with bounded SEND and RECV.** Each direction holds two 16-bit words. The wrapper test passed in RTL and on a pre-placement gate netlist. The [mapped estimate](../reports/day11_area.json) covers 32.9754% of the die by outline including both SRAMs. Routing, timing and precheck must be repeated for this RTL.
 
-[Day 9](../reports/day9_ci.json) is the latest revision verified on GitHub. Its fresh RTL build passed the official Tiny Tapeout precheck and gate simulation. The Day 10 build needs its own GitHub verification. Check the repair-applied metric and electrical counts because the fixed edits only run on the measured placement.
+**Day 10 cleared all measured electrical violations on the local 8×4 route.** The [Day 10 route](../Day10.md) passed setup, hold, slew, capacitance and fanout checks at all three tested corners. Minimum hold slack rose from 8.317 ps to 90.552 ps. The routed pin simulation, antenna checks and Netgen LVS passed. The separate [layout checks](../reports/day10_physical.json) found zero main-deck markers and four block-level density markers. The temporary SRAM model remains limited to static power analysis.
 
-The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, mailboxes, full protocol examples and hardware host driver remain open.
+[Day 9](../reports/day9_ci.json) is the latest revision verified on GitHub. Its fresh RTL build passed the official Tiny Tapeout precheck and gate simulation. The [Day 10 physical workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50736128530) needs its own verification. Check the repair-applied metric and electrical counts because the fixed edits only run on the measured placement.
+
+The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, occupancy at failure, full protocol examples and hardware host driver remain open.
 
 ## Competition and submission requirements
 
@@ -30,6 +32,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 8, 19 December | Single SPI request buffer, in-place read responses, congestion map and revised SRAM floorplan | [Serial and fault tests](../reports/day8_host.json), [mapped estimate](../reports/day8_area_screen.json), [stripe checks](../reports/day8_sram_stripes.json) and [local global route](../reports/day8_physical.json). Detailed routing and signoff remain open. |
 | Day 9, 20 December | Nine-cell input delay repair, SRAM power verification, post-fill extraction, layout and gate simulation | [Original route](../reports/day9_routed.json), [repair replay](../reports/day9_replay.json), [post-repair checks](../reports/day9_eco.json) and [pin test](../reports/day9_eco_gates.json). See [remaining limits](../Day9.md). |
 | Day 10, 21 December | Confirmed Day 9 on GitHub, compared two load-splitting strategies and repaired electrical and antenna violations | [Walkthrough](../Day10.md), [extracted comparison](../reports/day10_electrical.json), [physical checks](../reports/day10_physical.json) and [routed simulation](../reports/day10_gates.json). Local results only. |
+| Day 11, 21 December | Added two-entry directional FIFOs, SEND/RECV deadlines, SPI status and stopped-only clear. Two programs exchange an input sample and a reply. | [Walkthrough](../Day11.md), [local results](../reports/day11_verification.json), [bounded FIFO check](../reports/day11_formal.json) and [area estimate](../reports/day11_area.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -47,7 +50,7 @@ Day 6's three GitHub workflows passed at `6551a95c5aa3eafe0d183038870edee3341d5e
 
 ## Architecture and memory decisions
 
-The fabrication top has two identical engines sharing a clock and the 32-bit timestamp supplied by `mpe_system`, with private PCs, registers and execution state. The provisional ISA has 29 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe synchronized inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. `mpe_system` resets and gates outputs when disabled, and re-enabling requires configuration and reload. The [Tiny Tapeout wrapper](../src/project.v) connects this system to the chip pins.
+The fabrication top has two identical engines sharing a clock and the 32-bit timestamp supplied by `mpe_system`, with private PCs, registers and execution state. The provisional ISA has 31 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe synchronized inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. `mpe_system` resets and gates outputs when disabled, and re-enabling requires configuration and reload. The [Tiny Tapeout wrapper](../src/project.v) connects this system to the chip pins.
 
 The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**; unused upper data halfwords are padding. Full UART/SPI/I2C/RTU programs have not been sized. [Memory study](memory-plan.md)
 
@@ -61,8 +64,8 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 | Priority feature | Available now | Remaining acceptance work |
 | --- | --- | --- |
-| F1 Event or timeout | Model and RTL pin waits, event-wins deadline ties, explicit result branches, wrap/max-timeout and peer isolation tests | Mailbox-ready waits and measured recovery bounds through the final system |
-| F2 First-failure records | Per-core model and RTL records with cause, PC, timestamp and pins; first-record retention and capture-over-ACK tests; Day 6 coherent serial response capture | Monitor record, FIFO occupancy, extended cause priority and complete-system acceptance |
+| F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests | Benchmark against polling and verify the recovery path in complete applications |
+| F2 First-failure records | Per-core model and RTL records with cause, PC, timestamp and pins; first-record retention and capture-over-ACK tests; coherent serial response capture and live FIFO status | Monitor record, FIFO counts captured at failure, extended cause priority and complete-system acceptance |
 | F3 Independent timing monitor | Requirements for two selected signals and timing rules | Model, RTL, configuration, first-violation record and boundary/false-alarm tests |
 | F4 Stateful I2C fault sensor | Behavioral specification | Register-based firmware, NACK-first-N, bounded stretching and complete recovery demonstration |
 
@@ -77,12 +80,12 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Remaining checklist
 
-**14 items complete and 25 open.** Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
+**16 items complete and 23 open.** Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
 
 ### Gate 1 Integrate memory and the programmable core
 
 - [x] Validate the SRAM adapters against the pinned model; retain two macro instances in generic synthesis and record versions/hashes in the Day 4 result.
-- [x] Integrate the adapter into a reusable core implementing all 29 provisional opcodes; differential tests match register, PC, pin and fault behavior against the Python model.
+- [x] Integrate the adapter into a reusable core implementing all 31 provisional opcodes. Differential tests match register, PC, pin and fault behavior against the Python model.
 - [x] Verify FETCH/EXEC/LOAD and ST edge timing with the actual SRAM response; no additional instruction pipeline stage is needed for the tested contract.
 - [x] Implement declared image length/validity and address protection; unloaded starts, malformed instructions, out-of-range branches and data accesses fail predictably. Serial upload completeness and CRC acceptance are tracked in Gate 2.
 - [x] Implement and test reset, stop and restart across execution phases; STOP suppresses canceled requests, including an EXEC store.
@@ -109,13 +112,13 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ### Gate 4 Complete coordination and diagnostics
 
-- [ ] Freeze directional mailbox widths/depths, ordering and overflow behavior; extend ISA/host contracts and test full/empty concurrent operations.
-- [ ] Add bounded mailbox waits without hidden indefinite stalls; measure event-to-result, timeout overshoot and recovery-branch latency.
+- [x] Define mailbox width, depth, ordering and overflow behavior. The [ISA](isa-v0.1.md) and [host](host-interface.md) contracts cover simultaneous requests at all three occupancies.
+- [x] Add bounded mailbox waits. [Day 11](../Day11.md) tests a waiting receiver one tick after a send, exact timeout edges and a recovery branch two ticks after resolution.
 - [ ] Implement independent first-failure records for both cores and monitor; later failures cannot overwrite an unacknowledged record.
 - [ ] Specify simultaneous causes and same-clock acknowledgment/capture priority; test wrap, delayed host reads and independent source clearing.
 - [ ] Implement configurable pulse-width, cross-signal-window and missing-event monitor rules with explicit arming, limits and latency.
 - [ ] Verify monitor boundaries one tick below/at/above each threshold; distinguish I2C START/STOP from data-phase checks and document sampling uncertainty.
-- [ ] Prove focused invariants where practical: output ownership, bounded waits, record stability and FIFO ordering; retain assumptions and proof depth.
+- [ ] Prove focused invariants where practical. The [ten-step FIFO check](../reports/day11_formal.json) covers count and order. Ownership, wait bounds and record stability remain open.
 
 ### Gate 5 Finish firmware and useful demonstrations
 
@@ -138,6 +141,6 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Completion sequence and principal risks
 
-Verify the Day 10 revision on GitHub and check the applied flag, all three electrical reports and the official precheck. Confirm how shuttle integration handles the four metal-density markers. Re-extract after any design change. A different placement requires a new repair plan. Size the protocol firmware and specify the monitor and mailboxes in parallel. Reserve time to repeat the checks with the final features before 18 January.
+Verify the Day 10 revision on GitHub and check the applied flag, all three electrical reports and the official precheck. Confirm how shuttle integration handles the four metal-density markers. Re-extract after any design change. A different placement requires a new repair plan. Repeat physical checks for Day 11. Capture FIFO occupancy with first failures, specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.

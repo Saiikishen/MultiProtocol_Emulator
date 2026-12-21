@@ -27,6 +27,15 @@ scenarios with 924 checks**. The new fault case checks that a read failing
 after one acknowledged word returns an empty error response and leaves the
 next successful read clean.
 
+Day 11 adds two global commands and expands the suite to 23 serial scenarios
+and eight controller fault scenarios. The controller captures both counts
+in sender order when it dispatches `MAILBOX_STATUS`. The test interrupts the
+response fetch after eight bytes. After a GPIO edge releases a waiting
+sender, the retained response must still report the old counts. A new request
+must report the additional word. The tests also reject a clear while either
+engine is running and verify that a missing clear acknowledgment times out
+without issuing a second request.
+
 | Group | Acceptance checks |
 | --- | --- |
 | Reset and discovery | Safe outputs, invalid images, literal INFO geometry, empty snapshot, idle poll |
@@ -44,6 +53,7 @@ next successful read clean.
 | Pin ownership | Disjoint masks, open-drain subsets, ownership conflict, active-high open-drain fault and selected STOP release |
 | Dual start | An unloaded peer or invalid entry starts neither engine; successful START BOTH changes both running bits on one edge |
 | Diagnostics | Independent first-failure records, source/cause/PC/timestamp/pins, selected ACK and coherent live STATUS |
+| Inter-core mailboxes | Check full and empty causes and timestamps, sender order, immutable status replay, retained data across STOP, rejected clears, and a global clear that preserves fault records |
 | Timing isolation | A live pin loop preserves every 18/20-tick edge interval throughout host traffic, rejected running-target commands, peer upload/run and status replay |
 | Busy window | A response that becomes ready after CS assertion cannot appear in or be consumed by that already-started busy transaction |
 | Reset and disable | Reset during request bits, processing, pending response and response bits; disable releases pins and requires image reload |

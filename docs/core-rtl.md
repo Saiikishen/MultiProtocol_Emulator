@@ -1,6 +1,6 @@
-# Day 5 processor and dual-core RTL contract
+# Processor and dual-core RTL contract
 
-7 December 2026. `src/mpe_core.v` implements all 29 operations in the provisional
+Updated 21 December 2026. `src/mpe_core.v` implements all 31 operations in the provisional
 [ISA](isa-v0.1.md). `src/mpe_dual_core.v` instantiates two copies and connects
 them to the Day 4 private SRAM banks. The integration has a direct, synchronous
 control and memory interface for verification and bring-up. It is not the serial
@@ -47,6 +47,21 @@ The common `timestamp[31:0]` input is sampled when a record is captured. The
 enclosing `mpe_system` supplies a shared system-tick counter. Wait and sleep
 duration counters are independent of timestamp wrap.
 
+## Inter-core FIFO datapath
+
+Two `mpe_mailbox` instances in `mpe_dual_core.v` each hold a head, a tail and
+a two-bit occupancy. Sender 0 owns `mailbox_counts[1:0]` and sender 1 owns
+`mailbox_counts[3:2]`. Each receiver reads only the peer's head. Ready and
+valid depend solely on registered counts. Simultaneous push and pop at count
+one return the old head and install the new word without changing the count.
+
+SEND and RECV reuse the WAIT phase and countdown. The engine saves a register
+index and wait kind so the SRAM response can expire. Legal EXEC or pending
+WAIT can issue a transfer. An accepted STOP suppresses it. Timeout causes
+MAILBOX_FULL (8) and MAILBOX_EMPTY (9) are nonfatal. The host can read live
+counts separately from the first-failure record. See [Day 11](../Day11.md)
+for timing and [bounded FIFO checks](../reports/day11_formal.json).
+
 ## Direct synchronous control port
 
 The top accepts `control_req`, `control_op[2:0]`, `control_core[1:0]` and
@@ -65,8 +80,9 @@ queue, serial framing, sequence correlation or CRC at this interface.
 | STOP | 4 | Core 0/1; value zero | Cancel execution and current memory request; release outputs |
 | ACK | 5 | Core 0/1; value zero | Clear this engine's previous first-failure record without pausing execution |
 | START BOTH | 6 | Target 3; core-0 entry in 15:0, core-1 entry in 31:16 | Validate both stopped, valid images and entries before starting either |
+| CLEAR MAILBOXES | 7 | Target 3, value zero | Both engines stopped and no memory request. Empty both FIFOs and retain all snapshots |
 
-Code 7, invalid targets and nonzero reserved value fields are rejected. Rejected
+Invalid targets and nonzero reserved value fields are rejected. Rejected
 commands do not pause execution or alter registers, pins, memory, waits or
 failure records. Their error response is still produced. There is one control
 request per edge, so ownership checks compare against the peer's existing mask;
@@ -155,6 +171,6 @@ Core 0 occupies the low slice of every packed field. The signals `running`,
 with R0 in that core's lowest 16 bits. These signals stay inside the wrapper.
 The host reads selected fields through STATUS and READ_SNAPSHOT.
 
-Mailboxes, the independent timing monitor and complete protocol firmware remain
+The independent timing monitor and complete protocol firmware remain
 open. Physical clock rates, SRAM power connectivity and routed area require
 evidence from the integrated build described in [Day 7](../Day7.md).

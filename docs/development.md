@@ -59,7 +59,8 @@ adversarial transfer tests and a host-loaded two-core demo. Read the
 [Day 3 walkthrough](../Day3.md) for the commands and expected results.
 
 Review physical SPI/CDC timing, SRAM placement and power, complete firmware
-capacity and the monitor/mailbox parameters against [Day 7](../Day7.md).
+capacity and monitor parameters as logic grows. [Day 11](../Day11.md)
+sets the FIFO depth at two 16-bit words in each direction.
 The integrated design uses one SRAM macro per core. Physical feasibility
 depends on the implementation evidence for the actual emulator.
 

@@ -1,0 +1,9 @@
+# Run from the repository root with yosys -s test/core/mailbox_formal.ys
+read_verilog -formal src/mpe_dual_core.v test/core/mailbox_formal.v
+prep -top mailbox_formal -flatten
+async2sync
+opt_clean
+# Start in reset. All subsequent inputs, including reset, are unconstrained.
+sat -verify -seq 10 -set-at 1 rst_n 0 -prove-asserts
+# A witness must exist for simultaneous requests at all three occupancies.
+sat -falsify -seq 10 -set-at 1 rst_n 0 -prove exercised 0 -show-inputs -show-outputs

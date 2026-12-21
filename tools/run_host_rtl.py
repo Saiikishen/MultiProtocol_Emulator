@@ -123,7 +123,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
             'Reset or disable invalidates programs and uploads without clearing SRAM; reinitialize required data.',
             'Uninitialized data has no hardware validity tracking; initialize it before reading.',
             'INTERNAL_ERROR signals a bus integration failure; reset/reload after it, since acknowledged writes cannot be rolled back.',
-            'Mailboxes, independent timing monitor and full protocol firmware remain future work.'
+            'The independent timing monitor and full protocol firmware remain future work.'
         ]}
     (output / 'host_rtl.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f"Host RTL PASS: {simulation['case_count']} cases, {simulation['assertion_checks']} checks; two SRAM macros")

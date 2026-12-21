@@ -19,5 +19,7 @@
   "reset_during_partial_request_and_pending_response",
   "reset_during_request_processing_discards_side_effects",
   "disable_safely_releases_and_requires_reload",
-  "serial_loaded_crc_kernel_with_concurrent_gpio"
+  "serial_loaded_crc_kernel_with_concurrent_gpio",
+  "mailbox_directional_counts_errors_and_clear",
+  "mailbox_live_replay_and_stopped_only_clear"
 ]
