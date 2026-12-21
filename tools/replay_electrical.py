@@ -1,8 +1,8 @@
-"""Reproduce the Day 10 load-splitting experiment on the Day 9 CMOS5L route.
+"""Repair sampled inputs and split measured loads on the CMOS5L emulator.
 
-The Day 9 plugin directory supplies a pre-fill database. The matching
-post-fill run supplies the actual OpenSTA electrical violations. Coordinates
-and driver pin roles are specific to this checked placement. See Day10.md.
+The plugin directory supplies a pre-fill database. The matching post-fill
+run supplies OpenSTA violations. Only replay physical pin edits on their
+measured routes. See daily_updates/Day10.md and daily_updates/Day11.md.
 """
 import argparse
 import json
@@ -14,15 +14,16 @@ import subprocess
 if __package__:
     from .collect_routed import digest, unique
     from .compare_electrical import CORNERS, summarize
-    from .replay_input_eco import TOP, LIBS, routing_header, verified
+    from .replay_input_eco import CELL, TOP, LIBS, routing_header, verified
 else:
     from collect_routed import digest, unique
     from compare_electrical import CORNERS, summarize
-    from replay_input_eco import TOP, LIBS, routing_header, verified
+    from replay_input_eco import CELL, TOP, LIBS, routing_header, verified
 
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "tools/electrical_targets.json"
+MAILBOX_MANIFEST = ROOT / "tools/mailbox_electrical_targets.json"
 PITCH = 480  # nm
 PORTS = ("ui_in[2]", "ui_in[1]", *(f"uio_in[{i}]" for i in range(8)), "ui_in[0]")
 
@@ -33,23 +34,21 @@ def signal_nets(design):
         r"^    - (\S+) ((?:\( \S+ \S+ \)\s+)+)\+ USE SIGNAL", design, re.M)}
 
 
-def failed_nets(nets, run):
+def failed_nets(nets, run, manifest):
     # Check the reported totals against the metrics before using the pin names.
     summary = summarize(run)
     if summary["design"] != TOP or summary["clock_ns"] != 50:
         raise ValueError("Expected the 50 ns emulator")
     sta = unique(run, "[0-9]*-openroad-stapostpnr")
     lookup = {f"{i}/{pin}": name for name, terms in nets.items() for i, pin in terms}
-    evidence = json.loads((ROOT / "reports/day9_eco.json").read_bytes())["run_sha256"]
+    evidence = manifest["checks_sha256"]
     failed = set()
     for corner in CORNERS:
-        checks = verified(sta / corner / "checks.rpt", evidence[f"11-openroad-stapostpnr/{corner}/checks.rpt"]).decode()
+        checks = verified(sta / corner / "checks.rpt", evidence[corner]).decode()
         body = checks.split("report_check_types -max_slew -max_cap -max_fanout -violators")[1]
         for row in body.split("report_parasitic_annotation")[0].splitlines():
             if "(VIOLATED)" in row:
                 failed.add(lookup[row.split()[0]])
-    if len(failed) != 97:
-        raise ValueError("Expected 97 unique failing nets on the Day 9 placement")
     return failed
 
 
@@ -76,11 +75,13 @@ class Sites:
                      re.findall(r"^ROW ROW_\S+ CoreSite 2880 (\d+) (\S+) DO (\d+)", design, re.M)}
         self.busy = {y: set() for y in self.rows}
         self.coords = {}
+        self.masters = {}
         for name, master, x, y in re.findall(
                 r"    - (\S+) (sg13cmos5l_\S+) [^\n]*?\+ (?:PLACED|FIXED) \( (\d+) (\d+) \)", design):
             x, y = int(x), int(y)
             self.busy[y].update(range(x, x + self.width[master], PITCH))
             self.coords[name] = (x // 1000, y // 1000)
+            self.masters[name] = master
 
     def reserve(self, cell, x_um, y_um):
         x = round(x_um * 1000 / PITCH) * PITCH
@@ -125,44 +126,62 @@ def plan(nets, failed, sites, sram_lef):
                 target = 0.60 * x + 0.40 * a, 0.60 * y + 0.40 * b
             edits.append((group, "buf_4", *sites.reserve("buf_4", *target)))
 
-    # These eleven sampled inputs had less than 100 ps of fast-corner hold slack.
+    # Base hold protection on the live input connections, independently
+    # of which (if any) internal electrical targets match this placement.
     for port in PORTS:
-        load, = [term for term in nets[port] if term[0] != "PIN"]
-        if load[1] != "A":
+        terms = nets.get(port, [])
+        loads = [term for term in terms if term[0] != "PIN"]
+        if len(terms) != 2 or ("PIN", port) not in terms or len(loads) != 1:
+            raise ValueError(f"Expected a single load on {port}")
+        load, = loads
+        if load[1] != "A" or sites.masters.get(load[0]) != CELL:
             raise ValueError(f"Unexpected input load on {port}")
         edits.append(([load], "dlygate4sd3_1", *sites.reserve("dlygate4sd3_1", *position(load))))
     return edits
 
 
-def refinement(first):
-    """The first wide repair exposed four electrical and ten antenna pin failures."""
-    design = verified(first / "routed.def",
-                      "f321817376f464055b9ac73c0e1e550d4a4b79c52da6ccadc2c809ec8903dfd8").decode()
-    odb = verified(first / "routed.odb",
-                   "5d388d6eb3dd8ef339b3a14ed405fa8e636ee608e4c7733c500752ba3a99b6c9")
-    report = verified(first / "ant.rpt",
-                      "57eff7ea20c0660081ab8f609bfa84cb845299fd32eb8d12a3e20374af769adc").decode()
-    # Exact legal sites on this placement. Split the remote loads of net1091,
-    # protect the two newly overloaded SRAM outputs and the slow DIN[8], and
-    # separate the distant sink of d10net36 before adding its two diodes.
-    edits = [
-        ([("_21653_", "S0"), ("_22518_", "S0"), ("_21820_", "S0")], "buf_4", 505440, 404460, "R0"),
-        ([("_24300_", "A")], "buf_4", 1500480, 207900, "R0"),
-        ([("system_i.engines.memory.bank0.sram", "A_DIN[8]")], "buf_4", 1352160, 215460, "R0"),
-        ([("_26045_", "A")], "buf_4", 1456800, 491400, "MX"),
-        ([("_25554_", "A")], "buf_4", 535200, 464940, "R0"),
-    ]
-    return design, odb, report, edits
+VIEWS = {"def": "def", "odb": "odb", "nl.v": "v", "pnl.v": "pnl.v"}
 
 
-def prepare(step, run, pdk, out, sram_only, first=None):
-    # These files are byte-identical to the independent Day 9 replay. The
-    # DEF pin naming, row format and SRAM orientations are deliberately fixed.
-    manifest = json.loads(MANIFEST.read_bytes())
+def select_manifest(step, base="routed", warn=None):
+    """Require all four views to match a single pre-fill checkpoint."""
+    candidates = [json.loads(p.read_bytes()) for p in (MANIFEST, MAILBOX_MANIFEST)]
+    for ext, routed_ext in VIEWS.items():
+        filename = base + "." + (routed_ext if base == "routed" else ext)
+        checksum = digest(step / filename)
+        candidates = [m for m in candidates if m["input_sha256"][ext] == checksum]
+        if not candidates:
+            reason = f"Unrecognized {filename} after the initial hold repair."
+            if warn is None:
+                raise ValueError(reason)
+            warn(reason + " Skipping fixed load edits. Review the new STA reports.")
+            return None
+    manifest, = candidates
+    return manifest
+
+
+def refinement(first, spec):
+    """Only use the measured follow-up sites and antenna list on their original route."""
+    expected = spec["first_sha256"]
+    design, odb, report = (verified(first / name, expected[name])
+                           for name in ("routed.def", "routed.odb", "ant.rpt"))
+    edits = [([tuple(t) for t in group], cell, x, y, orient)
+             for group, cell, x, y, orient in spec["buffers"]]
+    return design.decode(), odb, report.decode(), edits
+
+
+def prepare(step, run, pdk, out, sram_only, first=None, *, manifest=None):
+    """An unrecognized placement may receive input delays only, never fixed edits."""
     base = TOP if run else "routed"
-    checkpoint = manifest["input_sha256"]
-    design = verified(step / (base + ".def"), checkpoint["def"]).decode()
-    odb = verified(step / (base + ".odb"), checkpoint["odb"])
+    if manifest is None:
+        if first or run or sram_only:
+            raise ValueError("Only a fresh input-delay pass can run without a manifest")
+        design = (step / "routed.def").read_text()
+        odb = (step / "routed.odb").read_bytes()
+    else:
+        checkpoint = manifest["input_sha256"]
+        design = verified(step / (base + ".def"), checkpoint["def"]).decode()
+        odb = verified(step / (base + ".odb"), checkpoint["odb"])
     libs = pdk / "libs.ref"
     std_lef = verified(libs / "sg13cmos5l_stdcell/lef/sg13cmos5l_stdcell.lef",
                        "c47c436758ae87288324aa1f5a84fcc8faf813bf19df1a400b32258fff4e1219")
@@ -171,8 +190,10 @@ def prepare(step, run, pdk, out, sram_only, first=None):
     sdc = verified(ROOT / "src/mpe.sdc", "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54")
     models = {Path(k).name: verified(libs / k, v) for k, v in LIBS.items()}
     diodes = []
+    start = 0
     if first:
-        design, odb, report, edits = refinement(first)
+        start = len(json.loads((first / "targets.json").read_bytes()))
+        design, odb, report, edits = refinement(first, manifest["refinement"])
         sites = Sites(design, std_lef.decode())
         for section in report.split("Pin:")[1:]:
             if "(VIOLATED)" in section:
@@ -183,9 +204,9 @@ def prepare(step, run, pdk, out, sram_only, first=None):
         changed = {lookup[g[0]] for g, *_ in edits} | {lookup[i, t] for i, t, *_ in diodes}
     else:
         nets = signal_nets(design)
-        failed = set(manifest["nets"])
-        if run and failed != failed_nets(nets, run):
-            raise ValueError("Pinned net list differs from the Day 9 reports")
+        failed = set(manifest["nets"]) if manifest is not None else set()
+        if run and failed != failed_nets(nets, run, manifest):
+            raise ValueError("Pinned net list differs from the extracted reports")
         if sram_only:
             failed = {n for n in failed if any(i.endswith(".sram") for i, pin in nets[n])}
         edits = plan(nets, failed, Sites(design, std_lef.decode()), sram_lef.decode())
@@ -244,10 +265,11 @@ proc protect {num i t x y ori} {
 }
 """
     # Destroy one wire per original net, including those split more than once.
-    for i, t in sorted(nets[name][-1] for name in changed):
+    pins = (next(term for term in reversed(nets[name]) if term[0] != "PIN") for name in changed)
+    for i, t in sorted(pins):
         script += f"odb::dbWire_destroy [[[load_pin {{{i}}} {{{t}}}] getNet] getWire]\n"
     script += "global_route -start_incremental\n"
-    for index, (group, cell, x, y, orient) in enumerate(edits, 142 if first else 0):
+    for index, (group, cell, x, y, orient) in enumerate(edits, start):
         loads = " ".join(f"{i} {t}" for i, t in group)
         script += f"edit {index} {cell} {x} {y} {orient} {{{loads}}}\n"
     for index, (inst, pin, x, y, orient) in enumerate(diodes):
@@ -315,27 +337,29 @@ def route_metrics(log, drc):
             "route__vias": int(re.findall(r"Total number of vias = (\d+)", log)[-1])}
 
 
-def validate(original, out, first=None):
+def validate(original, out, first=None, *, manifest=None):
     metrics = route_metrics((out / "drt.log").read_text(), (out / "eco.drc").read_text())
     edits = json.loads((out / "targets.json").read_bytes())
     if first:
+        previous = json.loads((first / "targets.json").read_bytes())
         intermediate = (first / "routed.def").read_text()
-        verify_signals(original, intermediate, json.loads((first / "targets.json").read_bytes()))
-        verify_signals(intermediate, (out / "routed.def").read_text(), edits, 142,
-                       json.loads((out / "diodes.json").read_bytes()))
-        expected = json.loads(MANIFEST.read_bytes())["output_sha256"]
-        for ext, checksum in expected.items():
-            if digest(out / f"routed.{ext}") != checksum:
-                raise ValueError(f"Unexpected final {ext} view after electrical repair")
+        verify_signals(original, intermediate, previous)
+        protection = out / "diodes.json"
+        diodes = json.loads(protection.read_bytes()) if protection.exists() else []
+        verify_signals(intermediate, (out / "routed.def").read_text(), edits, len(previous), diodes)
     else:
         verify_signals(original, (out / "routed.def").read_text(), edits)
+    if manifest is not None:
+        for ext in VIEWS.values():
+            if digest(out / f"routed.{ext}") != manifest["output_sha256"][ext]:
+                raise ValueError(f"Unexpected final {ext} view after electrical repair")
     return metrics
 
 
-def finish(step, out, first=None):
-    """Only hand a checked route to the downstream fill, extraction and LVS stages."""
+def finish(step, out, metrics):
+    """Hand a checked route to the downstream fill, extraction and LVS stages."""
     state = json.loads((step / "state_out.json").read_bytes())
-    state["metrics"].update(validate((step / (TOP + ".def")).read_text(), out, first))
+    state["metrics"].update(metrics)
     for key, ext in (("nl", "v"), ("pnl", "pnl.v"), ("odb", "odb"), ("def", "def")):
         path = out / f"routed.{ext}"
         if not path.stat().st_size:
@@ -352,35 +376,36 @@ def route(directory):
                            stdout=log, stderr=subprocess.STDOUT, cwd=directory, check=True)
 
 
-def repair_for_build(step, pdk, out, warn):
-    """Replay only on a known route. Never apply fixed pin edits to a changed design."""
-    expected = json.loads(MANIFEST.read_bytes())["input_sha256"]
-    for ext, filename in (("def", "routed.def"), ("odb", "routed.odb"),
-                          ("nl.v", "routed.v"), ("pnl.v", "routed.pnl.v")):
-        if digest(step / filename) != expected[ext]:
-            warn(f"Day 10 electrical repair skipped. {filename} changed after input delay repair. "
-                 "Measure the new route and review its electrical limits.")
-            return None
-    first = out.with_name(out.name + "-first")
-    prepare(step, None, pdk, first, False)
-    route(first)
-    prepare(step, None, pdk, out, False, first)
+def replay(step, run, pdk, out, manifest, sram_only=False):
+    first = None
+    if manifest is not None and "refinement" in manifest and not sram_only:
+        first = out.with_name(out.name + "-first")
+        prepare(step, run, pdk, first, False, manifest=manifest)
+        route(first)
+    prepare(step, run, pdk, out, sram_only, first, manifest=manifest)
     route(out)
-    return validate((step / "routed.def").read_text(), out, first)
+    base = TOP if run else "routed"
+    return validate((step / (base + ".def")).read_text(), out, first,
+                    manifest=None if sram_only else manifest)
+
+
+def repair_for_build(step, pdk, out, warn):
+    """Protect the sampled pins even when no placement-specific load plan applies."""
+    manifest = select_manifest(step, warn=warn)
+    metrics = replay(step, None, pdk, out, manifest)
+    metrics["project__electrical_repair__applied"] = int(manifest is not None)
+    metrics["project__sampled_input_delays__applied"] = 1
+    return metrics
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", type=Path, help="Day 9 project-inputholdrepair step")
-    parser.add_argument("run", type=Path, help="Matching Day 9 post-fill run")
+    parser.add_argument("step", type=Path, help="Pre-fill project-inputholdrepair step")
+    parser.add_argument("run", type=Path, help="Matching post-fill run")
     parser.add_argument("pdk", type=Path, help="Path to ihp-sg13cmos5l")
     parser.add_argument("out", type=Path, help="Fresh working directory")
     parser.add_argument("--sram-only", action="store_true", help="Limit electrical repairs to SRAM nets")
     args = parser.parse_args()
-    first = None if args.sram_only else args.out.with_name(args.out.name + "-first")
-    if first:
-        prepare(args.step, args.run, args.pdk, first, False)
-        route(first)
-    prepare(args.step, args.run, args.pdk, args.out, args.sram_only, first)
-    route(args.out)
-    finish(args.step, args.out, first)
+    manifest = select_manifest(args.step, TOP)
+    metrics = replay(args.step, args.run, args.pdk, args.out, manifest, args.sram_only)
+    finish(args.step, args.out, metrics)

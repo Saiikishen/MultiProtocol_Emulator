@@ -1,0 +1,212 @@
+{
+  "scope": "Day 11 hold and electrical repair. Local replay from the failed GitHub routed checkpoint, with new routing, fill, extraction and gate simulation.",
+  "source": {
+    "run_id": 50740383890,
+    "sha": "ccdcfd3fbcae5c684f5ecc760b052bafe9178c9c",
+    "artifact": 17414925561,
+    "step": "46-project-inputholdrepair",
+    "other_failed_run": 50741436908
+  },
+  "pdk": "ihp-sg13cmos5l",
+  "rc": "nominal",
+  "clock_period_ns": 50,
+  "image": "ghcr.io/librelane/librelane@sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07",
+  "sck_to_first_stage": {
+    "path": "ui_in[1] -> _34925_/D",
+    "corner": "nom_fast_1p32V_m40C",
+    "hold_slack_ns": {
+      "failed": -0.066153,
+      "input_only": 0.17516,
+      "selected": 0.175077
+    }
+  },
+  "post_fill": {
+    "failed": {
+      "nom_fast_1p32V_m40C": {
+        "hold_ns": -0.066153,
+        "setup_ns": 28.037136,
+        "setup_violations": 0,
+        "hold_violations": 1,
+        "max_slew_violations": 12,
+        "max_cap_violations": 13,
+        "max_fanout_violations": 13
+      },
+      "nom_typ_1p20V_25C": {
+        "hold_ns": 0.123891,
+        "setup_ns": 27.176779,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 25,
+        "max_cap_violations": 13,
+        "max_fanout_violations": 13
+      },
+      "nom_slow_1p08V_125C": {
+        "hold_ns": 0.477686,
+        "setup_ns": 25.640212,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 51,
+        "max_cap_violations": 13,
+        "max_fanout_violations": 13
+      }
+    },
+    "input_only": {
+      "nom_fast_1p32V_m40C": {
+        "hold_ns": 0.081342,
+        "setup_ns": 28.036537,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 12,
+        "max_cap_violations": 13,
+        "max_fanout_violations": 13
+      },
+      "nom_typ_1p20V_25C": {
+        "hold_ns": 0.283083,
+        "setup_ns": 27.17593,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 25,
+        "max_cap_violations": 13,
+        "max_fanout_violations": 13
+      },
+      "nom_slow_1p08V_125C": {
+        "hold_ns": 0.600067,
+        "setup_ns": 25.638823,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 51,
+        "max_cap_violations": 13,
+        "max_fanout_violations": 13
+      }
+    },
+    "selected": {
+      "nom_fast_1p32V_m40C": {
+        "hold_ns": 0.081014,
+        "setup_ns": 28.036521,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 0,
+        "max_cap_violations": 0,
+        "max_fanout_violations": 0
+      },
+      "nom_typ_1p20V_25C": {
+        "hold_ns": 0.283083,
+        "setup_ns": 27.175901,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 0,
+        "max_cap_violations": 0,
+        "max_fanout_violations": 0
+      },
+      "nom_slow_1p08V_125C": {
+        "hold_ns": 0.600067,
+        "setup_ns": 25.638777,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 0,
+        "max_cap_violations": 0,
+        "max_fanout_violations": 0
+      }
+    }
+  },
+  "sampled_inputs": [
+    "ui_in[2]",
+    "ui_in[1]",
+    "uio_in[0]",
+    "uio_in[1]",
+    "uio_in[2]",
+    "uio_in[3]",
+    "uio_in[4]",
+    "uio_in[5]",
+    "uio_in[6]",
+    "uio_in[7]",
+    "ui_in[0]"
+  ],
+  "new_cells": {
+    "delay": 11,
+    "buffer": 74,
+    "antenna_diode": 1
+  },
+  "routing": {
+    "route__drc_errors": 0,
+    "route__wirelength": 1848357,
+    "route__vias": 181134,
+    "project__electrical_repair__applied": 1,
+    "project__sampled_input_delays__applied": 1
+  },
+  "route_checks": {
+    "antenna_nets": 0,
+    "antenna_pins": 0,
+    "replay": "LibreLane plugin replay on the downloaded Day 11 post-route design. Three fresh OpenROAD incremental global routes. Reused the measured detailed routes only after matching the Tcl files, libraries, SDC, and the input ODB and DEF hashes.",
+    "output_sha256": {
+      "odb": "89ef9dd0fb1ef87031791d58ce6e8055a86cd40b16cb9c0f71d0cf15a9ed5a1b",
+      "def": "5b59f99fef26229d694de816f7618891e2dc34c8a6d3e6288ec9bd92e4788ff6",
+      "nl.v": "52a120c2519489e987454946f534e39f987be7d533c464c43769b51047dbec22",
+      "pnl.v": "6cae3e1aae763bb61e68f5bf0c8e2e02faa0149e974abf423360d42f1000c8d4"
+    }
+  },
+  "sram_bridge_geometry": {
+    "geometry_check": "pass",
+    "psm_boxes_explained": 34,
+    "metal4_vs_lef_supply_xor_nm2": 0,
+    "connectivity_model": "SRAM LEF with verified obstruction openings for IR only. Routed DEF round-trip identical.",
+    "rail_checks_passed": [
+      "VPWR",
+      "VGND"
+    ]
+  },
+  "gates": {
+    "scope": "Functional external-pin simulation of the unpowered routed netlist after fill insertion",
+    "simulator": "Icarus Verilog version 13.0 (stable)",
+    "cocotb": "2.0.1",
+    "netlist_sha256": "b8883a01e9947f801fc3fcf2c70181316ee41000b3ba95c7995fe945e95b11e4",
+    "sram_instances": 2,
+    "test": "test_serial_dual_core_pins",
+    "result": "pass",
+    "simulated_ns": 6797275.0,
+    "limits": "Functional cell and SRAM views, no SDF. Omits supply integrity and pad timing."
+  },
+  "spef_sha256": "348e372a19f5843981d03f73446b2eb00743101a08ea45316b8955c403195b2b",
+  "source_files_sha256": {
+    "src/mpe.sdc": "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54",
+    "src/config.json": "8c09f04406abf9705d22e688b3a6be0d906307eb2478eb2a42cc5738a80f380a",
+    "librelane_plugin_input_hold.py": "a04ee9f84ac11ce6c8e4f24354b5d2f756ebb81b3bacee827017d725bd621ecd",
+    "tools/replay_electrical.py": "b6ca3628ecc058f27354856fac9393abe39c1287e58945a0fb7db4d964c25093",
+    "tools/replay_input_eco.py": "68e0abc87c9e123890f0de366634497b1876abc244b4b601af6c8ed43adb9b0d",
+    "tools/electrical_targets.json": "da99ddc4c6a4d3582a21f609083084ac77b9946d9999ad5b720df00e651ad0be",
+    "tools/mailbox_electrical_targets.json": "79ad938c0671f3d3b292c7fc67db6e94d799ace665713df4fa89e2492a2f9b7c",
+    "test/test.py": "ce27945f2a9f0e873ca9d280b270d9c9ead266d1a6c46095c8bbf8e9b8eda708"
+  },
+  "limits": "This local incremental run does not establish a clean GitHub build, the official Tiny Tapeout precheck, pad or CDC timing or foundry signoff. The fast SRAM model is a -55 C proxy for the -40 C logic corner.",
+  "lvs": {
+    "design__lvs_device_difference__count": 0,
+    "design__lvs_net_difference__count": 0,
+    "design__lvs_property_fail__count": 0,
+    "design__lvs_error__count": 0,
+    "design__lvs_unmatched_device__count": 0,
+    "design__lvs_unmatched_net__count": 0,
+    "design__lvs_unmatched_pin__count": 0
+  },
+  "magic_overlap_check": {
+    "cif_scale_um": 0.005,
+    "obsm4_metal4_fragments": 96,
+    "matched_vpwr_boxes": 34,
+    "symmetric_difference_um2": 0
+  },
+  "klayout_gds_sha256": "088148ee8e2492afac6a13b35791beb151864aca298db2c632d2553c5762a542",
+  "klayout_minimum_decks": {
+    "ihp-sg13cmos5l": {
+      "markers": 0,
+      "categories": {}
+    },
+    "density": {
+      "markers": 4,
+      "categories": {
+        "'M2.j'": 1,
+        "'M3.j'": 1,
+        "'M4.j'": 1,
+        "'TM1.c'": 1
+      }
+    }
+  }
+}

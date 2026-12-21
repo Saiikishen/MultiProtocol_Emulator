@@ -3,9 +3,10 @@
 Updated **21 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
 cores, their private SRAM banks and the validated serial loader through
-`mpe_system`. [Day 11](../daily_updates/Day11.md) adds inter-core transfers. Its area
-estimate predates routing. The [Day 10 route](../daily_updates/Day10.md) covers the earlier
-RTL and needs repeating for the new logic.
+`mpe_system`. [Day 11](../daily_updates/Day11.md) adds inter-core transfers. The
+[local timing repair](../reports/day11_gds_repair.json) fixes a short
+SPI input path on the mailbox placement. The internal load edits are specific
+to the measured layout. The input delays use the current sampled pin connections.
 
 Update, 25 November: the separate [v0.1 instruction contract](isa-v0.1.md),
 Python model, assembler and small firmware examples are now available. They
@@ -186,8 +187,8 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-Recheck routing, power and timing for the mailbox RTL. Use the
-[Day 10 physical evidence](../daily_updates/Day10.md) as the baseline for comparison.
+Compare the next GitHub build with the [local mailbox route](../reports/day11_gds_repair.json).
+Recheck routing, power and timing after each RTL change.
 In parallel, size complete protocol programs and buffers. Feed measured timing
 and storage needs back into the contracts before freezing capacities and rates.
 

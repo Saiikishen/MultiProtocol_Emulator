@@ -3,9 +3,11 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from tools.replay_electrical import (
-    MANIFEST, PORTS, Sites, groups, repair_for_build, route_metrics, verify_signals,
+    CELL, MAILBOX_MANIFEST, MANIFEST, PORTS, Sites, VIEWS, groups, plan,
+    repair_for_build, route_metrics, select_manifest, verify_signals,
 )
 
 
@@ -68,19 +70,61 @@ Total number of vias = 97.
         with self.assertRaisesRegex(ValueError, "signal connections"):
             verify_signals(src, misplaced, edits, 142, diodes)
 
-    def test_stale_route_skips_before_openroad(self):
+    def test_stale_route_still_protects_sampled_inputs_without_fixed_edits(self):
         with TemporaryDirectory() as temp:
             work = Path(temp)
             (work / "routed.def").write_bytes(b"different layout")
             warnings = []
-            self.assertIsNone(repair_for_build(work, work, work / "out", warnings.append))
+            with patch("tools.replay_electrical.replay", return_value={}) as replay:
+                result = repair_for_build(work, work, work / "out", warnings.append)
+            replay.assert_called_once_with(work, None, work, work / "out", None)
             self.assertIn("routed.def", warnings[0])
-            self.assertFalse((work / "out").exists())
+            self.assertEqual(result["project__electrical_repair__applied"], 0)
+            self.assertEqual(result["project__sampled_input_delays__applied"], 1)
+
+    def test_sampled_delay_plan_uses_current_sites_and_rejects_changed_inputs(self):
+        design = "ROW ROW_1 CoreSite 2880 3780 FS DO 200 BY 1 STEP 480 0 ;\n"
+        nets = {}
+        for i, port in enumerate(PORTS):
+            name = f"hold{i}"
+            design += f"    - {name} {CELL} + PLACED ( {2880 + i * 2880} 3780 ) FS ;\n"
+            nets[port] = [(name, "A"), ("PIN", port)]
+        lef = f"MACRO {CELL}\n  SIZE 2.88 BY 3.78 ;"
+        edits = plan(nets, set(), Sites(design, lef), "")
+        self.assertEqual(len(edits), 11)
+        self.assertEqual(len({edit[2] for edit in edits}), 11)
+        self.assertTrue(all(edit[1] == "dlygate4sd3_1" for edit in edits))
+        self.assertEqual(edits[PORTS.index("ui_in[1]")][0], [("hold1", "A")])
+        for bad in ([], [("PIN", PORTS[0]), ("hold0", "X")],
+                    [("PIN", PORTS[0]), ("unknown", "A")], nets[PORTS[0]] + [("extra", "A")]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                plan({**nets, PORTS[0]: bad}, set(), Sites(design, lef), "")
+
+    def test_select_manifest_never_mixes_checkpoints(self):
+        for path in (MANIFEST, MAILBOX_MANIFEST):
+            spec = json.loads(path.read_bytes())
+            hashes = [spec["input_sha256"][key] for key in VIEWS]
+            with patch("tools.replay_electrical.digest", side_effect=hashes):
+                self.assertEqual(select_manifest(Path("unused")), spec)
+            for index in range(len(hashes)):
+                mixed = hashes.copy()
+                mixed[index] = "changed"
+                with self.subTest(path=path, index=index), self.assertRaises(ValueError):
+                    with patch("tools.replay_electrical.digest", side_effect=mixed):
+                        select_manifest(Path("unused"))
+            self.assertEqual(set(spec["output_sha256"]), set(VIEWS.values()))
+            self.assertEqual(len(spec["checks_sha256"]), 3)
 
     def test_manifest_agrees_with_measured_inputs(self):
         manifest = json.loads(MANIFEST.read_bytes())
         baseline = json.loads((MANIFEST.parents[1] / "reports/day9_replay.json").read_bytes())
         self.assertEqual(manifest["input_sha256"], baseline["output_sha256"])
         self.assertEqual(len(set(manifest["nets"])), 97)
+        mailbox = json.loads(MAILBOX_MANIFEST.read_bytes())
+        report = json.loads((MAILBOX_MANIFEST.parents[1] / "reports/day11_gds_repair.json").read_bytes())
+        self.assertEqual(len(set(mailbox["nets"])), 59)
+        self.assertEqual(report["route_checks"]["output_sha256"],
+                         {ext: mailbox["output_sha256"][name] for ext, name in VIEWS.items()})
+        self.assertEqual(report["sampled_inputs"], list(PORTS))
         self.assertFalse(set(PORTS) & {"clk", "rst_n", "ena"})
         self.assertEqual(len(set(PORTS)), 11)

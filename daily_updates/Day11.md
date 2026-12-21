@@ -104,9 +104,68 @@ explains the expected witness from the second query and the ten-step limit.
 The [mapped estimate](../reports/day11_area.json) counts 17,448 standard cells
 plus two SRAMs, or 32.9754% of the die by outline. The
 [earlier estimate](../reports/day8_area_screen.json) was 31.2745%, an increase
-of 1.7009 percentage points. Routing, clock trees, power and placement margins
-still need evaluation. The [Day 10 repair](Day10.md) depends on its original
-placement. Repeat routing, extraction, timing, layout and precheck on changed RTL.
+of 1.7009 percentage points. This estimate excludes routing and clock trees.
+
+### Repairing the fast-corner hold failure
+
+The [first mailbox build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50740383890)
+and [documentation rebuild](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50741436908)
+both failed the final hold check. The new placement no longer matched the
+[Day 10 repair](Day10.md). Skipping that repair also removed the extra input
+delays. In the first build, SPI SCK on `ui_in[1]` reached the first sampling
+register `_34925_/D` 66.153 ps too early. Setup passed. The workflow stopped
+before the official precheck and gate test.
+
+The [repair step](../librelane_plugin_input_hold.py) now derives the delay sites
+from the live SPI and GPIO connections. If the placement changes, it still
+protects those eleven inputs when the expected single-load topology is present.
+Internal buffer and diode edits require matching hashes for the DEF, ODB and
+both netlists. A changed placement needs its own electrical review.
+
+Testing delays alone fixed hold but left 59 nets over electrical limits.
+The [mailbox plan](../tools/mailbox_electrical_targets.json) adds 72 load
+buffers on the first pass. The second pass adds two more for bank 0 outputs
+6 and 24 plus one antenna diode. The 50 ns clock, uncertainty and I/O delays
+are unchanged.
+
+| Local post-fill measurement | Failed build | Input delays only | Selected repair |
+| --- | ---: | ---: | ---: |
+| Fast SCK hold slack (ps) | -66.153 | 175.160 | 175.077 |
+| Worst hold slack (ps) | -66.153 | 81.342 | 81.014 |
+| Worst setup slack (ns) | 25.640212 | 25.638823 | 25.638777 |
+| Slow-corner slew / capacitance / fanout violations | 51 / 13 / 13 | 51 / 13 / 13 | 0 / 0 / 0 |
+
+The [local verification report](../reports/day11_gds_repair.json) covers
+the incremental replay, nominal RC extraction at three library corners and
+the post-fill pin simulation. The two-core mailbox test passed on the routed
+netlist. Netgen reported a unique match with zero LVS errors. All 96 Magic
+overlap fragments matched the 34 SRAM power regions checked against macro
+geometry. Both supply rails passed the connectivity check with the verified
+analysis-only SRAM model.
+
+KLayout reported zero markers in the main minimum-rule deck. The separate
+density deck still flagged Metal2, Metal3, Metal4 and TopMetal1, as on Day 10.
+Shuttle fill handling remains open. Require a fresh GitHub build, Tiny Tapeout
+precheck and gate test before treating the change as verified on GitHub.
+
+To reproduce, extract `GDS_logs` from run 50740383890 and set `run` to its
+`runs/wokwi` folder. Use the pinned LibreLane image and CMOS5L PDK in the
+report. Run the following from the repository root, using a fresh output
+directory and a PDK_ROOT containing `ihp-sg13cmos5l`.
+
+```sh
+out=reports/local/mailbox-replay
+python3 tools/replay_electrical.py "$run/46-project-inputholdrepair" "$run" \
+  "$PDK_ROOT/ihp-sg13cmos5l" "$out"
+```
+
+This stops before fill. For local signoff checks, update the original runner
+paths in `$out/state.json` to the extracted artifact directory and resume the
+merged configuration at `Odb.RemoveRoutingObstructions`. Compare both runs
+using `tools/compare_electrical.py` and run `tools/run_routed_gates.py` on
+the new run directory.
+
+### Next checks
 
 Day 12 should capture occupancy at the failure edge. Live status can change
 before the host reads it. Test this with simultaneous failures, delayed reads,

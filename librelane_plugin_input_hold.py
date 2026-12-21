@@ -13,7 +13,7 @@ from tools.replay_electrical import repair_for_build, route_metrics
 @Step.factory.register()
 class InputHoldRepair(Step):
     id = "Project.InputHoldRepair"
-    name = "Repair short inputs and excessive loads on the checked placement"
+    name = "Repair short inputs and split measured loads"
     inputs = [DesignFormat.ODB, DesignFormat.DEF]
     outputs = [DesignFormat.ODB, DesignFormat.DEF, DesignFormat.NETLIST,
                DesignFormat.POWERED_NETLIST]
@@ -38,26 +38,21 @@ class InputHoldRepair(Step):
                 raise StepError(f"Input repair failed. See {log}")
 
         try:
-            initial = route_metrics((work / "drt.log").read_text(), (work / "eco.drc").read_text())
+            route_metrics((work / "drt.log").read_text(), (work / "eco.drc").read_text())
         except ValueError as exc:
             raise StepError(f"Input repair failed in {work}: {exc}") from exc
 
-        # The electrical edits are specific to the post-hold route. Future
-        # floorplans need a new STA-based plan before they can use this step.
+        # An RTL change must not remove the extra delay on the SPI and GPIO
+        # inputs. Only the internal load and antenna edits need a measured layout.
         electrical = directory / "electrical"
         try:
             metrics = repair_for_build(work, pdk, electrical, self.warn)
         except (ValueError, OSError, subprocess.CalledProcessError) as exc:
             raise StepError(f"Electrical repair failed in {directory}: {exc}") from exc
-        applied = metrics is not None
-        if applied:
-            work = electrical
 
         views = {}
         for fmt, ext in zip(self.outputs, ("odb", "def", "v", "pnl.v")):
             target = directory / f"{TOP}.{fmt.extension}"
-            (work / f"routed.{ext}").rename(target)
+            (electrical / f"routed.{ext}").rename(target)
             views[fmt] = LanePath(str(target))
-        result = metrics if applied else initial
-        result["project__electrical_repair__applied"] = int(applied)
-        return views, result
+        return views, metrics

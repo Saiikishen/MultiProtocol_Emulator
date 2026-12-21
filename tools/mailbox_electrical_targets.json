@@ -1,0 +1,114 @@
+{
+  "source": "Day 11 GitHub run 50740383890, post-fill electrical violations across all three corners.",
+  "input_sha256": {
+    "def": "5a98e0e2253591ec0ab07f105b0574c7caaaee90e3db0780de0d8ae0215f98f3",
+    "odb": "2651a541017cc43a118a08ed1d0b814c7d0cf8fe84058821d156d595c952a229",
+    "nl.v": "86271d94086d3ecf4e423340fdb6deca017fdafae48eac02ca17f58f0122544d",
+    "pnl.v": "55db08429ce981212cfaadf6569fc49584c7d15babc55f83f128344e15eeb91b"
+  },
+  "nets": [
+    "_00012_",
+    "_00013_",
+    "_07748_",
+    "_12078_",
+    "_15532_",
+    "_15606_",
+    "net1278",
+    "net1364",
+    "net1373",
+    "net1460",
+    "net1462",
+    "net1468",
+    "net771",
+    "net78",
+    "net876",
+    "system_i.engines.memory.bank0.mem_addr\\[2\\]",
+    "system_i.engines.memory.bank0.mem_addr\\[3\\]",
+    "system_i.engines.memory.bank0.mem_addr\\[7\\]",
+    "system_i.engines.memory.bank0.mem_addr\\[8\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[10\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[16\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[19\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[20\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[21\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[26\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[27\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[7\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[11\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[12\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[13\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[14\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[15\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[26\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[27\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[29\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[31\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[8\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[1\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[3\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[4\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[5\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[6\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[7\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[8\\]",
+    "system_i.engines.memory.bank1.mem_enable",
+    "system_i.engines.memory.bank1.mem_rdata\\[13\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[16\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[17\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[26\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[4\\]",
+    "system_i.engines.memory.bank1.mem_wmask\\[16\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[13\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[14\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[26\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[27\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[28\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[29\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[8\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[9\\]"
+  ],
+  "checks_sha256": {
+    "nom_fast_1p32V_m40C": "a3bac69a31b4752ebcaf8712508c4b5d004950c27bc75751ea5e0c87396200dc",
+    "nom_typ_1p20V_25C": "daacc809caba9f9e90ceeb05e05e108f755d69b941c8229cb640cc57b9d26e0d",
+    "nom_slow_1p08V_125C": "5badca5d7f1b125effa9350c87d90b488d0ee2869247f82b111f04a7aaf9a80c"
+  },
+  "refinement": {
+    "first_sha256": {
+      "routed.def": "b9ae0deb91623ea77205bd6a21d58599b3e96ab789a155a94c0fc5362a6bc606",
+      "routed.odb": "f37f9d6e9bd1e5ee71c75e3d0dbc04e045f4b62ca5491b79411e5951e70cd213",
+      "ant.rpt": "a70c86cf9dee7554e26381efb682b94557b9f2db44ecc0be1dbc252e369125c3"
+    },
+    "buffers": [
+      [
+        [
+          [
+            "_26110_",
+            "A"
+          ]
+        ],
+        "buf_4",
+        1487040,
+        207900,
+        "R0"
+      ],
+      [
+        [
+          [
+            "_26887_",
+            "A"
+          ]
+        ],
+        "buf_4",
+        1260000,
+        207900,
+        "R0"
+      ]
+    ]
+  },
+  "output_sha256": {
+    "def": "5b59f99fef26229d694de816f7618891e2dc34c8a6d3e6288ec9bd92e4788ff6",
+    "odb": "89ef9dd0fb1ef87031791d58ce6e8055a86cd40b16cb9c0f71d0cf15a9ed5a1b",
+    "v": "52a120c2519489e987454946f534e39f987be7d533c464c43769b51047dbec22",
+    "pnl.v": "6cae3e1aae763bb61e68f5bf0c8e2e02faa0149e974abf423360d42f1000c8d4"
+  }
+}

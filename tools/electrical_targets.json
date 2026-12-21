@@ -105,6 +105,88 @@
     "system_i.engines.memory.bank1.selected_wdata\\[7\\]",
     "system_i.engines.memory.bank1.selected_wdata\\[8\\]"
   ],
+  "checks_sha256": {
+    "nom_fast_1p32V_m40C": "1aba3340a8f05ca11a46fbd11f9e799d4b736acf07435da56b2496b46a419dcf",
+    "nom_typ_1p20V_25C": "1a1109c4eb4b709cf6192dd109d899a41109af43cfe420eac6283c29be5febdc",
+    "nom_slow_1p08V_125C": "233a01c29257d08ffbcdd18f57a3cf71d86fc3d781885d48e1332981989b46a5"
+  },
+  "refinement": {
+    "first_sha256": {
+      "routed.def": "f321817376f464055b9ac73c0e1e550d4a4b79c52da6ccadc2c809ec8903dfd8",
+      "routed.odb": "5d388d6eb3dd8ef339b3a14ed405fa8e636ee608e4c7733c500752ba3a99b6c9",
+      "ant.rpt": "57eff7ea20c0660081ab8f609bfa84cb845299fd32eb8d12a3e20374af769adc"
+    },
+    "buffers": [
+      [
+        [
+          [
+            "_21653_",
+            "S0"
+          ],
+          [
+            "_22518_",
+            "S0"
+          ],
+          [
+            "_21820_",
+            "S0"
+          ]
+        ],
+        "buf_4",
+        505440,
+        404460,
+        "R0"
+      ],
+      [
+        [
+          [
+            "_24300_",
+            "A"
+          ]
+        ],
+        "buf_4",
+        1500480,
+        207900,
+        "R0"
+      ],
+      [
+        [
+          [
+            "system_i.engines.memory.bank0.sram",
+            "A_DIN[8]"
+          ]
+        ],
+        "buf_4",
+        1352160,
+        215460,
+        "R0"
+      ],
+      [
+        [
+          [
+            "_26045_",
+            "A"
+          ]
+        ],
+        "buf_4",
+        1456800,
+        491400,
+        "MX"
+      ],
+      [
+        [
+          [
+            "_25554_",
+            "A"
+          ]
+        ],
+        "buf_4",
+        535200,
+        464940,
+        "R0"
+      ]
+    ]
+  },
   "output_sha256": {
     "def": "f00bd50d620d3849d71d6feaaf145a9bf9805c72b6a93de4b100fa0adaf07eed",
     "odb": "91bcb6873357a75b2760e6394bc03d89802fc534c6447a46c734f352dfade062",
