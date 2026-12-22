@@ -18,6 +18,10 @@ fabrication wrapper connects the SPI link to the Tiny Tapeout pins. A local
 [Day 11](../daily_updates/Day11.md) adds two global mailbox commands and two snapshot
 causes. Version 1 framing, INFO and all earlier response layouts are unchanged.
 
+[Day 12](../daily_updates/Day12.md) adds an extended snapshot read. The new
+command returns both FIFO counts from the original failure edge. Existing
+hosts can keep using the 12-byte read with the same version 1 framing.
+
 ## Request, response and recovery
 
 One request occupies one CS window while READY is low and no command is already
@@ -91,6 +95,7 @@ core 0 or 1. Unused nonzero fields are errors, not ignored extensions.
 | `33` | START_BOTH | Global `ff`, payload: core-0 and core-1 entry addresses as two u16 |
 | `40` | READ_SNAPSHOT | Core; captures its existing first-failure record |
 | `41` | ACK_SNAPSHOT | Core; unconditionally clears its current first-failure record |
+| `42` | READ_SNAPSHOT_EXT | Core 0 or 1, zero address, zero count and empty payload. Read the record with the saved FIFO counts while running or stopped. |
 | `50` | MAILBOX_STATUS | Global `ff`, read both counts even while programs are running |
 | `51` | CLEAR_MAILBOXES | Global `ff`, empty both FIFOs only while both engines are stopped |
 
@@ -154,11 +159,17 @@ words. Fixed layouts are:
 | STATUS, 24 bytes | running, program_valid, phase, wait_result; PC u32; loaded length u32; timestamp u32; owner, open_drain, output_latch, output_enable, upload_active, snapshot_valid, zero, zero |
 | PROGRAM_STATUS, 10 bytes | expected words u32, accepted words u32, rolling CRC u16; inactive means `0, 0, ffff` |
 | READ_SNAPSHOT, 12 bytes | valid, cause, source_core, sampled_pins; PC u32; timestamp u32; absent record is twelve zero bytes |
+| READ_SNAPSHOT_EXT, 14 bytes | Bytes 0–11 match READ_SNAPSHOT. Bytes 12 and 13 are the saved 0→1 and 1→0 counts, each 0..2. An absent record returns fourteen zero bytes. |
 | MAILBOX_STATUS, 2 bytes | `[count from core 0 to 1, count from core 1 to 0]`, each 0..2 |
 
-The controller samples both counts together at command dispatch. A delayed
-fetch reads that same pair. These counts describe the queues at dispatch,
-which can differ from their state at an earlier failure.
+MAILBOX_STATUS samples both queues at command dispatch. READ_SNAPSHOT_EXT
+uses the counts just before either FIFO updates on the failure edge. The
+order is the same for both cores. A full FIFO may be drained by the peer on
+that very edge. The saved count is still two. A delayed or retried fetch
+returns the response frozen at dispatch, even if firmware has since
+acknowledged the record. Neither read acknowledges it. Use one extended read
+to obtain the record and its counts together. Two separate reads can span an
+acknowledgment and a new failure. Older devices return BAD_COMMAND for `42`.
 
 Phase values: STOPPED=0, FETCH=1, EXEC=2, LOAD=3, WAIT=4, SLEEP=5.
 Wait values: none=0, EVENT=1, TIMEOUT=2. Timestamp is the low 32 bits of the shared

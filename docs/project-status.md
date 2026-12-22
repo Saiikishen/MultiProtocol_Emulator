@@ -2,7 +2,9 @@
 
 Updated 22 December 2026
 
-The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 16 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
+The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 17 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
+
+**[Day 12](../daily_updates/Day12.md) records both FIFO counts at the first failure of each core.** READ_SNAPSHOT_EXT returns the full record in a single response. The latest verified physical build is the [Day 11 stabilization run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51021545671) at `7639cdf`. The Day 12 RTL changes require a fresh route, electrical validation and precheck.
 
 **[Day 11](../daily_updates/Day11.md) adds two inter-core FIFOs with bounded SEND and RECV.** Each direction holds two 16-bit words. The first GitHub build failed a fast-corner hold check on the SPI clock input. The [local route repair](../reports/day11_gds_repair.json) restored positive hold margin and cleared the measured electrical violations at all three corners. The minimum post-fill hold slack is 81.014 ps.
 
@@ -12,7 +14,7 @@ The [Day 11 build at `a4d441d`](https://github.com/Saiikishen/MultiProtocol_Emul
 
 The [Day 11 stabilization checks](../daily_updates/Day11.md#stabilization-before-day-12) cover project lint, the [reset and GPIO sampling test](reset-and-cdc.md), automatic Python regression coverage and the mandatory post-route repair check. Use the [GDS workflow history](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml) to match each physical result to its source commit.
 
-The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, occupancy at failure, full protocol examples and hardware host driver remain open.
+The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, full protocol examples and hardware host driver remain open.
 
 ## Competition and submission requirements
 
@@ -35,6 +37,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 9, 20 December | Nine-cell input delay repair, SRAM power verification, post-fill extraction, layout and gate simulation | [Original route](../reports/day9_routed.json), [repair replay](../reports/day9_replay.json), [post-repair checks](../reports/day9_eco.json) and [pin test](../reports/day9_eco_gates.json). See [remaining limits](../daily_updates/Day9.md). |
 | Day 10, 21 December | Confirmed Day 9 on GitHub, compared two load-splitting strategies and repaired electrical and antenna violations | [Walkthrough](../daily_updates/Day10.md), [extracted comparison](../reports/day10_electrical.json), [physical checks](../reports/day10_physical.json) and [routed simulation](../reports/day10_gates.json) and [GitHub checks](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50736128530). |
 | Day 11, 21 December | Added two-entry directional FIFOs, SEND/RECV deadlines, SPI status and stopped-only clear. Two programs exchange an input sample and a reply. | [Walkthrough](../daily_updates/Day11.md), [local results](../reports/day11_verification.json), [bounded FIFO check](../reports/day11_formal.json) and [area estimate](../reports/day11_area.json) |
+| Day 12, 22 December | Added saved FIFO counts per core and an extended snapshot command. The pin test distinguishes a full FIFO at failure from the live queues after recovery. | [Walkthrough](../daily_updates/Day12.md), [verification](../reports/day12_verification.json) and [area estimate](../reports/day12_area.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -67,7 +70,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 | Priority feature | Available now | Remaining acceptance work |
 | --- | --- | --- |
 | F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests | Benchmark against polling and verify the recovery path in complete applications |
-| F2 First-failure records | Per-core model and RTL records with cause, PC, timestamp and pins; first-record retention and capture-over-ACK tests; coherent serial response capture and live FIFO status | Monitor record, FIFO counts captured at failure, extended cause priority and complete-system acceptance |
+| F2 First-failure records | Each core saves cause, PC, timestamp, pins and both pre-transfer FIFO counts. Tests cover simultaneous failures, wrap, capture over ACK and delayed reads. | Monitor record, monitor cause priority and complete-system acceptance |
 | F3 Independent timing monitor | Requirements for two selected signals and timing rules | Model, RTL, configuration, first-violation record and boundary/false-alarm tests |
 | F4 Stateful I2C fault sensor | Behavioral specification | Register-based firmware, NACK-first-N, bounded stretching and complete recovery demonstration |
 
@@ -116,11 +119,11 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 - [x] Define mailbox width, depth, ordering and overflow behavior. The [ISA](isa-v0.1.md) and [host](host-interface.md) contracts cover simultaneous requests at all three occupancies.
 - [x] Add bounded mailbox waits. [Day 11](../daily_updates/Day11.md) tests a waiting receiver one tick after a send, exact timeout edges and a recovery branch two ticks after resolution.
-- [ ] Implement independent first-failure records for both cores and monitor; later failures cannot overwrite an unacknowledged record.
-- [ ] Specify simultaneous causes and same-clock acknowledgment/capture priority; test wrap, delayed host reads and independent source clearing.
+- [ ] Finish independent first-failure records for the monitor. Both core records now retain the first failure and both FIFO counts until acknowledgment or reset.
+- [ ] Specify competing monitor causes and test monitor acknowledgment. [Day 12](../daily_updates/Day12.md) covers both cores, simultaneous failures, capture over ACK, wrap, delayed reads and independent clearing.
 - [ ] Implement configurable pulse-width, cross-signal-window and missing-event monitor rules with explicit arming, limits and latency.
 - [ ] Verify monitor boundaries one tick below/at/above each threshold; distinguish I2C START/STOP from data-phase checks and document sampling uncertainty.
-- [ ] Prove focused invariants where practical. The [ten-step FIFO check](../reports/day11_formal.json) covers count and order. Ownership, wait bounds and record stability remain open.
+- [ ] Prove focused invariants where practical. The [bounded checks](../test/core/README.md) cover FIFO count and order plus ten steps of per-core record stability. Ownership and wait bounds remain open.
 
 ### Gate 5 Finish firmware and useful demonstrations
 
@@ -143,6 +146,6 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ## Completion sequence and principal risks
 
-Repeat the official workflow for the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. Re-extract after any design change. A different placement requires a new repair plan. Capture FIFO occupancy with first failures, specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
+Repeat the official workflow for the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. Re-extract after any design change. A different placement requires a new repair plan. Specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.

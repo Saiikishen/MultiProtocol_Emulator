@@ -1,0 +1,8 @@
+read_verilog -formal src/mpe_core.v test/core/snapshot_formal.v
+prep -top snapshot_formal -flatten
+async2sync
+memory_map
+opt_clean
+sat -verify -seq 10 -set-at 1 rst_n 0 -prove-asserts
+# Require an actual MAILBOX_FULL to MAILBOX_EMPTY replacement with changed counts.
+sat -falsify -seq 10 -set-at 1 rst_n 0 -prove replaced 0 -show counts -show replaced

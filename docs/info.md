@@ -28,6 +28,10 @@ GPIO 0 drives high and GPIO 7 drives low together. Engine 1 sends sample
 0x005A to engine 0 and stores its reply 0xBEB5. MAILBOX_STATUS reports one
 queued completion token from engine 0. Stopping engine 1 releases GPIO 7.
 The test reads both words from its SRAM while engine 0 keeps driving GPIO 0.
+It then loads a short program on engine 1 that tries to send a third word
+to a full queue. After the program consumes the completion token, the live
+counts are 0 and 2. READ_SNAPSHOT_EXT (0x42) still reports 1 and 2 from the
+failure edge. The original READ_SNAPSHOT (0x40) returns the same first 12 bytes.
 
 ## External hardware
 

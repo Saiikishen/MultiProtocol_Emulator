@@ -176,8 +176,13 @@ class Vectors:
         stimulus = pack([(not reset, 1), (control is not None, 1), (op, 3), (target, 2), (value, 32),
                          (host is not None, 1), (htarget, 2), (write, 1), (space, 1), (address, 16),
                          (hvalue, 32), (pins, 8), (self.time & 0xffffffff, 32)])
+        # The high byte holds both historical count pairs. Each nibble uses
+        # sender order regardless of which core captured the failure.
+        counts = [core.snapshot.mailbox_counts if core.snapshot else (0, 0)
+                  for core in machine.cores]
         other = pack([(ca, 1), (ce, 1), (ha, 1), (he, 1), (hr, 32), (output, 8), (enables, 8),
-                      (len(machine.mailboxes[0]), 2), (len(machine.mailboxes[1]), 2)])
+                      (len(machine.mailboxes[0]), 2), (len(machine.mailboxes[1]), 2),
+                      (counts[0][0], 2), (counts[0][1], 2), (counts[1][0], 2), (counts[1][1], 2)])
         record = stimulus | (self.state(0) << 160) | (self.state(1) << 416) | (other << 672)
         record |= len(self.cases) << 736
         if self.previous_line is not None:
@@ -273,6 +278,13 @@ def mailbox_cases(v):
                 }[count, timeout]
                 expect(v.machine.cores[rx].regs[6] == word, 'wrong received word')
                 expect(list(v.machine.mailboxes[tx]) == expected, 'wrong queue order')
+                if timeout == 0 and count in (0, 2):
+                    # At empty the receiver fails alongside a push. At full
+                    # the sender fails alongside a pop. Both see the old count.
+                    record = v.machine.cores[rx if count == 0 else tx].snapshot
+                    before = (count, 0) if tx == 0 else (0, count)
+                    expect(record is not None and record.mailbox_counts == before,
+                           'same-edge transfer leaked into the failure record')
                 if expected:
                     v.load(rx, 'RECV R0,0\n' * len(expected) + 'HALT')
                     v.command(3, rx)
@@ -346,6 +358,43 @@ def mailbox_cases(v):
     expect(not any(v.machine.mailboxes), 'global clear failed')
     expect(all(c.snapshot.cause == 'MAILBOX_FULL' for c in v.machine.cores),
            'clear changed the fault records')
+
+    v.begin_case('mailbox_snapshot_ack_wrap')
+    fill(0, 2)
+    fill(1, 1)
+    v.load(0, 'SEND R0,0\nWAIT 1,HIGH,0\nWAIT 2,HIGH,0\nACK\nPIN 3,HIGH')
+    v.load(1, 'WAIT 0,HIGH,0\nRECV R0,0\nSEND R1,0\nHALT')
+    first, peer = v.machine.cores
+    v.time = 0xfffffffa
+    v.command(6, 3)
+    v.row()
+    v.row(pins=0x80)
+    original = (first.snapshot, peer.snapshot)
+    expect(all(original) and tuple(s.cause for s in original) == ('MAILBOX_FULL', 'WAIT_TIMEOUT') and
+           all(s.timestamp == 0xfffffffc and s.mailbox_counts == (2, 1) for s in original),
+           'simultaneous failures did not capture the same queue state')
+    v.row()
+    v.row(pins=0x90)  # Another timeout while the peer drains one word.
+    expect((first.snapshot, peer.snapshot) == original and v.machine.mailbox_counts == (1, 1),
+           'first record overwritten')
+    v.row()
+    v.command(5, 0, pins=0xa0)  # ACK and timeout at tick zero, alongside a peer push.
+    expect(first.snapshot is not None and first.snapshot.timestamp == 0 and first.snapshot.pc == 2 and
+           first.snapshot.mailbox_counts == (1, 1) and peer.snapshot == original[1] and
+           v.machine.mailbox_counts == (1, 2), 'capture lost to ACK or peer push')
+    v.row()
+    v.row()  # Firmware ACK on core 0 and HALT on core 1.
+    expect(first.snapshot is None and peer.snapshot == original[1], 'firmware ACK crossed cores')
+    v.until_halt()
+    fatal = first.snapshot
+    expect(fatal is not None and fatal.cause == 'PIN_OWNERSHIP' and fatal.mailbox_counts == (1, 2),
+           'fatal fault missed the changed counts')
+    v.command(7, 3)
+    expect(not any(v.machine.mailboxes) and (first.snapshot, peer.snapshot) == (fatal, original[1]),
+           'clearing live queues changed a saved record')
+    v.command(5, 1)
+    expect(first.snapshot == fatal and peer.snapshot is None, 'host ACK crossed cores')
+    v.row(reset=True)
 
     v.begin_case('mailbox_sensor_request_reply')
     for lane, role in enumerate(('worker', 'client')):

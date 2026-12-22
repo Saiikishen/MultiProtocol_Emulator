@@ -126,6 +126,18 @@ async def test_serial_dual_core_pins(dut):
     assert int(dut.uio_oe.value) == 0x01 and int(dut.uio_out.value) == 0x01
     assert await host.command(Command.READ_DATA, 1, count=2) == bytes.fromhex("5a 00 b5 be")
     assert await host.command(Command.MAILBOX_STATUS) == bytes([1, 0])
+
+    # The failure must survive a later successful RECV and a slow SPI read.
+    # Keep core 0 in its idle loop so the queued completion token is stable.
+    assert await host.command(Command.READ_SNAPSHOT_EXT, 1) == bytes(14)
+    await host.upload(1, (EXAMPLES / "mailbox_failure.asm").read_text(encoding="utf-8"))
+    await host.command(Command.START, 1)
+    assert await host.command(Command.MAILBOX_STATUS) == bytes([0, 2])
+    record = await host.command(Command.READ_SNAPSHOT_EXT, 1)
+    assert record[:8] == bytes.fromhex("01 08 01 5a 02 00 00 00")
+    assert record[12:] == bytes([1, 2])
+    assert await host.command(Command.READ_SNAPSHOT, 1) == record[:12]
+    assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
     dut.ena.value = 0
     await Timer(CLOCK_NS, unit="ns")
     assert host.outputs() == 0 and int(dut.uio_oe.value) == 0
@@ -133,5 +145,6 @@ async def test_serial_dual_core_pins(dut):
     dut.ena.value = 1
     await Timer(12 * CLOCK_NS, unit="ns")
     assert await host.command(Command.MAILBOX_STATUS) == bytes(2)
+    assert await host.command(Command.READ_SNAPSHOT_EXT, 1) == bytes(14)
     await host.command(Command.START, 0, status=Status.NO_PROGRAM)
     assert int(dut.uio_oe.value) == 0

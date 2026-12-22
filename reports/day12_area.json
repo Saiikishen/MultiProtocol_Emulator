@@ -1,0 +1,89 @@
+{
+  "scope": "Pre-placement Yosys/ABC area screen of the complete Tiny Tapeout wrapper",
+  "design": "tt_um_saiikishen_mpe",
+  "source_files_sha256": {
+    "src/sram_bb.v": "5f2d23d0866f36699206a90756927c23e1e6e3353c88596552ac65b55a047252",
+    "src/mpe_core_memory.v": "ef640cb966fcd0b022d46f91dbc05fa23c68221ae91081373de3dfcd9aac21b1",
+    "src/mpe_dual_memory.v": "d5432ef0691e5ce01c346078387810eb5e824d77dc2217c3d44a7b2052cf7dbc",
+    "src/mpe_core.v": "14703666871f1afaa4448e826cd18ac1a56821aba1f16a37bbad95cbebeb9507",
+    "src/mpe_dual_core.v": "26ce7b7b3ea4bbcf46de4f6b8bc794baaff595464468f796c6c0e1ec620a5948",
+    "src/mpe_spi_link.v": "4879dac057367009a14a70ee8fcb3acb15ec75efa9d5567ffd9ff7dd76f4a4ed",
+    "src/mpe_host_controller.v": "c544827471e45c8129be07b0e2cf20df27fc774895913ca4de7d9cd78a3f97a8",
+    "src/mpe_system.v": "131b746efceaff7f855e1e727454e8761a9a8f1b020d5b02afa7063c68ecac3f",
+    "src/project.v": "ffb853c00771067b13a99328a25bb36adc59bd2c032cd749b85f60c7e75a3613",
+    "info.yaml": "997206fdf837b3ac6f1aca9ee1dd2956d985ca53ce98b5d20b9bb3dac1a9c64f",
+    "src/config.json": "b9c5428dad5d7a042fa64f66f0b96b33e4353ec6eb1847f100fe7bd7fd1ba0fd",
+    "tools/map_emulator.py": "67c10403e0a882a898c333fcc09e781efdcf33dd9a5f8be94b8daed2b18f3287"
+  },
+  "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+  "commands": [
+    "read_liberty -lib -ignore_miss_func reports/local/day7-audit/screen.lib",
+    "read_verilog -DSYNTHESIS src/sram_bb.v src/mpe_core_memory.v src/mpe_dual_memory.v src/mpe_core.v src/mpe_dual_core.v src/mpe_spi_link.v src/mpe_host_controller.v src/mpe_system.v src/project.v",
+    "hierarchy -check -top tt_um_saiikishen_mpe",
+    "synth -flatten -noabc -top tt_um_saiikishen_mpe",
+    "dfflibmap -liberty reports/local/day7-audit/screen.lib",
+    "abc -liberty reports/local/day7-audit/screen.lib",
+    "clean -purge",
+    "check -assert",
+    "stat -liberty reports/local/day7-audit/screen.lib",
+    "write_json reports/local/day7-audit/screen.json",
+    "write_verilog -noattr reports/local/day7-audit/gate_level_netlist.v"
+  ],
+  "pdk_base": "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/e73adb4045731ddec21634146d536380057f6a26/ihp-sg13cmos5l",
+  "pdk_files_sha256": {
+    "libs.ref/sg13cmos5l_stdcell/lib/sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+    "libs.tech/librelane/sg13cmos5l_stdcell/synth_exclude.cells": "2f54a4f8fb71ca60c1655aed4704874819a7e27c2b87ef1b0c28e9805a6e1f14"
+  },
+  "excluded_cells": [
+    "sg13cmos5l_dfrbp_2",
+    "sg13cmos5l_lgcp_1",
+    "sg13cmos5l_sdfbbp_1",
+    "sg13cmos5l_sighold",
+    "sg13cmos5l_slgcp_1"
+  ],
+  "macro": "RM_IHPSG13_1P_512x32_c2_bm_bist",
+  "instance_names": [
+    "system_i.engines.memory.bank0.sram",
+    "system_i.engines.memory.bank1.sram"
+  ],
+  "mapped_standard_cells": 18034,
+  "counts": {
+    "sg13cmos5l_a21o_1": 325,
+    "sg13cmos5l_a21oi_1": 1940,
+    "sg13cmos5l_a221oi_1": 697,
+    "sg13cmos5l_a22oi_1": 1307,
+    "sg13cmos5l_and2_1": 657,
+    "sg13cmos5l_and3_1": 77,
+    "sg13cmos5l_and4_1": 53,
+    "sg13cmos5l_buf_1": 2,
+    "sg13cmos5l_dfrbpq_1": 1635,
+    "sg13cmos5l_inv_1": 346,
+    "sg13cmos5l_mux2_1": 938,
+    "sg13cmos5l_mux4_1": 267,
+    "sg13cmos5l_nand2_1": 2850,
+    "sg13cmos5l_nand2b_1": 264,
+    "sg13cmos5l_nand3_1": 656,
+    "sg13cmos5l_nand3b_1": 59,
+    "sg13cmos5l_nand4_1": 170,
+    "sg13cmos5l_nor2_1": 1064,
+    "sg13cmos5l_nor2b_1": 342,
+    "sg13cmos5l_nor3_1": 306,
+    "sg13cmos5l_nor4_1": 158,
+    "sg13cmos5l_o21ai_1": 3422,
+    "sg13cmos5l_or2_1": 123,
+    "sg13cmos5l_or3_1": 35,
+    "sg13cmos5l_or4_1": 12,
+    "sg13cmos5l_xnor2_1": 218,
+    "sg13cmos5l_xor2_1": 111
+  },
+  "mapped_area_um2": 247423.869,
+  "die_um2": 1225257.0624,
+  "sram_um2": 159439.7952,
+  "mapped_plus_sram_um2": 406863.6642,
+  "mapped_plus_sram_percent_die": 33.2064,
+  "limits": [
+    "Default ABC mapping differs from LibreLane synthesis. SRAMs contribute LEF outlines only.",
+    "Full die area is the denominator. The estimate excludes halos, power, ties, CTS, fill and routing.",
+    "No physical, timing, DRC, LVS or shuttle acceptance claim."
+  ]
+}

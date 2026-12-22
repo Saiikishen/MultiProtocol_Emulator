@@ -11,11 +11,11 @@ from tools.report_memory import MACRO
 
 
 class CoreEvidenceTests(unittest.TestCase):
-    def test_gate_stage_includes_both_firmware_sources(self):
+    def test_gate_stage_includes_all_mailbox_firmware_sources(self):
         with TemporaryDirectory() as directory:
             stage = Path(directory)
             stage_inputs(stage)
-            for role in ('worker', 'client'):
+            for role in ('worker', 'client', 'failure'):
                 source = stage / 'firmware/examples' / f'mailbox_{role}.asm'
                 self.assertTrue(assemble(source.read_text(encoding='utf-8')))
 

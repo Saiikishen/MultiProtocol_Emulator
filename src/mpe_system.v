@@ -70,7 +70,7 @@ module mpe_system (
     wire [255:0] registers;       /* verilator lint_on UNUSEDSIGNAL */ // Host testbench probe.
     wire [15:0] out_latch, output_enable, owner_mask, open_drain_mask;
     wire [3:0] wait_result, mailbox_counts;
-    wire [7:0] snapshot_cause;
+    wire [7:0] snapshot_cause, snapshot_mailbox_counts;
     wire [63:0] snapshot_timestamp;
     wire [15:0] snapshot_pins;
     wire [7:0] core_pins_out, core_pins_oe;
@@ -94,7 +94,8 @@ module mpe_system (
         .wait_result(wait_result), .mailbox_counts(mailbox_counts),
         .snapshot_valid(snapshot_valid),
         .snapshot_cause(snapshot_cause), .snapshot_pc(snapshot_pc),
-        .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins)
+        .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins),
+        .snapshot_mailbox_counts(snapshot_mailbox_counts)
     );
 
     mpe_dual_core engines (
@@ -113,7 +114,7 @@ module mpe_system (
         .mailbox_counts(mailbox_counts),
         .snapshot_valid(snapshot_valid), .snapshot_cause(snapshot_cause),
         .snapshot_pc(snapshot_pc), .snapshot_timestamp(snapshot_timestamp),
-        .snapshot_pins(snapshot_pins)
+        .snapshot_pins(snapshot_pins), .snapshot_mailbox_counts(snapshot_mailbox_counts)
     );
 
     assign pins_out = async_reset_n && system_rst_n ? core_pins_out : 8'd0;

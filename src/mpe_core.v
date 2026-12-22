@@ -8,6 +8,7 @@ module mpe_core (
     input wire rst_n,
     input wire [7:0] pins_in,
     input wire [31:0] timestamp,
+    input wire [3:0] mailbox_counts,
     input wire [7:0] peer_owner_mask,
     input wire tx_ready,
     output wire tx_push,
@@ -37,6 +38,7 @@ module mpe_core (
     output reg [16:0] snapshot_pc,
     output reg [31:0] snapshot_timestamp,
     output reg [7:0] snapshot_pins,
+    output reg [3:0] snapshot_mailbox_counts,
     output reg mem_req,
     output reg mem_write,
     output reg mem_data_space,
@@ -187,6 +189,9 @@ module mpe_core (
                 snapshot_pc <= pc;
                 snapshot_timestamp <= timestamp;
                 snapshot_pins <= pins_in;
+                // Both FIFOs update on this edge. Capture their pre-transfer
+                // counts in sender order, just as the readiness checks see them.
+                snapshot_mailbox_counts <= mailbox_counts;
             end
         end
     endtask
@@ -237,6 +242,7 @@ module mpe_core (
             snapshot_pc <= 0;
             snapshot_timestamp <= 0;
             snapshot_pins <= 0;
+            snapshot_mailbox_counts <= 0;
         end
     endtask
 

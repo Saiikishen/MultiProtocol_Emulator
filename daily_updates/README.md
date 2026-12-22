@@ -15,3 +15,4 @@ The [project checklist](../docs/project-status.md) tracks completed and remainin
 | [Day 9](Day9.md) | Post-route timing and SRAM power checks |
 | [Day 10](Day10.md) | Electrical and antenna repairs |
 | [Day 11](Day11.md) | Inter-core mailboxes and bounded waits |
+| [Day 12](Day12.md) | FIFO counts at first failure and extended SPI snapshot reads |

@@ -1,0 +1,153 @@
+{
+  "scope": "Day 12 local regression, bounded SAT and pre-placement mapped pin simulation. No routed netlist or GDS signoff for these sources.",
+  "base_commit": "7639cdf9c31aaa9e3a5d799745b7b28fab7c9480",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "sram_models_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "python": {
+    "tests_passed": 139
+  },
+  "memory": {
+    "status": "pass",
+    "case_count": 10,
+    "assertion_checks": 16209,
+    "randomized_cycles": 500,
+    "seed": "0x1badf00d"
+  },
+  "core": {
+    "status": "pass",
+    "case_count": 415,
+    "clock_edges_compared": 339034,
+    "assertion_checks": 1017102,
+    "opcodes": 31,
+    "seed": "0x5a17",
+    "vector_sha256": {
+      "vectors.hex": "16819c36977a76478d005bd684766e693e022fb791cd285684215bda5ef91c72",
+      "case_names.vh": "0b99aa5fada404c7fb829eac0f331ecddea43f8093d643776cb2ac424efd4f63"
+    },
+    "wrap_case": {
+      "name": "mailbox_snapshot_ack_wrap",
+      "ticks": 62
+    }
+  },
+  "serial": {
+    "status": "pass",
+    "case_count": 25,
+    "assertion_checks": 22636,
+    "new_case": "simultaneous_snapshot_counts_and_replay"
+  },
+  "controller_faults": {
+    "status": "pass",
+    "case_count": 9,
+    "assertion_checks": 1237
+  },
+  "formal": {
+    "steps": 10,
+    "initial_reset": true,
+    "fifo_order_and_count": "pass",
+    "fifo_occupancy_witness": "pass",
+    "snapshot_retention_and_sampling": "pass",
+    "ack_replacement_witness_step": 9,
+    "limits": "Single production core with unconstrained inputs after initial reset. Separate FIFO harness. Both witnesses use sat -falsify with overall exit status zero."
+  },
+  "pins_rtl": {
+    "passed": "test_serial_dual_core_pins",
+    "simulated_ns": 10257025.0,
+    "simulator": "Icarus Verilog version 12.0 (stable)",
+    "cocotb": "v2.0.1"
+  },
+  "pins_mapped": {
+    "passed": "test_serial_dual_core_pins",
+    "simulated_ns": 10257025.0,
+    "simulator": "Icarus Verilog version 13.0 (stable)",
+    "cocotb": "v2.0.1",
+    "netlist_sha256": "52c298de4f5b530c3b75917e2ff05ea93f7c47f41c0dd6e2b6aaefcee43e673e",
+    "mapping_report": "day12_area.json",
+    "cell_models_sha256": {
+      "sg13cmos5l_io.v": "ae986803821a9d6c3af9c221c33c3aa58ca23c283d3ad93ed4b3a2c45d6ccb4d",
+      "sg13cmos5l_udp.v": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055",
+      "sg13cmos5l_stdcell.v": "485945f1b167daa68354548f46c95bdbff7d931516fc5b4edd47f2e2cd555735"
+    }
+  },
+  "pin_case": {
+    "core": 1,
+    "pc": 2,
+    "cause": "MAILBOX_FULL",
+    "counts_saved": [
+      1,
+      2
+    ],
+    "counts_live_after_recv": [
+      0,
+      2
+    ],
+    "legacy_prefix_matches": true
+  },
+  "source_files_sha256": {
+    ".github/workflows/core.yaml": "8ec0e2800bb522bf746194a16c02a40b7b0bebce2f1175c54fcc0b528b3508f6",
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "401d94d4aec2cc78fd801e3cb47bec507545b0a887f34b453b843aaf60a328b8",
+    "emulator/host.py": "9fcf0ed85e21b3437fdb30858804792edb0b9ff1835713007d35f271383b54f8",
+    "emulator/isa.py": "82c3220ffccde5258f8bbdda4e83270e0e55d32642b950d22aead77904b32f69",
+    "emulator/model.py": "27225969a4c43b5f04a5d3c36481e2f06864e593296dba0544b496bfd9a057fc",
+    "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
+    "firmware/examples/mailbox_client.asm": "9995e8736484d98528e5049d4b86befe7f81be7c0682a4023c8abef0a9dd50c7",
+    "firmware/examples/mailbox_failure.asm": "a16f8dc322b91a9dee63be826fc9d38ea6e29982f53aa1bb4eda63759d75d9f6",
+    "firmware/examples/mailbox_worker.asm": "f9610c0ebd8b8ba446ba92c2c2b85399acce3a283923ea91b747c3ca431a72c3",
+    "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
+    "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
+    "info.yaml": "997206fdf837b3ac6f1aca9ee1dd2956d985ca53ce98b5d20b9bb3dac1a9c64f",
+    "src/config.json": "b9c5428dad5d7a042fa64f66f0b96b33e4353ec6eb1847f100fe7bd7fd1ba0fd",
+    "src/mpe_core.v": "14703666871f1afaa4448e826cd18ac1a56821aba1f16a37bbad95cbebeb9507",
+    "src/mpe_core_memory.v": "ef640cb966fcd0b022d46f91dbc05fa23c68221ae91081373de3dfcd9aac21b1",
+    "src/mpe_dual_core.v": "26ce7b7b3ea4bbcf46de4f6b8bc794baaff595464468f796c6c0e1ec620a5948",
+    "src/mpe_dual_memory.v": "d5432ef0691e5ce01c346078387810eb5e824d77dc2217c3d44a7b2052cf7dbc",
+    "src/mpe_host_controller.v": "c544827471e45c8129be07b0e2cf20df27fc774895913ca4de7d9cd78a3f97a8",
+    "src/mpe_spi_link.v": "4879dac057367009a14a70ee8fcb3acb15ec75efa9d5567ffd9ff7dd76f4a4ed",
+    "src/mpe_system.v": "131b746efceaff7f855e1e727454e8761a9a8f1b020d5b02afa7063c68ecac3f",
+    "src/project.v": "ffb853c00771067b13a99328a25bb36adc59bd2c032cd749b85f60c7e75a3613",
+    "src/sram_bb.v": "5f2d23d0866f36699206a90756927c23e1e6e3353c88596552ac65b55a047252",
+    "test/Makefile": "f91d9b59c3e20fd6419af5054f47a3751e316b3b0d82d569dba8c737124e7ccf",
+    "test/core/mailbox_formal.v": "c5ec01ff12ff1dbdd9dfdc119bffb369555f5892ba8ab8a817d0e7f3a87f5220",
+    "test/core/mailbox_formal.ys": "3443235fb5b0c2db2d126064baa066e5c09227f525c5089b3ac7e1708e67f749",
+    "test/core/snapshot_formal.v": "a42eb7d20fba94aaa08fcb94fb2c75bfb556279d4dc5ddfdfc9803c585110ef1",
+    "test/core/snapshot_formal.ys": "34672afbedcdd1cd32da5c8dde378b60a7b6e9bfec7ba7981676c39f2ce06843",
+    "test/core/tb_core.v": "7b177fcaa538a295bbacd6344d2c1eb441c08d60dfc496cfa288f37363fd0796",
+    "test/host/cases.json": "608b289127de1dce8d7a133afba725b22f5c1b9c1b79097a4b25f68467ac2fab",
+    "test/host/fault_cases.json": "704436dd15f97aa4ce94fb4a1e06d4fe7bb637c07bb8284762955135df09dd7f",
+    "test/host/tb_host.v": "6729d9fc73eebbc5f82fd3c71695c1ff36c9cc26372210ff2b81181a4eac2d46",
+    "test/host/tb_host_faults.v": "b87761910370070e7b6841f4e50f54dd4903a4fc58005c7971bf1c6f5eca72b6",
+    "test/memory/tb_memory.v": "2a5652889ab2d5a08f47b2498351b5d68d771d8b08d26e0f1e2b229d9333bc26",
+    "test/tb.v": "94977f48fbd4fea69e41b8101f4f65086481f7b3213d3cbe0501be40bc61f99d",
+    "test/test.py": "f3e172846567f822229d295b18020c9634aa460323f7f06ba5d353f7340c768e",
+    "tests/test_assembler.py": "12da8c84664ebb5f5159a5a0f01a326743d08360f5ab9f5fe61aa33782cd173f",
+    "tests/test_audit_reset.py": "ad5e560dc0a0d467cd5f7e9deb0260036c63e248420145cbc3aefb8fbc62901b",
+    "tests/test_collect_day9.py": "903ac0ab97c22cc57778796b228b4da82c71d55ec7fbee80a2a1317261601dc6",
+    "tests/test_collect_routed.py": "5bd45dc08a3dcc863f85bc8e40ae24825ecc216c9146305c4e2aae5edba17343",
+    "tests/test_compare_electrical.py": "384afa0f3fc7003382cfc3099d0b78c4fbc88c9068687c38e5d5d6c9ba2c8e0a",
+    "tests/test_core_tooling.py": "ddff9915958238d2e344155647d1d1b8a370be9f3a58547391e857545f8114d2",
+    "tests/test_density_preview.py": "cd6e6802e9967918ecf73fbf708edfc78190cbe419a0e9897a84427d22440595",
+    "tests/test_examples.py": "c134b2cccc54555cb0ee3a09b68f37e30459f56bcb4f674ba7243363e591f003",
+    "tests/test_host.py": "7054c7fe845bc73b2b7e24b8c65aad07c55dea93592a5c7abd1526d66e3b483a",
+    "tests/test_host_rtl_tooling.py": "6a8396916a3dbab0424c7205adf92ccac9807636bcfe3435b4b60e50522f6826",
+    "tests/test_input_eco.py": "536e376051e1854226b92764fd92ace6bcd50b416ad1ed7af7b27408dd84a67f",
+    "tests/test_mailboxes.py": "2424ccb57cdfabde47347c41021cf94b29b01bb86dd93df1614089227ea9523b",
+    "tests/test_memory.py": "bc315bd0466125b8285204e64d3aae848573bb256686d63ef813bc4bc65f9840",
+    "tests/test_model.py": "42452592798b4d300dfdfe1a89e5f2b1d1579cc87aefd5db9e9b89c19379fd04",
+    "tests/test_plot_congestion.py": "c6727ca7acd6fd2f093497fd8d9061e35a3474d7d894278501a3e86f2cf8e13f",
+    "tests/test_replay_electrical.py": "0255ebcd95e3b53b2b6667f6576504b31e093dde395842540c7450ed7648ad35",
+    "tests/test_replay_routing.py": "319bf8588d2d4f0d5affe108bf44945ac6b02bde6e1bb1c1f889b1fbf7e2657a",
+    "tests/test_sram_tooling.py": "54a3a77313e7c6dc92a9bd716778bebdc4846b80babcae4279554e0304519f27",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/generate_core_vectors.py": "687c0e5378458583c87e64fb484f98e431c89c56991d12f3b49131a4512c402a",
+    "tools/map_emulator.py": "67c10403e0a882a898c333fcc09e781efdcf33dd9a5f8be94b8daed2b18f3287",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/run_core_rtl.py": "682472b0866c750edb2d6df7864c4a46abd73eb80eb1c6c7c0a7aa2c521dd9cc",
+    "tools/run_host_rtl.py": "716bb76de4c3b3c2747fbf94d90bd8b4d3838f4ae8ba59bd4fa11a254a7f16ac",
+    "tools/run_memory_rtl.py": "3444456114f4dd9622a0736e18cedd1118b6005fc3d862897ae255cf3a1d4fa6",
+    "tools/run_routed_gates.py": "729a93f38d0a3ea84c7654f849534039138f16ebeb57ebe9231f1b955880464d"
+  }
+}

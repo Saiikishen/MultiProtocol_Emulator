@@ -48,7 +48,8 @@ module mpe_host_controller (
     input wire [7:0] snapshot_cause,
     input wire [33:0] snapshot_pc,
     input wire [63:0] snapshot_timestamp,
-    input wire [15:0] snapshot_pins
+    input wire [15:0] snapshot_pins,
+    input wire [7:0] snapshot_mailbox_counts
 );
     localparam IDLE=4'd0, FRAME_CHECK=4'd1, REQUEST_CRC=4'd2,
                DISPATCH=4'd3, CONTROL_WAIT=4'd4, IMAGE_CRC_RUN=4'd5,
@@ -63,7 +64,7 @@ module mpe_host_controller (
                WRITE_PROGRAM=8'h11, COMMIT_PROGRAM=8'h12, PROGRAM_STATUS=8'h13,
                WRITE_DATA=8'h20, READ_DATA=8'h21, CONFIG_PINS=8'h30,
                START=8'h31, STOP=8'h32, START_BOTH=8'h33,
-               READ_SNAPSHOT=8'h40, ACK_SNAPSHOT=8'h41,
+               READ_SNAPSHOT=8'h40, ACK_SNAPSHOT=8'h41, READ_SNAPSHOT_EXT=8'h42,
                MAILBOX_STATUS=8'h50, CLEAR_MAILBOXES=8'h51;
 
     reg [3:0] state;
@@ -131,7 +132,7 @@ module mpe_host_controller (
         case (command)
             INFO, STATUS, BEGIN_PROGRAM, WRITE_PROGRAM, COMMIT_PROGRAM,
             PROGRAM_STATUS, WRITE_DATA, READ_DATA, CONFIG_PINS, START,
-            STOP, START_BOTH, READ_SNAPSHOT, ACK_SNAPSHOT,
+            STOP, START_BOTH, READ_SNAPSHOT, READ_SNAPSHOT_EXT, ACK_SNAPSHOT,
             MAILBOX_STATUS, CLEAR_MAILBOXES: ;
             default: known_command = 1'b0;
         endcase
@@ -152,7 +153,8 @@ module mpe_host_controller (
             else if (!program_valid[1]) validation_status = NO_PROGRAM;
             else if ({1'b0,first_payload[31:16]}>={8'd0,loaded_words[17:9]}) validation_status = ADDRESS_RANGE;
         end else if (command==STATUS || command==PROGRAM_STATUS ||
-                     command==READ_SNAPSHOT || command==ACK_SNAPSHOT || command==STOP) begin
+                     command==READ_SNAPSHOT || command==READ_SNAPSHOT_EXT ||
+                     command==ACK_SNAPSHOT || command==STOP) begin
             if (!shape_empty) validation_status = BAD_FIELDS;
         end else if (running[selected])
             validation_status = CORE_RUNNING;
@@ -340,7 +342,7 @@ module mpe_host_controller (
                                 end
                                 make_response(OK,10,captured_payload);
                             end
-                            READ_SNAPSHOT: begin
+                            READ_SNAPSHOT, READ_SNAPSHOT_EXT: begin
                                 if (snapshot_valid[selected]) begin
                                     captured_payload[0 +: 8] = 8'd1;
                                     captured_payload[8 +: 8] = {4'd0,snapshot_cause[selected*4 +: 4]};
@@ -348,8 +350,12 @@ module mpe_host_controller (
                                     captured_payload[24 +: 8] = snapshot_pins[selected*8 +: 8];
                                     captured_payload[32 +: 32] = {15'd0,snapshot_pc[selected*17 +: 17]};
                                     captured_payload[64 +: 32] = snapshot_timestamp[selected*32 +: 32];
+                                    if (command==READ_SNAPSHOT_EXT) begin
+                                        captured_payload[96 +: 2] = snapshot_mailbox_counts[selected*4 +: 2];
+                                        captured_payload[104 +: 2] = snapshot_mailbox_counts[selected*4+2 +: 2];
+                                    end
                                 end
-                                make_response(OK,12,captured_payload);
+                                make_response(OK,command==READ_SNAPSHOT_EXT ? 6'd14 : 6'd12,captured_payload);
                             end
                             BEGIN_PROGRAM: issue_control(3'd0,{1'b0,selected},0);
                             COMMIT_PROGRAM: issue_control(3'd1,{1'b0,selected},{23'd0,expected_words[selected]});

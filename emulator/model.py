@@ -22,6 +22,7 @@ class Snapshot:
     pc: int
     timestamp: int
     pins: int
+    mailbox_counts: tuple[int, int]
 
 
 @dataclass(frozen=True)
@@ -108,6 +109,11 @@ class Machine:
         self.clear_mailboxes()
         self.cycle = 0
 
+    @property
+    def mailbox_counts(self):
+        """Committed FIFO occupancies in sender order (0 to 1, 1 to 0)."""
+        return len(self.mailboxes[0]), len(self.mailboxes[1])
+
     def clear_mailboxes(self):
         """Discard queued messages only when neither engine is running."""
         if any(core.running for core in self.cores):
@@ -178,7 +184,9 @@ class Machine:
 
     def _capture(self, core, index, cause, inputs):
         if core.snapshot is None:
-            core.snapshot = Snapshot(index, cause, core.pc, self.cycle & 0xffffffff, inputs)
+            # Both cores observe the same counts before this edge's staged transfers.
+            core.snapshot = Snapshot(index, cause, core.pc, self.cycle & 0xffffffff,
+                                     inputs, self.mailbox_counts)
 
     def _fault(self, core, index, cause, inputs):
         self._capture(core, index, cause, inputs)

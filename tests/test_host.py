@@ -287,6 +287,11 @@ class HostTests(unittest.TestCase):
                  (Command.STATUS, dict(core=0, address=1), Status.BAD_FIELDS),
                  (Command.STOP, dict(core=0, count=1), Status.BAD_FIELDS),
                  (Command.ACK_SNAPSHOT, dict(core=0, payload=b'\0'), Status.BAD_FIELDS),
+                 (Command.READ_SNAPSHOT_EXT, dict(core=0xff), Status.BAD_CORE),
+                 (Command.READ_SNAPSHOT_EXT, dict(core=2), Status.BAD_CORE),
+                 (Command.READ_SNAPSHOT_EXT, dict(core=0, address=1), Status.BAD_FIELDS),
+                 (Command.READ_SNAPSHOT_EXT, dict(core=1, count=1), Status.BAD_FIELDS),
+                 (Command.READ_SNAPSHOT_EXT, dict(core=1, payload=b'\0'), Status.BAD_FIELDS),
                  (Command.BEGIN_PROGRAM, dict(core=0, payload=bytes(4)), Status.BAD_COUNT),
                  (Command.BEGIN_PROGRAM, dict(core=0, payload=(257).to_bytes(4, 'little')), Status.BAD_COUNT),
                  (Command.WRITE_PROGRAM, dict(core=0, count=1, payload=bytes(4)), Status.NO_UPLOAD)]
@@ -358,6 +363,28 @@ class HostTests(unittest.TestCase):
         self.assertEqual(self.ok(Command.READ_SNAPSHOT, core=1), bytes(12))
         self.ok(Command.ACK_SNAPSHOT, core=1)
 
+    def test_extended_snapshot_fetch_survives_firmware_ack_and_replacement(self):
+        self.client.load_program(0, assemble(
+            'SEND R0,0\nWAIT 1,HIGH,0\nACK\nSEND R0,0\nSEND R0,0\nHALT'))
+        self.ok(Command.START, core=0)
+        for _ in range(4):
+            self.machine.tick(0xa1)
+        original = bytes.fromhex('01 01 00 a1 01000000 03000000 01 00')
+        self.assertEqual(self.ok(0x40, core=0), original[:12])
+        self.assertEqual(self.ok(0x42, core=1), bytes(14))
+        self.endpoint.exchange(raw_request(0x42, core=0, seq=11))
+        prefix = self.endpoint.exchange(bytes(19))  # Stop between the two counts.
+        self.assertEqual(prefix[6:], original[:13])
+        for _ in range(6):
+            self.machine.tick(0x22)
+        self.assertEqual(self.fetch(), Response(11, Status.OK, original))
+        replacement = bytes.fromhex('01 08 00 22 04000000 09000000 02 00')
+        self.assertEqual(self.ok(Command.READ_SNAPSHOT_EXT, core=0), replacement)
+        self.assertEqual(self.ok(Command.READ_SNAPSHOT, core=0), replacement[:12])
+        self.ok(Command.ACK_SNAPSHOT, core=0)
+        self.assertEqual(self.ok(Command.READ_SNAPSHOT_EXT, core=0), bytes(14))
+        self.assertEqual(self.ok(Command.MAILBOX_STATUS), b'\x02\x00')
+
     def test_global_mailbox_status_is_directional_and_replayed_without_resampling(self):
         self.assertEqual(self.ok(0x50), b'\x00\x00')
         self.client.load_program(0, assemble('SEND R0,0\nSEND R0,0\nHALT'))
@@ -404,10 +431,11 @@ class HostTests(unittest.TestCase):
         self.assertEqual(self.ok(Command.MAILBOX_STATUS), b'\x00\x02')
         self.ok(Command.CLEAR_MAILBOXES)
         self.assertEqual(self.ok(Command.MAILBOX_STATUS), bytes(2))
-        for core, cause, pc, timestamp in ((0, 9, 0, 1), (1, 8, 2, 6)):
+        for core, cause, pc, timestamp, counts in ((0, 9, 0, 1, (0, 0)), (1, 8, 2, 6, (0, 2))):
             record = self.ok(Command.READ_SNAPSHOT, core=core)
             self.assertEqual(record, bytes([1, cause, core, 0xa5]) +
                              pc.to_bytes(4, 'little') + timestamp.to_bytes(4, 'little'))
+            self.assertEqual(self.ok(Command.READ_SNAPSHOT_EXT, core=core), record + bytes(counts))
 
     def test_reset_discards_pending_response_and_invalidates_partial_upload(self):
         self.client.load_program(0, assemble('PIN 0,HIGH\nJMP 1'))

@@ -36,6 +36,25 @@ must report the additional word. The tests also reject a clear while either
 engine is running and verify that a missing clear acknowledgment times out
 without issuing a second request.
 
+Day 12 adds `READ_SNAPSHOT_EXT` (`0x42`) and brings the suites to 25 serial
+and nine controller scenarios. The 14-byte reply keeps the 12-byte
+`READ_SNAPSHOT` payload and appends the two FIFO counts at the failure edge,
+ordered by sender. A receive that times out on the first peer send must
+record an empty queue. Another test reads the full-queue failure after
+the host has cleared both queues and compares the old and new reply formats.
+
+The simultaneous-failure test starts with both cores running. At PC 2,
+core 0 cannot send and core 1 times out waiting for a pin. Both records
+must show counts `[2, 1]` and the same timestamp. The host reads only
+20 bytes of the response window, through the two count bytes. A GPIO
+transition then lets core 0 acknowledge its record in firmware, drain one
+word and time out on a second receive. An exact retry must still return
+the old response. A fresh read must return `[2, 0]` for core 0. After a
+host acknowledgment, core 1 must still return its original `[2, 1]`.
+The controller bench also supplies deliberately stale fields with a low
+valid bit and checks zero masking. It checks packet encoding at timestamps
+`0xffffffff` and `0` using injected records.
+
 | Group | Acceptance checks |
 | --- | --- |
 | Reset and discovery | Safe outputs, invalid images, literal INFO geometry, empty snapshot, idle poll |
@@ -52,7 +71,7 @@ without issuing a second request.
 | Data | Full 16-word chunks, little-endian readback, bank separation, upper boundaries and rejected writes leaving all prior words intact |
 | Pin ownership | Disjoint masks, open-drain subsets, ownership conflict, active-high open-drain fault and selected STOP release |
 | Dual start | An unloaded peer or invalid entry starts neither engine; successful START BOTH changes both running bits on one edge |
-| Diagnostics | Independent first-failure records, source/cause/PC/timestamp/pins, selected ACK and coherent live STATUS |
+| Diagnostics | Independent first-failure records, source/cause/PC/timestamp/pins, captured occupancy, selected ACK, interrupted snapshot reads and coherent live STATUS |
 | Inter-core mailboxes | Check full and empty causes and timestamps, sender order, immutable status replay, retained data across STOP, rejected clears, and a global clear that preserves fault records |
 | Timing isolation | A live pin loop preserves every 18/20-tick edge interval throughout host traffic, rejected running-target commands, peer upload/run and status replay |
 | Busy window | A response that becomes ready after CS assertion cannot appear in or be consumed by that already-started busy transaction |

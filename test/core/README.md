@@ -5,6 +5,7 @@ Run from the repository root with Python 3.11+, Icarus Verilog and Yosys:
 ```sh
 python3 tools/run_core_rtl.py
 yosys -s test/core/mailbox_formal.ys
+yosys -s test/core/snapshot_formal.ys
 ```
 
 After the pinned IHP models have been fetched, add `--offline` to avoid network
@@ -31,10 +32,11 @@ The peer advances during every setup or control edge unless it is stopped.
 For both cores, every edge compares all eight registers, PC, phase, running and
 program-valid state, upload state, image length, output latch/enables, ownership,
 open-drain masks, WAIT result and any valid first-failure record. The third
-comparison checks control responses, host-memory responses, both FIFO
-counts and combined GPIO.
+comparison checks control responses, host-memory responses, combined GPIO,
+the two live FIFO counts and the two counts saved by each core.
 Verilog four-state inequality makes an unexpected unknown bit fail the test.
-Invalid snapshot payloads are excluded because only a valid record is meaningful.
+After acknowledgment or reset, the saved counts must return to zero.
+Other snapshot fields are compared only when the record is valid.
 
 The test supplies an external timestamp, including a wrap-crossing fixture. The
 integrated system supplies this timestamp from its own counter. SRAM retains
@@ -44,7 +46,7 @@ physical word explicitly; instruction execution never relies on unknown data.
 
 ## Coverage
 
-The Day 11 fixtures contain **414 cases, 338,972 clock edges and 1,016,916
+The Day 12 fixtures contain **415 cases, 339,034 clock edges and 1,017,102
 state/response-bundle comparisons**. A comparison checks a complete packed state
 or response bundle; these figures are not instruction counts or independent
 formal properties.
@@ -61,6 +63,7 @@ formal properties.
 | Firmware | UART TX for all 256 byte values; I2C clock-wait event boundaries; CRC fixed vectors and seeded messages |
 | Parallel execution | Concurrent UART/CRC; UART while the peer waits, stops, reloads and restarts; simultaneous first-failure records |
 | Mailboxes | Both directions at occupancies 0, 1 and 2, ready-edge STOP, global clear, deadline ties, timestamp wrap, ACK priority and SRAM reply |
+| Saved FIFO counts | Pre-edge occupancy during peer transfers, independent records after simultaneous failures, retention through clear, host and firmware ACK, fault capture at tick zero |
 | Seeded mailboxes | 12 pairs of 96 randomized instructions plus setup and HALT, seed `0x5a17` |
 | Seeded arithmetic | 24 programs, each with 40 randomized register/ALU instructions, seed `0x5a17` |
 
@@ -68,6 +71,16 @@ The existing Python regression supplies independently decoded UART/CRC
 expectations for the model itself. The RTL comparison then checks whether the
 hardware follows that model with real synchronous SRAM latency. A differential
 pass cannot establish correctness of behavior omitted from both models.
+
+The `mailbox_snapshot_ack_wrap` case starts with two words from core 0 and
+one from core 1. Both cores fail at `0xfffffffc` and save `(2, 1)`. A peer
+pop changes the live counts to `(1, 1)` while core 0 times out again. Both
+records must stay unchanged. At timestamp zero, core 0 receives a host ACK
+and times out on the same edge as a peer push. Its replacement record must
+show `(1, 1)` even though the live counts advance to `(1, 2)`. A firmware
+ACK frees core 0's record for a fatal pin-ownership fault. Clearing the
+queues must preserve both records. A host ACK of core 1 clears only its own
+record, and reset clears the remaining record.
 
 ## Generated inputs and fail conditions
 
@@ -78,7 +91,10 @@ source hashes and assumptions. The standalone testbench accepts
 `+VECTORS=<directory>` and includes `case_names.vh` from the compiler include path.
 
 Each record contains stimulus, two 256-bit core-state expectations and a 64-bit
-response expectation. The test prints a named `CASE_PASS` only after the last
+response expectation. Response bits 55–52 hold the live counts. Bits 59–56
+and 63–60 hold core 0's and core 1's saved pairs, respectively. In each
+four-bit pair, bits 1–0 count words sent by core 0 and bits 3–2 count words
+sent by core 1. The test prints a named `CASE_PASS` only after the last
 checked edge of that case. A mismatch reports the case, clock/timestamp, core,
 PC and packed expected/actual values, then terminates unsuccessfully. The runner
 also rejects missing cases, inconsistent totals, absent opcode coverage, bad
@@ -92,6 +108,19 @@ ordering or count counterexample. The second query uses `-falsify` to require
 a witness for simultaneous requests at all three occupancies. A model found
 for this second query is expected. Check the overall exit status. See the
 [assumptions and results](../../reports/day11_formal.json).
+
+## First-failure record checks
+
+Run `yosys -s test/core/snapshot_formal.ys` at the repository root. The
+[harness](snapshot_formal.v) instantiates one production core, begins with
+reset asserted and explores ten steps with arbitrary controls, clocked input
+samples, memory replies and four count bits. It checks that an invalid record
+is zero, an unacknowledged record stays stable, firmware ACK clears the
+record, and a new or replacement record samples the PC, time, pins and
+counts from the capture edge. The separate `-falsify` query requires a trace
+from MAILBOX_FULL to MAILBOX_EMPTY on a host ACK with changed counts.
+Finding this witness is expected. These bounded checks leave the FIFO inputs
+unconstrained. Actual two-core transfers are checked in the differential suite.
 
 ## Limits
 

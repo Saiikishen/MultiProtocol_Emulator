@@ -22,6 +22,7 @@ WORK = ROOT / 'reports/local/day9-gates'
 MACRO = 'RM_IHPSG13_1P_512x32_c2_bm_bist'
 INPUTS = ('info.yaml', 'test/Makefile', 'test/tb.v', 'test/test.py',
           'firmware/examples/mailbox_worker.asm', 'firmware/examples/mailbox_client.asm',
+          'firmware/examples/mailbox_failure.asm',
           'tools/fetch_sram_models.py', 'tools/report_memory.py')
 TEST = 'test_serial_dual_core_pins'
 

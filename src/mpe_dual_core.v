@@ -42,7 +42,8 @@ module mpe_dual_core (
     output wire [7:0] snapshot_cause,
     output wire [33:0] snapshot_pc,
     output wire [63:0] snapshot_timestamp,
-    output wire [15:0] snapshot_pins
+    output wire [15:0] snapshot_pins,
+    output wire [7:0] snapshot_mailbox_counts
 );
     wire [1:0] engine_control_ack, engine_control_error;
     wire [1:0] mem_req, mem_write, mem_data_space, mem_ack, mem_error;
@@ -102,6 +103,7 @@ module mpe_dual_core (
             mpe_core engine (
                 .clk(clk), .rst_n(rst_n), .pins_in(pins_in), .timestamp(timestamp),
                 .peer_owner_mask(owner_mask[(1-index)*8 +: 8]),
+                .mailbox_counts(mailbox_counts),
                 .tx_ready(mailbox_counts[index*2 +: 2]<2'd2), .tx_push(push), .tx_data(tx_data),
                 .rx_valid(mailbox_counts[(1-index)*2 +: 2]!=0),
                 .rx_data(mailbox_heads[(1-index)*16 +: 16]), .rx_pop(rx_pop[index]),
@@ -119,6 +121,7 @@ module mpe_dual_core (
                 .snapshot_cause(snapshot_cause[index*4 +: 4]), .snapshot_pc(snapshot_pc[index*17 +: 17]),
                 .snapshot_timestamp(snapshot_timestamp[index*32 +: 32]),
                 .snapshot_pins(snapshot_pins[index*8 +: 8]),
+                .snapshot_mailbox_counts(snapshot_mailbox_counts[index*4 +: 4]),
                 .mem_req(mem_req[index]), .mem_write(mem_write[index]),
                 .mem_data_space(mem_data_space[index]), .mem_addr(mem_addr[index*16 +: 16]),
                 .mem_wdata(mem_wdata[index*32 +: 32]), .mem_ack(mem_ack[index]),

@@ -37,10 +37,37 @@ class MailboxTests(unittest.TestCase):
                     self.assertEqual(m.mailboxes[sender], after)
                     self.assertEqual(m.mailboxes[1 - sender], [])
                     self.assertEqual((tx.regs[7], rx.regs[0]), (99, received))
+                    full_counts = (2, 0) if sender == 0 else (0, 2)
                     self.assertEqual(tx.snapshot, None if send == 'EVENT' else
-                                     Snapshot(sender, 'MAILBOX_FULL', 1, 3, 0xff))
+                                     Snapshot(sender, 'MAILBOX_FULL', 1, 3, 0xff, full_counts))
                     self.assertEqual(rx.snapshot, None if recv == 'EVENT' else
-                                     Snapshot(1 - sender, 'MAILBOX_EMPTY', 1, 3, 0xff))
+                                     Snapshot(1 - sender, 'MAILBOX_EMPTY', 1, 3, 0xff, (0, 0)))
+
+    def test_simultaneous_failures_retain_independent_counts_across_wrap_and_ack(self):
+        m = Machine()
+        m.cycle = 0xfffffffe
+        m.mailboxes[0].extend([11, 12])
+        m.mailboxes[1].append(21)
+        start(m, 0, 'SEND R0,0\nRECV R1,0\nRECV R1,0\nACK\nHALT')
+        start(m, 1, 'WAIT 0,HIGH,0\nRECV R1,0\nWAIT 0,HIGH,0\nHALT')
+        first, second = m.cores
+        m.tick()
+        m.tick(0xa4)
+        peer_record = Snapshot(1, 'WAIT_TIMEOUT', 0, 0xffffffff, 0xa4, (2, 1))
+        self.assertEqual(first.snapshot, Snapshot(0, 'MAILBOX_FULL', 0, 0xffffffff, 0xa4, (2, 1)))
+        self.assertEqual(second.snapshot, peer_record)
+
+        ticks(m, 3)  # Both receivers pop at timestamp 1. Next failures occur at 3.
+        self.assertEqual(m.mailboxes, [[12], []])
+        m.acknowledge(0)
+        m.tick(0x80)
+        self.assertEqual(first.snapshot, Snapshot(0, 'MAILBOX_EMPTY', 2, 3, 0x80, (1, 0)))
+        self.assertEqual(second.snapshot, peer_record)
+        ticks(m, 2)  # Firmware ACK clears core 0 alone.
+        self.assertIsNone(first.snapshot)
+        self.assertEqual(second.snapshot, peer_record)
+        m.reset()
+        self.assertIsNone(second.snapshot)
 
     def test_full_duplex_fifo_order_and_reuse(self):
         m = Machine()
@@ -80,7 +107,7 @@ class MailboxTests(unittest.TestCase):
                 m.tick(0xa5)
                 self.assertEqual((rx.phase, rx.pc, rx.wait_result), ('FETCH', 1, result))
                 if result == 'TIMEOUT':
-                    self.assertEqual(rx.snapshot, Snapshot(0, 'MAILBOX_EMPTY', 0, 0, 0xa5))
+                    self.assertEqual(rx.snapshot, Snapshot(0, 'MAILBOX_EMPTY', 0, 0, 0xa5, (0, 0)))
                     self.assertEqual((rx.regs[5], m.mailboxes[1]), (0, [0xcafe]))
                 else:
                     self.assertIsNone(rx.snapshot)
@@ -113,7 +140,7 @@ class MailboxTests(unittest.TestCase):
         m.tick(0x55)
         ticks(m, 4)
         self.assertFalse(m.cores[0].running)
-        self.assertEqual(m.cores[0].snapshot, Snapshot(0, 'MAILBOX_FULL', 0, 65536, 0x55))
+        self.assertEqual(m.cores[0].snapshot, Snapshot(0, 'MAILBOX_FULL', 0, 65536, 0x55, (2, 0)))
         self.assertEqual(m.mailboxes, [[41, 42], []])
 
     def test_stop_cancels_pending_transfer_and_reload_retains_messages(self):
@@ -133,6 +160,7 @@ class MailboxTests(unittest.TestCase):
         ticks(m, 2)
         self.assertEqual(m.cores[1].regs[3], 42)
         self.assertEqual(m.mailboxes, [[], []])
+        self.assertEqual(m.cores[0].snapshot.mailbox_counts, (1, 0))
 
     def test_clear_requires_both_stopped_and_reset_always_discards(self):
         for active in (0, 1):

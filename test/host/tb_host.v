@@ -432,6 +432,8 @@ module tb_host;
         transact(1,0,0,0,0,0,24); check_status_history();
         transact(8'h40,1,0,0,0,0,12);
         for (i=6;i<18;i=i+1) check(rx[i]===0,"empty snapshot is all zeros");
+        transact(8'h42,1,0,0,0,0,14);
+        for (i=6;i<20;i=i+1) check(rx[i]===0,"empty extended snapshot is all zeros");
         finish_case();
 
         current_case="spi_phase_and_rate_sweeps";
@@ -522,6 +524,10 @@ module tb_host;
         transact(0,8'hff,1,0,0,5,0);
         transact(1,0,0,1,0,5,0);
         transact(8'h32,0,0,0,1,5,0);
+        transact(8'h42,8'hff,0,0,0,4,0);
+        transact(8'h42,0,1,0,0,5,0);
+        transact(8'h42,0,0,1,0,5,0);
+        transact(8'h42,1,0,0,1,5,0);
         transact(8'h20,0,0,0,0,8,0);
         transact(8'h21,0,0,17,0,8,0);
         transact(8'h11,0,0,9,0,8,0);
@@ -801,6 +807,9 @@ module tb_host;
         exchange_window(packet_length,0); fetch_response(2,0);
         transact(8'h50,8'hff,0,0,0,0,2);
         check(rx[6]===0 && rx[7]===2,"invalid clears retain both words from core 1");
+        transact(8'h42,0,0,0,0,0,14);
+        check(rx[6]===1 && rx[7]===9 && rx[18]===0 && rx[19]===0,
+              "empty receive observed zero counts before the peer's same-edge send");
         transact(8'h51,8'hff,0,0,0,0,0);
         transact(8'h50,8'hff,0,0,0,0,2);
         check({rx[7],rx[6]}===0,"valid stopped clear empties the FIFOs");
@@ -810,6 +819,10 @@ module tb_host;
         transact(8'h40,1,0,0,0,0,12);
         check(rx[6]===1 && rx[7]===8 && rx[8]===1 && rx[10]===2,"full timeout record survives clear");
         check({rx[17],rx[16],rx[15],rx[14]}===captured_timestamp+32'd5,"faults separated by five ticks");
+        for (i=6;i<18;i=i+1) saved[i]=rx[i];
+        transact(8'h42,1,0,0,0,0,14);
+        for (i=6;i<18;i=i+1) check(rx[i]===saved[i],"legacy and extended snapshot prefixes agree");
+        check(rx[18]===0 && rx[19]===2,"core 1 remembers its full FIFO after both queues were cleared");
         finish_case();
 
         current_case="mailbox_live_replay_and_stopped_only_clear";
@@ -849,6 +862,54 @@ module tb_host;
         check_release_and_gpio(0,5.001);
         check_release_and_gpio(1,4.999);
         check_release_and_gpio(1,5.001);
+        finish_case();
+
+        current_case="simultaneous_snapshot_counts_and_replay";
+        reset_system(); pins_in=0;
+        // Two sends by core 0 and one by core 1 leave the queues at [2,1].
+        // Both cores then time out at PC 2 on the same edge.
+        program_words[0]=32'h1d000000;
+        program_words[1]=32'h1d000000;
+        program_words[2]=32'h1d000000; // SEND R0,0 on full
+        program_words[3]=32'h1601ffff; // WAIT 0,HIGH,65535
+        program_words[4]=32'h1a000000; // ACK
+        program_words[5]=32'h1e000000; // drain the peer FIFO
+        program_words[6]=32'h1e000000; // RECV R0,0 on empty
+        program_words[7]=32'h13000007;
+        upload_program(0,8);
+        program_words[0]=32'h1d000000;
+        program_words[1]=32'h00000000; // NOP
+        program_words[2]=32'h16010000; // WAIT 0,HIGH,0 on low
+        program_words[3]=32'h01000000;
+        upload_program(1,4);
+        clear_payload(); transact(8'h33,8'hff,0,0,4,0,0);
+        make_packet(8'h42,0,0,0,0); exchange_window(packet_length,0); wait_ready();
+        for (i=0;i<40;i=i+1) tx[i]=0;
+        exchange_window(20,0);
+        check(host_ready===1 && rx[6]===1 && rx[7]===8 && rx[8]===0 && rx[10]===2,
+              "short read sees the first core's full timeout");
+        check(rx[18]===2 && rx[19]===1,"short read includes both failure counts");
+        captured_timestamp={rx[17],rx[16],rx[15],rx[14]};
+        for (i=0;i<20;i=i+1) saved[i]=rx[i];
+        // Allow firmware to replace the record while a response is pending.
+        pins_in=1;
+        repeat (32) @(negedge clk);
+        fetch_response(0,14);
+        for (i=0;i<20;i=i+1) check(rx[i]===saved[i],"replay survives firmware ACK and recapture");
+        transact(8'h50,8'hff,0,0,0,0,2);
+        check(rx[6]===2 && rx[7]===0,"queue drained after GPIO release");
+        transact(8'h42,0,0,0,0,0,14);
+        check(rx[6]===1 && rx[7]===9 && rx[8]===0 && rx[9]===1 && rx[10]===6,
+              "new read sees the replacement empty timeout");
+        check(rx[18]===2 && rx[19]===0,"new first failure captures the drained queue");
+        transact(8'h41,0,0,0,0,0,0);
+        transact(8'h42,0,0,0,0,0,14);
+        for (i=6;i<20;i=i+1) check(rx[i]===0,"host ACK clears the selected extended record");
+        transact(8'h42,1,0,0,0,0,14);
+        check(rx[6]===1 && rx[7]===1 && rx[8]===1 && rx[9]===0 && rx[10]===2,
+              "peer keeps its original pin timeout across both ACKs");
+        check({rx[17],rx[16],rx[15],rx[14]}===captured_timestamp,"simultaneous failures share timestamp");
+        check(rx[18]===2 && rx[19]===1,"peer kept the original counts in sender order");
         finish_case();
 
         $display("HOST_RTL_PASS cases=%0d checks=%0d",cases,checks);

@@ -32,6 +32,7 @@ module tb_host_faults;
     reg [7:0] snapshot_cause=0;
     reg [63:0] snapshot_timestamp=0;
     reg [15:0] snapshot_pins=0;
+    reg [7:0] snapshot_mailbox_counts=0;
     integer checks=0, cases=0, control_count=0, memory_count=0;
     integer response_wait_ticks=0;
     reg [511:0] current_case="startup";
@@ -55,7 +56,8 @@ module tb_host_faults;
         .owner_mask(owner_mask), .open_drain_mask(open_drain_mask),
         .wait_result(wait_result), .mailbox_counts(4'd0), .snapshot_valid(snapshot_valid),
         .snapshot_cause(snapshot_cause), .snapshot_pc(snapshot_pc),
-        .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins)
+        .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins),
+        .snapshot_mailbox_counts(snapshot_mailbox_counts)
     );
 
     always @(posedge clk or negedge rst_n) begin
@@ -109,7 +111,7 @@ module tb_host_faults;
             phase=0; pc=0; timestamp=0; out_latch=0; output_enable=0;
             owner_mask=0; open_drain_mask=0; wait_result=0;
             snapshot_valid=0; snapshot_cause=0; snapshot_pc=0;
-            snapshot_timestamp=0; snapshot_pins=0;
+            snapshot_timestamp=0; snapshot_pins=0; snapshot_mailbox_counts=0;
             #1;
             check(!response_valid && !request_busy && !control_req && !host_req,
                   "reset did not flush controller outputs");
@@ -381,6 +383,34 @@ module tb_host_faults;
         expect_response(8'h71,16);
         check(response_wait_ticks<=24,"mailbox clear did not report missing ACK in time");
         no_more_requests(1,0);
+        consume;
+        passed;
+
+        current_case="controller_invalid_snapshot_masks_stale_counts";
+        reset_controller;
+        // Supply distinct records on the two lanes, even when valid is low.
+        running=3; snapshot_valid=2'b10;
+        snapshot_timestamp={32'hffffffff,32'h00000000};
+        snapshot_pins=16'hc33c; snapshot_pc={17'd17,17'd6}; snapshot_cause=8'h81;
+        snapshot_mailbox_counts={2'd2,2'd0,2'd1,2'd2};
+        submit(8'h80,8'h42,0,0,0,0,0);
+        expect_response(8'h80,0);
+        check(response_bytes[32 +: 8]===14 && response_bytes[40 +: 112]===112'd0,
+              "invalid source masks all stale fields including the FIFO counts");
+        consume;
+        submit(8'h81,8'h42,1,0,0,0,0);
+        expect_response(8'h81,0);
+        check(response_bytes[32 +: 8]===14 && response_bytes[40 +: 112]===
+              {8'd2,8'd0,32'hffffffff,32'd17,8'hc3,8'd1,8'd8,8'd1},
+              "core 1 record at the last tick before wrap");
+        consume;
+        snapshot_valid=2'b11;
+        submit(8'h82,8'h42,0,0,0,0,0);
+        expect_response(8'h82,0);
+        check(response_bytes[32 +: 8]===14 && response_bytes[40 +: 112]===
+              {8'd1,8'd2,32'h00000000,32'd6,8'h3c,8'd0,8'd1,8'd1},
+              "zero timestamp remains a valid core 0 record after wrap");
+        no_more_requests(0,0);
         consume;
         passed;
 

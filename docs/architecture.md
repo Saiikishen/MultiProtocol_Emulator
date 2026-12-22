@@ -1,9 +1,10 @@
 # Architecture contract: provisional implementation
 
-Updated **21 December 2026**. The Tiny Tapeout fabrication top
+Updated **22 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
 cores, their private SRAM banks and the validated serial loader through
-`mpe_system`. [Day 11](../daily_updates/Day11.md) adds inter-core transfers. The
+`mpe_system`. [Day 11](../daily_updates/Day11.md) added inter-core transfers.
+[Day 12](../daily_updates/Day12.md) records both FIFO counts at failure. The Day 11
 [local timing repair](../reports/day11_gds_repair.json) fixes a short
 SPI input path on the mailbox placement. The internal load edits are specific
 to the measured layout. The input delays use the current sampled pin connections.
@@ -120,11 +121,13 @@ counter. The tested receiver sees a peer write one tick later. A branch directly
 after resolution executes two ticks later. Timeouts do not transfer data.
 
 **F2: coherent first-failure records.** The two cores have separate
-records. Each captures cause, PC, shared timestamp and pin levels. The selected
+records. Each captures cause, PC, shared timestamp, pin levels and both FIFO
+counts before any transfers on that edge. The selected
 record bank identifies the source. Tests cover retention,
-independent clearing, wrap and same-edge acknowledgment/capture: new capture
-wins. MAILBOX_STATUS returns live counts. Saving occupancy on a failure edge,
-monitor records and rule/interval fields remain planned.
+independent clearing, wrap and same-edge acknowledgment with capture taking
+priority. MAILBOX_STATUS returns live counts. [READ_SNAPSHOT_EXT](host-interface.md)
+returns the stored counts with the core's record. Monitor records and
+rule/interval fields remain planned.
 The standalone cores receive a shared timestamp input; Day 6's enclosing system
 now supplies its 32-bit tick counter. Serial status/snapshot responses capture
 their fields together before response CRC and transmission.
@@ -153,7 +156,7 @@ physical evidence justify freezing them. Resolve the following:
 - Physical integration of the selected SRAMs, including power connections,
   timing views and available placement/routing margin. Functional read latency
   is tested; macro retention in generic synthesis is not a physical fit result.
-- Monitor rule count, extended snapshot layout and priority rules.
+- Monitor rule count, monitor record layout and priority rules.
 - Establish physical synchronization margins and external timing constraints
   for the [implemented pin map](pin-map.md).
 - Supply a real host transport driver and validate it against hardware; the

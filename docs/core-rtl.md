@@ -59,7 +59,7 @@ SEND and RECV reuse the WAIT phase and countdown. The engine saves a register
 index and wait kind so the SRAM response can expire. Legal EXEC or pending
 WAIT can issue a transfer. An accepted STOP suppresses it. Timeout causes
 MAILBOX_FULL (8) and MAILBOX_EMPTY (9) are nonfatal. The host can read live
-counts separately from the first-failure record. See [Day 11](../daily_updates/Day11.md)
+counts or the [counts at the first failure](../daily_updates/Day12.md). See [Day 11](../daily_updates/Day11.md)
 for timing and [bounded FIFO checks](../reports/day11_formal.json).
 
 ## Direct synchronous control port
@@ -144,7 +144,10 @@ but do not erase RAM. The enclosing `mpe_system` synchronizes reset release
 and gates outputs when Tiny Tapeout `ena` is low. Initialize all data used by
 firmware after reset.
 
-First records contain valid, cause, PC, timestamp and sampled pins. The core
+First records contain valid, cause, PC, timestamp, sampled pins and the two
+FIFO counts before transfers on the failure edge. Both cores sample the same
+registered counts. A later pop, push or mailbox clear cannot change a saved
+record. An ACK or reset clears the saved counts with the other fields. The core
 index is implicit in the separate record bank. Existing causes retain the
 host-model codes: WAIT_TIMEOUT=1, PC_RANGE=2, ILLEGAL_ENCODING=3, DATA_RANGE=4,
 OPEN_DRAIN_HIGH=5, PIN_OWNERSHIP=6. A timeout captures a record and continues;
@@ -169,7 +172,10 @@ Core 0 occupies the low slice of every packed field. The signals `running`,
 `wait_result` two, `snapshot_cause` four, each pin/latch/mask eight, and
 `snapshot_timestamp` thirty-two. `registers[255:0]` contains 128 bits per core,
 with R0 in that core's lowest 16 bits. These signals stay inside the wrapper.
-The host reads selected fields through STATUS and READ_SNAPSHOT.
+`snapshot_mailbox_counts[7:0]` carries four bits per core. The low two bits
+in each group describe the FIFO sent by core 0. The upper two describe
+the FIFO sent by core 1. READ_SNAPSHOT_EXT returns these counts with the
+same fields as READ_SNAPSHOT. MAILBOX_STATUS still reads the live queues.
 
 The independent timing monitor and complete protocol firmware remain
 open. Physical clock rates, SRAM power connectivity and routed area require

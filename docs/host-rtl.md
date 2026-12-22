@@ -1,6 +1,6 @@
 # Serial host controller
 
-Updated 21 December 2026. `src/mpe_host_controller.v` implements all 16 commands from
+Updated 22 December 2026. `src/mpe_host_controller.v` implements all 17 commands from
 the [host byte contract](host-interface.md), with the fixed Day 5 geometry of
 256 instruction words and 256 data words per core. It sits between the
 [SPI link](spi-link.md) and `mpe_dual_core`. All controller and core state uses
@@ -74,13 +74,19 @@ unknown SRAM data propagates as unknown bits in four-state simulation.
 
 ## Coherent responses and processing time
 
-STATUS and READ_SNAPSHOT copy all their fields on one dispatch edge. Timestamp,
+STATUS, READ_SNAPSHOT and READ_SNAPSHOT_EXT copy their fields on one dispatch edge. Timestamp,
 PC, pin levels and other fields are not reread while the response is transmitted.
 PROGRAM_STATUS similarly captures the upload cursor/CRC together. Response CRC
 is calculated one byte per edge, then `response_valid` is asserted. All 39 packed
 response bytes, including zero padding, remain immutable until the SPI link
 reports an exactly complete fetch. Short, long and partial fetches replay the
 same result without repeating the command.
+
+READ_SNAPSHOT_EXT reads the selected core's saved four-bit count pair.
+The controller zero-extends each count to a byte in sender order. The legacy
+command retains its 12-byte payload and CRC position. A snapshot read that
+coincides with capture sees the previous record because both the controller
+and the core sample their inputs on the same clock edge.
 
 `request_busy` remains high during processing and while a response is pending.
 A link window that starts while processing is ignored even if READY rises before

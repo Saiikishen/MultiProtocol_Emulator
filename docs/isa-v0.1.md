@@ -134,7 +134,9 @@ system, the running peer continues to execute while SPI transfers load a
 stopped engine. After power loss or disable, both images must be reloaded.
 
 The first timeout or fatal fault captures immutable source, cause, instruction
-PC, timestamp and sampled pins. Later failures cannot overwrite it. ACK clears
+PC, timestamp, sampled pins and both FIFO occupancies before the edge's
+transfers. The host reads the occupancies in sender order with
+READ_SNAPSHOT_EXT. Later failures cannot overwrite the record. ACK clears
 only the executing engine's record. A host acknowledgment happens between ticks,
 so a new capture on the next tick wins. Fatal encoding/address/ownership/drive
 faults stop only the affected engine. HALT and explicit stop are not faults.
@@ -143,7 +145,7 @@ faults stop only the affected engine. HALT and explicit stop are not faults.
 
 The Python load/start/stop APIs provide direct model controls. The separate
 [serial loader](host-rtl.md) validates the image before starting an RTL core.
-Monitor rules, full snapshot occupancy fields, UART RX, complete
+Monitor rules, UART RX, complete
 SPI/I2C stacks and the Modbus server are not implemented in this milestone.
 This model covers instruction timing, bounded GPIO and mailbox waits, basic fault capture
 and independent execution. Change/version this contract if real memory latency

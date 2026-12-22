@@ -29,6 +29,7 @@ class Command(IntEnum):
     START_BOTH = 0x33
     READ_SNAPSHOT = 0x40
     ACK_SNAPSHOT = 0x41
+    READ_SNAPSHOT_EXT = 0x42
     MAILBOX_STATUS = 0x50
     CLEAR_MAILBOXES = 0x51
 
@@ -260,7 +261,7 @@ class HostEndpoint:
         if command == Command.MAILBOX_STATUS:
             _shape(request)
             # Capture both counts now, including for a delayed or retried fetch.
-            return bytes(len(queue) for queue in machine.mailboxes)
+            return bytes(machine.mailbox_counts)
         if command == Command.CLEAR_MAILBOXES:
             _shape(request)
             _require(not any(core.running for core in machine.cores), Status.CORE_RUNNING)
@@ -291,13 +292,15 @@ class HostEndpoint:
                 return bytes(8) + b'\xff\xff'
             return upload.expected.to_bytes(4, 'little') + len(upload.words).to_bytes(4, 'little') + \
                 upload.crc.to_bytes(2, 'little')
-        if command == Command.READ_SNAPSHOT:
+        if command in (Command.READ_SNAPSHOT, Command.READ_SNAPSHOT_EXT):
             _shape(request)
             snapshot = core.snapshot
+            extended = command == Command.READ_SNAPSHOT_EXT
             if snapshot is None:
-                return bytes(12)
-            return bytes([1, CAUSE_CODES[snapshot.cause], snapshot.source, snapshot.pins]) + \
-                snapshot.pc.to_bytes(4, 'little') + snapshot.timestamp.to_bytes(4, 'little')
+                return bytes(14 if extended else 12)
+            record = (bytes([1, CAUSE_CODES[snapshot.cause], snapshot.source, snapshot.pins])
+                      + snapshot.pc.to_bytes(4, 'little') + snapshot.timestamp.to_bytes(4, 'little'))
+            return record + bytes(snapshot.mailbox_counts) if extended else record
         if command == Command.ACK_SNAPSHOT:
             _shape(request)
             machine.acknowledge(index)

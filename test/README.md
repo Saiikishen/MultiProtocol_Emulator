@@ -14,8 +14,12 @@ the [worker](../firmware/examples/mailbox_worker.asm). The worker XORs the
 sample with 0xBEEF, replies and queues a completion token. A live clear must
 fail with CORE_RUNNING. Both snapshots must be empty. After stopping core 1,
 the host reads 0x005A and 0xBEB5 from its data words while core 0 keeps driving.
-Counts must still be [1, 0]. Disabling the wrapper must release the pins, empty
-both queues and invalidate the images. Restart must return NO_PROGRAM.
+Counts must still be [1, 0]. The [failure example](../firmware/examples/mailbox_failure.asm)
+then fills the other queue, times out on SEND at PC 2 and consumes the token.
+The test checks the saved pair [1, 2] against live [0, 2], compares the legacy
+12-byte prefix and verifies that core 0 has no record. Disabling the wrapper
+must release the pins, empty both queues, clear the record and invalidate
+the images. Restart must return NO_PROGRAM.
 
 Each SPI window checks reserved outputs, the MISO preamble, response CRC,
 sequence, zero padding and READY consumption. The simulated clock period is

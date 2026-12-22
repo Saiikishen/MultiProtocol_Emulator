@@ -37,6 +37,8 @@ jobs:
         run: python tools/run_core_rtl.py
       - name: Check FIFO ordering and reachability over ten steps
         run: yosys -q -l reports/local/core-rtl/mailbox-formal.log -s test/core/mailbox_formal.ys
+      - name: Check first-failure retention and same-edge replacement over ten steps
+        run: yosys -q -l reports/local/core-rtl/snapshot-formal.log -s test/core/snapshot_formal.ys
       - uses: actions/upload-artifact@v7
         if: always()
         with:
