@@ -30,8 +30,9 @@ The conservative functional contract requires:
 These are digital functional-test assumptions, not a characterized pad timing
 specification or guaranteed silicon SPI rate. Two-flop synchronizers reduce
 metastability risk but do not prove its probability or preserve arbitrarily
-short pulses. Physical constraints, synchronizer placement, timing analysis and
-asynchronous phase testing remain necessary for the integrated implementation.
+short pulses. The [reset and asynchronous input review](reset-and-cdc.md)
+records the phase tests, synchronizer placement, routed timing and remaining
+limits on external timing.
 
 ## Request boundary
 

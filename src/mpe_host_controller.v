@@ -29,9 +29,9 @@ module mpe_host_controller (
     output reg [15:0] host_addr,
     output reg [31:0] host_wdata,
     input wire host_ack,
-    input wire host_error,
-    input wire [31:0] host_rdata,
-
+    input wire host_error,             /* verilator lint_off UNUSEDSIGNAL */
+    input wire [31:0] host_rdata,      // Only READ_DATA reads memory and it returns bits 15:0.
+    /* verilator lint_on UNUSEDSIGNAL */
     input wire [1:0] running,
     input wire [1:0] program_valid,
     input wire [1:0] upload_active,
@@ -234,8 +234,8 @@ module mpe_host_controller (
             make_response(INTERNAL_ERROR,0,0);
         end
     endtask
-
-    reg [255:0] captured_payload;
+    /* verilator lint_off BLKSEQ */    // Scratch value built and passed to make_response on the same edge.
+    reg [255:0] captured_payload;      /* verilator lint_on BLKSEQ */
     integer core_index, read_index, crc_offset;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin

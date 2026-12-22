@@ -1,6 +1,6 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 21 December 2026
+Updated 22 December 2026
 
 The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 16 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
 
@@ -8,7 +8,9 @@ The Tiny Tapeout project now builds the dual-core emulator. Its two programmable
 
 **Day 10 cleared all measured electrical violations on the local 8×4 route.** The [Day 10 route](../daily_updates/Day10.md) passed setup, hold, slew, capacitance and fanout checks at all three tested corners. Minimum hold slack rose from 8.317 ps to 90.552 ps. The routed pin simulation, antenna checks and Netgen LVS passed. The separate [layout checks](../reports/day10_physical.json) found zero main-deck markers and four block-level density markers. The temporary SRAM model remains limited to static power analysis.
 
-The [repaired Day 11 build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50765913625) passed GDS, Tiny Tapeout precheck and gate simulation. The archived metrics confirm that both the sampled input delays and the layout-specific electrical repair ran. The stricter SRAM overlap check was tested locally against that build.
+The [Day 11 build at `a4d441d`](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50791842486) passed GDS, Tiny Tapeout precheck and gate simulation. The stricter SRAM check matched 96 overlap fragments to 34 verified power crossings. Both supply rails passed connectivity with the verified analysis model and the extracted circuit matched the netlist.
+
+The [Day 11 stabilization checks](../daily_updates/Day11.md#stabilization-before-day-12) cover project lint, the [reset and GPIO sampling test](reset-and-cdc.md), automatic Python regression coverage and the mandatory post-route repair check. Use the [GDS workflow history](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml) to match each physical result to its source commit.
 
 The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, occupancy at failure, full protocol examples and hardware host driver remain open.
 
@@ -95,7 +97,7 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 ### Gate 2 Implement the real host and pin interfaces
 
 - [x] Pass Day 6 serial SPI framing, CRC, READY and replay checks; tested truncated, overlong and partial-bit requests do not partially change state.
-- [ ] Validate physical CDC and external SCK/CS timing margins. Day 6 implements two-stage synchronizers and digital phase sweeps under eight-system-tick interval assumptions; these do not close the physical gate.
+- [ ] Validate external SCK/CS margins including the chip pads and board. The [reset and CDC review](reset-and-cdc.md) covers the internal synchronizers and digital timing tests under the eight-system-tick SPI contract. Board timing and metastability reliability remain open.
 - [x] Pass BEGIN/WRITE/COMMIT, data access and run-control checks through the serial pins, including running-target rejection and peer isolation.
 - [x] Pass coherent status/snapshot response and simultaneous-start checks through the serial interface.
 - [x] Connect the ownership and open-drain logic to the wrapper. The pin test checks reset, disable and selective release. The serial regression checks conflicting ownership and invalid open-drain drive.

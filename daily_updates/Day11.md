@@ -183,6 +183,68 @@ merged configuration at `Odb.RemoveRoutingObstructions`. Compare both runs
 using `tools/compare_electrical.py` and run `tools/run_routed_gates.py` on
 the new run directory.
 
+### Stabilization before Day 12
+
+The [build at `a4d441d`](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50791842486)
+confirmed the stricter SRAM crossing check, Tiny Tapeout precheck and gate
+simulation. The following changes add regression coverage on top of that
+baseline. They keep the 8×4 floorplan, 50 ns constraint and protocol behavior.
+
+**Lint.** The [wrapper test](../test/README.md) now runs a separate
+`make -C test lint` using the same source list as fabrication. Verilator checks
+the project RTL with the SRAM black box. The GDS flow still includes PDK
+models. A replay with Verilator 5.054 and the archived library declarations
+left 106 `TIMESCALEMOD` warnings in the generated models. Six declaration-level
+exceptions account for the 35 project diagnostics from the baseline.
+
+| Warning | Signal | Reason to keep the existing hardware |
+| --- | --- | --- |
+| 30 × BLKSEQ | `captured_payload` | The controller assembles a temporary value and passes it to `make_response` on the same edge. Nonblocking assignment would pass the previous value. |
+| 1 × SYNCASYNCNET | `reset_release` | Bit 0 feeds the next stage synchronously. Bit 1 drives the asynchronous reset inputs of the system. |
+| 1 × UNUSEDSIGNAL | `registers` | The host testbench observes this internal state. |
+| 1 × UNUSEDSIGNAL | `receive_shift[7]` | The completed SPI byte uses seven stored bits and the current synchronized MOSI bit. |
+| 1 × UNUSEDSIGNAL | `host_rdata[31:16]` | READ_DATA returns a 16-bit word over a 32-bit internal port. |
+| 1 × UNUSEDSIGNAL | `selected_addr[15:8]` | The input range checks validate the upper bits before selection. The bank address uses the lower eight bits and a space selector. |
+
+The changes to Verilog sources are comments only. Yosys produced identical
+optimized RTLIL for the baseline and updated wrapper with two SRAM instances.
+The [reset and input review](../docs/reset-and-cdc.md) records the digital
+checks and physical limits. The new host case changes reset, enable and GPIO
+1 ps on either side of a sampling edge.
+
+**Electrical checks.** After post-fill timing analysis,
+[`Project.CheckElectricalRepair`](../librelane_plugin_input_hold.py) checks
+both repair flags and compares the routed views with the measured plan.
+It checks setup, hold, slew, capacitance and fanout at the fast, typical
+and slow corners with nominal RC. A changed placement can still generate
+timing reports. If its repair plan is unknown, the build stops before GDS
+export. Use the new reports to remeasure the affected nets and verify the
+new routing before updating the plan. The static power model, mixed
+fast-corner temperatures and [shuttle density](../docs/density.md) retain
+their earlier limitations.
+
+**Reproduction.** The [Python workflow](../.github/workflows/model.yaml)
+now runs on every push and pull request, including edits confined to the
+physical verification scripts. With the [pin test dependencies](../test/README.md),
+Python 3.11 or later and Yosys installed, run these from the repository root.
+
+```sh
+python3 -m unittest discover -s tests
+make -C test lint
+python3 tools/run_memory_rtl.py
+python3 tools/run_core_rtl.py
+yosys -q -l reports/local/core-rtl/mailbox-formal.log -s test/core/mailbox_formal.ys
+python3 tools/run_host_rtl.py
+make -C test
+python3 -m cocotb_tools.check_results test/results.xml
+```
+
+The local regression passed 137 Python tests, 10 memory cases, 414 core cases covering all
+31 opcodes, 24 serial cases (21,547 checks), eight controller fault cases
+(1,107 checks) and one pin-level test. The ten-step FIFO assertions passed.
+The second SAT command deliberately asks for a counterexample to
+`exercised == 0`. Finding one confirms the target states are reachable.
+
 ### Next checks
 
 Day 12 should capture occupancy at the failure edge. Live status can change

@@ -11,6 +11,8 @@ by the Tiny Tapeout authors and contributors.
 - License: **Apache License 2.0**, preserved in [LICENSE](LICENSE).
 
 Original copyright and SPDX notices in the imported files are retained.
+The replacement wrapper credits the template authors in place of the
+unfilled 2024 author field in the upstream sample.
 The imported template and its original example RTL are not represented as
 original work by this project's author.
 

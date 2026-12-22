@@ -21,5 +21,6 @@
   "disable_safely_releases_and_requires_reload",
   "serial_loaded_crc_kernel_with_concurrent_gpio",
   "mailbox_directional_counts_errors_and_clear",
-  "mailbox_live_replay_and_stopped_only_clear"
+  "mailbox_live_replay_and_stopped_only_clear",
+  "asynchronous_reset_release_and_gpio_sampling"
 ]

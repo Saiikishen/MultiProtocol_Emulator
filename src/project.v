@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Your Name
+ * Tiny Tapeout template authors (2024). See ATTRIBUTION.md for provenance.
  * SPDX-License-Identifier: Apache-2.0
  * Tiny Tapeout template port declaration adapted for the protocol emulator.
  */

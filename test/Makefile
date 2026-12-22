@@ -19,7 +19,8 @@ ifeq ($(strip $(PROJECT_SOURCES)),)
 $(error Missing project.source_files in ../info.yaml)
 endif
 SIM_BUILD = sim_build/rtl
-VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+PROJECT_RTL := $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
+VERILOG_SOURCES += $(PROJECT_RTL)
 
 else
 
@@ -40,6 +41,15 @@ COCOTB_TOPLEVEL = tb
 COCOTB_TEST_MODULES = test
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
+
+ifneq ($(GATES),yes)
+# Use the same manifest as synthesis, with the macro declaration in sram_bb.v.
+# The TT wrapper and macro have fixed module names different from their filenames.
+.PHONY: lint
+lint:
+	verilator --lint-only --top-module tt_um_saiikishen_mpe --Wall \
+		-Wno-DECLFILENAME -Werror-LATCH -Werror-MULTIDRIVEN $(PROJECT_RTL)
+endif
 
 # Check both Git blob hashes on every build, even on a previously populated cache.
 # The order-only prerequisite also populates missing models on a fresh checkout.

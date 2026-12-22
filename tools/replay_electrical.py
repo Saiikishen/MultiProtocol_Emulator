@@ -12,12 +12,12 @@ from statistics import median
 import subprocess
 
 if __package__:
-    from .collect_routed import digest, unique
-    from .compare_electrical import CORNERS, summarize
+    from .collect_routed import digest, timing, unique
+    from .compare_electrical import CORNERS, electrical, summarize
     from .replay_input_eco import CELL, TOP, LIBS, routing_header, verified
 else:
-    from collect_routed import digest, unique
-    from compare_electrical import CORNERS, summarize
+    from collect_routed import digest, timing, unique
+    from compare_electrical import CORNERS, electrical, summarize
     from replay_input_eco import CELL, TOP, LIBS, routing_header, verified
 
 
@@ -154,7 +154,8 @@ def select_manifest(step, base="routed", warn=None):
             reason = f"Unrecognized {filename} after the initial hold repair."
             if warn is None:
                 raise ValueError(reason)
-            warn(reason + " Skipping fixed load edits. Review the new STA reports.")
+            warn(reason + " Skipping fixed load edits. The build will stop after "
+                 "post-fill STA so the new reports can guide a fresh repair.")
             return None
     manifest, = candidates
     return manifest
@@ -396,6 +397,58 @@ def repair_for_build(step, pdk, out, warn):
     metrics["project__electrical_repair__applied"] = int(manifest is not None)
     metrics["project__sampled_input_delays__applied"] = 1
     return metrics
+
+
+def check_electrical_repair(run, metrics):
+    """Require a verified repair and clean post-fill reports before stream-out.
+
+    The live placement can always be measured. A layout without a verified
+    load plan cannot silently advance on the strength of input delays alone.
+    """
+    flags = ("project__sampled_input_delays__applied", "project__electrical_repair__applied")
+    for flag in flags:
+        if metrics.get(flag) != 1:
+            raise ValueError(f"Missing or skipped {flag}. Review the post-fill STA reports "
+                             "and update the measured repair for this layout.")
+
+    repair = unique(run, "[0-9]*-project-inputholdrepair")
+    initial = repair / "incremental"
+    manifest = select_manifest(initial)
+    route = unique(run, "[0-9]*-openroad-detailedrouting")
+    if digest(initial / "original.odb") != digest(route / f"{TOP}.odb"):
+        raise ValueError("Electrical repair belongs to a different detailed route")
+    for ext, name in VIEWS.items():
+        if digest(repair / f"{TOP}.{ext}") != manifest["output_sha256"][name]:
+            raise ValueError(f"Repaired {ext} view differs from the measured layout")
+
+    sta = unique(run, "[0-9]*-openroad-stapostpnr")
+    config = json.loads((sta / "config.json").read_bytes())
+    inputs = json.loads((sta / "state_in.json").read_bytes())
+    if (config["DESIGN_NAME"] != TOP or config["PDK"] != "ihp-sg13cmos5l"
+            or config["CLOCK_PERIOD"] != 50 or sorted(config["STA_CORNERS"]) != sorted(CORNERS)
+            or set(inputs["spef"]) != {"nom_*"}):
+        raise ValueError("Expected the 50 ns CMOS5L emulator with nominal RC at three corners")
+    repaired = json.loads((repair / "state_out.json").read_bytes())["metrics"]
+    if repaired["route__drc_errors"] != 0:
+        raise ValueError("Unresolved routing violations after electrical repair")
+    for key in (*flags, "route__drc_errors", "route__wirelength", "route__vias"):
+        if repaired[key] != inputs["metrics"][key] or repaired[key] != metrics[key]:
+            raise ValueError(f"Post-fill STA and repaired route disagree on {key}")
+
+    # The live flow metrics can retain earlier estimates. Cross-check them
+    # against the extracted reports, including fanout which has no stock step.
+    for corner in CORNERS:
+        folder = sta / corner
+        data = timing(folder, metrics)
+        limits = electrical((folder / "checks.rpt").read_text(encoding="utf-8"), data)
+        for kind in ("setup", "hold"):
+            if data[kind]["violations"] or data[kind]["worst_slack_ns"] < 0:
+                raise ValueError(f"Post-fill {kind} violation at {corner}")
+        for kind, result in limits.items():
+            if result["violations"]:
+                raise ValueError(f"Post-fill {kind} violation at {corner}")
+        if data["check_setup_diagnostics"] or data["unannotated_net_filtered_count"]:
+            raise ValueError(f"Incomplete constraints or parasitic annotation at {corner}")
 
 
 if __name__ == "__main__":

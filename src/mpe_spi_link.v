@@ -30,14 +30,14 @@ module mpe_spi_link (
     reg active;
     reg [1:0] window_mode;
     reg [5:0] byte_count;
-    reg [2:0] bit_count;
-    reg [7:0] receive_shift;
+    reg [2:0] bit_count;      /* verilator lint_off UNUSEDSIGNAL */
+    reg [7:0] receive_shift;  /* verilator lint_on UNUSEDSIGNAL */
     reg first_zero;
     reg overflow;
     reg miso_bit;
     integer request_index;
 
-    wire [7:0] received_byte = {receive_shift[6:0], mosi_sync[1]};
+    wire [7:0] received_byte = {receive_shift[6:0], mosi_sync[1]}; // The final bit comes from synchronized MOSI.
     wire [5:0] response_index = byte_count - 6'd1;
     wire [8:0] response_bit = {response_index, 3'b000} +
                              {6'd0, (3'd7 - bit_count)};

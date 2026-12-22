@@ -22,10 +22,13 @@ sequence, zero padding and READY consumption. The simulated clock period is
 50 ns and each serial half-cycle lasts eight clock periods. The simulation
 uses functional cell models and establishes no physical timing margin.
 
-From the repository root, use a Linux Python environment with Icarus and Make.
+From the repository root, use a Linux Python environment with Icarus,
+Verilator and Make. The lint target checks the fabrication sources with the
+SRAM declaration in place of the simulation model. It needs no PDK download.
 
 ```sh
 python3 -m pip install -r test/requirements.txt
+make -C test lint
 make -C test
 python3 -m cocotb_tools.check_results test/results.xml
 ```

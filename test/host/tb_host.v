@@ -133,6 +133,43 @@ module tb_host;
         end
     endtask
 
+    // Exercise both sources of reset. A 10 ns test clock and 1 ps precision
+    // put each release and data transition just outside an active clock edge.
+    task check_release_and_gpio(input use_disable, input realtime offset);
+        begin
+            @(negedge clk); #1;
+            if (use_disable) ena=0; else rst_n=0;
+            #1;
+            check(dut.system_rst_n===0 && dut.timestamp===0 && dut.pin_sync===0,
+                  "reset clears system state before the next sampling edge");
+            check({host_ready,host_miso,pins_oe,pins_out}===18'd0,
+                  "reset and disable both force external outputs idle");
+            pins_in=8'ha5;
+            repeat (3) @(negedge clk);
+            #(offset);
+            if (use_disable) ena=1; else rst_n=1;
+            @(posedge clk); #1;
+            check(dut.system_rst_n===0 && dut.timestamp===0 && dut.pin_sync===0,
+                  "first release edge still holds the system in reset");
+            @(posedge clk); #1;
+            check(dut.system_rst_n===1 && dut.timestamp===0 && dut.pin_sync===0,
+                  "second release edge frees reset before the first active tick");
+            @(posedge clk); #1;
+            check(dut.timestamp===1 && dut.pin_sync===0,
+                  "new GPIO data cannot bypass the input synchronizer");
+            @(posedge clk); #1;
+            check(dut.timestamp===2 && dut.pin_sync===8'ha5,
+                  "GPIO data reaches the cores on the second active tick");
+
+            @(negedge clk); #(offset);
+            pins_in=8'h5a;
+            @(posedge clk); #1;
+            check(dut.pin_sync===8'ha5,"first sample retains the previous GPIO byte");
+            @(posedge clk); #1;
+            check(dut.pin_sync===8'h5a,"all eight GPIO lanes update after two samples");
+        end
+    endtask
+
     task make_packet(input [7:0] command, input [7:0] core,
                      input [15:0] address, input [7:0] count, input integer length);
         integer index;
@@ -804,6 +841,14 @@ module tb_host;
         transact(8'h51,8'hff,0,0,0,0,0);
         transact(8'h50,8'hff,0,0,0,0,2);
         check({rx[7],rx[6]}===0,"stopped clear discards both directions");
+        finish_case();
+
+        current_case="asynchronous_reset_release_and_gpio_sampling";
+        reset_system();
+        check_release_and_gpio(0,4.999);
+        check_release_and_gpio(0,5.001);
+        check_release_and_gpio(1,4.999);
+        check_release_and_gpio(1,5.001);
         finish_case();
 
         $display("HOST_RTL_PASS cases=%0d checks=%0d",cases,checks);

@@ -1,13 +1,14 @@
-"""Incremental delay repair after detailed routing, before fill and extraction."""
+"""Repair after detailed routing, then verify the result with extracted timing."""
 from pathlib import Path
 import subprocess
 
 from librelane.common import Path as LanePath
+from librelane.logging import info
 from librelane.state import DesignFormat
 from librelane.steps import Step, StepError
 
 from tools.replay_input_eco import TOP, generate
-from tools.replay_electrical import repair_for_build, route_metrics
+from tools.replay_electrical import check_electrical_repair, repair_for_build, route_metrics
 
 
 @Step.factory.register()
@@ -56,3 +57,22 @@ class InputHoldRepair(Step):
             (electrical / f"routed.{ext}").rename(target)
             views[fmt] = LanePath(str(target))
         return views, metrics
+
+
+@Step.factory.register()
+class CheckElectricalRepair(Step):
+    """Keep the post-fill reports available when a new layout needs a new plan."""
+
+    id = "Project.CheckElectricalRepair"
+    name = "Verify the electrical repair and extracted timing"
+    inputs = [DesignFormat.SPEF, DesignFormat.NETLIST]
+    outputs = []
+
+    def run(self, state_in, **kwargs):
+        try:
+            check_electrical_repair(Path(self.step_dir).parent, state_in.metrics)
+        except (OSError, ValueError, KeyError, IndexError, ArithmeticError) as exc:
+            raise StepError(f"Electrical repair verification failed: {exc}") from exc
+        info("Verified the sampled input delays and layout-specific repair. "
+             "Setup, hold, slew, capacitance and fanout passed at all three corners.")
+        return {}, {"project__electrical_repair__verified": 1}

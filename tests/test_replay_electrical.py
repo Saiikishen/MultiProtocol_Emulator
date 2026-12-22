@@ -5,8 +5,10 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
+from tools.collect_routed import digest
 from tools.replay_electrical import (
-    CELL, MAILBOX_MANIFEST, MANIFEST, PORTS, Sites, VIEWS, groups, plan,
+    CELL, CORNERS, MAILBOX_MANIFEST, MANIFEST, PORTS, Sites, TOP, VIEWS,
+    check_electrical_repair, groups, plan,
     repair_for_build, route_metrics, select_manifest, verify_signals,
 )
 
@@ -128,3 +130,105 @@ Total number of vias = 97.
         self.assertEqual(report["sampled_inputs"], list(PORTS))
         self.assertFalse(set(PORTS) & {"clk", "rst_n", "ena"})
         self.assertEqual(len(set(PORTS)), 11)
+
+
+class ElectricalBuildTests(unittest.TestCase):
+    """Exercise the post-STA check with independent, miniature route and timing files."""
+
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.run_dir = Path(temp.name)
+        self.route = self.run_dir / "40-openroad-detailedrouting"
+        self.repair = self.run_dir / "41-project-inputholdrepair"
+        self.sta = self.run_dir / "50-openroad-stapostpnr"
+        initial = self.repair / "incremental"
+        for path in (self.route, initial, self.sta):
+            path.mkdir(parents=True)
+        (self.route / f"{TOP}.odb").write_bytes(b"original")
+        (initial / "original.odb").write_bytes(b"original")
+        manifest = {"input_sha256": {}, "output_sha256": {}}
+        for ext, name in VIEWS.items():
+            before, after = initial / f"routed.{name}", self.repair / f"{TOP}.{ext}"
+            before.write_text(f"initial {ext}")
+            after.write_text(f"repaired {ext}")
+            manifest["input_sha256"][ext] = digest(before)
+            manifest["output_sha256"][name] = digest(after)
+        spec = self.run_dir / "test_manifest.json"
+        spec.write_text(json.dumps(manifest))
+        self.enterContext(patch("tools.replay_electrical.MANIFEST", spec))
+
+        self.metrics = {
+            "project__sampled_input_delays__applied": 1, "project__electrical_repair__applied": 1,
+            "route__drc_errors": 0, "route__wirelength": 350, "route__vias": 8,
+        }
+        (self.repair / "state_out.json").write_text(json.dumps({"metrics": self.metrics}))
+        (self.sta / "state_in.json").write_text(json.dumps({
+            "spef": {"nom_*": "test.spef"}, "metrics": self.metrics}))
+        (self.sta / "config.json").write_text(json.dumps({
+            "PDK": "ihp-sg13cmos5l", "DESIGN_NAME": TOP, "CLOCK_PERIOD": 50, "STA_CORNERS": CORNERS}))
+        for corner in CORNERS:
+            folder = self.sta / corner
+            folder.mkdir()
+            (folder / "violator_list.rpt").write_text("")
+            (folder / "checks.rpt").write_text(
+                "report_check_types -max_slew -max_cap -max_fanout -violators\n"
+                "report_parasitic_annotation -report_unannotated\n"
+                "max cap violation count 0\nmax slew violation count 0\nmax fanout violation count 0\n"
+                "check_setup -verbose -unconstrained_endpoints -no_clock\n")
+            values = {
+                "design__max_cap_violation__count": 0, "design__max_slew_violation__count": 0,
+                "design__max_fanout_violation__count": 0, "timing__unannotated_net__count": 5,
+                "timing__unannotated_net_filtered__count": 0,
+            }
+            for kind, suffix in (("setup", "max"), ("hold", "min")):
+                (folder / f"ws.{suffix}.rpt").write_text(f"{corner}: 0.1\n")
+                values[f"timing__{kind}__ws"] = values[f"timing__{kind}_r2r__ws"] = 0.1
+                values[f"timing__{kind}_vio__count"] = values[f"timing__{kind}_r2r_vio__count"] = 0
+                values[f"timing__{kind}__tns"] = 0
+            self.metrics.update({key + "__corner:" + corner: value for key, value in values.items()})
+
+    def test_clean_build_and_required_flow_step(self):
+        config = json.loads((MANIFEST.parents[1] / "src/config.json").read_bytes())
+        self.assertEqual(config["meta"]["substituting_steps"]["+OpenROAD.STAPostPNR"],
+                         "Project.CheckElectricalRepair")
+        check_electrical_repair(self.run_dir, self.metrics)
+
+    def test_missing_or_skipped_repair_stops_the_build(self):
+        for key in ("project__sampled_input_delays__applied", "project__electrical_repair__applied"):
+            for metrics in ({**self.metrics, key: 0}, {k: v for k, v in self.metrics.items() if k != key}):
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, key):
+                    check_electrical_repair(self.run_dir, metrics)
+
+    def test_changed_placement_views_or_stale_metrics_rejected_even_with_both_flags(self):
+        paths = [self.route / f"{TOP}.odb", self.repair / "incremental/routed.def"]
+        paths.extend(self.repair / f"{TOP}.{ext}" for ext in VIEWS)
+        for path in paths:
+            original = path.read_bytes()
+            path.write_bytes(original + b"changed")
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                check_electrical_repair(self.run_dir, self.metrics)
+            path.write_bytes(original)
+        with self.assertRaisesRegex(ValueError, "route__vias"):
+            check_electrical_repair(self.run_dir, {**self.metrics, "route__vias": 7})
+
+    def test_fanout_violation_and_stale_zero_count(self):
+        corner = CORNERS[-1]
+        report = self.sta / corner / "checks.rpt"
+        report.write_text(report.read_text().replace("fanout violation count 0", "fanout violation count 1")
+                          .replace("report_parasitic", "max fanout\nload/X 8 9 (VIOLATED)\nreport_parasitic"))
+        with self.assertRaisesRegex(ValueError, "mismatched fanout"):
+            check_electrical_repair(self.run_dir, self.metrics)
+        self.metrics[f"design__max_fanout_violation__count__corner:{corner}"] = 1
+        with self.assertRaisesRegex(ValueError, f"max_fanout violation at {corner}"):
+            check_electrical_repair(self.run_dir, self.metrics)
+
+    def test_incomplete_annotation_or_unconstrained_endpoint(self):
+        corner = CORNERS[1]
+        key = f"timing__unannotated_net_filtered__count__corner:{corner}"
+        with self.assertRaisesRegex(ValueError, f"annotation at {corner}"):
+            check_electrical_repair(self.run_dir, {**self.metrics, key: 1})
+        with (self.sta / corner / "checks.rpt").open("a") as report:
+            report.write("Warning: 1 unconstrained endpoint.\n")
+        with self.assertRaisesRegex(ValueError, f"constraints .*{corner}"):
+            check_electrical_repair(self.run_dir, self.metrics)

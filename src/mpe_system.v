@@ -17,9 +17,9 @@ module mpe_system (
     output wire [7:0] pins_oe
 );
     // Disable is destructive: re-enabling requires configuration and reload.
-    // Assertion is asynchronous; release takes two rising system-clock edges.
-    wire async_reset_n = rst_n && ena;
-    (* async_reg = "true" *) reg [1:0] reset_release;
+    // Assert asynchronously. Stage 0 feeds only stage 1, whose Q releases reset after two edges.
+    wire async_reset_n = rst_n && ena;                  /* verilator lint_off SYNCASYNCNET */
+    (* async_reg = "true" *) reg [1:0] reset_release;   /* verilator lint_on SYNCASYNCNET */
     always @(posedge clk or negedge async_reset_n) begin
         if (!async_reset_n) reset_release <= 2'b00;
         else reset_release <= {reset_release[0], 1'b1};
@@ -66,8 +66,8 @@ module mpe_system (
     wire [1:0] running, program_valid, upload_active, snapshot_valid;
     wire [17:0] loaded_words;
     wire [5:0] phase;
-    wire [33:0] pc, snapshot_pc;
-    wire [255:0] registers;
+    wire [33:0] pc, snapshot_pc;  /* verilator lint_off UNUSEDSIGNAL */
+    wire [255:0] registers;       /* verilator lint_on UNUSEDSIGNAL */ // Host testbench probe.
     wire [15:0] out_latch, output_enable, owner_mask, open_drain_mask;
     wire [3:0] wait_result, mailbox_counts;
     wire [7:0] snapshot_cause;

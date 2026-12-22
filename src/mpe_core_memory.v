@@ -36,8 +36,8 @@ module mpe_core_memory (
     wire host_accept = host_req && !core_running &&
                        (host_addr[15:8] == 8'h00);
     wire selected_write = core_running ? core_write : host_write;
-    wire selected_data_space = core_running ? core_data_space : host_data_space;
-    wire [15:0] selected_addr = core_running ? core_addr : host_addr;
+    wire selected_data_space = core_running ? core_data_space : host_data_space; /* verilator lint_off UNUSEDSIGNAL */
+    wire [15:0] selected_addr = core_running ? core_addr : host_addr;             /* verilator lint_on UNUSEDSIGNAL */
     wire [31:0] selected_wdata = core_running ? core_wdata : host_wdata;
 
     wire mem_enable = rst_n && (core_accept || host_accept);

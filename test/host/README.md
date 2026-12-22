@@ -57,6 +57,7 @@ without issuing a second request.
 | Timing isolation | A live pin loop preserves every 18/20-tick edge interval throughout host traffic, rejected running-target commands, peer upload/run and status replay |
 | Busy window | A response that becomes ready after CS assertion cannot appear in or be consumed by that already-started busy transaction |
 | Reset and disable | Reset during request bits, processing, pending response and response bits; disable releases pins and requires image reload |
+| Reset release and GPIO sampling | Check asynchronous assertion, two-edge release and two-stage sampling on all eight lanes with reset release, enable and input changes 1 ps before and after an active clock edge |
 | Useful firmware | A serial-loaded CRC kernel executes in core 1 while core 0 generates the continuously checked pin schedule |
 
 For coherent STATUS testing, a testbench-only history records each core-0 state
@@ -70,8 +71,9 @@ interpreter: a fixed five-instruction loop must alternate high for 18 ticks and
 low for 20 ticks. Host traffic cannot add even one cycle to those intervals.
 This is a checked workload, not a proof for every possible program.
 
-Read-only hierarchy access is limited to observing internal core/control state
-and collecting the STATUS history. All functionality is stimulated through
+The 24th serial scenario checks [reset and input timing](../../docs/reset-and-cdc.md).
+Read-only hierarchy access observes internal core/control state, reset and
+GPIO synchronization and collects the STATUS history. All stimulus uses
 SPI, external pin inputs, reset or enable.
 
 ## Failures and evidence

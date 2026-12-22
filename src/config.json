@@ -46,6 +46,7 @@
     "substituting_steps": {
       "+OpenROAD.GeneratePDN": "Project.ExtendPowerStripes",
       "+OpenROAD.DetailedRouting": "Project.InputHoldRepair",
+      "+OpenROAD.STAPostPNR": "Project.CheckElectricalRepair",
       "OpenROAD.IRDropReport": "Project.SramIRDropReport",
       "Checker.IllegalOverlap": "Project.SramOverlapCheck"
     }
