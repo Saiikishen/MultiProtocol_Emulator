@@ -2,7 +2,7 @@
 
 The plugin directory supplies a pre-fill database. The matching post-fill
 run supplies OpenSTA violations. Only replay physical pin edits on their
-measured routes. See daily_updates/Day10.md and daily_updates/Day11.md.
+measured routes. See daily_updates/Day10.md through daily_updates/Day12.md.
 """
 import argparse
 import json
@@ -24,6 +24,7 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "tools/electrical_targets.json"
 MAILBOX_MANIFEST = ROOT / "tools/mailbox_electrical_targets.json"
+SNAPSHOT_MANIFEST = ROOT / "tools/snapshot_electrical_targets.json"
 PITCH = 480  # nm
 PORTS = ("ui_in[2]", "ui_in[1]", *(f"uio_in[{i}]" for i in range(8)), "ui_in[0]")
 
@@ -145,7 +146,7 @@ VIEWS = {"def": "def", "odb": "odb", "nl.v": "v", "pnl.v": "pnl.v"}
 
 def select_manifest(step, base="routed", warn=None):
     """Require all four views to match a single pre-fill checkpoint."""
-    candidates = [json.loads(p.read_bytes()) for p in (MANIFEST, MAILBOX_MANIFEST)]
+    candidates = [json.loads(p.read_bytes()) for p in (MANIFEST, MAILBOX_MANIFEST, SNAPSHOT_MANIFEST)]
     for ext, routed_ext in VIEWS.items():
         filename = base + "." + (routed_ext if base == "routed" else ext)
         checksum = digest(step / filename)
@@ -399,6 +400,27 @@ def repair_for_build(step, pdk, out, warn):
     return metrics
 
 
+def replay_checkpoint(step, run, pdk, out, sram_only=False):
+    """Recover either an older bare checkpoint or the build's input-only fallback."""
+    metrics = json.loads((step / "state_out.json").read_bytes())["metrics"]
+    if (metrics.get("project__electrical_repair__applied") == 0
+            and metrics.get("project__sampled_input_delays__applied") == 1):
+        # The fallback already added the eleven sampled input delays. Use the
+        # preceding four views to avoid inserting those cells a second time.
+        initial = step / "incremental"
+        manifest = select_manifest(initial)
+        nets = signal_nets((initial / "routed.def").read_text())
+        if failed_nets(nets, run, manifest) != set(manifest["nets"]):
+            raise ValueError("Pinned net list differs from the extracted reports")
+        result = replay(initial, None, pdk, out, manifest, sram_only)
+    else:
+        result = replay(step, run, pdk, out, select_manifest(step, TOP), sram_only)
+    # Only the full replay has checked the final views against the pinned plan.
+    result["project__electrical_repair__applied"] = int(not sram_only)
+    result["project__sampled_input_delays__applied"] = 1
+    return result
+
+
 def check_electrical_repair(run, metrics):
     """Require a verified repair and clean post-fill reports before stream-out.
 
@@ -459,6 +481,5 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path, help="Fresh working directory")
     parser.add_argument("--sram-only", action="store_true", help="Limit electrical repairs to SRAM nets")
     args = parser.parse_args()
-    manifest = select_manifest(args.step, TOP)
-    metrics = replay(args.step, args.run, args.pdk, args.out, manifest, args.sram_only)
+    metrics = replay_checkpoint(args.step, args.run, args.pdk, args.out, args.sram_only)
     finish(args.step, args.out, metrics)

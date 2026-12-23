@@ -1,10 +1,10 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 22 December 2026
+Updated 23 December 2026
 
 The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 17 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
 
-**[Day 12](../daily_updates/Day12.md) records both FIFO counts at the first failure of each core.** READ_SNAPSHOT_EXT returns the full record in a single response. The latest verified physical build is the [Day 11 stabilization run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51021545671) at `7639cdf`. The Day 12 RTL changes require a fresh route, electrical validation and precheck.
+**[Day 12](../daily_updates/Day12.md) records both FIFO counts at the first failure of each core.** READ_SNAPSHOT_EXT returns the full record in a single response. The [Day 12 repair](../reports/day12_gds_repair.json) cleared all measured electrical violations on the local route, with at least 95.181 ps of hold margin after fill. See the [GDS workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml) for the full build, precheck and gate simulation.
 
 **[Day 11](../daily_updates/Day11.md) adds two inter-core FIFOs with bounded SEND and RECV.** Each direction holds two 16-bit words. The first GitHub build failed a fast-corner hold check on the SPI clock input. The [local route repair](../reports/day11_gds_repair.json) restored positive hold margin and cleared the measured electrical violations at all three corners. The minimum post-fill hold slack is 81.014 ps.
 

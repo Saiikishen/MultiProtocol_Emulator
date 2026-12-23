@@ -1,0 +1,110 @@
+{
+  "scope": "Local Day 12 electrical repair measured after fill and nominal RC extraction, using the GitHub detailed route and the project input hold repair.",
+  "source": {
+    "run_id": 51105399024,
+    "sha": "4d7603364c7b14d3e59acabbebbad0d5eca45d15",
+    "artifact": 17570659021,
+    "step": "46-project-inputholdrepair"
+  },
+  "pdk": "ihp-sg13cmos5l",
+  "rc": "nominal",
+  "clock_period_ns": 50,
+  "image": "ghcr.io/librelane/librelane@sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07",
+  "post_fill": {
+    "input_only": {
+      "nom_fast_1p32V_m40C": {
+        "setup_ns": 27.962966,
+        "hold_ns": 0.0952,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 33,
+        "max_cap_violations": 11,
+        "max_fanout_violations": 12
+      },
+      "nom_typ_1p20V_25C": {
+        "setup_ns": 27.097681,
+        "hold_ns": 0.268306,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 39,
+        "max_cap_violations": 11,
+        "max_fanout_violations": 12
+      },
+      "nom_slow_1p08V_125C": {
+        "setup_ns": 25.536175,
+        "hold_ns": 0.579333,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 43,
+        "max_cap_violations": 10,
+        "max_fanout_violations": 12
+      }
+    },
+    "selected": {
+      "nom_fast_1p32V_m40C": {
+        "setup_ns": 27.963986,
+        "hold_ns": 0.095181,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 0,
+        "max_cap_violations": 0,
+        "max_fanout_violations": 0
+      },
+      "nom_typ_1p20V_25C": {
+        "setup_ns": 27.099266,
+        "hold_ns": 0.268276,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 0,
+        "max_cap_violations": 0,
+        "max_fanout_violations": 0
+      },
+      "nom_slow_1p08V_125C": {
+        "setup_ns": 25.538894,
+        "hold_ns": 0.579287,
+        "setup_violations": 0,
+        "hold_violations": 0,
+        "max_slew_violations": 0,
+        "max_cap_violations": 0,
+        "max_fanout_violations": 0
+      }
+    }
+  },
+  "sampled_inputs": [
+    "ui_in[2]",
+    "ui_in[1]",
+    "uio_in[0]",
+    "uio_in[1]",
+    "uio_in[2]",
+    "uio_in[3]",
+    "uio_in[4]",
+    "uio_in[5]",
+    "uio_in[6]",
+    "uio_in[7]",
+    "ui_in[0]"
+  ],
+  "route_checks": {
+    "target_nets": 64,
+    "buffers": 78,
+    "delays": 11,
+    "diodes": 1,
+    "route__drc_errors": 0,
+    "route__wirelength": 1893239,
+    "route__vias": 185959,
+    "input_sha256": {
+      "def": "79e15ea8ba313703239cd19245b43a65aaff7eedc90cc712d91221ac0ac281aa",
+      "odb": "917700ed190eea55f0a6bf0b0c716b77186f9934b197bc8df31e05be48462920",
+      "nl.v": "589ec3bc2d484154a760e0087477c87ceded456187b6f9f797612ed859e7a16a",
+      "pnl.v": "90a7404521a10494f187ff8df6e2f12e86f4e176060a7c1d3450494e4955decc"
+    },
+    "output_sha256": {
+      "def": "7ad6746b15b430d8e9fc26d95984ec33172749118f5f231b5c02b5f22baafd29",
+      "odb": "0adf0ba534cee6ad77f7a037fb64daa032f227e0ce498ae13992ba5b4ba8f2be",
+      "nl.v": "a0f45f1d75d252f11c763cc389fe4dd357b91fc1b2e8e7546f70fc701e801a1f",
+      "pnl.v": "4229243b643e9aa84c1556fec8e79f45465d9e64263b9ffa26309c1640872dbf"
+    }
+  },
+  "netlist_sha256": "ec6ea918de12dbb1e06020fd3453ef16762acd5366f42585d36bede1351d7a4d",
+  "spef_sha256": "fd79fb16d4a944e68c70210757055fd99bc52dcecea64cd984d345a39efa63a3",
+  "limits": "Local replay through post-fill timing only. GitHub runs GDS, LVS, Tiny Tapeout precheck and routed gate simulation separately. The fast SRAM model uses -55 C for the -40 C logic corner."
+}

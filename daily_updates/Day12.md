@@ -66,7 +66,7 @@ The [host contract](../docs/host-interface.md) describes framing and errors.
 
 | Check | Result |
 | --- | --- |
-| Verilator and Python | Project lint passed and 139 tests passed |
+| Verilator and Python | Project lint passed and 142 tests passed, including the electrical replay regressions |
 | SRAM | 10 cases and 16,209 checks with the two pinned models |
 | Dual-core differential | 415 cases, 339,034 edges and 1,017,102 comparisons across all 31 opcodes |
 | Serial host | 25 cases and 22,636 checks |
@@ -110,12 +110,31 @@ cells and both SRAM outlines. Estimated occupancy rose from
 increase of 0.2310 percentage points. Mapping can change logic throughout
 the design. This estimate excludes placement, the clock tree and routing.
 
-The [last passing physical build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51021545671)
-uses Day 11 RTL. Day 12 needs a fresh route. The electrical checker will
-stop after extracted timing if the new layout has no matching repair plan.
-Use those reports to measure and validate a new plan before rerunning
-GDS, precheck and routed gate simulation. The independent monitor and its
-own record remain open.
+The [first Day 12 build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51105399024)
+stopped after timing analysis. The new placement no longer matched the
+Day 11 repair. Input delays protected all eleven sampled inputs. The
+post-fill reports still identified 64 distinct nets with slew, capacitance
+or fanout violations.
+
+The [measured repair](../tools/snapshot_electrical_targets.json) adds 78
+buffers and one antenna diode. To reproduce it, use the
+[replay tool](../tools/replay_electrical.py) with the original
+`46-project-inputholdrepair` directory, the matching `runs/wokwi` directory
+from the failed build, the CMOS5L PDK and a fresh output directory.
+The tool reads the checkpoint in `incremental/` before applying the input
+delays once. Resume the local measurement through `OpenROAD.STAPostPNR`.
+
+The [local post-fill results](../reports/day12_gds_repair.json) show zero
+routing and antenna violations and no setup, hold, slew, capacitance or
+fanout violations at any of the three nominal RC corners. Minimum slack
+was 95.181 ps for hold and 25.538894 ns for setup at a 50 ns period.
+The [GDS workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml)
+checks the complete build, Tiny Tapeout precheck and routed gate simulation.
+
+The optional [iCE40UP5K build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51105643605)
+requires 9,636 logic cells on a part with 5,280. The ASIC repair leaves the
+RTL and FPGA target unchanged. The independent monitor and its own record
+remain open.
 
 AI assisted implementation, tests and documentation. Independent checks
 used literal SPI payload expectations, the Python cycle model, the production

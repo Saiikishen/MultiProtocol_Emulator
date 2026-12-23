@@ -7,9 +7,9 @@ from unittest.mock import patch
 
 from tools.collect_routed import digest
 from tools.replay_electrical import (
-    CELL, CORNERS, MAILBOX_MANIFEST, MANIFEST, PORTS, Sites, TOP, VIEWS,
+    CELL, CORNERS, MAILBOX_MANIFEST, MANIFEST, PORTS, SNAPSHOT_MANIFEST, Sites, TOP, VIEWS,
     check_electrical_repair, groups, plan,
-    repair_for_build, route_metrics, select_manifest, verify_signals,
+    repair_for_build, replay_checkpoint, route_metrics, select_manifest, verify_signals,
 )
 
 
@@ -84,6 +84,41 @@ Total number of vias = 97.
             self.assertEqual(result["project__electrical_repair__applied"], 0)
             self.assertEqual(result["project__sampled_input_delays__applied"], 1)
 
+    def test_replay_older_unrepaired_build_uses_original_views(self):
+        with TemporaryDirectory() as temp:
+            step = Path(temp)
+            state = {"metrics": {"project__electrical_repair__applied": 0}}
+            (step / "state_out.json").write_text(json.dumps(state))
+            with patch("tools.replay_electrical.select_manifest") as select, \
+                 patch("tools.replay_electrical.replay", return_value={}) as replay:
+                replay_checkpoint(step, "reports", "pdk", "trial")
+                select.assert_called_once_with(step, TOP)
+                replay.assert_called_once_with(step, "reports", "pdk", "trial", select.return_value, False)
+
+    def test_replay_input_only_build_starts_before_sampled_delays(self):
+        with TemporaryDirectory() as temp:
+            step = Path(temp)
+            state = {"metrics": {"project__electrical_repair__applied": 0,
+                                 "project__sampled_input_delays__applied": 1}}
+            (step / "state_out.json").write_text(json.dumps(state))
+            initial = step / "incremental"
+            initial.mkdir()
+            (initial / "routed.def").write_text("initial")
+            spec = {"nets": ["a"]}
+            with patch("tools.replay_electrical.select_manifest", return_value=spec) as select, \
+                 patch("tools.replay_electrical.failed_nets", return_value={"a"}) as failed, \
+                 patch("tools.replay_electrical.replay", return_value={}) as replay:
+                result = replay_checkpoint(step, "reports", "pdk", "trial")
+                select.assert_called_once_with(initial)
+                replay.assert_called_once_with(initial, None, "pdk", "trial", spec, False)
+                self.assertEqual(result["project__electrical_repair__applied"], 1)
+                limited = replay_checkpoint(step, "reports", "pdk", "limited", True)
+                self.assertEqual(limited["project__electrical_repair__applied"], 0)
+                failed.return_value = {"b"}
+                with self.assertRaisesRegex(ValueError, "Pinned net list"):
+                    replay_checkpoint(step, "reports", "pdk", "mismatch")
+                self.assertEqual(replay.call_count, 2)
+
     def test_sampled_delay_plan_uses_current_sites_and_rejects_changed_inputs(self):
         design = "ROW ROW_1 CoreSite 2880 3780 FS DO 200 BY 1 STEP 480 0 ;\n"
         nets = {}
@@ -103,7 +138,7 @@ Total number of vias = 97.
                 plan({**nets, PORTS[0]: bad}, set(), Sites(design, lef), "")
 
     def test_select_manifest_never_mixes_checkpoints(self):
-        for path in (MANIFEST, MAILBOX_MANIFEST):
+        for path in (MANIFEST, MAILBOX_MANIFEST, SNAPSHOT_MANIFEST):
             spec = json.loads(path.read_bytes())
             hashes = [spec["input_sha256"][key] for key in VIEWS]
             with patch("tools.replay_electrical.digest", side_effect=hashes):
@@ -130,6 +165,26 @@ Total number of vias = 97.
         self.assertEqual(report["sampled_inputs"], list(PORTS))
         self.assertFalse(set(PORTS) & {"clk", "rst_n", "ena"})
         self.assertEqual(len(set(PORTS)), 11)
+
+    def test_snapshot_repair_agrees_with_post_fill_measurements(self):
+        spec = json.loads(SNAPSHOT_MANIFEST.read_bytes())
+        report = json.loads((SNAPSHOT_MANIFEST.parents[1] / "reports/day12_gds_repair.json").read_bytes())
+        route = report["route_checks"]
+        self.assertEqual(len(set(spec["nets"])), 64)
+        self.assertEqual(route["target_nets"], len(spec["nets"]))
+        self.assertEqual(report["sampled_inputs"], list(PORTS))
+        self.assertEqual(route["delays"], len(PORTS))
+        self.assertEqual(route["input_sha256"], spec["input_sha256"])
+        self.assertEqual(route["output_sha256"],
+                         {ext: spec["output_sha256"][name] for ext, name in VIEWS.items()})
+        self.assertEqual(route["route__drc_errors"], 0)
+        selected = report["post_fill"]["selected"]
+        self.assertEqual(set(selected), set(CORNERS))
+        for corner in selected.values():
+            for kind in ("setup", "hold", "max_slew", "max_cap", "max_fanout"):
+                self.assertEqual(corner[kind + "_violations"], 0)
+            for kind in ("setup", "hold"):
+                self.assertGreaterEqual(corner[kind + "_ns"], 0)
 
 
 class ElectricalBuildTests(unittest.TestCase):
