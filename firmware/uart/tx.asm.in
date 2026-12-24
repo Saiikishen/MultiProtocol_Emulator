@@ -1,0 +1,39 @@
+; Core 0, {framing} at nominal {baud} baud. DATA[0] holds the count.
+; Use one driven idle bit to check the count and fetch DATA[1].
+PIN 0, HIGH
+LDI R1, 0
+LD R2, R1
+JZ R2, invalid
+LDI R3, {limit}
+BLTU R2, R3, first
+invalid: HALT
+first:
+ADDI R1, 1
+LD R0, R1
+SLEEP {idle}
+
+start:
+PIN 0, LOW
+LDI R3, 0
+LDI R4, 8
+SLEEP {start}
+bit:
+OUT R0
+XOR R3, R0       ; R3 bit 0 accumulates even parity
+SHR R0, 1
+ADDI R4, -1
+SLEEP {data}
+JNZ R4, bit
+{parity}
+PIN 0, HIGH
+ADDI R2, -1
+JZ R2, done
+
+; LD costs three ticks. Both paths hold the full stop interval.
+ADDI R1, 1
+LD R0, R1
+SLEEP {more}
+JMP start
+done:
+SLEEP {last}
+HALT

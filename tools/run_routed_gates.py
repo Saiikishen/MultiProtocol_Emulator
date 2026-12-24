@@ -22,9 +22,9 @@ WORK = ROOT / 'reports/local/day9-gates'
 MACRO = 'RM_IHPSG13_1P_512x32_c2_bm_bist'
 INPUTS = ('info.yaml', 'test/Makefile', 'test/tb.v', 'test/test.py',
           'firmware/examples/mailbox_worker.asm', 'firmware/examples/mailbox_client.asm',
-          'firmware/examples/mailbox_failure.asm',
+          'firmware/examples/mailbox_failure.asm', 'firmware/uart/tx.asm.in', 'firmware/uart/rx.asm.in',
           'tools/fetch_sram_models.py', 'tools/report_memory.py')
-TEST = 'test_serial_dual_core_pins'
+TESTS = ('test_serial_dual_core_pins', 'test_uart_duplex_pins')
 
 
 def digest(path):
@@ -36,6 +36,15 @@ def stage_inputs(stage):
     for name in INPUTS:
         (stage / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, stage / name)
+
+
+def passing_times(results):
+    """Require each expected pin test exactly once, without skips or errors."""
+    cases = ET.parse(results).findall('.//testcase')
+    if (len(cases) != len(TESTS) or {case.get('name') for case in cases} != set(TESTS)
+            or any(len(case) for case in cases)):
+        raise ValueError(f'Expected passing cases {TESTS} in {results}')
+    return {case.get('name'): float(case.get('sim_time_ns')) for case in cases}
 
 
 def run(args):
@@ -85,9 +94,7 @@ def run(args):
     with log.open('w') as stream:
         subprocess.run(command, cwd=test, env=env, stdout=stream,
                        stderr=subprocess.STDOUT, check=True)
-    cases = ET.parse(test / 'results.xml').findall('.//testcase')
-    if len(cases) != 1 or cases[0].get('name') != TEST or len(cases[0]):
-        raise ValueError(f'Expected exactly one passing {TEST} in {test}/results.xml')
+    times = passing_times(test / 'results.xml')
     text = log.read_text(errors='replace')
     simulator = re.search(r'Running on (Icarus Verilog version [^\n]+)', text)
     cocotb = re.search(r'Initialized cocotb v([\d.]+)', text)
@@ -97,7 +104,7 @@ def run(args):
         'scope': 'Functional external-pin simulation of the unpowered routed netlist after fill insertion',
         'stage': fill.parent.name, 'netlist': netlist.name, 'netlist_sha256': digest(netlist),
         'instances_in_flow_report': metrics['design__instance__count'], 'sram_instances': len(instances),
-        'test': TEST, 'result': 'pass', 'simulated_ns': float(cases[0].get('sim_time_ns')),
+        'tests_ns': times, 'result': 'pass', 'simulated_ns': sum(times.values()),
         'simulator': simulator[1], 'cocotb': cocotb[1], 'pdk_models_sha256': models,
         'source_files_sha256': {
             p: digest(ROOT / p) for p in (*INPUTS, 'tools/run_routed_gates.py',
@@ -116,7 +123,7 @@ def main():
     args = parser.parse_args()
     result = run(args)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-    print(f"{TEST} passed, {result['simulated_ns']} ns. See {args.output}")
+    print(f"{len(TESTS)} pin tests passed, {result['simulated_ns']} ns. See {args.output}")
 
 
 if __name__ == '__main__':

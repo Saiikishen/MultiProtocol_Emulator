@@ -94,7 +94,8 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
     tracked = sorted(set([*rtl, testbench, 'tools/run_core_rtl.py', 'tools/generate_core_vectors.py',
                           'tools/fetch_sram_models.py', 'tools/report_memory.py',
                           *[str(path.relative_to(ROOT)).replace('\\', '/') for path in ROOT.glob('emulator/*.py')],
-                          *[str(path.relative_to(ROOT)).replace('\\', '/') for path in ROOT.glob('firmware/examples/*.asm')]]))
+                          *[path.relative_to(ROOT).as_posix() for path in ROOT.glob('firmware/examples/*.asm')],
+                          *[path.relative_to(ROOT).as_posix() for path in ROOT.glob('firmware/uart/*.asm.in')]]))
     report = {
         'scope': 'Two processor cores and directional mailboxes with actual SRAM functional models; direct synchronous control only',
         'ci_source_sha': os.environ.get('GITHUB_SHA'),

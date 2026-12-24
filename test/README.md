@@ -1,10 +1,10 @@
 # Tiny Tapeout wrapper verification
 
-The same cocotb test drives the eight Tiny Tapeout ports in RTL and gate-level
-simulation. It uses the project assembler and packet codec. All interaction with
+The same cocotb tests drive the eight Tiny Tapeout ports in RTL and gate-level
+simulation. They use the project assembler and packet codec. All interaction with
 the design goes through the public pins, including program loading and readback.
 
-The test resets the chip and checks INFO against the literal memory geometry.
+The mailbox test resets the chip and checks INFO against the literal memory geometry.
 It loads different images into the two private SRAM banks and starts them with
 one START_BOTH request. The first instruction on each core must enable GPIO 0
 and GPIO 7 on the same system edge. GPIO 0 drives high and the open-drain GPIO 7
@@ -20,6 +20,15 @@ The test checks the saved pair [1, 2] against live [0, 2], compares the legacy
 12-byte prefix and verifies that core 0 has no record. Disabling the wrapper
 must release the pins, empty both queues, clear the record and invalidate
 the images. Restart must return NO_PROGRAM.
+
+The full-duplex UART test uploads the 8E1 programs in chunks of up to eight
+instructions. Core 0 drives GPIO 0 for one idle bit and five contiguous frames
+at 174 system clocks per bit. The test checks all 9,744 driven ticks against
+the expected waveform and checks release at the next tick. It repeats this
+test while core 1 receives a different stream on GPIO 1 and the host reads
+STATUS during reception. The external sender flips the second parity bit.
+SPI readback must show the error on that byte, three clean subsequent bytes,
+five complete records, no false starts and no core failure snapshots.
 
 Each SPI window checks reserved outputs, the MISO preamble, response CRC,
 sequence, zero padding and READY consumption. The simulated clock period is

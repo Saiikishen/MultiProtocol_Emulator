@@ -16,6 +16,7 @@ from emulator.assembler import assemble
 from emulator.host import CAUSE_CODES, PHASE_CODES, WAIT_CODES
 from emulator.isa import Opcode, decode, encode
 from emulator.model import Machine
+from emulator.uart import rx_source, tx_source
 
 
 def pack(fields):
@@ -231,7 +232,8 @@ class Vectors:
         lines += ['default: case_name = "unknown_case";', 'endcase', 'end', 'endfunction']
         (self.output / 'case_names.vh').write_text('\n'.join(lines) + '\n', encoding='ascii', newline='\n')
         paths = [ROOT / 'tools/generate_core_vectors.py', ROOT / 'emulator/model.py', ROOT / 'emulator/isa.py',
-                 ROOT / 'emulator/assembler.py', ROOT / 'emulator/host.py', *sorted(ROOT.glob('firmware/examples/*.asm'))]
+                 ROOT / 'emulator/assembler.py', ROOT / 'emulator/host.py', ROOT / 'emulator/uart.py',
+                 *sorted(ROOT.glob('firmware/examples/*.asm')), *sorted(ROOT.glob('firmware/uart/*.asm.in'))]
         return {'scope': 'Direct synchronous control and SRAM-backed CPU differential test; no serial SPI/CDC or physical timing',
                 'cases': self.cases, 'total_ticks': self.total, 'executed_opcodes': sorted(self.opcodes),
                 'observed_faults': sorted(self.faults), 'seed': '0x5a17',
@@ -424,6 +426,61 @@ def mailbox_cases(v):
             v.load(lane, words + [encode(Opcode.HALT)])
         v.command(6, 3)
         v.until_halt()
+
+
+def uart_duplex_cases(v):
+    """Check the firmware against independent bit cells, then compare RTL on every edge."""
+    ticks = 174  # 20 MHz / 115200, rounded to the nearest tick independently of the firmware.
+    outgoing = (0x55, 0x80, 0x00, 0xff)
+    incoming = (0xc3, 0x29, 0x40, 0xaa)
+
+    def cells(value, mode):
+        bits = [(value >> n) & 1 for n in range(8)]
+        if mode == '8E1':
+            bits.append(sum(bits) % 2)
+        return [0, *bits, 1] + ([1] if mode == '8N2' else [])
+
+    for mode in ('8N1', '8E1', '8N2'):
+        v.begin_case(f'uart_duplex_{mode}_115200_fault_recovery')
+        v.load(0, tx_source(mode, 115200), owner=1,
+               data={0: len(outgoing), **dict(enumerate(outgoing, 1))})
+        expected = dict(enumerate(incoming, 1))
+        expected[2] |= 0x100 if mode == '8E1' else 0x200
+        expected.update({254: 1, 255: len(incoming)})
+        v.load(1, rx_source(mode, 115200),
+               data={0: len(incoming), **dict.fromkeys(expected, 0xdead)})
+
+        # Input samples are synchronized here. A quarter-bit false start offsets
+        # RX from TX. Corrupt only parity or the last stop in the second frame.
+        rx = [1] * ticks + [0] * (ticks // 4) + [1] * ticks
+        for index, value in enumerate(incoming):
+            frame = cells(value, mode)
+            if index == 1:
+                frame[-2 if mode == '8E1' else -1] ^= 1
+                frame.append(1)  # One recovery bit before the next clean start.
+            for level in frame:
+                rx.extend([level] * ticks)
+
+        tx = [1]  # The first PIN instruction holds mark for exactly one bit.
+        for value in outgoing:
+            tx.extend(cells(value, mode))
+        v.command(6, 3)
+        sender, receiver = v.machine.cores
+        for tick, level in enumerate(rx):
+            v.row(pins=0xfd | (level << 1))
+            # Tick zero is FETCH. HALT releases the driver after the last stop.
+            active = 1 <= tick <= len(tx) * ticks
+            if (sender.oe != int(active) or receiver.oe or
+                    (active and (sender.out & 1) != tx[(tick - 1) // ticks])):
+                raise RuntimeError(f'{v.name}: wrong TX waveform or ownership at tick {tick}')
+        v.until_halt(limit=ticks)
+        if sender.snapshot or receiver.snapshot:
+            raise RuntimeError(f'{v.name}: unexpected core fault during UART traffic')
+        for address, value in expected.items():
+            if receiver.data[address] != value:
+                raise RuntimeError(f'{v.name}: expected data[{address}] = {value:#06x}, '
+                                   f'got {receiver.data[address]!r}')
+            v.memory(1, 0, 1, address)
 
 
 def generate(output_dir):
@@ -689,6 +746,7 @@ HALT''', owner=255)
         v.command(3)
         v.until_halt()
     mailbox_cases(v)
+    uart_duplex_cases(v)
     manifest = v.finish()
     if manifest['executed_opcodes'] != [int(op) for op in Opcode]:
         raise RuntimeError(f'incomplete valid opcode coverage: {manifest["executed_opcodes"]}')

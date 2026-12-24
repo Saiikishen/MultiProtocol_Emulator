@@ -1,0 +1,63 @@
+; Core 1, {framing} at nominal {baud} baud. No pin ownership.
+; R1 counts completed records, R2 holds the requested count.
+LDI R1, 0
+LDI R6, 0
+LDI R4, 254
+ST R6, R4
+ADDI R4, 1
+ST R1, R4
+LD R2, R1
+JZ R2, done
+LDI R4, {limit}
+BLTU R2, R4, arm
+done: HALT
+
+; Requiring a high level prevents decoding a sustained break as new frames.
+arm:
+WAIT 1, HIGH, 65535
+JTO done
+WAIT 1, LOW, 65535
+JTO done
+SLEEP {center}
+IN R4
+ANDI R4, 2
+JNZ R4, glitch
+
+LDI R0, 0
+LDI R3, 8
+LDI R5, 0
+SLEEP {first}
+bit:
+IN R4
+ANDI R4, 2
+XOR R5, R4       ; R5 bit 1 holds parity of the data bits so far
+SHL R4, 6
+SHR R0, 1
+OR R0, R4
+ADDI R3, -1
+SLEEP {data}
+JNZ R3, bit
+
+; Flag a parity mismatch in bit 8 and any low stop in bit 9.
+{parity}
+IN R4
+{second_stop}
+ANDI R4, 2
+XORI R4, 2
+SHL R4, 8
+OR R0, R4
+ADDI R1, 1
+ST R0, R1
+LDI R4, 255
+ST R1, R4
+BLTU R1, R2, arm
+HALT
+
+; A false start consumes no record. Cap retries even on a noisy line.
+glitch:
+ADDI R6, 1
+LDI R4, 254
+ST R6, R4
+LDI R4, {false_limit}
+BLTU R6, R4, arm
+HALT

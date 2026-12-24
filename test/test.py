@@ -11,6 +11,7 @@ from cocotb.triggers import FallingEdge, Timer
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from emulator.assembler import assemble
 from emulator.host import Command, Request, Status, crc16, decode_response, encode_request
+from emulator.uart import bit_ticks, rx_source, tx_source
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "firmware/examples"
@@ -85,18 +86,19 @@ class PinHost:
 
     async def upload(self, core, source):
         words = assemble(source)
-        assert 1 <= len(words) <= 8
+        assert 1 <= len(words) <= 256
         image = b"".join(word.to_bytes(4, "little") for word in words)
         await self.command(Command.BEGIN_PROGRAM, core, payload=len(words).to_bytes(4, "little"))
-        await self.command(Command.WRITE_PROGRAM, core, count=len(words), payload=image)
+        for address in range(0, len(words), 8):
+            chunk = image[4 * address:4 * (address + 8)]
+            await self.command(Command.WRITE_PROGRAM, core, address=address,
+                               count=len(chunk) // 4, payload=chunk)
         await self.command(Command.COMMIT_PROGRAM, core, payload=crc16(image).to_bytes(2, "little"))
 
 
-@cocotb.test()
-async def test_serial_dual_core_pins(dut):
-    """Check both serially loaded programs, SRAM readback and destructive disable."""
+async def reset_chip(dut, inputs):
     dut.ui_in.value = 1
-    dut.uio_in.value = 0x5a
+    dut.uio_in.value = inputs
     dut.ena.value = 1
     dut.rst_n.value = 0
     cocotb.start_soon(Clock(dut.clk, CLOCK_NS, unit="ns").start())
@@ -105,7 +107,13 @@ async def test_serial_dual_core_pins(dut):
     assert host.outputs() == 0 and int(dut.uio_oe.value) == 0
     dut.rst_n.value = 1
     await Timer(12 * CLOCK_NS, unit="ns")
+    return host
 
+
+@cocotb.test()
+async def test_serial_dual_core_pins(dut):
+    """Check both serially loaded programs, SRAM readback and destructive disable."""
+    host = await reset_chip(dut, 0x5a)
     info = await host.command(Command.INFO)
     assert info == bytes.fromhex("01 02 20 04 02 02 08 10 00 01 00 00 00 01 00 00")
     await host.command(Command.CONFIG_PINS, 0, payload=b"\x01\x00")
@@ -148,3 +156,84 @@ async def test_serial_dual_core_pins(dut):
     assert await host.command(Command.READ_SNAPSHOT_EXT, 1) == bytes(14)
     await host.command(Command.START, 0, status=Status.NO_PROGRAM)
     assert int(dut.uio_oe.value) == 0
+
+
+def frame_8e1(byte):
+    """Reference wire order from the payload alone, independent of the firmware."""
+    bits = [(byte >> i) & 1 for i in range(8)]
+    return [0, *bits, sum(bits) % 2, 1]
+
+
+async def send_uart(dut, data, ticks):
+    # Offset the incoming stream from both the system edge and the TX start bit.
+    await Timer(ticks * CLOCK_NS + 107, unit="ns")
+    for index, byte in enumerate(data):
+        bits = frame_8e1(byte)
+        if index == 1:
+            bits[9] ^= 1  # Deliberately invert the second byte's parity.
+        for bit in bits:
+            dut.uio_in.value = 0xfd | (bit << 1)
+            await Timer(ticks * CLOCK_NS, unit="ns")
+
+
+async def observe_uart(dut, tx, ticks, rx=None):
+    # Start watching before the host sends START. The reply window alone
+    # takes 5120 ticks, longer than two complete frames at this setting.
+    for _ in range(4096):
+        await FallingEdge(dut.clk)
+        if int(dut.uio_oe.value):
+            break
+    else:
+        raise AssertionError("TX never enabled after start")
+    driver = cocotb.start_soon(send_uart(dut, rx, ticks)) if rx else None
+    expected = [1]  # One driven idle bit before the first start bit.
+    for byte in tx:
+        expected.extend(frame_8e1(byte))
+    trace = bytearray()
+    for bit in expected:
+        for _ in range(ticks):
+            assert int(dut.uio_oe.value) == 1, f"Unexpected enables at tick {len(trace)}"
+            level = int(dut.uio_out.value)
+            assert level == bit, f"TX tick {len(trace)} expected {bit}, got {level}"
+            trace.append(level)
+            await FallingEdge(dut.clk)
+    assert int(dut.uio_oe.value) == 0, "TX did not release after the last stop bit"
+    if driver is not None:
+        await driver
+    return trace
+
+
+@cocotb.test()
+async def test_uart_duplex_pins(dut):
+    """Load D1 through SPI, then compare TX alone and with independent RX traffic."""
+    host = await reset_chip(dut, 0xff)
+    baud = 115200
+    ticks = bit_ticks(baud)
+    assert ticks == 174
+    tx = bytes.fromhex("00 ff a5 13 81")
+    rx = bytes.fromhex("93 00 e7 42 ff")
+    await host.command(Command.CONFIG_PINS, 0, payload=b"\x01\x00")
+    await host.command(Command.CONFIG_PINS, 1, payload=bytes(2))
+    await host.upload(0, tx_source("8E1", baud))
+    await host.upload(1, rx_source("8E1", baud))
+    for core, data in enumerate(([len(tx), *tx], [len(rx)] + [0xdead] * len(rx))):
+        payload = b"".join(word.to_bytes(2, "little") for word in data)
+        await host.command(Command.WRITE_DATA, core, count=len(data), payload=payload)
+    await host.command(Command.WRITE_DATA, 1, address=254, count=2, payload=b"\xff" * 4)
+
+    observer = cocotb.start_soon(observe_uart(dut, tx, ticks))
+    await host.command(Command.START, 0)
+    alone = await observer
+    observer = cocotb.start_soon(observe_uart(dut, tx, ticks, rx))
+    await host.command(Command.START_BOTH, payload=bytes(4))
+    status = await host.command(Command.STATUS, 1)
+    assert status[:2] == b"\x01\x01", "Expected a running receiver during STATUS"
+    concurrent = await observer
+    assert concurrent == alone
+    # The second byte must flag parity without losing any subsequent frames.
+    records = await host.command(Command.READ_DATA, 1, address=1, count=len(rx))
+    assert records == bytes.fromhex("93 00 00 01 e7 00 42 00 ff 00")
+    counters = await host.command(Command.READ_DATA, 1, address=254, count=2)
+    assert counters == bytes([0, 0, len(rx), 0])
+    for core in (0, 1):
+        assert await host.command(Command.READ_SNAPSHOT_EXT, core) == bytes(14)

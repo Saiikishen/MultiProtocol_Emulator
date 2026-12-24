@@ -4,20 +4,36 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from emulator.assembler import assemble
-from tools.run_routed_gates import stage_inputs
+from tools.run_routed_gates import passing_times, stage_inputs
 
 from tools.run_core_rtl import inspect_structure, parse_simulation
 from tools.report_memory import MACRO
 
 
 class CoreEvidenceTests(unittest.TestCase):
-    def test_gate_stage_includes_all_mailbox_firmware_sources(self):
+    def test_gate_stage_includes_mailbox_and_uart_firmware_sources(self):
         with TemporaryDirectory() as directory:
             stage = Path(directory)
             stage_inputs(stage)
             for role in ('worker', 'client', 'failure'):
                 source = stage / 'firmware/examples' / f'mailbox_{role}.asm'
                 self.assertTrue(assemble(source.read_text(encoding='utf-8')))
+            for role in ('tx', 'rx'):
+                self.assertTrue((stage / 'firmware/uart' / f'{role}.asm.in').is_file())
+
+    def test_gate_evidence_requires_both_pin_tests_once(self):
+        with TemporaryDirectory() as directory:
+            xml = Path(directory) / 'results.xml'
+            mailbox = '<testcase name="test_serial_dual_core_pins" sim_time_ns="10"/>'
+            uart = '<testcase name="test_uart_duplex_pins" sim_time_ns="20"/>'
+            xml.write_text(f'<testsuite>{uart}{mailbox}</testsuite>')
+            self.assertEqual(sum(passing_times(xml).values()), 30)
+            for body in (mailbox, uart, uart * 2, mailbox + uart * 2,
+                         mailbox + uart.replace('/>', '><skipped/></testcase>'),
+                         uart + mailbox.replace('/>', '><failure/></testcase>')):
+                xml.write_text(f'<testsuite>{body}</testsuite>')
+                with self.assertRaises(ValueError):
+                    passing_times(xml)
 
     def test_complete_expected_cases_edges_and_opcode_coverage_are_required(self):
         manifest = {'cases': [{'name': 'arithmetic'}, {'name': 'timing'}],

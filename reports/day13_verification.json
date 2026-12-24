@@ -1,0 +1,157 @@
+{
+  "scope": "Local Day 13 digital simulation. Firmware and test changes on the Day 12 design. No new placement, signoff, board or asynchronous pad measurement.",
+  "base_commit": "150af9149688debf391f69badc44a5957d60a58b",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "sram_models_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "python_tests_passed": 157,
+  "memory": {
+    "status": "pass",
+    "case_count": 10,
+    "assertion_checks": 16209,
+    "randomized_cycles": 500,
+    "seed": "0x1badf00d"
+  },
+  "host": {
+    "status": "pass",
+    "case_count": 25,
+    "assertion_checks": 22636
+  },
+  "controller_faults": {
+    "status": "pass",
+    "case_count": 9,
+    "assertion_checks": 1237
+  },
+  "core": {
+    "status": "pass",
+    "case_count": 418,
+    "clock_edges_compared": 363324,
+    "assertion_checks": 1089972,
+    "opcodes": 31,
+    "uart_cases": [
+      {
+        "name": "uart_duplex_8N1_115200_fault_recovery",
+        "ticks": 7629
+      },
+      {
+        "name": "uart_duplex_8E1_115200_fault_recovery",
+        "ticks": 8333
+      },
+      {
+        "name": "uart_duplex_8N2_115200_fault_recovery",
+        "ticks": 8328
+      }
+    ]
+  },
+  "bounded_checks": {
+    "mailboxes": {
+      "assertion_depth": 10,
+      "witness": "exercised",
+      "first_witness_step_in_trace": 10
+    },
+    "snapshots": {
+      "assertion_depth": 10,
+      "witness": "replaced",
+      "first_witness_step_in_trace": 9
+    }
+  },
+  "model": {
+    "baud_to_ticks": {
+      "9600": 2083,
+      "19200": 1042,
+      "115200": 174
+    },
+    "tested_incoming_offsets_ppm": [
+      -20000,
+      0,
+      20000
+    ],
+    "program_words_by_format": {
+      "8N1": {
+        "tx": 29,
+        "rx": 49
+      },
+      "8E1": {
+        "tx": 31,
+        "rx": 55
+      },
+      "8N2": {
+        "tx": 29,
+        "rx": 52
+      }
+    },
+    "default_demo": {
+      "scope": "Cycle model with binary host commands and already synchronized RX samples",
+      "framing": "8E1",
+      "clock_hz": 20000000,
+      "nominal_baud": 115200,
+      "ticks_per_bit": 174,
+      "tx_baud": 114942.529,
+      "rx_source_offset_ppm": 0,
+      "tx_hex": "00ffa51381",
+      "rx_hex": "9300e742ff",
+      "program_words": {
+        "tx": 31,
+        "rx": 55
+      },
+      "halt_ticks_alone_and_together": {
+        "tx": 9745,
+        "rx": 9697
+      },
+      "tx_edge_differences": 0,
+      "rx_record_differences": 0,
+      "rx_records": [
+        147,
+        0,
+        231,
+        66,
+        255
+      ]
+    }
+  },
+  "external_pins": {
+    "rtl_and_post_fill_tests_ns": {
+      "test_serial_dual_core_pins": 10257025.0,
+      "test_uart_duplex_pins": 11670775.0
+    },
+    "gate_netlist_sha256": "ec6ea918de12dbb1e06020fd3453ef16762acd5366f42585d36bede1351d7a4d",
+    "gate_simulator": "Icarus Verilog version 13.0 (stable)",
+    "cocotb": "2.0.1",
+    "gate_model": "Day 12 local CMOS5L post-fill netlist with functional SRAM models, without SDF.",
+    "uart": {
+      "framing": "8E1",
+      "ticks_per_bit": 174,
+      "tx_hex": "00ffa51381",
+      "rx_hex": "9300e742ff",
+      "driven_ticks_per_trial": 9744,
+      "tx_ticks_different": 0,
+      "bad_parity_byte_index": 1,
+      "rx_words_hex": [
+        "0093",
+        "0100",
+        "00e7",
+        "0042",
+        "00ff"
+      ],
+      "false_starts": 0,
+      "complete_records": 5
+    }
+  },
+  "day13_source_sha256": {
+    "emulator/modbus_crc.py": "7f0eef622afa74b3f495fedac700ed1154060396356d0579a87433f48ab42bcc",
+    "emulator/uart.py": "568ec657b2cfd547aa4eb30935cf1aa5827c443ac9b602a199c42a32b7879449",
+    "firmware/uart/rx.asm.in": "226e4e556f9fc2f9a3e3da353dc6c27a12cfa9f600d5b7297afb40b3e4f877dd",
+    "firmware/uart/tx.asm.in": "32aa7f93c81f2ce6c1eb6fdb4cbe08aa2139d26c408939aeaf2b1d9df294613d",
+    "test/test.py": "1635f637354998c96224336d38277307acaf9ae084b84e820cccbc877711d6d8",
+    "tests/test_core_tooling.py": "338353b697a9d6dbd8acbaba3c762358ba20d82197f805a8eacb5f917862fd9a",
+    "tests/test_modbus_crc.py": "9436d2fe068cdad9b5a96e50c639446d5e89345361b3e28265816137ca7e8842",
+    "tests/test_uart.py": "751d0e1e38c84b2428a8e247e298b97bd61dadc2378ff00033b73196a8d02c84",
+    "tools/generate_core_vectors.py": "bd3a873ed7179c54fb3dc90f7901444095d88f3d70c763b07a65b451ec085b72",
+    "tools/run_core_rtl.py": "a79e8a8704a57793fa3c8f1f31f790372d7286d80aeb285df2b666e97388afd5",
+    "tools/run_routed_gates.py": "33099e560512248d25a9d1d949d574b311a4d91fcb6c30ab334e8a80b1098b85",
+    "tools/run_uart_demo.py": "23894130c892e239a575e4c985569bbbfed0feae453886496812a6e487bb41b8"
+  }
+}

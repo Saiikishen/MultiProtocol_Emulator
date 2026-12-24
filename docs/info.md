@@ -33,6 +33,12 @@ to a full queue. After the program consumes the completion token, the live
 counts are 0 and 2. READ_SNAPSHOT_EXT (0x42) still reports 1 and 2 from the
 failure edge. The original READ_SNAPSHOT (0x40) returns the same first 12 bytes.
 
+The UART test loads 8E1 firmware with 174 clocks per bit at 20 MHz. Engine 0
+sends five bytes on GPIO 0. Engine 1 receives five different bytes on GPIO 1.
+An inverted parity bit on the second byte sets bit 8 in the second receive
+record. The next three records must be clean. The host reads the completed
+records from data addresses 1 through 5 after engine 1 stops.
+
 ## External hardware
 
 Connect a mode-0 SPI host to CS, SCK and MOSI on dedicated inputs 0 to 2.

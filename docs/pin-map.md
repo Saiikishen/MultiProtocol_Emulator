@@ -39,10 +39,10 @@ These are alternative configurations, not simultaneously implemented protocols.
 | SPI controller | 0 SCLK, 1 MOSI, 2 MISO, 3 CS_N | Controller owns `0x0b` |
 | Modbus RTU through external RS-485 transceiver | 0 TX, 1 RX, 2 driver-enable | Protocol core owns `0x05` |
 
-The Day 3 demo only drives lane 0 with the existing UART TX fragment; its second
-core computes CRC without owning pins. Full UART RX, SPI, I2C and RTU firmware
-remain to be implemented. RS-485 voltage levels and differential signalling
-require the external transceiver.
+The [D1 UART demo](uart.md) uses the first assignment. It receives external
+traffic on lane 1 while transmitting on lane 0. The other assignments remain
+planned. RS-485 voltage levels and differential signalling require an external
+transceiver.
 
 ## Reset and timing obligations for RTL
 

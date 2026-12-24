@@ -1,8 +1,10 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 23 December 2026
+Updated 24 December 2026
 
-The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 17 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware fragments exercise this interface.
+The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. A mode-0 SPI controller implements 17 commands for loading programs, controlling execution and reading results. The assembler, host model and firmware exercise this interface.
+
+**[Day 13](../daily_updates/Day13.md) demonstrates full-duplex UART.** The [D1 firmware](uart.md) sends and receives independent bursts. All three formats passed direct-core simulation. The SPI-loaded 8E1 demonstration passed on the wrapper RTL and the local Day 12 post-fill netlist. The fabrication RTL is unchanged from the [passing Day 12 build](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51239594643).
 
 **[Day 12](../daily_updates/Day12.md) records both FIFO counts at the first failure of each core.** READ_SNAPSHOT_EXT returns the full record in a single response. The [Day 12 repair](../reports/day12_gds_repair.json) cleared all measured electrical violations on the local route, with at least 95.181 ps of hold margin after fill. See the [GDS workflow](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml) for the full build, precheck and gate simulation.
 
@@ -38,6 +40,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 10, 21 December | Confirmed Day 9 on GitHub, compared two load-splitting strategies and repaired electrical and antenna violations | [Walkthrough](../daily_updates/Day10.md), [extracted comparison](../reports/day10_electrical.json), [physical checks](../reports/day10_physical.json) and [routed simulation](../reports/day10_gates.json) and [GitHub checks](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50736128530). |
 | Day 11, 21 December | Added two-entry directional FIFOs, SEND/RECV deadlines, SPI status and stopped-only clear. Two programs exchange an input sample and a reply. | [Walkthrough](../daily_updates/Day11.md), [local results](../reports/day11_verification.json), [bounded FIFO check](../reports/day11_formal.json) and [area estimate](../reports/day11_area.json) |
 | Day 12, 22 December | Added saved FIFO counts per core and an extended snapshot command. The pin test distinguishes a full FIFO at failure from the live queues after recovery. | [Walkthrough](../daily_updates/Day12.md), [verification](../reports/day12_verification.json) and [area estimate](../reports/day12_area.json) |
+| Day 13, 24 December | Compared UART alone and in parallel, tested recovery from bad frames and added an independent Modbus byte checksum. | [Walkthrough](../daily_updates/Day13.md), [UART guide](uart.md) and [verification](../reports/day13_verification.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -57,7 +60,7 @@ Day 6's three GitHub workflows passed at `6551a95c5aa3eafe0d183038870edee3341d5e
 
 The fabrication top has two identical engines sharing a clock and the 32-bit timestamp supplied by `mpe_system`, with private PCs, registers and execution state. The provisional ISA has 31 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe synchronized inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. `mpe_system` resets and gates outputs when disabled, and re-enabling requires configuration and reload. The [Tiny Tapeout wrapper](../src/project.v) connects this system to the chip pins.
 
-The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**; unused upper data halfwords are padding. Full UART/SPI/I2C/RTU programs have not been sized. [Memory study](memory-plan.md)
+The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**. Unused upper data halfwords are padding. UART uses up to 31 TX and 55 RX instructions on separate cores. Full SPI, I2C and RTU programs still need sizing. [Memory study](memory-plan.md)
 
 The two `RM_IHPSG13_1P_512x32_c2_bm_bist` macros consume 13.01% of the die by outline. The RTL regression pins the functional models to IHP revision `89d42ee6d2fd9b50b86a1aada6fee6673c3e6008`. The physical flow uses the matching SRAM views from the PDK selected by LibreLane 3.1.0rc1. The fast SRAM Liberty corner is characterized at −55 °C and used as a proxy alongside −40 °C standard cells. Review this mixed corner before making frequency claims.
 
@@ -76,12 +79,12 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 | Protocol | Existing evidence | Planned supported profile |
 | --- | --- | --- |
-| UART | One-byte 8N1 TX fragment; all 256 byte values checked in the model and Day 5 RTL regression | TX/RX, 8N1/8E1/8N2, configurable baud and parity/framing recovery |
+| UART | [D1](uart.md) covers 8N1, 8E1 and 8N2, independent TX/RX, parity and framing recovery, false starts and timeouts | Measure hardware timing and validate other combinations at the pins |
 | SPI | Dedicated mode-0 host transport and command controller; no firmware SPI demonstration | Firmware controller, modes 0–3, 8-bit MSB-first transfers and configurable CS timing |
 | I2C | Open-drain clock release/wait fragment checked against the model in RTL | Seven-bit controller reads/writes, repeated START and target sensor profile; 100 kHz target |
-| Modbus RTU | CRC kernel checked in model and RTL, including concurrent UART/CRC execution | Autonomous functions 03/06 server, 16 holding registers, 9600/19200 baud, 8E1/8N2 |
+| Modbus RTU | CRC kernel checked in model and RTL, [independent wire checksum](modbus-crc.md) and fixed frames | Autonomous functions 03/06 server, 16 holding registers, 9600/19200 baud, 8E1/8N2 |
 
-All listed rates and complete profiles are **targets awaiting validation**. I2C at 400 kHz is conditional on measured margins. The host SPI loader does not count as the firmware SPI example. CAN, USB, Ethernet, SPI target mode, additional cores, a history recorder and a large GUI remain outside the current commitment.
+UART rates have [digital simulation evidence](uart.md). Board validation remains open. Other rates and complete profiles are targets awaiting validation. I2C at 400 kHz is conditional on measured margins. The host SPI loader does not count as the firmware SPI example. CAN, USB, Ethernet, SPI target mode, additional cores, a history recorder and a large GUI remain outside the current commitment.
 
 ## Remaining checklist
 
@@ -127,7 +130,7 @@ All listed rates and complete profiles are **targets awaiting validation**. I2C 
 
 ### Gate 5 Finish firmware and useful demonstrations
 
-- [ ] Complete UART TX/RX formats and error recovery; D1 must pass independent traffic in both directions concurrently and compare against isolated runs.
+- [x] Demonstrate [D1 UART](../daily_updates/Day13.md) in simulation with independent streams, error recovery and comparison against isolated runs.
 - [ ] Implement firmware SPI controller modes 0–3; independently check clock polarity/phase, bit order, CS intervals and payloads.
 - [ ] Complete I2C controller transactions and bounded stretching; test ACK/NACK, repeated START, absent targets and stuck lines.
 - [ ] Implement the sensor register pointer/configuration and exact NACK-first-N policy; verify state across partial transfers, repeated START, STOP and reset.
