@@ -108,7 +108,7 @@ of pull-up rise time and board loading remain open. The design assumes a
 single controller. Fabrication RTL, the 8×4 footprint and timing constraints
 are unchanged.
 
-**Day 16** starts the independent timing monitor. Define the signals,
+**[Day 16](Day16.md)** starts the independent timing monitor. Define the signals,
 thresholds, phase rules and reporting latency. Use the I2C traces to check
 that intentional START and STOP edges do not trigger data-phase alarms.
 See the [remaining checklist](../docs/project-status.md).

@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 15](Day15.md) covers 100 kHz I2C reads, writes and clock stretching.
-The [controller guide](../docs/i2c-controller.md) shows how to load a transfer and interpret a timeout.
+**Latest update** · [Day 16](Day16.md) verifies three standalone timing rules.
+The [monitor guide](../docs/timing-monitor.md) shows how to replay the I2C experiment and interpret each result.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-The next milestone is the independent timing monitor. Earlier entries preserve the tests and plans from each day.
+The next milestone is a retained first-violation record for the monitor. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -25,3 +25,4 @@ The next milestone is the independent timing monitor. Earlier entries preserve t
 | [Day 13](Day13.md) | Full-duplex UART firmware, fault recovery and an independent Modbus CRC reference |
 | [Day 14](Day14.md) | SPI controller modes 0–3, independent target, programmable timing and concurrent CRC |
 | [Day 15](Day15.md) | Open-drain I2C controller, repeated START, ACK/NACK and bounded clock stretching |
+| [Day 16](Day16.md) | Standalone timing detector, pulse and response boundaries, clock deadlines and I2C phase checks |

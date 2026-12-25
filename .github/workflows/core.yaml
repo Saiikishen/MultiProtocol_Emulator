@@ -8,6 +8,10 @@ on:
       - 'firmware/**'
       - 'tools/generate_core_vectors.py'
       - 'tools/run_core_rtl.py'
+      - 'tools/run_timing_rules.py'
+      - 'tools/run_monitor_demo.py'
+      - 'tools/run_i2c_demo.py'
+      - 'tools/firmware_io.py'
       - 'tools/fetch_sram_models.py'
       - 'tools/report_memory.py'
       - '.github/workflows/core.yaml'
@@ -19,6 +23,10 @@ on:
       - 'firmware/**'
       - 'tools/generate_core_vectors.py'
       - 'tools/run_core_rtl.py'
+      - 'tools/run_timing_rules.py'
+      - 'tools/run_monitor_demo.py'
+      - 'tools/run_i2c_demo.py'
+      - 'tools/firmware_io.py'
       - 'tools/fetch_sram_models.py'
       - 'tools/report_memory.py'
       - '.github/workflows/core.yaml'
@@ -35,6 +43,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog yosys
       - name: Compare both cores with the Python model and inspect synthesis
         run: python tools/run_core_rtl.py
+      - name: Check standalone timing rules against synthetic and I2C traces
+        run: python tools/run_timing_rules.py --output reports/local/core-rtl/timing_rules.json
       - name: Check FIFO ordering and reachability over ten steps
         run: yosys -q -l reports/local/core-rtl/mailbox-formal.log -s test/core/mailbox_formal.ys
       - name: Check first-failure retention and same-edge replacement over ten steps

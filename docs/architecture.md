@@ -133,12 +133,12 @@ The standalone cores receive a shared timestamp input; Day 6's enclosing system
 now supplies its 32-bit tick counter. Serial status/snapshot responses capture
 their fields together before response CRC and transmission.
 
-**F3: independent two-signal timing monitor.** Observe selected synchronized
-signals while the engines execute. Planned rules cover pulse widths,
-cross-signal timing windows and missing events. Define arming, phase exclusions,
-boundaries, latency and observable pulse limits. The monitor must distinguish
-I2C START/STOP from data-phase checks. It is not an analog measurement tool or
-a complete protocol-compliance checker.
+**F3 · Independent two-signal timing monitor.** The [Day 16 detector](timing-monitor.md)
+checks pulse widths, response windows and missing events in standalone RTL.
+It samples two selected signals and excludes SDA transitions during SCL high
+from I2C data checks. It reports all violations on the deciding edge.
+The fabrication top still needs the monitor, its first-violation record and
+host configuration. Repeat isolation and physical checks after integration.
 
 ## Decisions still open
 
@@ -150,7 +150,7 @@ physical evidence justify freezing them. Resolve the following:
 - Physical integration of the selected SRAMs, including power connections,
   timing views and available placement/routing margin. Functional read latency
   is tested; macro retention in generic synthesis is not a physical fit result.
-- Monitor rule count, monitor record layout and priority rules.
+- Monitor record layout, execution context and priority for simultaneous hits.
 - Establish physical synchronization margins and external timing constraints
   for the [implemented pin map](pin-map.md).
 - Supply a real host transport driver and validate it against hardware; the
@@ -185,10 +185,10 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-Compare the next GitHub build with the [local mailbox route](../reports/day11_gds_repair.json).
-Recheck routing, power and timing after each RTL change.
-In parallel, size complete protocol programs and buffers. Feed measured timing
-and storage needs back into the contracts before freezing capacities and rates.
+Add the monitor record, test delayed acknowledgment and connect the detector
+to the shared synchronized inputs. Recheck both cores, routing, power and
+timing after integration. Use measured timing and storage needs to set
+the final capacities and supported rates.
 
 Follow the [development checklist](development.md) and attach source revisions,
 assumptions and evidence to every claimed result.

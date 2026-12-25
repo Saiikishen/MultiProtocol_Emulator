@@ -1,0 +1,257 @@
+{
+  "scope": "Day 16 local tests of the standalone rule detector. The I2C traces come from the controller model.",
+  "base_commit": "79d898a0467f1db136a1f2abfd2ac67c41e10fa7",
+  "timing_rules": {
+    "scope": "Standalone timing rule RTL on synchronized samples, including controller model traces",
+    "status": "pass",
+    "simulation": {
+      "cases": {
+        "directed": 12,
+        "i2c": 7,
+        "phase": 2,
+        "seeded": 128
+      },
+      "seed": "0x5a16",
+      "rows_including_reset": 228504,
+      "rule_hits": {
+        "WIDTH": 766,
+        "WINDOW": 584,
+        "MISSING": 478
+      },
+      "i2c_hits_rule_interval_tick": {
+        "i2c_0": [],
+        "i2c_29": [],
+        "i2c_30": [],
+        "i2c_31": [
+          [
+            "WIDTH",
+            131,
+            1183
+          ]
+        ],
+        "i2c_37": [
+          [
+            "WIDTH",
+            137,
+            1189
+          ]
+        ],
+        "i2c_255": [
+          [
+            "WIDTH",
+            355,
+            1407
+          ]
+        ],
+        "i2c_100000": [
+          [
+            "MISSING",
+            355,
+            1407
+          ]
+        ]
+      }
+    },
+    "bad_expectation_rejected": true,
+    "tools": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+    },
+    "synthesis": {
+      "generic_cells": 778,
+      "generic_flip_flops": 90
+    },
+    "limits": "No host, sticky record or chip integration. Generic synthesis gives no physical timing or area."
+  },
+  "i2c_demo": {
+    "scope": "Day 15 I2C controller and digital monitor model with two synchronized inputs",
+    "clock_hz": 20000000,
+    "width_limits_ticks": [
+      100,
+      130
+    ],
+    "deadline_ticks": 355,
+    "falling_sda_window_ticks": [
+      0,
+      99
+    ],
+    "wire_to_sample_ticks": 3,
+    "pulse_index": 4,
+    "pin_trace_differences": 0,
+    "cases": [
+      {
+        "stretch_ticks": 0,
+        "held_low": false,
+        "scl_low_ticks": 100,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1149,
+        "halt_tick": 9864,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "hit": null
+      },
+      {
+        "stretch_ticks": 29,
+        "held_low": false,
+        "scl_low_ticks": 129,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1178,
+        "halt_tick": 9893,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "hit": null
+      },
+      {
+        "stretch_ticks": 30,
+        "held_low": false,
+        "scl_low_ticks": 130,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1179,
+        "halt_tick": 9894,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "hit": null
+      },
+      {
+        "stretch_ticks": 31,
+        "held_low": false,
+        "scl_low_ticks": 131,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1180,
+        "halt_tick": 9895,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "hit": {
+          "rule": "WIDTH",
+          "interval": 131,
+          "timestamp": 1183,
+          "pins": 253
+        }
+      },
+      {
+        "stretch_ticks": 37,
+        "held_low": false,
+        "scl_low_ticks": 137,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1186,
+        "halt_tick": 9901,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "hit": {
+          "rule": "WIDTH",
+          "interval": 137,
+          "timestamp": 1189,
+          "pins": 253
+        }
+      },
+      {
+        "stretch_ticks": 255,
+        "held_low": false,
+        "scl_low_ticks": 355,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1404,
+        "halt_tick": 10119,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "hit": {
+          "rule": "WIDTH",
+          "interval": 355,
+          "timestamp": 1407,
+          "pins": 253
+        }
+      },
+      {
+        "stretch_ticks": 100000,
+        "held_low": true,
+        "scl_low_ticks": null,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": null,
+        "halt_tick": 1525,
+        "controller_result": 3,
+        "wait_timeout_tick": 1407,
+        "hit": {
+          "rule": "MISSING",
+          "interval": 355,
+          "timestamp": 1407,
+          "pins": 252
+        }
+      }
+    ]
+  },
+  "python_tests_passed": 202,
+  "verilator_lint": [
+    "mpe_timing_rules",
+    "tt_um_saiikishen_mpe"
+  ],
+  "processor_regressions": {
+    "core": {
+      "status": "pass",
+      "case_count": 431,
+      "clock_edges_compared": 428374,
+      "assertion_checks": 1285122,
+      "opcodes": 31
+    },
+    "host": {
+      "status": "pass",
+      "case_count": 25,
+      "assertion_checks": 22636
+    },
+    "controller_faults": {
+      "status": "pass",
+      "case_count": 9,
+      "assertion_checks": 1237
+    },
+    "memory": {
+      "status": "pass",
+      "case_count": 10,
+      "assertion_checks": 16209,
+      "randomized_cycles": 500,
+      "seed": "0x1badf00d"
+    },
+    "sram_models_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+    "bounded_checks": {
+      "mailboxes": {
+        "assertion_depth": 10,
+        "assertions": "pass",
+        "witness": "exercised",
+        "first_witness_step_in_trace": 10
+      },
+      "core_snapshots": {
+        "assertion_depth": 10,
+        "assertions": "pass",
+        "witness": "replaced",
+        "first_witness_step_in_trace": 9
+      }
+    }
+  },
+  "limits": [
+    "The detector is not in the fabrication manifest or host interface.",
+    "The monitor does not yet store the first violation. Bounded proofs cover existing mailboxes and core snapshots only.",
+    "Pin equality is a model observation. Integrated timing isolation, physical closure and board behavior remain unverified."
+  ],
+  "day16_source_sha256": {
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "401d94d4aec2cc78fd801e3cb47bec507545b0a887f34b453b843aaf60a328b8",
+    "emulator/host.py": "9fcf0ed85e21b3437fdb30858804792edb0b9ff1835713007d35f271383b54f8",
+    "emulator/i2c.py": "9029c292a20d50a6d8b69a7efec912f0b57852d69f90c6ae6f060279d985c093",
+    "emulator/i2c_target.py": "2f2f9843de2d3a3470322430b35b9444fea491667312bd99f3fe46cfb3f5061a",
+    "emulator/isa.py": "82c3220ffccde5258f8bbdda4e83270e0e55d32642b950d22aead77904b32f69",
+    "emulator/modbus_crc.py": "7f0eef622afa74b3f495fedac700ed1154060396356d0579a87433f48ab42bcc",
+    "emulator/model.py": "27225969a4c43b5f04a5d3c36481e2f06864e593296dba0544b496bfd9a057fc",
+    "emulator/spi.py": "9e4d23db6bbfba3a38d14a0b3c1d59a88d1506217e51a7444d7cd6080e371e6c",
+    "emulator/spi_target.py": "8d97467ef94649413f097d7a84244c1808524db9833a66c7271688e6b7d4444a",
+    "emulator/timing_monitor.py": "934553778320d940eb6b511a230932f6b0384915c84821305bc96a717502f6b6",
+    "emulator/uart.py": "568ec657b2cfd547aa4eb30935cf1aa5827c443ac9b602a199c42a32b7879449",
+    "firmware/i2c/controller.asm.in": "981381d5c590cc45d54b8afdcfc203f3a9d3a0061cd46a3497af887895837c41",
+    "info.yaml": "997206fdf837b3ac6f1aca9ee1dd2956d985ca53ce98b5d20b9bb3dac1a9c64f",
+    "src/mpe_timing_rules.v": "db3cd24737d51e302652ca270c3f6013171ac47f907318994e8a5eacbdece9ef",
+    "test/core/tb_timing_rules.v": "e74ac432064dbec65676d3ea7d28e98139bded4173c3821b0fe355109f2651c1",
+    "tests/test_monitor_i2c.py": "f473dd4eb4f53ee85ee31fa793e27c4b04ad97c9fa8f28d2d724a1f10abcdcf6",
+    "tests/test_timing_monitor.py": "1a7266c22ca82047a1621e63eff45f48c48b6f4951ffe60f71a09c9e628891c2",
+    "tools/firmware_io.py": "124ced78c002e9452867949800ed69abcfb81d581bf9d069229cb98078de1a8b",
+    "tools/run_i2c_demo.py": "56e84b74dba469269a49ae81b43cb957d1ddd8a9c10ce46a2e04f0768d6219c1",
+    "tools/run_monitor_demo.py": "efe6cce5fa57b5b3458ba79188f1bb866d71a447fa3715bdcb54471bcc5789bd",
+    "tools/run_timing_rules.py": "90988ebdd7f607be0d196c7b92c12b3d4a6a8023528e20337730b3df042857c9"
+  }
+}

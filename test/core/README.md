@@ -4,6 +4,7 @@ Run from the repository root with Python 3.11+, Icarus Verilog and Yosys:
 
 ```sh
 python3 tools/run_core_rtl.py
+python3 tools/run_timing_rules.py
 yosys -s test/core/mailbox_formal.ys
 yosys -s test/core/snapshot_formal.ys
 ```
@@ -13,6 +14,21 @@ access. This uses the same two actual vendor files as the Day 4 memory tests,
 with `FUNCTIONAL` selected for simulation. Instructions and initial data are
 loaded through the hardware host-memory port; no testbench writes directly into
 the SRAM hierarchy or core registers.
+
+## Standalone monitor check
+
+The [timing rule runner](../../tools/run_timing_rules.py) uses Icarus and
+Yosys independently of the SRAM tests. It drives [the detector](../../src/mpe_timing_rules.v)
+from a Python-generated trace with one sample per clock. It compares the
+hit mask and both measured intervals after each rising edge, including
+reset and disarmed cycles. A deliberately wrong reset expectation must
+fail a separate run. Temporary vectors and netlists are discarded.
+
+The [testbench](tb_timing_rules.v) receives synthetic cases, deterministic
+random inputs and the synchronized input stream from the Day 15 I2C model.
+The [monitor guide](../../docs/timing-monitor.md) defines each interval,
+the timing of the result and the I2C phase filter. This test does not
+instantiate the dual-core wrapper. The processor counts below are separate.
 
 ## What the oracle compares
 
