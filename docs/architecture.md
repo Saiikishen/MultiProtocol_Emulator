@@ -1,6 +1,6 @@
 # Architecture contract: provisional implementation
 
-Updated **22 December 2026**. The Tiny Tapeout fabrication top
+Updated **25 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
 cores, their private SRAM banks and the validated serial loader through
 `mpe_system`. [Day 11](../daily_updates/Day11.md) added inter-core transfers.
@@ -53,9 +53,10 @@ stopped core 1 and read back that word while core 0 kept driving GPIO 0.
 ## Purpose and agreed structure
 
 Build a protocol emulator whose pin behavior is controlled by reloadable
-firmware. Initial examples cover UART, SPI, I2C and Modbus RTU. The intended
-advantage is useful concurrent operation with bounded recovery and inspectable
-fault evidence. Core count alone is not a performance or novelty result.
+firmware. The submission examples cover [full-duplex UART](uart.md),
+an [SPI controller](spi-controller.md) and an [I2C controller](i2c-controller.md).
+Demonstrate concurrent operation, bounded recovery and independent timing
+checks. The [active checklist](project-status.md) tracks remaining work.
 
 | Element | Agreed design requirement |
 | --- | --- |
@@ -110,7 +111,7 @@ disable. Here, `ena=0` is destructive: cores, uploads and responses are reset,
 so re-enabling requires configuration and reload. The [wrapper](../src/project.v)
 passes `ena` and `rst_n` through to this reset and output control logic.
 
-## Four priority features
+## Three priority features
 
 **F1: native event-or-timeout.** A wait resolves to EVENT or TIMEOUT for a
 selected pin condition or supported FIFO/mailbox-ready condition. Firmware
@@ -139,20 +140,13 @@ boundaries, latency and observable pulse limits. The monitor must distinguish
 I2C START/STOP from data-phase checks. It is not an analog measurement tool or
 a complete protocol-compliance checker.
 
-**F4: stateful I2C sensor/fault profile.** Firmware on either engine implements
-a register pointer, readable data and writable configuration. Host-loaded
-settings control NACK-first-N and bounded clock stretching. Define qualifying
-accesses, counter resets and state across partial transactions, repeated START,
-STOP and reset. Profile changes must not require changing RTL.
-
 ## Decisions still open
 
 The v0.1 encoding, 16-bit datapath and memory mapping now have executable model
 and RTL implementations. They remain provisional until complete firmware and
 physical evidence justify freezing them. Resolve the following:
 
-- Complete-program needs and any resulting ISA/capacity changes, including
-  arithmetic needed for full protocol parsing.
+- Final program sizes, worst-case buffers and monitor storage needs.
 - Physical integration of the selected SRAMs, including power connections,
   timing views and available placement/routing margin. Functional read latency
   is tested; macro retention in generic synthesis is not a physical fit result.
@@ -177,9 +171,10 @@ CMOS5L boundary using the real memories and constraints.
    throughput and latency while the peer runs, waits, stops or reloads.
 3. Demonstrate full-duplex UART with one engine transmitting and the other
    receiving against independent external models; inject errors and recover.
-4. Demonstrate the I2C fault fixture: one engine emulates the sensor while the
-   other observes the controller's UART recovery report. Correlate both with
-   monitor records and the shared timestamp.
+4. Run the Day 15 I2C controller against its independent testbench target.
+   Check the measured SCL low interval with and without stretching. Verify
+   that the monitor records an out-of-window interval while ignoring legal
+   START and STOP transitions. Compare pin timing with monitoring disabled.
 5. Test wait and monitor boundaries, absent events and counter wrap. Inject
    adjacent/simultaneous failures and delay host reads; prove record stability
    and supported safety properties under explicit assumptions.

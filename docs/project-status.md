@@ -2,6 +2,8 @@
 
 Updated 25 December 2026
 
+**Submission scope after Day 15.** Finish the independent timing monitor and verify it with the existing UART, SPI controller and I2C controller programs. The Modbus RTU server, stateful I2C fault emulator and their recovery demonstration have been removed from the plan. The [CRC example](modbus-crc.md) remains a peer workload. The [simulated I2C target](../emulator/i2c_target.py) remains part of controller verification.
+
 The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. The dedicated mode-0 SPI host interface accepts 17 commands for loading programs, controlling execution and reading results.
 
 **[Day 15](../daily_updates/Day15.md) adds a 100 kHz I2C controller.** The [firmware](i2c-controller.md) writes and reads up to 125 bytes each way. It handles repeated START, address and data NACKs and bounded clock stretching. A separate simulated target drives the return data and can hold the clock low.
@@ -24,7 +26,7 @@ The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.
 
 ## Competition and submission requirements
 
-The [official announcement and FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq), reviewed 13 December, give a deadline of **18 January 2027 at 11:59 pm Anywhere on Earth**. The March 2027 shuttle allocation is **8×4 IHP CMOS5L tiles**. The public repository needs RTL, tests, a passing Tiny Tapeout GDS/precheck run, architecture and ISA documentation, a toolchain with examples, and a verification write-up describing AI use. The organizers strongly recommend gate-level simulation. FPGA testing and a video are optional. Judging emphasizes reprogrammability, demonstrated capability, design and verification quality, and clear explanations. Check the announcement again for the submission form before release.
+The [official announcement and FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq), reviewed 25 December, give a deadline of **18 January 2027 at 11:59 pm Anywhere on Earth**. The March 2027 shuttle allocation is **8×4 IHP CMOS5L tiles**. Submit a public repository with RTL, tests, a passing Tiny Tapeout GDS/precheck run, architecture and ISA documentation, a toolchain with examples, and a verification write-up describing AI use. The organizers strongly recommend gate-level simulation. FPGA testing and a video are optional. Judging emphasizes reprogrammability, demonstrated capability, design and verification quality, and clear explanations. Check access to the submission form emailed to participants before release.
 
 ## Work completed so far
 
@@ -66,7 +68,7 @@ Day 6's three GitHub workflows passed at `6551a95c5aa3eafe0d183038870edee3341d5e
 
 The fabrication top has two identical engines sharing a clock and the 32-bit timestamp supplied by `mpe_system`, with private PCs, registers and execution state. The provisional ISA has 31 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe synchronized inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. `mpe_system` resets and gates outputs when disabled, and re-enabling requires configuration and reload. The [Tiny Tapeout wrapper](../src/project.v) connects this system to the chip pins.
 
-The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**. Unused upper data halfwords are padding. UART uses up to 31 TX and 55 RX instructions on separate cores. SPI uses 53 or 56 instructions and up to 254 payload words in one core. The I2C controller uses 158 instructions and all 256 data words at maximum lengths. The sensor and RTU firmware still need sizing. [Memory study](memory-plan.md)
+The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**. Unused upper data halfwords are padding. UART uses up to 31 TX and 55 RX instructions on separate cores. SPI uses 53 or 56 instructions and up to 254 payload words in one core. The I2C controller uses 158 instructions and all 256 data words at maximum lengths. Recheck final buffer use and measure storage for the monitor record. [Memory study](memory-plan.md)
 
 The two `RM_IHPSG13_1P_512x32_c2_bm_bist` macros consume 13.01% of the die by outline. The RTL regression pins the functional models to IHP revision `89d42ee6d2fd9b50b86a1aada6fee6673c3e6008`. The physical flow uses the matching SRAM views from the PDK selected by LibreLane 3.1.0rc1. The fast SRAM Liberty corner is characterized at −55 °C and used as a proxy alongside −40 °C standard cells. Review this mixed corner before making frequency claims.
 
@@ -81,20 +83,18 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 | F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests | Benchmark against polling and verify the recovery path in complete applications |
 | F2 First-failure records | Each core saves cause, PC, timestamp, pins and both pre-transfer FIFO counts. Tests cover simultaneous failures, wrap, capture over ACK and delayed reads. | Monitor record, monitor cause priority and complete-system acceptance |
 | F3 Independent timing monitor | Requirements for two selected signals and timing rules | Model, RTL, configuration, first-violation record and boundary/false-alarm tests |
-| F4 Stateful I2C fault sensor | Behavioral specification | Register-based firmware, NACK-first-N, bounded stretching and complete recovery demonstration |
 
 | Protocol | Existing evidence | Planned supported profile |
 | --- | --- | --- |
 | UART | [D1](uart.md) covers 8N1, 8E1 and 8N2, independent TX/RX, parity and framing recovery, false starts and timeouts | Measure hardware timing and validate other combinations at the pins |
 | SPI | [Controller firmware](spi-controller.md) in modes 0–3, 8-bit MSB-first duplex transfers and configurable CS setup and hold | Validate with external devices and measure board timing |
-| I2C | [100 kHz controller](i2c-controller.md) with seven-bit addressing, write/read, repeated START, ACK/NACK and bounded clock stretching | Implement the stateful target on a core and measure bus timing on hardware |
-| Modbus RTU | CRC kernel checked in model and RTL, [independent wire checksum](modbus-crc.md) and fixed frames | Autonomous functions 03/06 server, 16 holding registers, 9600/19200 baud, 8E1/8N2 |
+| I2C | [100 kHz controller](i2c-controller.md) with seven-bit addressing, write/read, repeated START, ACK/NACK and bounded clock stretching | Verify monitor behavior on valid transfers, extended clock lows and missing edges. Measure bus timing if hardware is available. |
 
-[UART](uart.md), [SPI](spi-controller.md) and [I2C](i2c-controller.md) have digital simulation evidence. Board validation remains open. Other rates and complete profiles are targets awaiting validation. I2C at 400 kHz is conditional on measured margins. CAN, USB, Ethernet, SPI target firmware, additional cores, a history recorder and a large GUI remain outside the current commitment.
+[UART](uart.md), [SPI](spi-controller.md) and [I2C](i2c-controller.md) have digital simulation evidence. The fixed SPI host port accepts programming commands. Both programmable bus examples currently implement the controller role only. Board validation remains open. I2C at 400 kHz is conditional on measured margins. CAN, USB, Ethernet, additional cores, a history recorder and a large GUI remain outside the current commitment.
 
 ## Remaining checklist
 
-**16 items complete and 23 open.** Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
+**19 of 36 baseline items complete, 17 open.** The optional final experiment is separate from this count. Check each item against evidence for a specific revision. Keep model, RTL, formal, FPGA and physical results separate. Serial tests alone cannot establish physical CDC margins or silicon timing.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -139,10 +139,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 - [x] Demonstrate [D1 UART](../daily_updates/Day13.md) in simulation with independent streams, error recovery and comparison against isolated runs.
 - [x] Implement [SPI controller modes 0–3](../daily_updates/Day14.md) and independently check clock polarity, phase, bit order, CS intervals and payloads in simulation.
 - [x] Complete [I2C controller transactions](../daily_updates/Day15.md) and bounded stretching in simulation. Test ACK/NACK, repeated START, absent targets and stuck lines.
-- [ ] Implement the sensor register pointer/configuration and exact NACK-first-N policy; verify state across partial transfers, repeated START, STOP and reset.
-- [ ] Complete D2: sensor faults trigger an independent controller's recovery while the peer observes its UART report and the monitor records I2C timing.
-- [ ] Implement RTU framing/gaps, CRC, addressing, functions 03/06, exceptions and applicable broadcasts; validate reads/writes with an independent client.
-- [ ] Document pull-ups, RS-485 transceiver, level requirements, wiring and host configuration; claim only demonstrated combinations and rates.
+- [ ] Document pull-ups, voltage levels, wiring and host configuration for UART, SPI and I2C. Claim only demonstrated combinations and rates.
 
 ### Gate 6 Package a reproducible submission
 
@@ -151,10 +148,20 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 - [ ] Perform FPGA/bench validation if hardware is available; otherwise clearly label its absence and provide independent RTL/gate-level evidence.
 - [ ] Finish the architecture/ISA, memory, host, reset, diagnostics and protocol documentation; include examples, known limitations and AI verification disclosure.
 - [ ] Retain licenses and vendor provenance; package final GDS/precheck evidence, netlists, constraints, tool versions and checksums for the submitted revision.
-- [ ] Reproduce the release from a clean checkout, tag the verified candidate, check the final submission form and retain the submitted revision and receipt.
+- [ ] Reproduce the release from a clean checkout, tag the verified candidate, check the submission form and prepare the repository link and evidence.
 
 ## Completion sequence and principal risks
 
-Repeat the official workflow for the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. Re-extract after any design change. A different placement requires a new repair plan. Specify the independent monitor and size protocol firmware. Reserve time to repeat the checks with the final features before 18 January.
+Next, define the independent monitor rules and the first-violation record. Verify them with boundary cases and measure whether enabling the monitor changes any scheduled GPIO edge. Repeat routing and timing checks after integration and run the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
+
+## Last step only · Optional SPI target demonstration
+
+**Start only after all six gates pass and the baseline is tagged.** The [competition FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq) treats controller and target support as a plus. Attempt this only if there is time to rerun the full release checks before the submission deadline.
+
+1. Load a small mode 0 target program on programmable GPIO using the existing ISA. Keep the dedicated host interface unchanged. Use a separate run for the existing [SPI controller](spi-controller.md).
+2. Have an independent external controller drive chip select, clock and MOSI. Check contrasting bytes in both directions, MSB first. Verify that MISO releases when deselected, including after an interrupted transfer, and that the next transfer starts cleanly.
+3. Report the fastest tested clock, selection timing and MISO release bound. Compare pin traces and host readback for both roles. Run the RTL and gate tests and the official GDS/precheck flow on the proposed revision.
+
+Use the extended revision only if all checks pass in time. Otherwise submit the saved baseline. Record the submitted revision and keep the receipt in either case.

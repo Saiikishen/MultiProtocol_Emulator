@@ -147,7 +147,7 @@ The Python load/start/stop APIs provide direct model controls. The separate
 [serial loader](host-rtl.md) validates the image before starting an RTL core.
 The [UART](uart.md), [SPI controller](spi-controller.md) and
 [I2C controller](i2c-controller.md) programs use these instructions.
-Monitor rules, I2C sensor firmware and the Modbus server remain open.
+The independent timing monitor and its failure record remain open.
 This model covers instruction timing, bounded GPIO and mailbox waits, basic fault capture
 and independent execution. Change/version this contract if real memory latency
 or physical costs require it; do not claim it is frozen for fabrication.

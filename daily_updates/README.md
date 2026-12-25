@@ -5,6 +5,9 @@ The [project checklist](../docs/project-status.md) tracks completed and remainin
 **Latest update** · [Day 15](Day15.md) covers 100 kHz I2C reads, writes and clock stretching.
 The [controller guide](../docs/i2c-controller.md) shows how to load a transfer and interpret a timeout.
 
+**Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
+The next milestone is the independent timing monitor. Earlier entries preserve the tests and plans from each day.
+
 | Day | Work |
 | --- | --- |
 | [Day 1](Day1.md) | Tiny Tapeout setup and baseline build |

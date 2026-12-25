@@ -1,6 +1,6 @@
 # Development checklist
 
-Updated 13 December 2026. Historical starting notes remain in [Day 1](../daily_updates/Day1.md).
+Updated 25 December 2026. Historical starting notes remain in [Day 1](../daily_updates/Day1.md).
 
 See the [complete progress summary and remaining checklist](project-status.md)
 for current status. The [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
@@ -41,7 +41,7 @@ with real memories and sequential RTL, rather than treating them as waived.
   read latency, arithmetic, shifts/XOR, branches, pin reads and writes.
 - Define reset/program-valid behavior and host load/start/stop/readback commands.
 - Define output ownership, open-drain behavior and synchronization assumptions.
-- Model small UART, I2C and Modbus workloads to estimate instruction/data storage.
+- Measure the UART, SPI controller and I2C controller programs and their data buffers.
 - Choose memory views, capacities and ports from actual available CMOS5L macros
   or measured flip-flop implementations; do not assume automatic SRAM inference.
 

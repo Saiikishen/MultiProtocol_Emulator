@@ -57,7 +57,7 @@ The actual baseline 8x4 boundary is **1724.16 x 710.64 micrometers**, from its g
 | I2C clock release/wait fragment | 9 words / 36 bytes | 247 words | 0 words | None |
 | MODBUS CRC kernel, six-byte fixture | 22 words / 88 bytes | 234 words | 8 words | 255 |
 
-The CRC fixture needs its current address span to reach 255 even though it initializes only eight data words. That output-slot choice can be changed; it does not establish a minimum RAM size. These examples do not implement UART RX, a complete SPI controller/target, a complete I2C stack, MODBUS RTU framing, timing-check event logging or the full fault campaigns. **None establishes that the final firmware fits.** Measure combined feature programs and worst-case buffers before freezing capacity.
+The CRC fixture writes its result at address 255 even though it initializes only eight data words. It remains a useful concurrent workload. The table records the original examples. See the [current memory budget](project-status.md) for the UART, SPI and I2C programs and recheck worst-case buffers before freezing capacity.
 
 ## Alternatives and decision gates
 
@@ -70,7 +70,7 @@ The final macro choice remains open until these checks pass:
 3. Declare GDS/LEF/CDL/Liberty views in the pinned Tiny Tapeout flow. Include the wrapper plus shared SRAM model in RTL and gate-level simulation; use the documented `FUNCTIONAL` mode for functional testing, not as timing evidence.
 4. Choose legal orientations/halos and power connections for `VDD!`, `VDDARRAY!`, `VSS!`. Check Metal4 strap overlap, shorts/opens and signal-pin access. Do not infer legal placement from the outline percentage.
 5. Run synthesis and full place-and-route with real core/host/checker estimates, then inspect setup/hold, clock-tree and routing results, DRC/LVS/antenna/precheck and gate-level tests. Record exact source/PDK/action hashes and disclose corner substitutions.
-6. Re-measure complete UART/SPI/I2C/MODBUS workloads and event storage. Resize before hardware freeze if either program or data budget is insufficient. A clean small-wrapper run is an intermediate milestone, not final system sign-off.
+6. Re-measure UART, SPI and I2C workloads and monitor storage. Resize before hardware freeze if either program or data budget is insufficient. Repeat the physical checks on the integrated design.
 
 ## Reproduce the report
 
