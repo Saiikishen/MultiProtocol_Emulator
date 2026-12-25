@@ -39,10 +39,18 @@ An inverted parity bit on the second byte sets bit 8 in the second receive
 record. The next three records must be clean. The host reads the completed
 records from data addresses 1 through 5 after engine 1 stops.
 
+The SPI controller test programs engine 0 through the dedicated host pins.
+For each mode from 0 to 3 it sends 96 03 81 hexadecimal, most significant
+bit first. Connect GPIO 0 to SCK, GPIO 1 to MOSI, GPIO 2 to MISO and
+GPIO 3 to active-low chip select. The test target returns 42 D9 17
+hexadecimal. Read the three received words at addresses 1 through 3 and
+the completed byte count at address 255 after the transfer.
+
 ## External hardware
 
 Connect a mode-0 SPI host to CS, SCK and MOSI on dedicated inputs 0 to 2.
 Connect MISO and READY to dedicated outputs 0 and 1. MISO drives zero when
 idle, so sharing this wire with another peripheral requires external gating.
-Use external pull-ups for open-drain lanes. Avoid driving a lane externally
+Use an external pull-up on the GPIO chip select while the controller is
+stopped. Use pull-ups for open-drain lanes. Avoid driving a lane externally
 while an engine drives it.

@@ -19,7 +19,7 @@ pins. See [Day 7](../daily_updates/Day7.md) for the physical build status and de
 | `clk`, `rst_n`, `ena` | Standard wrapper clock, reset and enable | Dedicated wrapper controls |
 
 The three wrapper controls are separate from the 24 user I/O signals. Host SPI
-has dedicated pins. A future firmware SPI example will use programmable lanes.
+has dedicated pins. The [SPI controller firmware](spi-controller.md) uses programmable lanes.
 `uo_out[0]` cannot be tri-stated: use a point-to-point host connection or external
 gating before sharing a conventional SPI MISO wire with other devices.
 
@@ -30,7 +30,7 @@ between two drivers.
 
 ## Example assignments
 
-These are alternative configurations, not simultaneously implemented protocols.
+The configurations below reuse the same lanes. Choose one before starting the engines.
 
 | Workload | Lanes | Driving ownership |
 | --- | --- | --- |
@@ -39,10 +39,10 @@ These are alternative configurations, not simultaneously implemented protocols.
 | SPI controller | 0 SCLK, 1 MOSI, 2 MISO, 3 CS_N | Controller owns `0x0b` |
 | Modbus RTU through external RS-485 transceiver | 0 TX, 1 RX, 2 driver-enable | Protocol core owns `0x05` |
 
-The [D1 UART demo](uart.md) uses the first assignment. It receives external
-traffic on lane 1 while transmitting on lane 0. The other assignments remain
-planned. RS-485 voltage levels and differential signalling require an external
-transceiver.
+The [D1 UART demo](uart.md) uses the first assignment. The [SPI demo](spi-controller.md)
+uses the third. It drives lanes 0, 1 and 3 together and leaves lane 2 as an input.
+Use an external pull-up on CS_N to keep the target deselected while outputs
+are released. RS-485 requires an external transceiver.
 
 ## Reset and timing obligations for RTL
 

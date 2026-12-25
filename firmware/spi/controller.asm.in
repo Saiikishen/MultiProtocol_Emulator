@@ -1,0 +1,74 @@
+; SPI mode {mode}, half period {half} ticks, select setup {setup}, hold {hold}.
+; R1 indexes DATA[1..count]. Each reply replaces its transmitted byte.
+; Publish the number of completed records at DATA[255].
+LDI R1, 0
+LDI R7, 255
+ST R1, R7
+LD R2, R1
+JZ R2, invalid
+BLTU R2, R7, valid
+invalid: HALT
+
+valid:
+ADDI R1, 1
+LD R0, R1
+LDI R3, {initial_bits}
+LDI R4, 0
+MOV R5, R0
+SHR R5, 6
+ANDI R5, 2
+XORI R5, {launch}
+
+; Initialize CS_N high and SCK at idle before enabling outputs.
+LDI R6, {idle_bus}
+{preload}
+OUT R6
+LDI R6, 11
+DIR R6
+SLEEP {guard}
+PIN 3, LOW
+SLEEP {select}
+JMP {first}
+
+; OUT changes MOSI and SCK together on the launch edge.
+shift:
+OUT R5
+ADDI R3, -1
+SHL R4, 1
+SLEEP {to_sample}
+sample:
+PIN 0, {sample_level}
+IN R6             ; two clocks after the edge, matching the input synchronizer
+ANDI R6, 4
+OR R4, R6
+JZ R3, byte_done
+SHL R0, 1
+SLEEP {same_byte}
+JMP compose
+
+byte_done:
+SHR R4, 2
+ST R4, R1
+ST R1, R7
+BLTU R1, R2, next_byte
+
+; Phase zero needs a trailing edge. Phase one already returned to idle.
+{trailing}
+SLEEP {deselect}
+PIN 3, HIGH
+SLEEP {guard}
+HALT
+
+; The byte boundary costs 39 ticks including LD and both stores.
+next_byte:
+ADDI R1, 1
+LD R0, R1
+LDI R3, 8
+LDI R4, 0
+SLEEP {next_byte}
+compose:
+MOV R5, R0
+SHR R5, 6
+ANDI R5, 2
+XORI R5, {launch}
+JMP shift

@@ -11,6 +11,7 @@ from cocotb.triggers import FallingEdge, Timer
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from emulator.assembler import assemble
 from emulator.host import Command, Request, Status, crc16, decode_response, encode_request
+from emulator.spi import controller_source
 from emulator.uart import bit_ticks, rx_source, tx_source
 
 
@@ -237,3 +238,72 @@ async def test_uart_duplex_pins(dut):
     assert counters == bytes([0, 0, len(rx), 0])
     for core in (0, 1):
         assert await host.command(Command.READ_SNAPSHOT_EXT, core) == bytes(14)
+
+
+async def gpio_spi_target(dut, mode, reply, half, setup, hold):
+    """Launch MISO and sample MOSI on observed GPIO edges, independent of host SPI."""
+    for _ in range(4096):
+        await FallingEdge(dut.clk)
+        if int(dut.uio_oe.value):
+            break
+    else:
+        raise AssertionError(f"Mode {mode} never enabled the SPI outputs")
+
+    idle, phase = divmod(mode, 2)
+    total_edges = 16 * len(reply)
+    first_edge = half + setup
+    deselect = first_edge + (total_edges - 1) * half + hold
+    previous_sck, previous_mosi = idle, None
+    received = edges = samples = 0
+    for tick in range(deselect + half):
+        context = f"mode {mode} tick {tick}"
+        assert int(dut.uio_oe.value) == 0x0b, context
+        pins = int(dut.uio_out.value)
+        sck, mosi, cs_n = pins & 1, (pins >> 1) & 1, (pins >> 3) & 1
+        assert cs_n == int(tick < half or tick >= deselect), f"CS_N {context}"
+        changed = sck != previous_sck
+        assert changed == (edges < total_edges and tick == first_edge + edges * half), context
+        sample = changed and (sck != idle) != bool(phase)
+        launch = changed and not sample
+        if not cs_n and tick != half and not launch:
+            assert mosi == previous_mosi, f"MOSI changed outside shift edge, {context}"
+        # In CPHA=0 the target must have bit 7 ready before the first edge.
+        if (tick == half and not phase) or (launch and samples < 8 * len(reply)):
+            bit = (reply[samples // 8] >> (7 - samples % 8)) & 1
+            dut.uio_in.value = 0xfb | (bit << 2)
+        if sample:
+            received = (received << 1) | mosi
+            samples += 1
+        edges += int(changed)
+        previous_sck, previous_mosi = sck, mosi
+        await FallingEdge(dut.clk)
+
+    assert edges == total_edges and samples == 8 * len(reply)
+    assert int(dut.uio_oe.value) == 0, "SPI outputs must release after the idle guard"
+    dut.uio_in.value = 0xff
+    return received.to_bytes(len(reply), "big")
+
+
+@cocotb.test()
+async def test_spi_controller_pins(dut):
+    """Program the GPIO SPI controller over the separate mode-0 host port."""
+    host = await reset_chip(dut, 0xff)
+    await host.command(Command.CONFIG_PINS, 0, payload=b"\x0b\x00")
+    half, setup, hold = 50, 63, 57
+    tx, reply = bytes.fromhex("96 03 81"), bytes.fromhex("42 d9 17")
+    for mode in range(4):
+        await host.upload(0, controller_source(mode, half, setup, hold))
+        words = [len(tx), *tx]
+        await host.command(Command.WRITE_DATA, 0, count=len(words),
+                           payload=b"".join(v.to_bytes(2, "little") for v in words))
+        await host.command(Command.WRITE_DATA, 0, address=255, count=1, payload=b"\xff\xff")
+        assert int(dut.uio_oe.value) == 0
+        # The transfer fits inside the host's START reply window.
+        target = cocotb.start_soon(gpio_spi_target(dut, mode, reply, half, setup, hold))
+        await host.command(Command.START, 0)
+        assert await target == tx, f"Wrong MOSI payload in mode {mode}"
+        data = await host.command(Command.READ_DATA, 0, address=1, count=len(reply))
+        assert data == b"".join(v.to_bytes(2, "little") for v in reply), f"Wrong MISO in mode {mode}"
+        count = await host.command(Command.READ_DATA, 0, address=255, count=1)
+        assert count == len(reply).to_bytes(2, "little")
+        assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)

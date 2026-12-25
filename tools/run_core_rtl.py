@@ -95,7 +95,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
                           'tools/fetch_sram_models.py', 'tools/report_memory.py',
                           *[str(path.relative_to(ROOT)).replace('\\', '/') for path in ROOT.glob('emulator/*.py')],
                           *[path.relative_to(ROOT).as_posix() for path in ROOT.glob('firmware/examples/*.asm')],
-                          *[path.relative_to(ROOT).as_posix() for path in ROOT.glob('firmware/uart/*.asm.in')]]))
+                          *[path.relative_to(ROOT).as_posix() for path in ROOT.glob('firmware/*/*.asm.in')]]))
     report = {
         'scope': 'Two processor cores and directional mailboxes with actual SRAM functional models; direct synchronous control only',
         'ci_source_sha': os.environ.get('GITHUB_SHA'),

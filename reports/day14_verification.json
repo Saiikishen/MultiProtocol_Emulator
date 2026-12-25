@@ -1,0 +1,181 @@
+{
+  "scope": "Local Day 14 digital simulation. Same fabrication sources as Day 13. No new physical build, SDF or board measurement.",
+  "base_commit": "eca806c4162d0b0dbd7ee9dc7a7bd14791c0c1a8",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "sram_models_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "python_tests_passed": 168,
+  "model": {
+    "scope": "Digital cycle model with binary host commands and two input stages",
+    "profiles_half_setup_hold_ticks": [
+      [
+        40,
+        6,
+        20
+      ],
+      [
+        43,
+        19,
+        23
+      ],
+      [
+        50,
+        63,
+        57
+      ],
+      [
+        100,
+        125,
+        143
+      ]
+    ],
+    "longest_test_bytes": 254,
+    "random_seed": "0x5a14",
+    "demo_peer_crc": "0xcdc5",
+    "default_burst_by_mode": [
+      {
+        "mode": 0,
+        "program_words": 56,
+        "enabled_tick": 39,
+        "selected_tick": 89,
+        "first_edge": 152,
+        "last_edge": 2502,
+        "deselected_tick": 2559,
+        "released_tick": 2609,
+        "pin_transition_differences": 0
+      },
+      {
+        "mode": 1,
+        "program_words": 53,
+        "enabled_tick": 37,
+        "selected_tick": 87,
+        "first_edge": 150,
+        "last_edge": 2500,
+        "deselected_tick": 2557,
+        "released_tick": 2607,
+        "pin_transition_differences": 0
+      },
+      {
+        "mode": 2,
+        "program_words": 56,
+        "enabled_tick": 39,
+        "selected_tick": 89,
+        "first_edge": 152,
+        "last_edge": 2502,
+        "deselected_tick": 2559,
+        "released_tick": 2609,
+        "pin_transition_differences": 0
+      },
+      {
+        "mode": 3,
+        "program_words": 53,
+        "enabled_tick": 37,
+        "selected_tick": 87,
+        "first_edge": 150,
+        "last_edge": 2500,
+        "deselected_tick": 2557,
+        "released_tick": 2607,
+        "pin_transition_differences": 0
+      }
+    ]
+  },
+  "core": {
+    "status": "pass",
+    "case_count": 422,
+    "clock_edges_compared": 380582,
+    "assertion_checks": 1141746,
+    "opcodes": 31,
+    "spi_cases": [
+      {
+        "name": "spi_mode_0_duplex_with_crc_peer",
+        "ticks": 4317
+      },
+      {
+        "name": "spi_mode_1_duplex_with_crc_peer",
+        "ticks": 4312
+      },
+      {
+        "name": "spi_mode_2_duplex_with_crc_peer",
+        "ticks": 4317
+      },
+      {
+        "name": "spi_mode_3_duplex_with_crc_peer",
+        "ticks": 4312
+      }
+    ]
+  },
+  "external_pins": {
+    "rtl_and_post_fill_tests_ns": {
+      "test_serial_dual_core_pins": 10257025.0,
+      "test_uart_duplex_pins": 11670775.0,
+      "test_spi_controller_pins": 26186775.0
+    },
+    "gate_netlist_sha256": "ec6ea918de12dbb1e06020fd3453ef16762acd5366f42585d36bede1351d7a4d",
+    "gate_simulator": "Icarus Verilog version 13.0 (stable)",
+    "cocotb": "2.0.1",
+    "gate_model": "Local Day 12 CMOS5L post-fill netlist with two functional SRAM models.",
+    "spi": {
+      "modes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "clock_hz": 20000000,
+      "sck_hz": 200000.0,
+      "tx_hex": "960381",
+      "rx_hex": "42d917",
+      "observed_edges": 48,
+      "half_ticks": 50,
+      "setup_ticks": 63,
+      "hold_ticks": 57
+    }
+  },
+  "memory": {
+    "status": "pass",
+    "case_count": 10,
+    "assertion_checks": 16209,
+    "randomized_cycles": 500,
+    "seed": "0x1badf00d"
+  },
+  "host": {
+    "status": "pass",
+    "case_count": 25,
+    "assertion_checks": 22636
+  },
+  "controller_faults": {
+    "status": "pass",
+    "case_count": 9,
+    "assertion_checks": 1237
+  },
+  "bounded_checks": {
+    "mailboxes": {
+      "assertion_depth": 10,
+      "witness": "exercised",
+      "first_witness_step_in_trace": 10
+    },
+    "snapshots": {
+      "assertion_depth": 10,
+      "witness": "replaced",
+      "first_witness_step_in_trace": 9
+    }
+  },
+  "day14_source_sha256": {
+    "emulator/spi.py": "9e4d23db6bbfba3a38d14a0b3c1d59a88d1506217e51a7444d7cd6080e371e6c",
+    "emulator/spi_target.py": "8d97467ef94649413f097d7a84244c1808524db9833a66c7271688e6b7d4444a",
+    "firmware/spi/controller.asm.in": "97e27f93f22770b4ba1d58f223b8b079c8d5ec47cee5181d728d0938f04da2be",
+    "test/test.py": "d0a07cba57110f56e796f316d7ea2bf8f0fafdc334f1d83a3599b786c5330efb",
+    "tests/test_core_tooling.py": "a77d24d785e4c37f81159dce9e01c377b009803d8762cb6673c4aaf72ad0684c",
+    "tests/test_spi.py": "cdd984e9ffea5c6441950a63baf635ec6437c79421a9b74d5bba43fcf1e2fcbc",
+    "tests/test_spi_target.py": "4f41176d2dc07de0a4f631f54f9c7db75515c15442b6db180e462f770a785638",
+    "tools/firmware_io.py": "124ced78c002e9452867949800ed69abcfb81d581bf9d069229cb98078de1a8b",
+    "tools/generate_core_vectors.py": "716add05a1f2549c9b904fb8fbf568c005ac97fe948f908f9245c7adec91b07c",
+    "tools/run_core_rtl.py": "e1867b316e71b2bc1615315699ac722c0e8fb96c4eb85f5475dcd3488a89c71e",
+    "tools/run_routed_gates.py": "368592932af9e175f4613d0da2f5a4f134ce4046e9f631655d20c7777c7e11c4",
+    "tools/run_spi_demo.py": "9afdba79f406ce2986cba1e9b8b139d21efb33b2543111e3d4d287b36ccac705",
+    "tools/run_uart_demo.py": "522867c1f78ac552624acb3d3c0c3fb9cc52b7f3633b156d225783908ccffd6f"
+  }
+}

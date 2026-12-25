@@ -11,7 +11,7 @@ from tools.report_memory import MACRO
 
 
 class CoreEvidenceTests(unittest.TestCase):
-    def test_gate_stage_includes_mailbox_and_uart_firmware_sources(self):
+    def test_gate_stage_includes_all_firmware_sources(self):
         with TemporaryDirectory() as directory:
             stage = Path(directory)
             stage_inputs(stage)
@@ -20,17 +20,20 @@ class CoreEvidenceTests(unittest.TestCase):
                 self.assertTrue(assemble(source.read_text(encoding='utf-8')))
             for role in ('tx', 'rx'):
                 self.assertTrue((stage / 'firmware/uart' / f'{role}.asm.in').is_file())
+            self.assertTrue((stage / 'firmware/spi/controller.asm.in').is_file())
 
-    def test_gate_evidence_requires_both_pin_tests_once(self):
+    def test_gate_evidence_requires_every_pin_test_once(self):
         with TemporaryDirectory() as directory:
             xml = Path(directory) / 'results.xml'
             mailbox = '<testcase name="test_serial_dual_core_pins" sim_time_ns="10"/>'
             uart = '<testcase name="test_uart_duplex_pins" sim_time_ns="20"/>'
-            xml.write_text(f'<testsuite>{uart}{mailbox}</testsuite>')
-            self.assertEqual(sum(passing_times(xml).values()), 30)
-            for body in (mailbox, uart, uart * 2, mailbox + uart * 2,
-                         mailbox + uart.replace('/>', '><skipped/></testcase>'),
-                         uart + mailbox.replace('/>', '><failure/></testcase>')):
+            spi = '<testcase name="test_spi_controller_pins" sim_time_ns="30"/>'
+            xml.write_text(f'<testsuite>{spi}{uart}{mailbox}</testsuite>')
+            self.assertEqual(sum(passing_times(xml).values()), 60)
+            for body in (mailbox + spi, uart + spi, uart + mailbox, spi + uart * 2,
+                         spi + mailbox + uart * 2,
+                         mailbox + uart + spi.replace('/>', '><skipped/></testcase>'),
+                         uart + spi + mailbox.replace('/>', '><failure/></testcase>')):
                 xml.write_text(f'<testsuite>{body}</testsuite>')
                 with self.assertRaises(ValueError):
                     passing_times(xml)

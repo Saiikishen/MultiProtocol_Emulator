@@ -30,9 +30,19 @@ STATUS during reception. The external sender flips the second parity bit.
 SPI readback must show the error on that byte, three clean subsequent bytes,
 five complete records, no false starts and no core failure snapshots.
 
-Each SPI window checks reserved outputs, the MISO preamble, response CRC,
+The GPIO SPI controller test loads four programs, one per SPI mode, over the
+dedicated mode-0 host port. Core 0 drives SCK, MOSI and active-low CS on GPIO
+0, 1 and 3. The independent target supplies MISO on GPIO 2. It samples
+`96 03 81` and returns `42 D9 17` MSB first. In each mode the test requires
+48 edges with no inter-byte pause, 50 clocks per half-period, 63 clocks of
+CS setup and 57 clocks of CS hold. It checks both 50-clock idle guards,
+output release, the three received words, the completion count and the
+absence of a core failure. The GPIO exchange occurs while the host fetches
+the START reply.
+
+Each host SPI window checks reserved outputs, the MISO preamble, response CRC,
 sequence, zero padding and READY consumption. The simulated clock period is
-50 ns and each serial half-cycle lasts eight clock periods. The simulation
+50 ns and each host serial half-cycle lasts eight clock periods. The simulation
 uses functional cell models and establishes no physical timing margin.
 
 From the repository root, use a Linux Python environment with Icarus,

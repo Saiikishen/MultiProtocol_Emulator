@@ -16,6 +16,8 @@ from emulator.assembler import assemble
 from emulator.host import CAUSE_CODES, PHASE_CODES, WAIT_CODES
 from emulator.isa import Opcode, decode, encode
 from emulator.model import Machine
+from emulator.spi import controller_source
+from emulator.spi_target import SpiTarget
 from emulator.uart import rx_source, tx_source
 
 
@@ -233,8 +235,10 @@ class Vectors:
         (self.output / 'case_names.vh').write_text('\n'.join(lines) + '\n', encoding='ascii', newline='\n')
         paths = [ROOT / 'tools/generate_core_vectors.py', ROOT / 'emulator/model.py', ROOT / 'emulator/isa.py',
                  ROOT / 'emulator/assembler.py', ROOT / 'emulator/host.py', ROOT / 'emulator/uart.py',
-                 *sorted(ROOT.glob('firmware/examples/*.asm')), *sorted(ROOT.glob('firmware/uart/*.asm.in'))]
-        return {'scope': 'Direct synchronous control and SRAM-backed CPU differential test; no serial SPI/CDC or physical timing',
+                 ROOT / 'emulator/spi.py', ROOT / 'emulator/spi_target.py',
+                 *sorted(ROOT.glob('firmware/examples/*.asm')), *sorted(ROOT.glob('firmware/uart/*.asm.in')),
+                 *sorted(ROOT.glob('firmware/spi/*.asm.in'))]
+        return {'scope': 'Direct synchronous control and SRAM-backed CPU differential test; no host SPI/CDC or physical timing',
                 'cases': self.cases, 'total_ticks': self.total, 'executed_opcodes': sorted(self.opcodes),
                 'observed_faults': sorted(self.faults), 'seed': '0x5a17',
                 'source_files_sha256': {p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
@@ -481,6 +485,42 @@ def uart_duplex_cases(v):
                 raise RuntimeError(f'{v.name}: expected data[{address}] = {value:#06x}, '
                                    f'got {receiver.data[address]!r}')
             v.memory(1, 0, 1, address)
+
+
+def spi_controller_cases(v, crc):
+    """Exercise GPIO SPI in each mode while the peer computes a known CRC."""
+    half, setup, hold = 50, 63, 57
+    message = bytes.fromhex('01030000000a')
+    for mode in range(4):
+        v.begin_case(f'spi_mode_{mode}_duplex_with_crc_peer')
+        outgoing = bytes([0x80, 0x01, 0x00, 0xff, 0x96 ^ mode])
+        reply = bytes([0x01, 0x80, 0xff, 0x00, 0x69 ^ mode])
+        target = SpiTarget(mode, reply, half, setup, hold)
+        v.load(0, controller_source(mode, half, setup, hold), owner=0x0b,
+               data={0: len(outgoing), 255: 0xdead, **dict(enumerate(outgoing, 1))})
+        v.load(1, crc, data={0: len(message), **dict(enumerate(message, 1))})
+        v.command(6, 3)
+        controller, peer = v.machine.cores
+        for tick in range(16 * len(outgoing) * half + setup + hold + 2 * half + 128):
+            # The target responds only to observed edges. Vary unrelated lanes
+            # so a receiver that forgets to isolate MISO cannot pass by accident.
+            driven = (controller.out & controller.oe) | (0x08 & ~controller.oe)
+            v.row(pins=((tick & 15) << 4) | driven | (target.miso << 2))
+            target.observe(tick, controller.out & controller.oe, controller.oe)
+            if not controller.running and not peer.running:
+                break
+        else:
+            raise RuntimeError(f'{v.name}: transfer did not terminate')
+        if target.finish() != outgoing:
+            raise RuntimeError(f'{v.name}: unexpected MOSI bytes')
+        if controller.snapshot or peer.snapshot or peer.data[255] != 0xcdc5:
+            raise RuntimeError(f'{v.name}: unexpected core fault or peer CRC')
+        for address, value in {255: len(reply), **dict(enumerate(reply, 1))}.items():
+            if controller.data[address] != value:
+                raise RuntimeError(f'{v.name}: expected data[{address}] = {value:#06x}, '
+                                   f'got {controller.data[address]!r}')
+            v.memory(0, 0, 1, address)
+        v.memory(1, 0, 1, 255)
 
 
 def generate(output_dir):
@@ -747,6 +787,7 @@ HALT''', owner=255)
         v.until_halt()
     mailbox_cases(v)
     uart_duplex_cases(v)
+    spi_controller_cases(v, crc)
     manifest = v.finish()
     if manifest['executed_opcodes'] != [int(op) for op in Opcode]:
         raise RuntimeError(f'incomplete valid opcode coverage: {manifest["executed_opcodes"]}')

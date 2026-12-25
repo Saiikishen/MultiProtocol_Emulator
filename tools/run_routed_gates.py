@@ -23,8 +23,8 @@ MACRO = 'RM_IHPSG13_1P_512x32_c2_bm_bist'
 INPUTS = ('info.yaml', 'test/Makefile', 'test/tb.v', 'test/test.py',
           'firmware/examples/mailbox_worker.asm', 'firmware/examples/mailbox_client.asm',
           'firmware/examples/mailbox_failure.asm', 'firmware/uart/tx.asm.in', 'firmware/uart/rx.asm.in',
-          'tools/fetch_sram_models.py', 'tools/report_memory.py')
-TESTS = ('test_serial_dual_core_pins', 'test_uart_duplex_pins')
+          'firmware/spi/controller.asm.in', 'tools/fetch_sram_models.py', 'tools/report_memory.py')
+TESTS = ('test_serial_dual_core_pins', 'test_uart_duplex_pins', 'test_spi_controller_pins')
 
 
 def digest(path):

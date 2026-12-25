@@ -10,6 +10,7 @@ from emulator.assembler import assemble
 from emulator.host import Command, HostClient, HostEndpoint
 from emulator.model import Machine
 from emulator.uart import BAUDS, CLOCK_HZ, FORMATS, MAX_RECORDS, bit_ticks, rx_source, tx_source
+from tools.firmware_io import read_words, write_words
 
 
 def serial_bits(data, framing):
@@ -24,26 +25,6 @@ def serial_bits(data, framing):
         if framing == '8N2':
             cells.append(1)
     return cells
-
-
-def write_words(host, core, words):
-    for address in range(0, len(words), 16):
-        chunk = words[address:address + 16]
-        host.transact(Command.WRITE_DATA, core, address, len(chunk),
-                      b''.join(word.to_bytes(2, 'little') for word in chunk))
-
-
-def read_words(host, address, count):
-    words = []
-    while count:
-        length = min(count, 16)
-        raw = host.transact(Command.READ_DATA, 1, address, length).payload
-        if len(raw) != 2 * length:
-            raise RuntimeError('short UART data read')
-        words.extend(int.from_bytes(raw[i:i + 2], 'little') for i in range(0, len(raw), 2))
-        address += length
-        count -= length
-    return words
 
 
 def _trial(active, programs, data, expected_tx, incoming, baud, ppm):
@@ -100,9 +81,9 @@ def _trial(active, programs, data, expected_tx, incoming, baud, ppm):
     records = []
     if 1 in active:
         count = data[1][0]
-        if read_words(host, 254, 2) != [0, count]:
+        if read_words(host, 1, 254, 2) != [0, count]:
             raise RuntimeError('unexpected false starts or incomplete record count')
-        records = read_words(host, 1, count)
+        records = read_words(host, 1, 1, count)
     return edges, records, halts
 
 

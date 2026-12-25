@@ -145,8 +145,9 @@ faults stop only the affected engine. HALT and explicit stop are not faults.
 
 The Python load/start/stop APIs provide direct model controls. The separate
 [serial loader](host-rtl.md) validates the image before starting an RTL core.
-The [UART firmware](uart.md) uses these instructions for TX and RX.
-Monitor rules, complete SPI/I2C stacks and the Modbus server remain open.
+The [UART](uart.md) and [SPI controller](spi-controller.md) programs use
+these instructions. Monitor rules, full I2C transactions and the Modbus
+server remain open.
 This model covers instruction timing, bounded GPIO and mailbox waits, basic fault capture
 and independent execution. Change/version this contract if real memory latency
 or physical costs require it; do not claim it is frozen for fabrication.

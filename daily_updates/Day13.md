@@ -94,8 +94,8 @@ detects all 64 single-bit corruptions of the read example. The request
 `01 03 00 00 00 0A` ends with `C5 CD`. RTU gap timing, the register map,
 exception handling and an autonomous server remain open.
 
-The next protocol milestone is programmable SPI controller firmware on
-the GPIO lanes, separate from the loader. The independent timing monitor
+The [Day 14 follow-up](Day14.md) implements programmable SPI controller
+firmware on the GPIO lanes, separate from the loader. The independent timing monitor
 and its own failure record also remain on the [checklist](../docs/project-status.md).
 
 AI assisted implementation and documentation. Verification used independent
