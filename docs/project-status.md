@@ -22,7 +22,7 @@ The [Day 11 build at `a4d441d`](https://github.com/Saiikishen/MultiProtocol_Emul
 
 The [Day 11 stabilization checks](../daily_updates/Day11.md#stabilization-before-day-12) cover project lint, the [reset and GPIO sampling test](reset-and-cdc.md), automatic Python regression coverage and the mandatory post-route repair check. Use the [GDS workflow history](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml) to match each physical result to its source commit.
 
-The [PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains the historical Day 4 snapshot dated 30 November. The independent timing monitor, full protocol examples and hardware host driver remain open.
+The [revised six-week plan](../output/pdf/Jane_Street_ASIC_Competition_Project_Plan.pdf) covers the submission scope, weekly tests and release checks. The [Day 4 PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf) remains a historical snapshot.
 
 ## Competition and submission requirements
 
