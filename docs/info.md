@@ -46,6 +46,14 @@ GPIO 3 to active-low chip select. The test target returns 42 D9 17
 hexadecimal. Read the three received words at addresses 1 through 3 and
 the completed byte count at address 255 after the transfer.
 
+The I2C controller test sets both ownership and open-drain masks to 0x03.
+GPIO 0 is SCL and GPIO 1 is SDA. The program writes 0x23 to address 0x50,
+issues a repeated START and reads 0xA5 and 0x5A. A target holds SCL low
+for 37 extra ticks during the fifth clock. With a 20 MHz system clock,
+each unstretched data clock takes 10 microseconds. After HALT, read the
+two bytes at words 128 and 129. Words 253 through 255 should hold 1, 2
+and 0 for acknowledged writes, completed reads and the result code.
+
 ## External hardware
 
 Connect a mode-0 SPI host to CS, SCK and MOSI on dedicated inputs 0 to 2.

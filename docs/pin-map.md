@@ -37,6 +37,7 @@ The configurations below reuse the same lanes. Choose one before starting the en
 | Full-duplex UART | 0 TX, 1 RX | Core 0 owns `0x01`; core 1 only observes RX |
 | I2C sensor plus UART recovery observer | 0 SCL, 1 SDA, 2 UART RX | Sensor core owns `0x03`, open-drain `0x03`; observer owns zero |
 | SPI controller | 0 SCLK, 1 MOSI, 2 MISO, 3 CS_N | Controller owns `0x0b` |
+| [I2C controller](i2c-controller.md) | 0 SCL, 1 SDA | Controller owns `0x03`, open-drain `0x03` with both inputs connected to the resolved bus |
 | Modbus RTU through external RS-485 transceiver | 0 TX, 1 RX, 2 driver-enable | Protocol core owns `0x05` |
 
 The [D1 UART demo](uart.md) uses the first assignment. The [SPI demo](spi-controller.md)

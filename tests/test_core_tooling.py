@@ -21,6 +21,7 @@ class CoreEvidenceTests(unittest.TestCase):
             for role in ('tx', 'rx'):
                 self.assertTrue((stage / 'firmware/uart' / f'{role}.asm.in').is_file())
             self.assertTrue((stage / 'firmware/spi/controller.asm.in').is_file())
+            self.assertTrue((stage / 'firmware/i2c/controller.asm.in').is_file())
 
     def test_gate_evidence_requires_every_pin_test_once(self):
         with TemporaryDirectory() as directory:
@@ -28,12 +29,14 @@ class CoreEvidenceTests(unittest.TestCase):
             mailbox = '<testcase name="test_serial_dual_core_pins" sim_time_ns="10"/>'
             uart = '<testcase name="test_uart_duplex_pins" sim_time_ns="20"/>'
             spi = '<testcase name="test_spi_controller_pins" sim_time_ns="30"/>'
-            xml.write_text(f'<testsuite>{spi}{uart}{mailbox}</testsuite>')
-            self.assertEqual(sum(passing_times(xml).values()), 60)
-            for body in (mailbox + spi, uart + spi, uart + mailbox, spi + uart * 2,
-                         spi + mailbox + uart * 2,
-                         mailbox + uart + spi.replace('/>', '><skipped/></testcase>'),
-                         uart + spi + mailbox.replace('/>', '><failure/></testcase>')):
+            i2c = '<testcase name="test_i2c_controller_pins" sim_time_ns="40"/>'
+            good = spi + uart + mailbox + i2c
+            xml.write_text(f'<testsuite>{good}</testsuite>')
+            self.assertEqual(sum(passing_times(xml).values()), 100)
+            for body in (good.replace(mailbox, ''), good.replace(uart, ''), good.replace(spi, ''),
+                         good.replace(i2c, ''), good + uart, good.replace(i2c, spi),
+                         good.replace('/>', '><skipped/></testcase>', 1),
+                         good.replace('/>', '><failure/></testcase>', 1)):
                 xml.write_text(f'<testsuite>{body}</testsuite>')
                 with self.assertRaises(ValueError):
                     passing_times(xml)

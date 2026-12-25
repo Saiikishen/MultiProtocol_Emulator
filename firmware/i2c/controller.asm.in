@@ -1,0 +1,209 @@
+; 20 MHz, SCL on pin 0, SDA on pin 1. Both lanes must be open-drain.
+; DATA[0..2] = unshifted address, TX length, RX length. TX starts at 3.
+; DATA[128..252] = RX. DATA[253..255] = ACKed TX, complete RX, result.
+; R0 shift, R1 bits left, R2 phase (0 RX, 1 TX, 2 addr W, 3 addr R)
+; R3/R4 remaining TX/RX, R5 buffer pointer, R6/R7 scratch.
+LDI R6, 0
+DIR R6
+OUT R6
+LDI R7, 253
+ST R6, R7
+ADDI R7, 1
+ST R6, R7
+ADDI R7, 1
+LDI R5, 0xffff
+ST R5, R7
+
+LD R0, R6
+ADDI R6, 1
+LD R3, R6
+ADDI R6, 1
+LD R4, R6
+LDI R7, 128
+BLTU R0, R7, check_tx
+invalid:
+LDI R7, 5
+JMP finish
+check_tx:
+LDI R7, 126
+BLTU R3, R7, check_rx
+JMP invalid
+check_rx:
+BLTU R4, R7, address
+JMP invalid
+
+address:
+LDI R5, 3
+SHL R0, 1
+LDI R2, 2
+JNZ R3, start
+JZ R4, invalid
+ADDI R0, 1
+LDI R2, 3
+JMP start
+
+; At +26 after the write ACK falling edge. Release SDA before raising SCL.
+restart:
+LDI R6, 0
+LD R0, R6
+SHL R0, 1
+ADDI R0, 1
+LDI R2, 3
+PIN 1, Z
+SLEEP 57
+PIN 0, Z
+start:
+WAIT 0, HIGH, {timeout}
+JTO scl_timeout
+WAIT 1, HIGH, {timeout}
+JTO bus_busy
+SLEEP 79
+IN R6
+ANDI R6, 3
+XORI R6, 3
+JNZ R6, bus_busy
+PIN 1, LOW
+SLEEP 96
+PIN 0, LOW
+LDI R1, 8
+SLEEP 34
+JMP bit
+
+; Each path reaches bit at +40 from SCL falling. DIR sets enables only.
+bit:
+JZ R2, receive
+MOV R6, R0
+SHR R6, 6
+ANDI R6, 2
+XORI R6, 3
+DIR R6
+SLEEP 42
+JMP pulse
+receive:
+PIN 1, Z
+SLEEP 50
+JMP pulse
+
+; Ninth pulse. Release for target ACK or final read NACK.
+ack_bit:
+JNZ R2, target_ack
+ADDI R4, -1
+JZ R4, final_nack
+PIN 1, LOW
+SLEEP 76
+JMP pulse
+target_ack:
+NOP
+NOP
+final_nack:
+PIN 1, Z
+SLEEP 78
+
+; At +100 release SCL. Without stretch, synchronized HIGH arrives at +3
+; from release. Sample at +50 and pull SCL low at +100 from the rise.
+pulse:
+PIN 0, Z
+WAIT 0, HIGH, {timeout}
+JTO scl_timeout
+SLEEP 41
+IN R6
+ANDI R6, 2
+SHR R6, 1
+SLEEP 42
+PIN 0, LOW
+JZ R1, ack_done
+SHL R0, 1
+OR R0, R6
+ADDI R1, -1
+JZ R1, ack_bit
+SLEEP 26
+JMP bit
+
+ack_done:
+JZ R2, rx_done
+JNZ R6, nack
+LDI R7, 2
+BLTU R2, R7, tx_done
+BLTU R7, R2, read_address_done
+SLEEP 8
+JMP load_tx
+
+; Commit a byte only after all nine clocks. Preserve counts on failures.
+tx_done:
+ADDI R5, 1
+ADDI R3, -1
+MOV R6, R5
+ADDI R6, -3
+LDI R7, 253
+ST R6, R7
+JNZ R3, load_tx
+JNZ R4, restart
+success:
+LDI R7, 0
+stop:
+PIN 1, LOW
+SLEEP 66
+PIN 0, Z
+WAIT 0, HIGH, {timeout}
+JTO scl_timeout
+SLEEP 91
+PIN 1, Z
+WAIT 1, HIGH, {timeout}
+JTO bus_busy
+SLEEP 96
+JMP finish
+
+; Entry at +24 for both the first and subsequent bytes.
+load_tx:
+LD R0, R5
+LDI R2, 1
+LDI R1, 8
+SLEEP 5
+JMP bit
+read_address_done:
+LDI R5, 128
+LDI R2, 0
+SLEEP 6
+load_rx:
+LDI R0, 0
+LDI R1, 8
+SLEEP 8
+JMP bit
+rx_done:
+ST R0, R5
+ADDI R5, 1
+MOV R6, R5
+ADDI R6, -128
+LDI R7, 254
+ST R6, R7
+JZ R4, rx_stop
+SLEEP 2
+JMP load_rx
+rx_stop:
+SLEEP 4
+JMP success
+
+nack:
+LDI R7, 2
+BLTU R2, R7, data_nack
+LDI R7, 1
+SLEEP 12
+JMP stop
+data_nack:
+SLEEP 14
+JMP stop
+
+; Release both lanes and keep the snapshot. If SCL just missed its
+; deadline, hold the data bit for a full high phase before letting go.
+scl_timeout:
+SLEEP 100
+LDI R7, 3
+JMP finish
+bus_busy:
+LDI R7, 4
+finish:
+LDI R6, 0
+DIR R6
+LDI R6, 255
+ST R7, R6
+HALT

@@ -1,0 +1,175 @@
+{
+  "scope": "Local Day 15 digital simulation. Same fabrication sources as Day 14. No new physical build, SDF or board measurement.",
+  "base_commit": "00d29952a4e8427fa67de51f1ff603d61211a9c4",
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "sram_models_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "python_tests_passed": 189,
+  "model": {
+    "default_demo": {
+      "scope": "Digital cycle model with SPI host commands, two input stages and ideal pull-ups",
+      "clock_hz": 20000000,
+      "nominal_scl_hz": 100000,
+      "program_words": 158,
+      "address": 80,
+      "address_bytes_hex": "a0a1",
+      "tx_hex": "23",
+      "rx_hex": "a55a",
+      "read_acks": [
+        true,
+        false
+      ],
+      "acked_tx": 1,
+      "complete_rx": 2,
+      "result": 0,
+      "timeout_ticks": 256,
+      "stretch_ticks": 37,
+      "stretched_low_ticks": 137,
+      "data_and_ack_clocks": 45,
+      "start_ticks": [
+        149,
+        4086
+      ],
+      "stop_tick": 9786,
+      "halt_tick": 9901
+    },
+    "max_tested_tx_and_rx_bytes_each": 125,
+    "random_seed": "0x5a15",
+    "stretch_sweep": {
+      "release_positions": 47,
+      "wait_ticks": 32,
+      "event_on_deadline_stretch_ticks": 31,
+      "held_low_until_halt": true
+    },
+    "fault_cases": [
+      "address NACK including repeated read",
+      "data NACK",
+      "stuck SCL",
+      "stuck SDA at entry or STOP",
+      "SCL returns during timeout cleanup",
+      "host stop during read",
+      "invalid header"
+    ]
+  },
+  "core": {
+    "status": "pass",
+    "case_count": 431,
+    "clock_edges_compared": 428374,
+    "assertion_checks": 1285122,
+    "opcodes": 31,
+    "i2c_cases": [
+      {
+        "name": "i2c_write",
+        "ticks": 6139
+      },
+      {
+        "name": "i2c_read",
+        "ticks": 6149
+      },
+      {
+        "name": "i2c_repeated_start",
+        "ticks": 10042
+      },
+      {
+        "name": "i2c_address_nack",
+        "ticks": 2538
+      },
+      {
+        "name": "i2c_data_nack",
+        "ticks": 6140
+      },
+      {
+        "name": "i2c_stretch_before_deadline",
+        "ticks": 4592
+      },
+      {
+        "name": "i2c_stretch_at_deadline",
+        "ticks": 4593
+      },
+      {
+        "name": "i2c_stretch_after_deadline",
+        "ticks": 3099
+      },
+      {
+        "name": "i2c_scl_held_low",
+        "ticks": 4500
+      }
+    ]
+  },
+  "external_pins": {
+    "rtl_and_post_fill_tests_ns": {
+      "test_serial_dual_core_pins": 10257025.0,
+      "test_uart_duplex_pins": 11670775.0,
+      "test_spi_controller_pins": 26186775.0,
+      "test_i2c_controller_pins": 14046375.0
+    },
+    "gate_netlist_sha256": "ec6ea918de12dbb1e06020fd3453ef16762acd5366f42585d36bede1351d7a4d",
+    "gate_simulator": "Icarus Verilog version 13.0 (stable)",
+    "cocotb": "2.0.1",
+    "gate_model": "Local Day 12 CMOS5L post-fill netlist with two functional SRAM models.",
+    "i2c": {
+      "clock_hz": 20000000,
+      "nominal_scl_hz": 100000,
+      "address_bytes_hex": "a0a1",
+      "tx_hex": "23",
+      "rx_hex": "a55a",
+      "read_acks": [
+        true,
+        false
+      ],
+      "data_and_ack_clocks": 45,
+      "stretch_ticks": 37,
+      "stretched_low_ticks": 137,
+      "acked_tx": 1,
+      "complete_rx": 2,
+      "result": 0
+    }
+  },
+  "memory": {
+    "status": "pass",
+    "case_count": 10,
+    "assertion_checks": 16209,
+    "randomized_cycles": 500,
+    "seed": "0x1badf00d"
+  },
+  "host": {
+    "status": "pass",
+    "case_count": 25,
+    "assertion_checks": 22636
+  },
+  "controller_faults": {
+    "status": "pass",
+    "case_count": 9,
+    "assertion_checks": 1237
+  },
+  "lint": "Verilator wrapper lint passed",
+  "bounded_checks": {
+    "mailboxes": {
+      "assertion_depth": 10,
+      "witness": "exercised",
+      "first_witness_step_in_trace": 10
+    },
+    "snapshots": {
+      "assertion_depth": 10,
+      "witness": "replaced",
+      "first_witness_step_in_trace": 9
+    }
+  },
+  "day15_source_sha256": {
+    "emulator/i2c.py": "9029c292a20d50a6d8b69a7efec912f0b57852d69f90c6ae6f060279d985c093",
+    "emulator/i2c_target.py": "2f2f9843de2d3a3470322430b35b9444fea491667312bd99f3fe46cfb3f5061a",
+    "firmware/i2c/controller.asm.in": "981381d5c590cc45d54b8afdcfc203f3a9d3a0061cd46a3497af887895837c41",
+    "test/test.py": "83306e9d949d006147910c5817a5dde2e65386335b372402dad717e2a7d08fa2",
+    "tests/test_core_tooling.py": "bcb16b118708ac1234263a1bc4a97926f5be11cdd78d2b8a3d338391b6367edf",
+    "tests/test_i2c.py": "ebd26ffc3b2330f71fc72ed5b077f7b376e7e9ad44f95d02e046361ce9edfd35",
+    "tests/test_i2c_target.py": "99b6e0eb90db51f73462a321451182569f2de128e6f63dd8bfa64b0a4df4e3c4",
+    "tools/firmware_io.py": "124ced78c002e9452867949800ed69abcfb81d581bf9d069229cb98078de1a8b",
+    "tools/generate_core_vectors.py": "22c5857feaca85d649117ab5e7bf8959da3ba3735e3db85e62bcf2d65e398b67",
+    "tools/run_core_rtl.py": "e1867b316e71b2bc1615315699ac722c0e8fb96c4eb85f5475dcd3488a89c71e",
+    "tools/run_i2c_demo.py": "56e84b74dba469269a49ae81b43cb957d1ddd8a9c10ce46a2e04f0768d6219c1",
+    "tools/run_routed_gates.py": "8b3b71a6b5ff25e2ea7359ac27161df9df43d6b7281fc6717dc76e4b8229f297"
+  }
+}

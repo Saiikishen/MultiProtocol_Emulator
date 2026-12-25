@@ -11,6 +11,8 @@ from cocotb.triggers import FallingEdge, Timer
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from emulator.assembler import assemble
 from emulator.host import Command, Request, Status, crc16, decode_response, encode_request
+from emulator.i2c import controller_source as i2c_source
+from emulator.i2c_target import I2CTarget
 from emulator.spi import controller_source
 from emulator.uart import bit_ticks, rx_source, tx_source
 
@@ -307,3 +309,58 @@ async def test_spi_controller_pins(dut):
         count = await host.command(Command.READ_DATA, 0, address=255, count=1)
         assert count == len(reply).to_bytes(2, "little")
         assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
+
+
+async def gpio_i2c_target(dut, target):
+    """Resolve both open-drain lines between system clock edges, including stretches."""
+    for tick in range(16384):
+        await FallingEdge(dut.clk)
+        oe = int(dut.uio_oe.value)
+        out = int(dut.uio_out.value)
+        assert oe & ~3 == 0 and out & oe == 0, f"Illegal I2C drive at tick {tick}"
+        lines = target.step(tick, out, oe)
+        dut.uio_in.value = 0xfc | lines
+        if target.stops:
+            assert lines == 3 and oe == 0, "Both lanes must release at STOP"
+            if tick - target.stops[0] >= 100:
+                return
+    raise AssertionError("I2C STOP not seen within the transfer budget")
+
+
+@cocotb.test()
+async def test_i2c_controller_pins(dut):
+    """Write a register pointer, issue repeated START and read two bytes over GPIO."""
+    host = await reset_chip(dut, 0xff)
+    await host.command(Command.CONFIG_PINS, 0, payload=b"\x03\x03")
+    await host.upload(0, i2c_source(timeout=256))
+    await host.command(Command.WRITE_DATA, 0, count=4, payload=bytes.fromhex("50 00 01 00 02 00 23 00"))
+    await host.command(Command.WRITE_DATA, 0, address=253, count=3, payload=b"\xff" * 6)
+
+    # The bus transaction continues beyond the host's START response window.
+    target = I2CTarget(0x50, b"\xa5\x5a", stretch_at=4, stretch_ticks=37)
+    driver = cocotb.start_soon(gpio_i2c_target(dut, target))
+    await host.command(Command.START, 0)
+    await driver
+    assert target.addresses == [0xa0, 0xa1] and target.writes == b"\x23"
+    assert target.read_acks == [True, False]
+    assert len(target.starts) == 2 and len(target.stops) == 1
+
+    # Five 9-clock frames plus a raised SCL for repeated START and one for STOP.
+    rises, falls = target.rising_ticks, target.falling_ticks
+    assert len(rises) == len(falls) == 47
+    assert falls[0] - target.starts[0] >= 100
+    assert target.starts[1] - rises[18] >= 100 and falls[19] - target.starts[1] >= 100
+    assert target.stops[0] - rises[46] >= 100
+    for i, rise in enumerate(rises):
+        low_ticks = rise - falls[i]
+        if i in (18, 46):
+            assert low_ticks >= 100, f"Short SCL low before repeated START or STOP at {i}"
+        else:
+            assert low_ticks == (137 if i == 4 else 100), f"SCL low {i} lasted {low_ticks} ticks"
+            assert falls[i + 1] - rise == 100, f"Wrong SCL high time at {i}"
+
+    data = await host.command(Command.READ_DATA, 0, address=128, count=2)
+    assert data == bytes.fromhex("a5 00 5a 00")
+    results = await host.command(Command.READ_DATA, 0, address=253, count=3)
+    assert results == bytes.fromhex("01 00 02 00 00 00")
+    assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)

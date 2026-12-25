@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from emulator.assembler import assemble
 from emulator.host import CAUSE_CODES, PHASE_CODES, WAIT_CODES
+from emulator.i2c import controller_source as i2c_source
+from emulator.i2c_target import I2CTarget
 from emulator.isa import Opcode, decode, encode
 from emulator.model import Machine
 from emulator.spi import controller_source
@@ -236,8 +238,9 @@ class Vectors:
         paths = [ROOT / 'tools/generate_core_vectors.py', ROOT / 'emulator/model.py', ROOT / 'emulator/isa.py',
                  ROOT / 'emulator/assembler.py', ROOT / 'emulator/host.py', ROOT / 'emulator/uart.py',
                  ROOT / 'emulator/spi.py', ROOT / 'emulator/spi_target.py',
+                 ROOT / 'emulator/i2c.py', ROOT / 'emulator/i2c_target.py',
                  *sorted(ROOT.glob('firmware/examples/*.asm')), *sorted(ROOT.glob('firmware/uart/*.asm.in')),
-                 *sorted(ROOT.glob('firmware/spi/*.asm.in'))]
+                 *sorted(ROOT.glob('firmware/spi/*.asm.in')), *sorted(ROOT.glob('firmware/i2c/*.asm.in'))]
         return {'scope': 'Direct synchronous control and SRAM-backed CPU differential test; no host SPI/CDC or physical timing',
                 'cases': self.cases, 'total_ticks': self.total, 'executed_opcodes': sorted(self.opcodes),
                 'observed_faults': sorted(self.faults), 'seed': '0x5a17',
@@ -523,6 +526,79 @@ def spi_controller_cases(v, crc):
         v.memory(1, 0, 1, 255)
 
 
+def i2c_controller_cases(v):
+    """Resolve SCL/SDA against an independent target and replay the synchronized inputs."""
+    timeout = 256
+    image = assemble(i2c_source(timeout=timeout))
+
+    def transfer(name, tx, reply, addresses, *, target_address=0x50, status=0, acked=None,
+                 nack_data=None, stretch_at=None, stretch_ticks=0):
+        v.begin_case(f'i2c_{name}')
+        target = I2CTarget(target_address, reply, nack_data=nack_data,
+                           stretch_at=stretch_at, stretch_ticks=stretch_ticks)
+        if acked is None:
+            acked = len(tx)
+        expected = {253: acked, 254: len(reply), 255: status, **dict(enumerate(reply, 128))}
+        v.load(0, image, owner=3, od=3,
+               data={0: 0x50, 1: len(tx), 2: len(reply), **dict(enumerate(tx, 3)),
+                     **dict.fromkeys(expected, 0xdead)})
+        v.command(3)
+        controller = v.machine.cores[0]
+        lines = meta = sync = 3
+        release = None
+        for tick in range(12000):
+            # Sample the previous bus value through two flops, as in the wrapper.
+            was_low = controller.oe & 1
+            v.row(pins=0xfc | sync)
+            sync, meta = meta, lines
+            lines = target.step(tick, controller.out, controller.oe)
+            if was_low and not (controller.oe & 1):
+                release = v.time - 1
+            if not controller.running:
+                break
+        else:
+            raise RuntimeError(f'{v.name}: controller did not halt')
+        if controller.oe or target.addresses != addresses or len(target.starts) != len(addresses):
+            raise RuntimeError(f'{v.name}: wrong address sequence, START count or driver release')
+        # The rejected byte went over the wire but must not increment the ACK count.
+        attempted = acked + 1 if status == 2 else acked
+        if target.writes != tx[:attempted]:
+            raise RuntimeError(f'{v.name}: unexpected write payload {target.writes.hex()}')
+        if target.read_acks != [i + 1 < len(reply) for i in range(len(reply))]:
+            raise RuntimeError(f'{v.name}: incorrect controller read ACK/NACK sequence')
+        record = controller.snapshot
+        if status == 3:
+            if (target.stops or release is None or not record or record.cause != 'WAIT_TIMEOUT'
+                    or record.pins & 1 or record.timestamp != release + 2 + timeout
+                    or controller.program[record.pc] != encode(Opcode.WAIT, a=0, b=1, imm=timeout)):
+                raise RuntimeError(f'{v.name}: expected bounded SCL timeout with diagnostic and no STOP')
+        elif record or len(target.stops) != 1 or lines != 3:
+            raise RuntimeError(f'{v.name}: expected one STOP, released bus and no core fault')
+        elif stretch_at is not None:
+            low = target.rising_ticks[stretch_at] - target.falling_ticks[stretch_at]
+            if low != 100 + stretch_ticks:
+                raise RuntimeError(f'{v.name}: unexpected stretched low interval {low}')
+        for address, value in expected.items():
+            if controller.data[address] != value:
+                raise RuntimeError(f'{v.name}: expected data[{address}] = {value:#06x}, '
+                                   f'got {controller.data[address]!r}')
+            v.memory(0, 0, 1, address)
+
+    transfer('write', b'\x00\xff', b'', [0xa0])
+    transfer('read', b'', b'\x80\x01', [0xa1])
+    transfer('repeated_start', b'\x23', b'\xa5\x5a', [0xa0, 0xa1])
+    transfer('address_nack', b'\x23', b'', [0xa0], target_address=0x51, status=1, acked=0)
+    transfer('data_nack', b'\x12\x34\x56', b'', [0xa0], nack_data=1, status=2, acked=1)
+    # WAIT arms two ticks after SCL release. With two synchronizer stages the
+    # first high sample arrives three ticks after release plus the stretch.
+    for name, extra in [('before', -1), ('at', 0), ('after', 1)]:
+        late = extra > 0
+        transfer(f'stretch_{name}_deadline', b'\x27', b'', [0xa0], stretch_at=11,
+                 stretch_ticks=timeout - 1 + extra, status=3 if late else 0, acked=0 if late else 1)
+    transfer('scl_held_low', b'\x55\x00', b'', [0xa0], stretch_at=18,
+             stretch_ticks=100000, status=3, acked=1)
+
+
 def generate(output_dir):
     v = Vectors(output_dir)
     # Arithmetic, logical operations, all register fields, memory read/write,
@@ -788,6 +864,7 @@ HALT''', owner=255)
     mailbox_cases(v)
     uart_duplex_cases(v)
     spi_controller_cases(v, crc)
+    i2c_controller_cases(v)
     manifest = v.finish()
     if manifest['executed_opcodes'] != [int(op) for op in Opcode]:
         raise RuntimeError(f'incomplete valid opcode coverage: {manifest["executed_opcodes"]}')

@@ -109,7 +109,7 @@ words. The target model runs outside the chip. Actual target response
 times and board margins remain unmeasured. The fabrication RTL and timing
 constraints are unchanged.
 
-**Day 15** starts the 100 kHz I2C controller with open-drain signaling,
+**[Day 15](Day15.md)** starts the 100 kHz I2C controller with open-drain signaling,
 ACK/NACK handling, repeated START and bounded clock stretching. See the
 [remaining checklist](../docs/project-status.md).
 

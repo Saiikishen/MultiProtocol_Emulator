@@ -40,6 +40,18 @@ output release, the three received words, the completion count and the
 absence of a core failure. The GPIO exchange occurs while the host fetches
 the START reply.
 
+The I2C controller test configures GPIO 0 (SCL) and GPIO 1 (SDA) as
+open-drain outputs. A [simulated target](../emulator/i2c_target.py) resolves
+the two wires with pull-ups on every system tick. Core 0 writes register
+pointer `23` to address `50` (hex), issues a repeated START, reads `A5 5A`
+and ends with STOP. The target must see address bytes `A0` and `A1`, an ACK
+after `A5` and a NACK after `5A`. Each data and ACK clock has 100 low and
+100 high ticks at 20 MHz, except that the target stretches the fifth low
+phase by 37 ticks. The test checks both STARTs, STOP, bus release and the
+absence of any active high drive. Host SPI readback must show the two
+received bytes, one acknowledged write, two completed reads, success
+status and no failure snapshot.
+
 Each host SPI window checks reserved outputs, the MISO preamble, response CRC,
 sequence, zero padding and READY consumption. The simulated clock period is
 50 ns and each host serial half-cycle lasts eight clock periods. The simulation

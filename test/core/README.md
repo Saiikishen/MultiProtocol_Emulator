@@ -46,7 +46,7 @@ physical word explicitly; instruction execution never relies on unknown data.
 
 ## Coverage
 
-The Day 14 fixtures contain **422 cases, 380,582 clock edges and 1,141,746
+The Day 15 fixtures contain **431 cases, 428,374 clock edges and 1,285,122
 state/response-bundle comparisons**. A comparison checks a complete packed state
 or response bundle; these figures are not instruction counts or independent
 formal properties.
@@ -63,6 +63,7 @@ formal properties.
 | Firmware | UART TX for all 256 byte values; I2C clock-wait event boundaries; CRC fixed vectors and seeded messages |
 | [Full-duplex UART](../../docs/uart.md) | Three formats at 174 ticks per bit, false starts, corrupt parity or stop, recovery, exact TX waveform and RX data readback |
 | [GPIO SPI](../../docs/spi-controller.md) | Modes 0–3 with five independent bytes each way, an edge-driven target, continuous SCK across word boundaries, host readback and simultaneous CRC on core 1 |
+| [I2C controller](../../docs/i2c-controller.md) | Write, read, repeated START, wrong address, data NACK, three stretch durations around the deadline, and a held clock after one acknowledged byte. Check SRAM, pin release and saved timeout state. |
 | Parallel execution | Concurrent UART/CRC; UART while the peer waits, stops, reloads and restarts; simultaneous first-failure records |
 | Mailboxes | Both directions at occupancies 0, 1 and 2, ready-edge STOP, global clear, deadline ties, timestamp wrap, ACK priority and SRAM reply |
 | Saved FIFO counts | Pre-edge occupancy during peer transfers, independent records after simultaneous failures, retention through clear, host and firmware ACK, fault capture at tick zero |
