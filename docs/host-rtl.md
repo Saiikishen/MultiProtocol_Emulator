@@ -1,11 +1,12 @@
 # Serial host controller
 
-Updated 22 December 2026. `src/mpe_host_controller.v` implements all 17 commands from
+Updated 26 December 2026. `src/mpe_host_controller.v` implements all 21 commands from
 the [host byte contract](host-interface.md), with the fixed Day 5 geometry of
-256 instruction words and 256 data words per core. It sits between the
-[SPI link](spi-link.md) and `mpe_dual_core`. All controller and core state uses
-the system clock. The link finishes collecting a CS window before handing its
-request to the controller; no serial shift register can directly write SRAM.
+256 instruction words and 256 data words per core. It connects the
+[SPI link](spi-link.md) to `mpe_dual_core` and the [monitor](monitor-integration.md).
+All three blocks use the system clock. The link finishes collecting a CS
+window before handing its request to the controller. No serial shift
+register can directly write SRAM.
 
 ## Packet validation and command effects
 
@@ -43,6 +44,24 @@ The controller then issues control code 7 with target 3 and value zero.
 The dual-core block checks the stopped condition again and acknowledges the
 clear. An unexpected error or missing acknowledgment returns INTERNAL_ERROR.
 See [the wire formats](host-interface.md) for commands 0x50 and 0x51.
+
+## Monitor control and capture
+
+The [monitor commands](host-interface.md#timing-monitor-commands) use
+target `ff` and bypass the SRAM and core request ports. CONFIG_MONITOR
+validates the entire 12-byte payload before committing the 92 setting
+bits. A nonzero enable mask means configured. ARM_MONITOR changes the
+armed flag at dispatch. The detector sees the new flag on the next
+sampling edge. Disarming cancels open measurements and preserves the
+first violation.
+
+READ_MONITOR copies the record and live flags at dispatch. A hit on
+that edge is visible to a subsequent read. ACK_MONITOR issues a one-cycle
+pulse that the record consumes on the next edge, before READY. A new hit
+on that edge wins. Retrying a response fetch cannot repeat the ACK.
+The [serial tests](../test/host/monitor_checks.vh) exercise invalid settings,
+interrupted reads, simultaneous ACK and capture, and independent clearing
+of the three records.
 
 ## Complete-image validation
 
@@ -104,7 +123,8 @@ counts, not a supported SPI or ASIC clock frequency.
 ## Reset and unexpected downstream failures
 
 Reset cancels controller requests, invalidates pending responses and clears all
-upload tracking. The enclosing system resets the cores at the same time. SRAM
+upload tracking, monitor configuration and arming. The enclosing system
+resets both cores and all three records at the same time. SRAM
 contents are not erased; configure, upload and initialize again after reset.
 
 The included adapters have fixed response latency. Each bus operation nevertheless

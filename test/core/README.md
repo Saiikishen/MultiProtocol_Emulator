@@ -1,6 +1,6 @@
 # Processor differential verification
 
-Run from the repository root with Python 3.11+, Icarus Verilog and Yosys:
+Run these checks from the repository root with Python 3.11+, Icarus Verilog and Yosys.
 
 ```sh
 python3 tools/run_core_rtl.py
@@ -10,11 +10,11 @@ yosys -s test/core/snapshot_formal.ys
 yosys -s test/core/monitor_record_formal.ys
 ```
 
-After the pinned IHP models have been fetched, add `--offline` to avoid network
-access. This uses the same two actual vendor files as the Day 4 memory tests,
-with `FUNCTIONAL` selected for simulation. Instructions and initial data are
-loaded through the hardware host-memory port; no testbench writes directly into
-the SRAM hierarchy or core registers.
+After the pinned IHP models have been fetched, add `--offline` to
+`run_core_rtl.py` to use the cached files. The core runner uses the same two
+vendor files as the Day 4 memory tests, with `FUNCTIONAL` selected for simulation.
+The testbench loads instructions and initial data through the hardware
+host-memory port. The standalone timing runner needs no SRAM files.
 
 ## Standalone monitor check
 
@@ -93,7 +93,7 @@ physical word explicitly; instruction execution never relies on unknown data.
 
 ## Coverage
 
-The Day 15 fixtures contain **431 cases, 428,374 clock edges and 1,285,122
+The processor fixtures contain **431 cases, 428,374 clock edges and 1,285,122
 state/response-bundle comparisons**. A comparison checks a complete packed state
 or response bundle; these figures are not instruction counts or independent
 formal properties.
@@ -174,10 +174,13 @@ unconstrained. Actual two-core transfers are checked in the differential suite.
 
 ## Limits
 
-This is direct, already-synchronous bring-up control. COMMIT trusts its caller
-to have validated image completeness and CRC. The test does not verify serial
-SPI framing, clock-domain crossings, image byte transfer integrity or the final
-Tiny Tapeout pin wrapper. SRAM `FUNCTIONAL` simulation omits characterized timing
-checks; neither the stimulus period nor generic synthesis establishes ASIC
-frequency, area, power or physical feasibility. The monitor still needs
-integration into the fabrication top and serial host.
+These benches use direct synchronous control. COMMIT trusts its caller to
+have validated image completeness and CRC. SRAM `FUNCTIONAL` simulation
+omits characterized timing checks. The stimulus period and generic synthesis
+cannot establish ASIC frequency, area, power or physical feasibility.
+
+Day 18 connects the monitor to the same synchronized GPIO byte and timestamp
+as both cores in [`mpe_system`](../../src/mpe_system.v). The [serial suite](../host/README.md)
+checks the input delay, the four monitor commands and a violation on the
+same edge as a serial acknowledgment. The [wrapper tests](../README.md)
+compare I2C transfers with the monitor disarmed and armed through chip pins.

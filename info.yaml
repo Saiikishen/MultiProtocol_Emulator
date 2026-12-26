@@ -16,6 +16,9 @@ project:
     - "mpe_dual_core.v"
     - "mpe_spi_link.v"
     - "mpe_host_controller.v"
+    - "mpe_timing_rules.v"
+    - "mpe_monitor_record.v"
+    - "mpe_timing_monitor.v"
     - "mpe_system.v"
     - "project.v"
 

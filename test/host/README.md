@@ -2,14 +2,55 @@
 
 Run `python3 tools/run_host_rtl.py` from the repository root with Python 3.11+,
 Icarus Verilog and Yosys installed. Add `--offline` once the pinned IHP SRAM
-models have been cached. The runner checks the exact ordered scenario lists in
-`cases.json` and `fault_cases.json`, captures the logs and retains evidence
-under `reports/local/host-rtl/`.
+models have been cached. The runner generates the monitor traces, checks
+scenario order and saves logs and `host_rtl.json` under `reports/local/host-rtl/`.
+
+The Day 18 run passed **57 serial scenarios with 424,457 checks** and
+**nine controller fault scenarios with 1,237 checks**. The serial total
+includes 30 synthetic traces, two monitor control scenarios and the 25
+earlier host scenarios.
+
+## Synchronized monitor tests
+
+The [trace generator](../../tools/monitor_traces.py) specifies raw pin
+schedules and expected events directly from edge spacing. It uses neither
+the emulator's detector nor its host codec. The [monitor checks](monitor_checks.vh)
+configure and arm the monitor over SPI, drive the raw GPIO pins and read
+back every byte of the [24-byte response](../../docs/host-interface.md#timing-monitor-commands).
+
+Across 131,416 raw samples, 15 traces stay clear and 15 produce a total
+of 17 decision edges. The bench checks WIDTH and WINDOW one tick below,
+at and above both inclusive bounds. Other cases cover deadline ties at
+zero and at 65,535, late responses, different GPIO lanes and polarities,
+simultaneous causes with different intervals, I2C phase exclusions and
+a 65,539-tick interval that saturates at 65,536.
+
+The bench launches each raw value on a falling edge or 1 ps before the
+next rising edge. If that rising edge is N, the input stages sample at N
+and N+1. The monitor and cores consume the sample at N+2. A separate clock
+count from reset release supplies the expected timestamp. Read-only probes
+check the live hits, both intervals and all 109 saved bits after each edge.
+The runner repeats a failing pulse with the expected decision one tick
+early and requires the bench to reject it on the synchronization check.
+
+Two further scenarios check the command boundary.
+
+- Invalid requests and a bad CRC must leave the configuration intact.
+  A hit after a short read leaves the original empty response available
+  for replay. A fresh read after disarming must still show the hit.
+  Chip disable clears the settings, armed state and saved record.
+- Both cores already hold failures when a single synchronized sample
+  releases both WAITs and triggers WIDTH and MISSING. The record must
+  show the pre-release PCs 3 and 2, FIFO counts `(2, 1)` and WIDTH as
+  the winner. An ACK for core 0 preserves the monitor. The bench then
+  aligns a new WIDTH violation with the edge that consumes `ACK_MONITOR`.
+  The new record wins and reports both cores stopped. A separate monitor
+  ACK clears only that slot, leaving core 1's WAIT_TIMEOUT readable.
 
 ## End-to-end pin tests
 
 `tb_host.v` connects the real serial link, command controller, shared timestamp,
-input/reset synchronizers, both processor cores and the actual pinned SRAM
+input/reset synchronizers, timing monitor, both processor cores and the pinned SRAM
 functional models through `mpe_system`. All program and data writes use the
 external SPI pins. The test never writes a processor register or RAM through
 the simulator hierarchy and never forces a hardware signal.
@@ -85,19 +126,21 @@ all 24 response payload bytes must match that one entry. The test also repeats a
 response after the core has advanced and checks all 40 fetched bytes remain
 unchanged. These checks establish both coherent capture and immutable replay.
 
-The live GPIO monitor checks transitions independently of the instruction
-interpreter: a fixed five-instruction loop must alternate high for 18 ticks and
-low for 20 ticks. Host traffic cannot add even one cycle to those intervals.
-This is a checked workload, not a proof for every possible program.
+An independent testbench observer checks a fixed five-instruction loop.
+GPIO must alternate high for 18 ticks and low for 20 ticks. Host traffic
+cannot add even one cycle to those intervals on this workload.
 
-The 24th serial scenario checks [reset and input timing](../../docs/reset-and-cdc.md).
+The `asynchronous_reset_release_and_gpio_sampling` scenario checks
+[reset and input timing](../../docs/reset-and-cdc.md).
 Read-only hierarchy access observes internal core/control state, reset and
 GPIO synchronization and collects the STATUS history. All stimulus uses
 SPI, external pin inputs, reset or enable.
 
 ## Failures and evidence
 
-Each completed group prints one `CASE_PASS` with the name from `cases.json`.
+Each completed group prints one `CASE_PASS`. The serial runner expects
+the generated `monitor_` names first, then the names in [cases.json](cases.json).
+The controller bench follows [fault_cases.json](fault_cases.json).
 The final `HOST_RTL_PASS cases=N checks=N` appears only after every group has
 completed. A failed four-state check prints its group, time and explanation and
 terminates unsuccessfully. The runner rejects missing/duplicate/out-of-order

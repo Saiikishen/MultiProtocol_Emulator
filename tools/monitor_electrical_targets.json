@@ -1,0 +1,124 @@
+{
+  "source": "Day 18 monitor and two SRAMs. Local CMOS5L 8x4 route after input delay repair, nominal RC, three extracted corners.",
+  "input_sha256": {
+    "def": "a6adf59f1174fec5036e4480f998b1fe9c4da2119ed7e7439b0ac71cafc78429",
+    "odb": "28aadfb38f9e29b9e35e47796108ae2e0aaf286ff0bf2511582ba18bd4614431",
+    "nl.v": "13f47d672e23ec704f72d207f67e1a50aaae65e2dc95cbc716d2d96aded0c6ea",
+    "pnl.v": "e61ee00b99534286834045e19472a90620d13b308527a36c6042560994b8e3f9"
+  },
+  "checks_sha256": {
+    "nom_fast_1p32V_m40C": "04da96995cd284452d6e15bfe56851aa4e509b066db7640f660a3acb3d6c4b0d",
+    "nom_typ_1p20V_25C": "3ad72d28061949a0fa0bfaa68992c8821e9bbfbed316e31f8bdc5bd5102cb1b6",
+    "nom_slow_1p08V_125C": "4ebf7a3528adc239fcbf29a865e802de705c20d5afc03ac5f0c038a36b62d237"
+  },
+  "nets": [
+    "_00013_",
+    "_00014_",
+    "_00019_",
+    "_00020_",
+    "clknet_2_0_0_clk_regs",
+    "clknet_2_1_0_clk_regs",
+    "clknet_2_2_0_clk_regs",
+    "clknet_2_3_0_clk_regs",
+    "net1142",
+    "net1318",
+    "net1499",
+    "net1594",
+    "net194",
+    "net711",
+    "net880",
+    "system_i.engines.memory.bank0.host_accept",
+    "system_i.engines.memory.bank0.mem_addr\\[5\\]",
+    "system_i.engines.memory.bank0.mem_addr\\[6\\]",
+    "system_i.engines.memory.bank0.mem_addr\\[7\\]",
+    "system_i.engines.memory.bank0.mem_enable",
+    "system_i.engines.memory.bank0.mem_rdata\\[16\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[17\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[20\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[27\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[4\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[5\\]",
+    "system_i.engines.memory.bank0.mem_rdata\\[7\\]",
+    "system_i.engines.memory.bank0.mem_wmask\\[16\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[0\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[11\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[12\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[14\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[15\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[20\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[24\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[25\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[2\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[3\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[5\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[6\\]",
+    "system_i.engines.memory.bank0.selected_wdata\\[7\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[0\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[1\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[2\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[3\\]",
+    "system_i.engines.memory.bank1.mem_addr\\[4\\]",
+    "system_i.engines.memory.bank1.mem_enable",
+    "system_i.engines.memory.bank1.mem_rdata\\[14\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[15\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[16\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[17\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[18\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[19\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[24\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[25\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[28\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[4\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[5\\]",
+    "system_i.engines.memory.bank1.mem_rdata\\[7\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[10\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[12\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[25\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[27\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[2\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[3\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[4\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[5\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[6\\]",
+    "system_i.engines.memory.bank1.selected_wdata\\[9\\]"
+  ],
+  "refinement": {
+    "first_sha256": {
+      "routed.def": "e77357ba6a003a7f7babc23b599deaf6f735c43dfed601dead41474a2b6cedc2",
+      "routed.odb": "bd913280de35b298128d23a51f6f1155eac5e92b0366b93553b1569ef26be114",
+      "ant.rpt": "38c51dcf133f0cb4627138a11c06c14110da630316f287c2ebf94698aa0fce34"
+    },
+    "buffers": [
+      [
+        [
+          [
+            "_31155_",
+            "A"
+          ]
+        ],
+        "buf_4",
+        1520160,
+        226800,
+        "MX"
+      ],
+      [
+        [
+          [
+            "_27571_",
+            "A"
+          ]
+        ],
+        "buf_4",
+        1530240,
+        491400,
+        "MX"
+      ]
+    ]
+  },
+  "output_sha256": {
+    "def": "87dd2b18579a6ad3f16ada6d2d281f928a61491e7760adeb05d11812ada38095",
+    "odb": "e0d6af60739cb7fcdc7b369b99a1a8e8f8b0a901e043a07b3830ce2ba8cc2cb8",
+    "v": "a14c323cad805813bd70e3e09cf4dcdeb462f8d3076a444aea74cb710a2244c0",
+    "pnl.v": "1fed83caec35c41eda7af9c6caa22d31de7e80832e60c1acc71acc9eee332815"
+  }
+}

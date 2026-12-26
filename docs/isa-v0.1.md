@@ -141,15 +141,16 @@ only the executing engine's record. A host acknowledgment happens between ticks,
 so a new capture on the next tick wins. Fatal encoding/address/ownership/drive
 faults stop only the affected engine. HALT and explicit stop are not faults.
 
-## Deliberately deferred
+## Host and monitor behavior outside the ISA
 
 The Python load/start/stop APIs provide direct model controls. The separate
 [serial loader](host-rtl.md) validates the image before starting an RTL core.
 The [UART](uart.md), [SPI controller](spi-controller.md) and
 [I2C controller](i2c-controller.md) programs use these instructions.
-The [monitor](timing-monitor.md) runs outside the ISA. Its record has a
-separate acknowledgment input. A core's ACK instruction affects only its
-own snapshot. Monitor integration into the chip and SPI host remains open.
+The [monitor](monitor-integration.md) observes the synchronized GPIO
+sample on each armed tick. Its [four host commands](host-interface.md#timing-monitor-commands)
+leave the 31 opcodes unchanged. A core's ACK instruction clears only its
+own snapshot. ACK_MONITOR clears only the monitor record.
 This model covers instruction timing, bounded GPIO and mailbox waits, basic fault capture
 and independent execution. Change/version this contract if real memory latency
 or physical costs require it; do not claim it is frozen for fabrication.

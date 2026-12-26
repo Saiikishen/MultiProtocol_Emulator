@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 from tools.collect_routed import digest
 from tools.replay_electrical import (
-    CELL, CORNERS, MAILBOX_MANIFEST, MANIFEST, PORTS, SNAPSHOT_MANIFEST, Sites, TOP, VIEWS,
+    CELL, CORNERS, MAILBOX_MANIFEST, MANIFEST, MONITOR_MANIFEST, PORTS, SNAPSHOT_MANIFEST,
+    Sites, TOP, VIEWS,
     check_electrical_repair, groups, plan,
     repair_for_build, replay_checkpoint, route_metrics, select_manifest, verify_signals,
 )
@@ -58,6 +59,40 @@ Total number of vias = 97.
                          (clean.replace("0 pin", "2 pin"), ""), (clean[:-32], "")]:
             with self.subTest(log=log, drc=drc), self.assertRaises(ValueError):
                 route_metrics(log, drc)
+
+    def test_clock_splits_keep_clock_routing(self):
+        original = "    - clknet ( clkbuf X ) ( leaf A ) + USE CLOCK ;"
+        routed = """    - d10buf0 sg13cmos5l_buf_4 + PLACED ( 4800 3780 ) FS ;
+    - clknet ( clkbuf X ) ( d10buf0 A ) + USE CLOCK ;
+    - d10net0 ( leaf A ) ( d10buf0 X ) + USE CLOCK ;"""
+        edits = [([("leaf", "A")], "buf_4", 4800, 3780, "MX")]
+        verify_signals(original, routed, edits)
+        with self.assertRaisesRegex(ValueError, "Clock net classification"):
+            verify_signals(original, routed.replace("X ) + USE CLOCK", "X ) + USE SIGNAL"), edits)
+
+    def test_clock_repair_splits_all_four_trunks_evenly(self):
+        design = "ROW ROW_1 CoreSite 2880 3780 FS DO 1000 BY 1 STEP 480 0 ;\n"
+        nets = {}
+        for i, port in enumerate(PORTS):
+            design += f"    - hold{i} {CELL} + PLACED ( {2880 + i * 2880} 3780 ) FS ;\n"
+            nets[port] = [("PIN", port), (f"hold{i}", "A")]
+        for i in range(4):
+            driver = f"clkbuf_2_{i}_0_clk_regs"
+            sinks = [f"clkbuf_6_{j}_0_clk_regs" for j in range(i * 16, i * 16 + 16)]
+            nets[f"clknet_2_{i}_0_clk_regs"] = [(driver, "X")] + [(s, "A") for s in sinks]
+            for j, name in enumerate([driver, *sinks]):
+                x = 48000 + (i * 17 + j) * 4800
+                design += f"    - {name} sg13cmos5l_buf_8 + PLACED ( {x} 3780 ) FS ;\n"
+        lef = f"MACRO {CELL}\n  SIZE 2.88 BY 3.78 ;\n"
+        for size in (4, 8):
+            lef += f"MACRO sg13cmos5l_buf_{size}\n  SIZE 1.92 BY 3.78 ;\n"
+        clocks = set(nets) - set(PORTS)
+        edits = plan(nets, clocks, Sites(design, lef), "")
+        groups = [g for g, cell, *_ in edits if cell == "buf_4"]
+        self.assertEqual([len(g) for g in groups], [8] * 8)
+        self.assertCountEqual([t for g in groups for t in g], [t for n in clocks for t in nets[n][1:]])
+        with self.assertRaisesRegex(ValueError, "Unexpected clock tree"):
+            plan(nets, {"clknet_2_0_0_clk_regs"}, Sites(design, lef), "")
 
     def test_protection_follows_the_moved_sink(self):
         src = "    - n ( src X ) ( s A ) + USE SIGNAL ;"
@@ -138,7 +173,7 @@ Total number of vias = 97.
                 plan({**nets, PORTS[0]: bad}, set(), Sites(design, lef), "")
 
     def test_select_manifest_never_mixes_checkpoints(self):
-        for path in (MANIFEST, MAILBOX_MANIFEST, SNAPSHOT_MANIFEST):
+        for path in (MANIFEST, MAILBOX_MANIFEST, SNAPSHOT_MANIFEST, MONITOR_MANIFEST):
             spec = json.loads(path.read_bytes())
             hashes = [spec["input_sha256"][key] for key in VIEWS]
             with patch("tools.replay_electrical.digest", side_effect=hashes):
@@ -166,11 +201,11 @@ Total number of vias = 97.
         self.assertFalse(set(PORTS) & {"clk", "rst_n", "ena"})
         self.assertEqual(len(set(PORTS)), 11)
 
-    def test_snapshot_repair_agrees_with_post_fill_measurements(self):
-        spec = json.loads(SNAPSHOT_MANIFEST.read_bytes())
-        report = json.loads((SNAPSHOT_MANIFEST.parents[1] / "reports/day12_gds_repair.json").read_bytes())
+    def check_measured_repair(self, manifest, day, net_count):
+        spec = json.loads(manifest.read_bytes())
+        report = json.loads((manifest.parents[1] / f"reports/day{day}_gds_repair.json").read_bytes())
         route = report["route_checks"]
-        self.assertEqual(len(set(spec["nets"])), 64)
+        self.assertEqual(len(set(spec["nets"])), net_count)
         self.assertEqual(route["target_nets"], len(spec["nets"]))
         self.assertEqual(report["sampled_inputs"], list(PORTS))
         self.assertEqual(route["delays"], len(PORTS))
@@ -185,6 +220,29 @@ Total number of vias = 97.
                 self.assertEqual(corner[kind + "_violations"], 0)
             for kind in ("setup", "hold"):
                 self.assertGreaterEqual(corner[kind + "_ns"], 0)
+        return report
+
+    def test_snapshot_repair_agrees_with_post_fill_measurements(self):
+        self.check_measured_repair(SNAPSHOT_MANIFEST, 12, 64)
+
+    def test_monitor_repair_agrees_with_post_fill_measurements(self):
+        report = self.check_measured_repair(MONITOR_MANIFEST, 18, 69)
+        self.assertTrue(report["route_checks"]["project_check_verified"])
+        self.assertEqual(report["route_checks"]["antenna_nets"], 0)
+        self.assertEqual(report["route_checks"]["antenna_pins"], 0)
+        timing = report["record_timing"]
+        self.assertEqual(timing["period_ns"], 50)
+        self.assertEqual(timing["record_bits"], 109)
+        self.assertEqual(timing["pin_sync_bits"], 8)
+        self.assertEqual(timing["input_sha256"][TOP + ".nom.spef"], report["spef_sha256"])
+        self.assertEqual(timing["input_sha256"][TOP + ".nl.v"], report["netlist_sha256"])
+        for corner in CORNERS:
+            paths = timing["slack_ns"][corner]
+            for delay, kind in (("max", "setup"), ("min", "hold")):
+                self.assertGreater(paths["to_record"][delay]["slack_ns"], 0)
+                self.assertGreater(paths["pin_sync_to_record"][delay]["slack_ns"], 0)
+                self.assertAlmostEqual(paths["top"][delay], report["post_fill"]["selected"][corner][kind + "_ns"],
+                                       delta=1e-5)
 
 
 class ElectricalBuildTests(unittest.TestCase):

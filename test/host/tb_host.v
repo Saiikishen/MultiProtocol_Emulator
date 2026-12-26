@@ -354,6 +354,8 @@ module tb_host;
         end
     endtask
 
+    `include "monitor_checks.vh"
+
     initial begin
         #200000000;
         $display("HOST_RTL_FAIL global timeout case=%s",current_case);
@@ -361,6 +363,9 @@ module tb_host;
     end
 
     initial begin
+        run_monitor_traces();
+        check_monitor_controls();
+        check_three_records();
         current_case="request_valid_and_response_take_adjacent_cs";
         reset_system();
         // Deliberately violate the CS idle interval. One clock of CS high

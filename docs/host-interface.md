@@ -22,6 +22,10 @@ causes. Version 1 framing, INFO and all earlier response layouts are unchanged.
 command returns both FIFO counts from the original failure edge. Existing
 hosts can keep using the 12-byte read with the same version 1 framing.
 
+Day 18 adds [four global monitor commands](#timing-monitor-commands).
+The framing, INFO response and per-core records stay unchanged. Older
+endpoints return BAD_COMMAND for these four codes.
+
 ## Request, response and recovery
 
 One request occupies one CS window while READY is low and no command is already
@@ -98,6 +102,10 @@ core 0 or 1. Unused nonzero fields are errors, not ignored extensions.
 | `42` | READ_SNAPSHOT_EXT | Core 0 or 1, zero address, zero count and empty payload. Read the record with the saved FIFO counts while running or stopped. |
 | `50` | MAILBOX_STATUS | Global `ff`, read both counts even while programs are running |
 | `51` | CLEAR_MAILBOXES | Global `ff`, empty both FIFOs only while both engines are stopped |
+| `60` | CONFIG_MONITOR | Global `ff`, 12-byte configuration, accepted only while disarmed |
+| `61` | ARM_MONITOR | Global `ff`, one byte, `00` to disarm or `01` to arm |
+| `62` | READ_MONITOR | Global `ff`, empty request payload, 24-byte response |
+| `63` | ACK_MONITOR | Global `ff`, empty request payload, acknowledge only the monitor record |
 
 Both mailbox requests require zero address, zero count and no payload. A wrong
 target returns BAD_CORE. Bad fields take precedence over CORE_RUNNING for a
@@ -161,6 +169,7 @@ words. Fixed layouts are:
 | READ_SNAPSHOT, 12 bytes | valid, cause, source_core, sampled_pins; PC u32; timestamp u32; absent record is twelve zero bytes |
 | READ_SNAPSHOT_EXT, 14 bytes | Bytes 0–11 match READ_SNAPSHOT. Bytes 12 and 13 are the saved 0→1 and 1→0 counts, each 0..2. An absent record returns fourteen zero bytes. |
 | MAILBOX_STATUS, 2 bytes | `[count from core 0 to 1, count from core 1 to 0]`, each 0..2 |
+| READ_MONITOR, 24 bytes | [Saved violation and current monitor flags](#timing-monitor-commands) |
 
 MAILBOX_STATUS samples both queues at command dispatch. READ_SNAPSHOT_EXT
 uses the counts just before either FIFO updates on the failure edge. The
@@ -191,6 +200,82 @@ error. INTERNAL_ERROR is the RTL's downstream bus failure/timeout diagnostic;
 reset/reload after it because already acknowledged writes cannot be rolled
 back. UNINITIALIZED_DATA remains an oracle diagnostic: actual SRAM has no
 initialized-word tracking. Initialize data before issuing a hardware read.
+
+## Timing monitor commands
+
+All four commands are available while either engine runs. Use target
+`ff`, address zero and count zero. The host checks the target first
+(BAD_CORE), then the field values, payload length and monitor state
+(BAD_FIELDS). A rejected command leaves the previous settings and
+record intact. Reset or chip disable clears the configuration, armed
+state, pending measurements and saved record.
+
+**CONFIG_MONITOR** takes twelve bytes. The two pins must differ and at
+least one rule must be enabled. Both pairs of inclusive bounds must
+be ordered, even for disabled rules. The detector ignores disabled
+limits. All five timing values count synchronized samples.
+
+| Offset | Configuration field |
+| --- | --- |
+| 0 | A in bits 2–0, B in bits 5–3, start level in bit 6 and response level in bit 7 |
+| 1 | Enable WIDTH, WINDOW and MISSING in bits 0, 1 and 2 respectively. Bit 3 selects I2C mode, which requires start level zero. Bits 7–4 must be zero. |
+| 2–3, 4–5 | Minimum and maximum pulse width, each little-endian u16 |
+| 6–7, 8–9 | Minimum and maximum response interval, each little-endian u16 |
+| 10–11 | Missing-event deadline, little-endian u16 |
+
+**ARM_MONITOR** accepts `01` only after configuration. The first armed
+sample establishes the baseline. Repeating `01` while already armed leaves
+open measurements in progress. Sending `00` cancels them and discards
+edge history. Disarming, reconfiguring and rearming all preserve a saved
+violation. To start a fresh run, disarm, inspect and acknowledge any old
+record, configure the rules, arm, then start the workload.
+
+**READ_MONITOR** freezes the following bytes at command dispatch. A short
+fetch can be retried without changing the response. An empty slot returns
+zeros for bytes 0–22. Byte 23 always reports the state at dispatch, even
+if the stored violation predates the latest configuration.
+
+| Offset | Contents |
+| --- | --- |
+| 0 | Record valid, zero or one |
+| 1 | Winning rule ID in priority order, WIDTH 1, WINDOW 2, MISSING 3 |
+| 2 | All rule hits on the saved edge in the same bit positions as the enables |
+| 3 | Synchronized GPIO byte |
+| 4–7 | Winning interval as u32, with 65,536 denoting a saturated measurement |
+| 8–11 | Shared timestamp as u32, wrapping modulo 2³² |
+| 12–15, 16–19 | Core 0 and core 1 PCs, each a zero-extended 17-bit value in a u32 |
+| 20 | Core 0 phase in bits 2–0, core 1 phase in bits 5–3 |
+| 21 | Core 0 running in bit 0, core 1 running in bit 1 |
+| 22 | FIFO counts before transfers, sent by core 0 in bits 1–0 and by core 1 in bits 3–2 |
+| 23 | Configured in bit 0, armed in bit 1 |
+
+Unused response bits are zero. The [record contract](timing-monitor.md#first-violation-record)
+defines which sample wins. A new capture on the RTL read dispatch edge
+becomes visible to the next read. Reading never acknowledges an event.
+**ACK_MONITOR** clears only the current monitor record and leaves active
+measurements running. A hit on the acknowledgment edge takes priority.
+In the Python model, commands execute between ticks and the next sample
+can immediately fill the slot.
+
+The following byte-model example produces a two-tick pulse and a missed
+deadline on tick 3. Both bits appear in the saved mask, with WIDTH winning.
+
+```python
+from emulator.host import Command, HostClient, HostEndpoint, encode_monitor_config
+from emulator.model import Machine
+from emulator.timing_monitor import RuleConfig
+
+machine = Machine()
+host = HostClient(HostEndpoint(machine))
+config = RuleConfig(width=(3, 5), deadline=2)
+host.transact(Command.CONFIG_MONITOR, payload=encode_monitor_config(config))
+host.transact(Command.ARM_MONITOR, payload=b'\x01')
+for pins in (1, 0, 0, 0x55):
+    machine.tick(pins)
+record = host.transact(Command.READ_MONITOR).payload
+assert record[:12] == bytes.fromhex('01 01 05 55 02000000 03000000')
+host.transact(Command.ACK_MONITOR)
+```
 
 ## Bring-up sequence
 

@@ -5,7 +5,9 @@ has eight 16-bit registers, 256 instruction words and 256 data words in one
 private IHP SRAM. Programs can sample inputs, drive owned pins, wait for a
 level with a timeout and capture a first-failure record. The engines exchange
 16-bit words through two directional FIFOs, each two words deep. SEND and RECV
-have bounded waits. Both engines can start on the same clock edge. The initial
+have bounded waits. Both engines can start on the same clock edge. A timing
+monitor observes two synchronized inputs and saves the first pulse width,
+response interval or missing event that violates its settings. The initial
 clock target is 20 MHz.
 
 ## How to test
@@ -53,6 +55,12 @@ for 37 extra ticks during the fifth clock. With a 20 MHz system clock,
 each unstretched data clock takes 10 microseconds. After HALT, read the
 two bytes at words 128 and 129. Words 253 through 255 should hold 1, 2
 and 0 for acknowledged writes, completed reads and the result code.
+
+The same test repeats the read with the monitor armed. CONFIG_MONITOR
+(0x60) selects SCL and SDA and sets a 130-tick upper limit on SCL low.
+ARM_MONITOR (0x61) enables observation. READ_MONITOR (0x62) should report
+a 137-tick low pulse even though both bytes arrived correctly. ACK_MONITOR
+(0x63) clears that record and leaves monitoring active.
 
 ## External hardware
 

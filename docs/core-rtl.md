@@ -1,6 +1,6 @@
 # Processor and dual-core RTL contract
 
-Updated 21 December 2026. `src/mpe_core.v` implements all 31 operations in the provisional
+Updated 26 December 2026. `src/mpe_core.v` implements all 31 operations in the provisional
 [ISA](isa-v0.1.md). `src/mpe_dual_core.v` instantiates two copies and connects
 them to the Day 4 private SRAM banks. The integration has a direct, synchronous
 control and memory interface for verification and bring-up. It is not the serial
@@ -177,9 +177,10 @@ in each group describe the FIFO sent by core 0. The upper two describe
 the FIFO sent by core 1. READ_SNAPSHOT_EXT returns these counts with the
 same fields as READ_SNAPSHOT. MAILBOX_STATUS still reads the live queues.
 
-The [monitor](timing-monitor.md) observes these live buses in a
-[direct-control test](../test/core/tb_monitor_cores.v). It shares the
-sample and timestamp with the cores and has a separate acknowledgment.
-Its connection to the fabrication top remains open.
-Physical clock rates, SRAM power connectivity and routed area require
-evidence from the integrated build described in [Day 7](../daily_updates/Day7.md).
+In [`mpe_system`](../src/mpe_system.v), the [monitor](monitor-integration.md)
+shares `pin_sync` and the timestamp with both cores. It observes their
+live PCs, phases, running flags and FIFO counts before either engine
+updates. Its SPI acknowledgment is independent of both core ACKs.
+The [direct-control test](../test/core/tb_monitor_cores.v) checks all three
+records together. Physical timing and SRAM power checks must be repeated
+for the integrated design.

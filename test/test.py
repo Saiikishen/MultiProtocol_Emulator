@@ -6,7 +6,8 @@ import sys
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import FallingEdge, Timer
+from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
+from cocotb.utils import get_sim_time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from emulator.assembler import assemble
@@ -311,36 +312,44 @@ async def test_spi_controller_pins(dut):
         assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
 
 
-async def gpio_i2c_target(dut, target):
+async def first_active_edge(dut):
+    """The two reset-release stages hold the timestamp at zero for two edges."""
+    await RisingEdge(dut.rst_n)
+    await ClockCycles(dut.clk, 3)
+    return get_sim_time(unit="ns")
+
+
+async def gpio_i2c_target(dut, target, tick_zero_ns):
     """Resolve both open-drain lines between system clock edges, including stretches."""
+    trace = bytearray()
     for tick in range(16384):
         await FallingEdge(dut.clk)
+        if tick == 0:
+            # The preceding rising edge drove the outputs we now observe.
+            first_tick = int((get_sim_time(unit="ns") - tick_zero_ns) // CLOCK_NS)
         oe = int(dut.uio_oe.value)
         out = int(dut.uio_out.value)
         assert oe & ~3 == 0 and out & oe == 0, f"Illegal I2C drive at tick {tick}"
         lines = target.step(tick, out, oe)
+        trace.extend((out, oe, lines))
         dut.uio_in.value = 0xfc | lines
         if target.stops:
             assert lines == 3 and oe == 0, "Both lanes must release at STOP"
             if tick - target.stops[0] >= 100:
-                return
+                return trace, first_tick
     raise AssertionError("I2C STOP not seen within the transfer budget")
 
 
-@cocotb.test()
-async def test_i2c_controller_pins(dut):
-    """Write a register pointer, issue repeated START and read two bytes over GPIO."""
-    host = await reset_chip(dut, 0xff)
-    await host.command(Command.CONFIG_PINS, 0, payload=b"\x03\x03")
-    await host.upload(0, i2c_source(timeout=256))
-    await host.command(Command.WRITE_DATA, 0, count=4, payload=bytes.fromhex("50 00 01 00 02 00 23 00"))
+async def i2c_register_read(dut, host, tick_zero_ns):
+    # Overwrite both receive and status slots before each run to catch stale results.
+    await host.command(Command.WRITE_DATA, 0, address=128, count=2, payload=b"\xff" * 4)
     await host.command(Command.WRITE_DATA, 0, address=253, count=3, payload=b"\xff" * 6)
 
     # The bus transaction continues beyond the host's START response window.
     target = I2CTarget(0x50, b"\xa5\x5a", stretch_at=4, stretch_ticks=37)
-    driver = cocotb.start_soon(gpio_i2c_target(dut, target))
+    driver = cocotb.start_soon(gpio_i2c_target(dut, target, tick_zero_ns))
     await host.command(Command.START, 0)
-    await driver
+    trace, first_tick = await driver
     assert target.addresses == [0xa0, 0xa1] and target.writes == b"\x23"
     assert target.read_acks == [True, False]
     assert len(target.starts) == 2 and len(target.stops) == 1
@@ -364,3 +373,38 @@ async def test_i2c_controller_pins(dut):
     results = await host.command(Command.READ_DATA, 0, address=253, count=3)
     assert results == bytes.fromhex("01 00 02 00 00 00")
     assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
+    return trace, first_tick + rises[4]
+
+
+@cocotb.test()
+async def test_i2c_controller_pins(dut):
+    """Compare identical register reads and verify the retained stretch through SPI."""
+    origin = cocotb.start_soon(first_active_edge(dut))
+    host = await reset_chip(dut, 0xff)
+    tick_zero_ns = await origin
+    await host.command(Command.CONFIG_PINS, 0, payload=b"\x03\x03")
+    await host.upload(0, i2c_source(timeout=256))
+    await host.command(Command.WRITE_DATA, 0, count=4, payload=bytes.fromhex("50 00 01 00 02 00 23 00"))
+
+    # Falling SCL/SDA on lanes 0/1. Check lows of 100..130 ticks, data delay
+    # 0..99 and clock return within 355. Encode the wire fields independently.
+    settings = bytes.fromhex("08 0f 6400 8200 0000 6300 6301")
+    assert await host.command(Command.CONFIG_MONITOR, payload=settings) == b""
+    baseline, _ = await i2c_register_read(dut, host, tick_zero_ns)
+    assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x01"
+
+    assert await host.command(Command.ARM_MONITOR, payload=b"\x01") == b""
+    observed, fifth_rise = await i2c_register_read(dut, host, tick_zero_ns)
+    assert observed == baseline, "Monitoring changed the I2C pin trace"
+
+    # Resolve at the falling edge, then sample into two input stages and
+    # consume on the third rising edge. Core 0 is still at WAIT, PC 77.
+    decision = (fifth_rise + 3) & 0xffffffff
+    expected = (bytes.fromhex("01 01 01 fd 89000000") + decision.to_bytes(4, "little")
+                + bytes.fromhex("4d000000 00000000 04 01 00 03"))
+    saved = await host.command(Command.READ_MONITOR)
+    assert saved == expected, f"Expected {expected.hex()}, received {saved.hex()}"
+    dut._log.info("I2C monitor matched %d samples, fifth rise %d, decision %d, record %s",
+                  len(observed) // 3, fifth_rise, decision, saved.hex())
+    assert await host.command(Command.ACK_MONITOR) == b""
+    assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x03"

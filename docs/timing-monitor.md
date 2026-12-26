@@ -6,11 +6,11 @@ protocol transfer succeeds. The [detector](../src/mpe_timing_rules.v) continues
 to report every hit while the [record](../src/mpe_monitor_record.v) holds the
 first violation and both cores' state until acknowledgment.
 
-The monitor has a [Python cycle reference](../emulator/timing_monitor.py) and
-two RTL tests. One replays synthetic and I2C samples. The other observes
-both cores and their SRAMs through a synchronous testbench. The monitor
-has no output path to the cores or pins. Configuration and ACK are direct
-inputs. The fabrication top, SPI commands and ISA are unchanged.
+The [integrated monitor](monitor-integration.md) shares the synchronized
+input byte and timestamp with both cores. It cannot drive GPIO or stall
+either core. Use the [four SPI commands](host-interface.md#timing-monitor-commands)
+to configure, arm, read and acknowledge it. The [cycle reference](../emulator/timing_monitor.py)
+and standalone RTL tests also exercise the rules independently of SPI.
 
 ## Try the I2C experiment
 
@@ -46,8 +46,11 @@ for the firmware to read the device.
 The 130-tick limit is an experiment setting. Exceeding it does not establish
 an I2C specification violation. The 355-tick deadline comes from the 100-tick
 low period plus 255 ticks of permitted stretch for this firmware profile.
-The trace starts at the first instruction fetch. The raw fifth fall occurs
-at tick 1,049 and reaches the sampled input at tick 1,052.
+The model trace starts at the first instruction fetch. The raw fifth fall
+occurs at tick 1,049 and reaches the sampled input at tick 1,052. The
+[wrapper test](../test/test.py) uses the first active clock edge after
+[reset release](reset-and-cdc.md) as tick zero. Its absolute timestamp
+includes the SPI upload and setup time.
 
 In the 137-tick case the monitor saves WIDTH at tick 1,189. Core 0 is
 waiting at PC 77, core 1 is stopped, both FIFOs are empty and the sampled
@@ -58,8 +61,8 @@ and pin sample `0xfc`.
 
 ## Signals, arming and timing
 
-Select two distinct pins A and B from synchronized GPIO 0–7. In the planned
-integration these are taps on `pin_sync` in [mpe_system](../src/mpe_system.v).
+Select two distinct pins A and B from synchronized GPIO 0–7. Both are
+taps on `pin_sync` in [mpe_system](../src/mpe_system.v).
 A transition into `start_level` on A opens a measurement. A transition into
 `response_level` on B is a response. A steady level never counts as an edge.
 
@@ -68,8 +71,8 @@ A transition into `start_level` on A opens a measurement. A transition into
 - Change configuration only while disarmed. The first armed sample establishes
   the initial levels. A pulse already in progress at that sample is ignored.
 - Supply unsigned 16-bit limits from 0 through 65,535 with minimum no larger
-  than maximum. The Python constructor validates these inputs. The RTL assumes
-  the integration layer has validated them and holds them stable while armed.
+  than maximum. The SPI controller checks both bound pairs and requires at
+  least one enabled rule. It rejects configuration changes while armed.
 - Elapsed ticks equal the closing sample index minus the opening sample index.
   The latency bound **K = 0 additional clock edges** applies from the decisive
   synchronized sample to the registered output just after that edge. A separate
@@ -134,8 +137,9 @@ occurred. It does not assign blame to either core.
 
 Core 0 occupies the low slice of each paired output, as in
 [`mpe_dual_core`](../src/mpe_dual_core.v). The monitor has a dedicated
-record bank. These signal widths describe the RTL interface. SPI byte
-packing remains open.
+record bank. [READ_MONITOR](host-interface.md#timing-monitor-commands)
+returns a frozen 24-byte response containing the record and current
+configured and armed flags. Transient hits after capture remain internal.
 
 **Lowest rule ID wins.** WIDTH has priority over WINDOW, then MISSING.
 For example, a retrigger can leave an old response window open while a

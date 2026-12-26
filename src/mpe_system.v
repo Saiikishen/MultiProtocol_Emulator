@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Serially programmable dual-core integration; not yet the fabrication top.
+// Serially programmable dual-core system inside the Tiny Tapeout wrapper.
 `timescale 1ns/1ps
 `default_nettype none
 
@@ -75,6 +75,39 @@ module mpe_system (
     wire [15:0] snapshot_pins;
     wire [7:0] core_pins_out, core_pins_oe;
 
+    wire [91:0] monitor_config;
+    wire monitor_armed, monitor_ack, record_valid;
+    wire [1:0] record_rule, record_running;
+    wire [2:0] record_hits, monitor_hits;
+    wire [16:0] record_interval, monitor_width, monitor_window;
+    wire [31:0] record_timestamp;
+    wire [7:0] record_pins;
+    wire [33:0] record_pc;
+    wire [5:0] record_phase;
+    wire [3:0] record_mailbox_counts;
+
+    // Both engines and the monitor consume the same second-stage GPIO byte
+    // on the same edge. There is no return path into execution or pin drive.
+    mpe_timing_monitor monitor_i (
+        .clk(clk), .rst_n(system_rst_n), .armed(monitor_armed), .ack(monitor_ack),
+        .pins(pin_sync), .timestamp(timestamp), .pc(pc), .phase(phase),
+        .running(running), .mailbox_counts(mailbox_counts),
+        .pin_a(monitor_config[2:0]), .pin_b(monitor_config[5:3]),
+        .start_level(monitor_config[6]), .response_level(monitor_config[7]),
+        .enable(monitor_config[10:8]), .i2c(monitor_config[11]),
+        .width_min(monitor_config[27:12]), .width_max(monitor_config[43:28]),
+        .window_min(monitor_config[59:44]), .window_max(monitor_config[75:60]),
+        .deadline(monitor_config[91:76]),
+        .hits(monitor_hits), .width_interval(monitor_width), .window_interval(monitor_window),
+        .record_valid(record_valid), .record_rule(record_rule), .record_hits(record_hits),
+        .record_interval(record_interval), .record_timestamp(record_timestamp),
+        .record_pins(record_pins), .record_pc(record_pc), .record_phase(record_phase),
+        .record_running(record_running), .record_mailbox_counts(record_mailbox_counts)
+    );
+    // The serial interface reads only the retained record. The testbench
+    // checks the transient decisions even while a record is already full.
+    wire _unused_live = &{1'b0, monitor_hits, monitor_width, monitor_window};
+
     mpe_host_controller controller (
         .clk(clk), .rst_n(system_rst_n), .timestamp(timestamp),
         .request_valid(request_valid), .request_bytes(request_bytes),
@@ -95,7 +128,12 @@ module mpe_system (
         .snapshot_valid(snapshot_valid),
         .snapshot_cause(snapshot_cause), .snapshot_pc(snapshot_pc),
         .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins),
-        .snapshot_mailbox_counts(snapshot_mailbox_counts)
+        .snapshot_mailbox_counts(snapshot_mailbox_counts),
+        .monitor_config(monitor_config), .monitor_armed(monitor_armed), .monitor_ack(monitor_ack),
+        .record_valid(record_valid), .record_rule(record_rule), .record_hits(record_hits),
+        .record_interval(record_interval), .record_timestamp(record_timestamp),
+        .record_pins(record_pins), .record_pc(record_pc), .record_phase(record_phase),
+        .record_running(record_running), .record_mailbox_counts(record_mailbox_counts)
     );
 
     mpe_dual_core engines (

@@ -49,7 +49,23 @@ module mpe_host_controller (
     input wire [33:0] snapshot_pc,
     input wire [63:0] snapshot_timestamp,
     input wire [15:0] snapshot_pins,
-    input wire [7:0] snapshot_mailbox_counts
+    input wire [7:0] snapshot_mailbox_counts,
+
+    // A zero enable mask means unconfigured. The other four bits of
+    // configuration byte 1 are reserved on the wire and never stored.
+    output reg [91:0] monitor_config,
+    output reg monitor_armed,
+    output reg monitor_ack,
+    input wire record_valid,
+    input wire [1:0] record_rule,
+    input wire [2:0] record_hits,
+    input wire [16:0] record_interval,
+    input wire [31:0] record_timestamp,
+    input wire [7:0] record_pins,
+    input wire [33:0] record_pc,
+    input wire [5:0] record_phase,
+    input wire [1:0] record_running,
+    input wire [3:0] record_mailbox_counts
 );
     localparam IDLE=4'd0, FRAME_CHECK=4'd1, REQUEST_CRC=4'd2,
                DISPATCH=4'd3, CONTROL_WAIT=4'd4, IMAGE_CRC_RUN=4'd5,
@@ -65,7 +81,9 @@ module mpe_host_controller (
                WRITE_DATA=8'h20, READ_DATA=8'h21, CONFIG_PINS=8'h30,
                START=8'h31, STOP=8'h32, START_BOTH=8'h33,
                READ_SNAPSHOT=8'h40, ACK_SNAPSHOT=8'h41, READ_SNAPSHOT_EXT=8'h42,
-               MAILBOX_STATUS=8'h50, CLEAR_MAILBOXES=8'h51;
+               MAILBOX_STATUS=8'h50, CLEAR_MAILBOXES=8'h51,
+               CONFIG_MONITOR=8'h60, ARM_MONITOR=8'h61,
+               READ_MONITOR=8'h62, ACK_MONITOR=8'h63;
 
     reg [3:0] state;
     // The link owns the request register. It holds all bytes from the valid
@@ -98,8 +116,15 @@ module mpe_host_controller (
     wire [8:0] selected_length = selected ? loaded_words[17:9] : loaded_words[8:0];
     wire [7:0] peer_owner = selected ? owner_mask[7:0] : owner_mask[15:8];
     wire shape_empty = address==0 && count==0 && payload_length==0;
-    wire global_command = command==INFO || command==START_BOTH ||
+    wire monitor_command = command==CONFIG_MONITOR || command==ARM_MONITOR ||
+                           command==READ_MONITOR || command==ACK_MONITOR;
+    wire global_command = command==INFO || command==START_BOTH || monitor_command ||
                           command==MAILBOX_STATUS || command==CLEAR_MAILBOXES;
+    wire monitor_configured = |monitor_config[10:8];
+    wire [95:0] settings = packet[72 +: 96];
+    wire settings_valid = settings[2:0]!=settings[5:3] && settings[10:8]!=0 &&
+                          settings[15:12]==0 && !(settings[11] && settings[6]) &&
+                          settings[31:16]<=settings[47:32] && settings[63:48]<=settings[79:64];
 
     function [15:0] crc_byte;
         input [15:0] old_crc;
@@ -133,7 +158,8 @@ module mpe_host_controller (
             INFO, STATUS, BEGIN_PROGRAM, WRITE_PROGRAM, COMMIT_PROGRAM,
             PROGRAM_STATUS, WRITE_DATA, READ_DATA, CONFIG_PINS, START,
             STOP, START_BOTH, READ_SNAPSHOT, READ_SNAPSHOT_EXT, ACK_SNAPSHOT,
-            MAILBOX_STATUS, CLEAR_MAILBOXES: ;
+            MAILBOX_STATUS, CLEAR_MAILBOXES, CONFIG_MONITOR, ARM_MONITOR,
+            READ_MONITOR, ACK_MONITOR: ;
             default: known_command = 1'b0;
         endcase
         validation_status = OK;
@@ -141,7 +167,14 @@ module mpe_host_controller (
             validation_status = BAD_COMMAND;
         else if (global_command ? target!=8'hff : target>1)
             validation_status = BAD_CORE;
-        else if (command==INFO || command==MAILBOX_STATUS || command==CLEAR_MAILBOXES) begin
+        else if (command==CONFIG_MONITOR) begin
+            if (address!=0 || count!=0 || payload_length!=12 || monitor_armed || !settings_valid)
+                validation_status = BAD_FIELDS;
+        end else if (command==ARM_MONITOR) begin
+            if (address!=0 || count!=0 || payload_length!=1 || first_payload[7:0]>1 ||
+                (first_payload[0] && !monitor_configured)) validation_status = BAD_FIELDS;
+        end else if (command==INFO || command==MAILBOX_STATUS || command==CLEAR_MAILBOXES ||
+                     command==READ_MONITOR || command==ACK_MONITOR) begin
             if (!shape_empty) validation_status = BAD_FIELDS;
             else if (command==CLEAR_MAILBOXES && running!=0) validation_status = CORE_RUNNING;
         end else if (command==START_BOTH) begin
@@ -255,6 +288,9 @@ module mpe_host_controller (
             response_deadline <= 0;
             captured_payload = 0;
             tracking_active <= 0;
+            monitor_config <= 0;
+            monitor_armed <= 0;
+            monitor_ack <= 0;
             control_req <= 0;
             control_op <= 0;
             control_core <= 0;
@@ -273,6 +309,7 @@ module mpe_host_controller (
         end else begin
             control_req <= 0;
             host_req <= 0;
+            monitor_ack <= 0;
             case (state)
                 IDLE: if (request_valid) begin
                     packet_length <= request_length;
@@ -310,6 +347,37 @@ module mpe_host_controller (
                                 captured_payload[64 +: 32] = 32'd256;
                                 captured_payload[96 +: 32] = 32'd256;
                                 make_response(OK,16,captured_payload);
+                            end
+                            CONFIG_MONITOR: begin
+                                monitor_config <= {settings[95:16],settings[11:0]};
+                                make_response(OK,0,0);
+                            end
+                            ARM_MONITOR: begin
+                                monitor_armed <= first_payload[0];
+                                make_response(OK,0,0);
+                            end
+                            ACK_MONITOR: begin
+                                // The record consumes this pulse on the next
+                                // sampling edge, before READY can be asserted.
+                                monitor_ack <= 1'b1;
+                                make_response(OK,0,0);
+                            end
+                            READ_MONITOR: begin
+                                // Empty records already read zero. Include live
+                                // state in byte 23 even when the slot is empty.
+                                captured_payload[0 +: 1] = record_valid;
+                                captured_payload[8 +: 2] = record_rule;
+                                captured_payload[16 +: 3] = record_hits;
+                                captured_payload[24 +: 8] = record_pins;
+                                captured_payload[32 +: 17] = record_interval;
+                                captured_payload[64 +: 32] = record_timestamp;
+                                captured_payload[96 +: 17] = record_pc[16:0];
+                                captured_payload[128 +: 17] = record_pc[33:17];
+                                captured_payload[160 +: 6] = record_phase;
+                                captured_payload[168 +: 2] = record_running;
+                                captured_payload[176 +: 4] = record_mailbox_counts;
+                                captured_payload[184 +: 2] = {monitor_armed,monitor_configured};
+                                make_response(OK,24,captured_payload);
                             end
                             MAILBOX_STATUS: begin
                                 // A single observation edge for both lanes, indexed by sender.

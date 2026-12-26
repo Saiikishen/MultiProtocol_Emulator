@@ -92,4 +92,4 @@ AI assisted implementation, tests and documentation. Hand-derived
 expectations, independent bus observations, negative tests and bounded
 checks provide separate checks on the model and RTL.
 
-[Previous day](Day16.md) · [Daily index](README.md)
+[Previous day](Day16.md) · [Daily index](README.md) · [Next day](Day18.md)

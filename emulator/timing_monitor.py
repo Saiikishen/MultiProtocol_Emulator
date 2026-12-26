@@ -82,14 +82,14 @@ class MonitorSnapshot:
     mailbox_counts: int
 
 
+@dataclass
 class MonitorRecord:
     """One record independent of arming, rule configuration and core snapshots."""
 
-    def __init__(self):
-        self.reset()
+    snapshot: MonitorSnapshot | None = None
 
     def reset(self):
-        self.snapshot: MonitorSnapshot | None = None
+        self.snapshot = None
 
     def tick(self, events: tuple[Violation, ...], *, pc: int, phase: int, running: int,
              mailbox_counts: int, ack: bool = False) -> MonitorSnapshot | None:

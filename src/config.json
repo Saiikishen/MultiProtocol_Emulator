@@ -17,8 +17,10 @@
   "//": "The soft blockage uses the inner Y edges and the common X span of both banks.",
   "PL_SOFT_OBSTRUCTIONS": [[1304.64, 195.12, 1721.28, 514.08]],
   "PL_TARGET_DENSITY_PCT": 50,
-  "//": "Reserve 24% of global routing capacity. Keep the strict zero-overflow check.",
-  "GRT_ADJUSTMENT": 0.24,
+  "//": "Day 18. The monitor placement left 17 Metal3 overflows at 24%. Keep the strict zero-overflow check.",
+  "GRT_ADJUSTMENT": 0.18,
+  "//": "Use the same OpenROAD thread count locally and on the Tiny Tapeout runner.",
+  "OPENROAD_THREADS": 4,
 
   "//": "CLOCK_PERIOD - Increase this in case you are getting setup time violations.",
   "//": "The value is in nanoseconds, so 20ns == 50MHz.",

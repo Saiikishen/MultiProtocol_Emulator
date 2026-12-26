@@ -2,7 +2,7 @@
 
 The plugin directory supplies a pre-fill database. The matching post-fill
 run supplies OpenSTA violations. Only replay physical pin edits on their
-measured routes. See daily_updates/Day10.md through daily_updates/Day12.md.
+measured routes. See the Day 10–12 and Day 18 physical build notes.
 """
 import argparse
 import json
@@ -25,14 +25,19 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "tools/electrical_targets.json"
 MAILBOX_MANIFEST = ROOT / "tools/mailbox_electrical_targets.json"
 SNAPSHOT_MANIFEST = ROOT / "tools/snapshot_electrical_targets.json"
+MONITOR_MANIFEST = ROOT / "tools/monitor_electrical_targets.json"
 PITCH = 480  # nm
 PORTS = ("ui_in[2]", "ui_in[1]", *(f"uio_in[{i}]" for i in range(8)), "ui_in[0]")
 
 
 def signal_nets(design):
-    """Return DEF signal net terminals, including antenna diodes and top pins."""
+    """Return routed signal and clock terminals, including diodes and top pins."""
     return {name: re.findall(r"\( (\S+) (\S+) \)", body) for name, body in re.findall(
-        r"^    - (\S+) ((?:\( \S+ \S+ \)\s+)+)\+ USE SIGNAL", design, re.M)}
+        r"^    - (\S+) ((?:\( \S+ \S+ \)\s+)+)\+ USE (?:SIGNAL|CLOCK)\b", design, re.M)}
+
+
+def clock_nets(design):
+    return set(re.findall(r"^    - (\S+) (?:\( \S+ \S+ \)\s+)+\+ USE CLOCK\b", design, re.M))
 
 
 def failed_nets(nets, run, manifest):
@@ -118,6 +123,14 @@ def plan(nets, failed, sites, sram_lef):
         driver, = [term for term in terms if term[1] in ("Q", "X", "Y", "Q_N")
                    or term[1].startswith("A_DOUT[")]
         x, y = position(driver)
+        if name.startswith("clknet_"):
+            # All four trunks need the same extra level. Split the 16 clock
+            # buffers on each trunk into two local groups of eight.
+            trunks = {f"clknet_2_{i}_0_clk_regs" for i in range(4)}
+            if (name not in trunks or not trunks.issubset(failed) or len(terms) != 17
+                    or any(t != driver and (not t[0].startswith("clkbuf_6_") or t[1] != "A")
+                           for t in terms)):
+                raise ValueError(f"Unexpected clock tree on {name}")
         for group in groups([t for t in terms if t != driver], position):
             a, b = map(median, zip(*map(position, group)))
             # Bias the repeater toward the SRAM's more restrictive input slew.
@@ -146,7 +159,8 @@ VIEWS = {"def": "def", "odb": "odb", "nl.v": "v", "pnl.v": "pnl.v"}
 
 def select_manifest(step, base="routed", warn=None):
     """Require all four views to match a single pre-fill checkpoint."""
-    candidates = [json.loads(p.read_bytes()) for p in (MANIFEST, MAILBOX_MANIFEST, SNAPSHOT_MANIFEST)]
+    candidates = [json.loads(p.read_bytes()) for p in
+                  (MANIFEST, MAILBOX_MANIFEST, SNAPSHOT_MANIFEST, MONITOR_MANIFEST)]
     for ext, routed_ext in VIEWS.items():
         filename = base + "." + (routed_ext if base == "routed" else ext)
         checksum = digest(step / filename)
@@ -232,6 +246,7 @@ proc edit {num cell x y ori loads} {
     set inst [odb::dbInst_create $block [[ord::get_db] findMaster sg13cmos5l_$cell] d10buf$num]
     set out [odb::dbNet_create $block d10net$num]
     set in [[load_pin {*}[lrange $loads 0 1]] getNet]
+    if {[$in getSigType] eq "CLOCK"} { $out setSigType CLOCK }
     foreach {i t} $loads {
         set pin [load_pin $i $t]
         if {[$pin getNet] ne $in} {error "Unexpected connection"}
@@ -296,6 +311,7 @@ write_verilog -include_pwr_gnd routed.pnl.v
 def verify_signals(original, routed, edits, start=0, diodes=()):
     """Check every signal terminal against the intended one-stage insertions."""
     expected = signal_nets(original)
+    clocks = clock_nets(original)
     pin_net = {term: name for name, terms in expected.items() for term in terms}
     for index, (group, cell, x, y, orientation) in enumerate(edits, start):
         inst = f"d10buf{index}"
@@ -309,6 +325,8 @@ def verify_signals(original, routed, edits, start=0, diodes=()):
             expected[source].remove(term)
         expected[source].append((inst, "A"))
         expected[f"d10net{index}"] = [(inst, "X"), *terms]
+        if source in clocks:
+            clocks.add(f"d10net{index}")
         for term in terms:
             pin_net[term] = f"d10net{index}"
     for index, (inst, pin, x, y, orientation) in enumerate(diodes):
@@ -318,6 +336,8 @@ def verify_signals(original, routed, edits, start=0, diodes=()):
             raise ValueError(f"Missing or misplaced {diode}")
         expected[pin_net[inst, pin]].append((diode, "A"))
     actual = signal_nets(routed)
+    if clock_nets(routed) != clocks:
+        raise ValueError("Clock net classification changed during repair")
     if expected.keys() != actual.keys():
         raise ValueError("Unexpected change in the set of signal nets")
     for name in expected:

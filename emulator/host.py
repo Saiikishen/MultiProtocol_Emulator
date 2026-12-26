@@ -6,6 +6,10 @@ replaced, not an additional image bank promised by the hardware architecture.
 """
 from dataclasses import dataclass, field
 from enum import IntEnum
+import struct
+
+from .model import PHASE_CODES
+from .timing_monitor import RuleConfig
 
 
 VERSION = 1
@@ -32,6 +36,10 @@ class Command(IntEnum):
     READ_SNAPSHOT_EXT = 0x42
     MAILBOX_STATUS = 0x50
     CLEAR_MAILBOXES = 0x51
+    CONFIG_MONITOR = 0x60
+    ARM_MONITOR = 0x61
+    READ_MONITOR = 0x62
+    ACK_MONITOR = 0x63
 
 
 class Status(IntEnum):
@@ -54,8 +62,6 @@ class Status(IntEnum):
     INTERNAL_ERROR = 16  # RTL adapter/control failure; requires reset/reload.
 
 
-PHASE_CODES = {'STOPPED': 0, 'FETCH': 1, 'EXEC': 2, 'LOAD': 3,
-               'WAIT': 4, 'SLEEP': 5}
 WAIT_CODES = {None: 0, 'EVENT': 1, 'TIMEOUT': 2}
 CAUSE_CODES = {'WAIT_TIMEOUT': 1, 'PC_RANGE': 2, 'ILLEGAL_ENCODING': 3,
                'DATA_RANGE': 4, 'OPEN_DRAIN_HIGH': 5, 'PIN_OWNERSHIP': 6,
@@ -109,6 +115,47 @@ def _bytes(value):
     if not isinstance(value, (bytes, bytearray, memoryview)):
         raise TypeError('wire data must be bytes-like')
     return bytes(value)
+
+
+def encode_monitor_config(config: RuleConfig) -> bytes:
+    """Encode the twelve-byte CONFIG_MONITOR payload. Disabled limits are zero."""
+    if not isinstance(config, RuleConfig):
+        raise TypeError('expected RuleConfig')
+    pins = config.pin_a | (config.pin_b << 3) | (config.start_level << 6) | (config.response_level << 7)
+    enabled = ((config.width is not None) | ((config.window is not None) << 1)
+               | ((config.deadline is not None) << 2))
+    if not enabled:
+        raise ValueError('enable at least one monitor rule')
+    return struct.pack('<BB5H', pins, enabled | (config.i2c << 3),
+                       *(config.width or (0, 0)), *(config.window or (0, 0)), config.deadline or 0)
+
+
+def decode_monitor_config(payload: bytes) -> RuleConfig:
+    """Validate all bound pairs before discarding disabled settings."""
+    payload = _bytes(payload)
+    if len(payload) != 12:
+        raise ValueError('CONFIG_MONITOR requires twelve bytes')
+    pins, flags, wmin, wmax, tmin, tmax, deadline = struct.unpack('<BB5H', payload)
+    if flags & 0xf0 or not flags & 7:
+        raise ValueError('invalid monitor enable or reserved bits')
+    if wmin > wmax or tmin > tmax:
+        raise ValueError('monitor minimum exceeds maximum')
+    return RuleConfig(pin_a=pins & 7, pin_b=(pins >> 3) & 7, start_level=(pins >> 6) & 1,
+                      response_level=pins >> 7, i2c=bool(flags & 8),
+                      width=(wmin, wmax) if flags & 1 else None,
+                      window=(tmin, tmax) if flags & 2 else None,
+                      deadline=deadline if flags & 4 else None)
+
+
+def _monitor_payload(machine):
+    """Freeze the saved sample and the two live flags in a single response."""
+    flags = (machine.monitor_config is not None) | (machine.monitor_armed << 1)
+    saved = machine.monitor_record.snapshot
+    if saved is None:
+        return bytes(23) + bytes([flags])
+    return struct.pack('<4B4I4B', 1, saved.rule, saved.hits, saved.pins,
+                       saved.interval, saved.timestamp, saved.pc & 0x1ffff, saved.pc >> 17,
+                       saved.phase, saved.running, saved.mailbox_counts, flags)
 
 
 def _crc16(data, initial):
@@ -250,7 +297,8 @@ class HostEndpoint:
             raise _CommandError(Status.BAD_COMMAND) from exc
         machine = self.machine
         if command in (Command.INFO, Command.START_BOTH, Command.MAILBOX_STATUS,
-                       Command.CLEAR_MAILBOXES):
+                       Command.CLEAR_MAILBOXES, Command.CONFIG_MONITOR, Command.ARM_MONITOR,
+                       Command.READ_MONITOR, Command.ACK_MONITOR):
             _require(request.core == GLOBAL_CORE, Status.BAD_CORE)
         else:
             _require(request.core in (0, 1), Status.BAD_CORE)
@@ -258,6 +306,27 @@ class HostEndpoint:
             _shape(request)
             return bytes([VERSION, 2, MAX_PAYLOAD, 4, 2, 2, 8, 16]) + \
                 machine.program_words.to_bytes(4, 'little') + machine.data_words.to_bytes(4, 'little')
+        if command == Command.CONFIG_MONITOR:
+            _shape(request, 12)
+            _require(not machine.monitor_armed)
+            try:
+                machine.monitor_config = decode_monitor_config(request.payload)
+            except ValueError as exc:
+                raise _CommandError(Status.BAD_FIELDS) from exc
+            return b''
+        if command == Command.ARM_MONITOR:
+            _shape(request, 1)
+            _require(request.payload[0] in (0, 1))
+            _require(not request.payload[0] or machine.monitor_config is not None)
+            machine.arm_monitor(bool(request.payload[0]))
+            return b''
+        if command == Command.READ_MONITOR:
+            _shape(request)
+            return _monitor_payload(machine)
+        if command == Command.ACK_MONITOR:
+            _shape(request)
+            machine.monitor_record.reset()
+            return b''
         if command == Command.MAILBOX_STATUS:
             _shape(request)
             # Capture both counts now, including for a delayed or retried fetch.

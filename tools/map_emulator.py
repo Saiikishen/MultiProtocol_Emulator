@@ -37,10 +37,10 @@ def fetch(name, offline):
     return data.decode()
 
 
-def manifest():
+def manifest(root=ROOT):
     # Accept the template's quoted, one-file-per-line format. Reject unexpected
     # syntax instead of silently dropping an input or passing it to Yosys.
-    info = (ROOT / 'info.yaml').read_text()
+    info = (root / 'info.yaml').read_text()
     top = re.search(r'^  top_module: "(\w+)"$', info, re.M)
     if not top or not re.search(r'^  tiles: "8x4"$', info, re.M):
         raise ValueError('Expected a named top module and the 8x4 footprint')
@@ -51,24 +51,21 @@ def manifest():
     return top[1], ['src/' + item[1] for item in items]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--offline', action='store_true', help='Use cached PDK files only')
-    parser.add_argument('--output', type=Path, default=ROOT / WORK / 'area_screen.json',
-                        help='Write the estimate here. Defaults to the local work directory.')
-    args = parser.parse_args()
-    work = ROOT / WORK
+def map_design(root, offline, *, keep_names=False):
+    """Map one staged RTL tree. Reuse the pinned PDK cache across runs."""
+    work = root / WORK
     work.mkdir(exist_ok=True, parents=True)
-    design, sources = manifest()
+    design, sources = manifest(root)
     inputs = sources + ['info.yaml', 'src/config.json', 'tools/map_emulator.py']
-    hashes = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in inputs}
-    config = json.loads((ROOT / 'src/config.json').read_text())
+    hashes = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in inputs}
+    config = json.loads((root / 'src/config.json').read_text())
     instances = sorted(config['MACROS'][MACRO]['instances'])
 
     # The pinned Liberty has two-space cell blocks. Exclude these masters for
     # both flop and combinational mapping, and verify none survive in the design.
-    raw = fetch(LIB, args.offline)
-    excluded = set(fetch(EXCLUDE, args.offline).split())
+    (ROOT / WORK).mkdir(exist_ok=True, parents=True)
+    raw = fetch(LIB, offline)
+    excluded = set(fetch(EXCLUDE, offline).split())
     filtered = re.sub(r'^  cell \((\w+)\) \{.*?^  \}$',
                       lambda m: '' if m[1] in excluded else m[0], raw, flags=re.M | re.S)
     if any(f'cell ({cell})' in filtered for cell in excluded):
@@ -79,13 +76,13 @@ def main():
         f'read_liberty -lib -ignore_miss_func {lib}',
         'read_verilog -DSYNTHESIS ' + ' '.join(sources),
         f'hierarchy -check -top {design}', f'synth -flatten -noabc -top {design}',
-        f'dfflibmap -liberty {lib}', f'abc -liberty {lib}', 'clean -purge',
+        f'dfflibmap -liberty {lib}', f'abc -liberty {lib}', 'clean' if keep_names else 'clean -purge',
         'check -assert', f'stat -liberty {lib}', f'write_json {WORK.as_posix()}/screen.json',
         f'write_verilog -noattr {WORK.as_posix()}/gate_level_netlist.v',
     ]
     (work / 'screen.ys').write_text('\n'.join(commands) + '\n')
     subprocess.run(['yosys', '-q', '-l', work / 'screen.log', '-s', work / 'screen.ys'],
-                   cwd=ROOT, check=True)
+                   cwd=root, check=True)
     cells = json.loads((work / 'screen.json').read_text())['modules'][design]['cells']
     macros = sorted(name for name, cell in cells.items() if cell['type'] == MACRO)
     if len(macros) != 2 or macros != instances:
@@ -100,7 +97,7 @@ def main():
     # Outline dimensions in microns from the 8x4 DEF and the 512x32 SRAM LEF.
     die = 1724.16 * 710.64
     sram = len(macros) * 416.64 * 191.34
-    result = {
+    return {
         'scope': 'Pre-placement Yosys/ABC area screen of the complete Tiny Tapeout wrapper',
         'design': design, 'source_files_sha256': hashes,
         'yosys': subprocess.check_output(['yosys', '-V'], text=True).strip(),
@@ -116,9 +113,18 @@ def main():
             'No physical, timing, DRC, LVS or shuttle acceptance claim.',
         ],
     }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--offline', action='store_true', help='Use cached PDK files only')
+    parser.add_argument('--output', type=Path, default=ROOT / WORK / 'area_screen.json',
+                        help='Write the estimate here. Defaults to the local work directory.')
+    args = parser.parse_args()
+    result = map_design(ROOT, args.offline)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
-    print(f"{sum(counts.values())} standard cells + {len(macros)} SRAMs occupy "
+    print(f"{result['mapped_standard_cells']} standard cells + {len(result['instance_names'])} SRAMs occupy "
           f"{result['mapped_plus_sram_percent_die']}% of the die by outline. See {args.output}")
 
 

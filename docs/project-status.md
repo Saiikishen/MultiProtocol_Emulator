@@ -1,12 +1,12 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 26 December 2026
+Updated 27 December 2026
 
-**[Day 17](../daily_updates/Day17.md) retains the first timing violation.** The [monitor](timing-monitor.md#first-violation-record) saves the deciding sample and pre-edge state of both cores. A direct RTL test triggered all three records on one edge, then replaced the monitor record while preserving both core records. Connecting the monitor to the chip's synchronized inputs and measuring the combined design are next. The fabrication top is unchanged.
+**[Day 18](../daily_updates/Day18.md) connects the timing monitor to the chip and SPI host.** The [integration tests](monitor-integration.md) checked 30 independent GPIO traces. RTL, mapped and [routed simulations](../reports/day18_routed_gates.json) recorded a 137-tick I2C clock low and preserved the same 11,320 pin samples as the disarmed run. The [local post-fill repair](../reports/day18_gds_repair.json) cleared setup, hold, slew, capacitance and fanout checks at all three corners with 25.531 ns minimum setup slack and 81.3 ps minimum hold slack at 50 ns. Local LVS matched the powered netlist.
 
 **Submission scope after Day 15.** Finish the independent timing monitor and verify it with the existing UART, SPI controller and I2C controller programs. The Modbus RTU server, stateful I2C fault emulator and their recovery demonstration have been removed from the plan. The [CRC example](modbus-crc.md) remains a peer workload. The [simulated I2C target](../emulator/i2c_target.py) remains part of controller verification.
 
-The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. The dedicated mode-0 SPI host interface accepts 17 commands for loading programs, controlling execution and reading results.
+The Tiny Tapeout project now builds the dual-core emulator. Its two programmable engines share a clock and timestamp, implement all 31 provisional instructions and use private SRAM banks. The dedicated mode-0 SPI host interface accepts 21 commands for loading programs, controlling execution, configuring the monitor and reading results.
 
 **[Day 15](../daily_updates/Day15.md) adds a 100 kHz I2C controller.** The [firmware](i2c-controller.md) writes and reads up to 125 bytes each way. It handles repeated START, address and data NACKs and bounded clock stretching. A separate simulated target drives the return data and can hold the clock low.
 
@@ -53,6 +53,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 15, 25 December | Added seven-bit I2C transfers, clock stretching, rejection handling and partial progress reporting. | [Walkthrough](../daily_updates/Day15.md), [I2C guide](i2c-controller.md) and [verification](../reports/day15_verification.json) |
 | Day 16, 25 December | Verified standalone timing rules against synthetic traces and synchronized I2C samples. | [Walkthrough](../daily_updates/Day16.md), [monitor guide](timing-monitor.md) and [verification](../reports/day16_verification.json) |
 | Day 17, 26 December | Added a 109-bit first-violation record. Verified simultaneous causes, retention, independent ACK, wrap and pre-transfer counts with two RTL cores. | [Walkthrough](../daily_updates/Day17.md), [record contract](timing-monitor.md#first-violation-record) and [verification](../reports/day17_verification.json) |
+| Day 18, 26–27 December | Connected the shared GPIO monitor, implemented four SPI commands and compared disarmed and armed I2C transfers in RTL and mapped simulation. | [Walkthrough](../daily_updates/Day18.md), [verification](../reports/day18_verification.json), [matched maps](../reports/day18_area.json), [routed timing](../reports/day18_gds_repair.json) and [post-fill pin tests](../reports/day18_routed_gates.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -72,7 +73,7 @@ Day 6's three GitHub workflows passed at `6551a95c5aa3eafe0d183038870edee3341d5e
 
 The fabrication top has two identical engines sharing a clock and the 32-bit timestamp supplied by `mpe_system`, with private PCs, registers and execution state. The provisional ISA has 31 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe synchronized inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. `mpe_system` resets and gates outputs when disabled, and re-enabling requires configuration and reload. The [Tiny Tapeout wrapper](../src/project.v) connects this system to the chip pins.
 
-The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**. Unused upper data halfwords are padding. UART uses up to 31 TX and 55 RX instructions on separate cores. SPI uses 53 or 56 instructions and up to 254 payload words in one core. The I2C controller uses 158 instructions and all 256 data words at maximum lengths. The monitor record uses 109 register bits and no SRAM words. Recheck final buffer use and integrated area. [Memory study](memory-plan.md)
+The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**. Unused upper data halfwords are padding. UART uses up to 31 TX and 55 RX instructions on separate cores. SPI uses 53 or 56 instructions and up to 254 payload words in one core. The I2C controller uses 158 instructions and all 256 data words at maximum lengths. The monitor record uses 109 register bits and no SRAM words. The [matched maps](../reports/day18_area.json) show a 9.14% standard-cell area increase with the monitor and its host interface. Check final buffer use and the release layout before freezing capacities. [Memory study](memory-plan.md)
 
 The two `RM_IHPSG13_1P_512x32_c2_bm_bist` macros consume 13.01% of the die by outline. The RTL regression pins the functional models to IHP revision `89d42ee6d2fd9b50b86a1aada6fee6673c3e6008`. The physical flow uses the matching SRAM views from the PDK selected by LibreLane 3.1.0rc1. The fast SRAM Liberty corner is characterized at −55 °C and used as a proxy alongside −40 °C standard cells. Review this mixed corner before making frequency claims.
 
@@ -85,20 +86,20 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 | Priority feature | Available now | Remaining acceptance work |
 | --- | --- | --- |
 | F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests | Benchmark against polling and verify the recovery path in complete applications |
-| F2 First-failure records | Each core and the monitor have independent records. Direct RTL tests cover simultaneous failures, priority, wrap and capture on ACK. | SPI access to the monitor record and complete-system acceptance |
-| F3 Independent timing monitor | [Detector and retained record](timing-monitor.md) for three rules on two inputs. Synthetic, I2C replay and direct dual-core tests pass. | Chip integration, host configuration and readback, isolation and physical checks |
+| F2 First-failure records | Both core records and the monitor record support independent SPI reads and ACKs. Tests cover simultaneous causes, priority, wrap and capture on ACK. | Repeat through the pins on the final routed netlist |
+| F3 Independent timing monitor | [Integrated monitor](monitor-integration.md) with three rules, two selectable inputs, SPI control and a 109-bit record. The armed and disarmed I2C pin traces match. | Extend the pin comparison to UART and GPIO SPI. Repeat the checks on the release build. |
 
 | Protocol | Existing evidence | Planned supported profile |
 | --- | --- | --- |
 | UART | [D1](uart.md) covers 8N1, 8E1 and 8N2, independent TX/RX, parity and framing recovery, false starts and timeouts | Measure hardware timing and validate other combinations at the pins |
 | SPI | [Controller firmware](spi-controller.md) in modes 0–3, 8-bit MSB-first duplex transfers and configurable CS setup and hold | Validate with external devices and measure board timing |
-| I2C | [100 kHz controller](i2c-controller.md) with seven-bit addressing, write/read, repeated START, ACK/NACK and bounded clock stretching | Verify monitor behavior on valid transfers, extended clock lows and missing edges. Measure bus timing if hardware is available. |
+| I2C | [100 kHz controller](i2c-controller.md) with seven-bit addressing, write/read, repeated START, ACK/NACK and bounded clock stretching | A stretched read passed with monitoring armed and disarmed. Repeat missing-edge tests with a stalled target at the wrapper. Measure bus timing if hardware is available. |
 
 [UART](uart.md), [SPI](spi-controller.md) and [I2C](i2c-controller.md) have digital simulation evidence. The fixed SPI host port accepts programming commands. Both programmable bus examples currently implement the controller role only. Board validation remains open. I2C at 400 kHz is conditional on measured margins. CAN, USB, Ethernet, additional cores, a history recorder and a large GUI remain outside the current commitment.
 
 ## Remaining checklist
 
-**21 of 36 baseline items complete, 15 open.** The optional final experiment is separate from this count. The monitor record passes direct tests. The two Gate 4 items that require chip and SPI integration remain open.
+**23 of 36 baseline items complete, 13 open.** Gate 4 now includes the monitor on the chip and SPI interface. The optional final experiment is separate from this count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -132,8 +133,8 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 - [x] Define mailbox width, depth, ordering and overflow behavior. The [ISA](isa-v0.1.md) and [host](host-interface.md) contracts cover simultaneous requests at all three occupancies.
 - [x] Add bounded mailbox waits. [Day 11](../daily_updates/Day11.md) tests a waiting receiver one tick after a send, exact timeout edges and a recovery branch two ticks after resolution.
-- [ ] Connect the [first-violation record](timing-monitor.md#first-violation-record) to the chip's synchronized pins, timestamp and execution context. [Day 17](../daily_updates/Day17.md) verifies alignment in a direct testbench.
-- [ ] Integrate monitor configuration, readback and acknowledgment over SPI. Repeat the simultaneous-cause and independent ACK tests through the host pins.
+- [x] Connect the [first-violation record](timing-monitor.md#first-violation-record) to the synchronized pins, timestamp and execution context. [Day 18](../daily_updates/Day18.md) checks timing against independent raw input traces.
+- [x] Integrate [monitor configuration, readback and acknowledgment over SPI](host-interface.md#timing-monitor-commands). The serial tests cover simultaneous causes, independent acknowledgments and a new hit on the monitor ACK edge.
 - [x] Implement [standalone pulse-width, cross-signal-window and missing-event rules](timing-monitor.md) with configurable inputs, explicit arming, limits and latency.
 - [x] Verify [boundary cases](../reports/day16_verification.json) one tick below, at and above each threshold. Distinguish I2C START and STOP from data-phase checks and document sampling uncertainty.
 - [ ] Prove focused invariants where practical. The [bounded checks](../test/core/README.md) cover FIFO count and order, core snapshots and monitor record capture and retention over ten steps. Ownership and wait bounds remain open.
@@ -156,7 +157,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Completion sequence and principal risks
 
-Next, connect the monitor to the shared synchronized input path and measure its synthesized cost alongside both cores and SRAMs. After host integration, compare scheduled GPIO edges with monitoring enabled and disabled. Repeat routing and timing checks and run the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, vary clock stretching across the I2C limit and compare UART and GPIO SPI edges with monitoring enabled and disabled. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

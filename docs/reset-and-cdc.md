@@ -12,14 +12,17 @@ layout at 20 MHz.
   output enables, READY and MISO low. Keep CS high and SCK low during reset.
   Once both controls are high, the first clock shifts a one into stage 0.
   The second raises `system_rst_n` after that edge. The third advances the
-  timestamp from zero to one. Reload the programs and initialize all data
-  they read. Reset invalidates the images without erasing SRAM.
+  timestamp from zero to one. Both reset sources clear monitor settings,
+  arming, pending measurements and all three records. Reload programs,
+  initialize data and configure the monitor again. Reset invalidates
+  images without erasing SRAM.
 - **Reset lint review.** Stage 0 feeds only stage 1. Stage 1 drives the
   internal asynchronous reset tree. The vector-level `SYNCASYNCNET` warning
   groups these distinct roles. Recheck the fanout if either stage changes.
-- **GPIO.** Each input goes through `pin_meta` and `pin_sync`. The second
-  sampled edge updates the value presented to both cores. An instruction
-  sampling on that same edge still sees the previous value. Independent
+- **GPIO.** Each input goes through `pin_meta` and `pin_sync`. A change
+  first sampled on edge N reaches `pin_sync` just after N+1. Both cores
+  and the [monitor](monitor-integration.md) consume it at N+2. The
+  monitor adds no synchronizer or clock domain. Independent
   synchronizers cannot guarantee a coherent byte when several pins change
   together. Hold bus data stable around the sampling event.
 - **SPI.** [mpe_spi_link](../src/mpe_spi_link.v) detects edges only after
@@ -35,6 +38,9 @@ source 1 ps before and 1 ps after a rising edge in separate trials. It
 checks immediate clearing, exact release latency, the first active ticks
 and both GPIO samples across a change from `0xa5` to `0x5a`. The existing
 SPI phase sweep exercises transfers on both sides of a sampling edge.
+The [monitor tests](../test/host/monitor_checks.vh) check that capture
+coincides with two GPIO waits resolving and that disable clears the
+record asynchronously.
 The offsets separate simulator events. They do not measure a physical
 setup or hold interval.
 

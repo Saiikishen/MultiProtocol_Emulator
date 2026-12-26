@@ -6,9 +6,12 @@ It is not RTL, a pad/synchronizer model, or an implementation of the SPI loader.
 from dataclasses import dataclass, field, replace
 
 from .isa import Instruction, Opcode, decode
+from .timing_monitor import MonitorRecord, RuleConfig, TimingMonitor
 
 
 MAILBOX_DEPTH = 2
+PHASE_CODES = {'STOPPED': 0, 'FETCH': 1, 'EXEC': 2, 'LOAD': 3,
+               'WAIT': 4, 'SLEEP': 5}
 
 
 class ModelError(RuntimeError):
@@ -91,6 +94,9 @@ class Machine:
         self.cores = [CoreState(data=[None] * data_words) for _ in range(2)]
         # Indexed by sender. The other core is the sole reader of each FIFO.
         self.mailboxes = [[], []]
+        self.monitor_config: RuleConfig | None = None
+        self._monitor: TimingMonitor | None = None
+        self.monitor_record = MonitorRecord()
         self.cycle = 0
 
     def _core(self, index):
@@ -103,11 +109,39 @@ class Machine:
         return core
 
     def reset(self):
-        """Invalidate both programs, empty the FIFOs and forget RAM contents."""
+        """Clear the monitor, invalidate both programs, empty the FIFOs and forget RAM contents."""
         for core in self.cores:
             core.__dict__.update(CoreState(data=[None] * self.data_words).__dict__)
         self.clear_mailboxes()
+        self.monitor_config = None
+        self._monitor = None
+        self.monitor_record.reset()
         self.cycle = 0
+
+    @property
+    def monitor_armed(self):
+        return self._monitor is not None
+
+    def arm_monitor(self, armed):
+        """Disarming discards edge history and timers but leaves the saved record intact."""
+        if not armed:
+            self._monitor = None
+        elif self._monitor is None:
+            if self.monitor_config is None:
+                raise ValueError('configure the monitor before arming')
+            self._monitor = TimingMonitor(self.monitor_config)
+
+    def _observe(self, inputs):
+        # The shared cycle can be nonzero when armed and continues through wrap.
+        self._monitor.cycle = self.cycle
+        events = self._monitor.tick(inputs)
+        if events:
+            a, b = self.cores
+            sent0, sent1 = self.mailbox_counts
+            self.monitor_record.tick(events, pc=a.pc | (b.pc << 17),
+                                     phase=PHASE_CODES[a.phase] | (PHASE_CODES[b.phase] << 3),
+                                     running=int(a.running) | (b.running << 1),
+                                     mailbox_counts=sent0 | (sent1 << 2))
 
     @property
     def mailbox_counts(self):
@@ -373,6 +407,9 @@ class Machine:
         next_mailboxes = [queue.copy() for queue in self.mailboxes]
         proposals = [self._advance(core, index, inputs, next_mailboxes)
                      for index, core in enumerate(self.cores)]
+        # Observe only after both proposals succeeded, before committing either.
+        if self._monitor is not None:
+            self._observe(inputs)
         self.mailboxes = next_mailboxes
         for core, proposal in zip(self.cores, proposals):
             core.__dict__.update(proposal.__dict__)

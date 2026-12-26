@@ -6,6 +6,7 @@ on:
       - 'test/host/**'
       - 'emulator/**'
       - 'tools/run_host_rtl.py'
+      - 'tools/monitor_traces.py'
       - 'tools/fetch_sram_models.py'
       - 'tools/report_memory.py'
       - '.github/workflows/host.yaml'
@@ -15,6 +16,7 @@ on:
       - 'test/host/**'
       - 'emulator/**'
       - 'tools/run_host_rtl.py'
+      - 'tools/monitor_traces.py'
       - 'tools/fetch_sram_models.py'
       - 'tools/report_memory.py'
       - '.github/workflows/host.yaml'
@@ -29,7 +31,7 @@ jobs:
           python-version: '3.11'
       - name: Install simulation and synthesis tools
         run: sudo apt-get update && sudo apt-get install -y iverilog yosys
-      - name: Check serial programming and dual-core execution with real SRAM
+      - name: Check serial programming, dual-core execution and synchronized monitor decisions
         run: python tools/run_host_rtl.py
       - uses: actions/upload-artifact@v7
         if: always()

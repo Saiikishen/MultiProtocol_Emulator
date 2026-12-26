@@ -1,0 +1,154 @@
+{
+  "scope": "Pre-placement timing screen of the two area maps. Ideal clocks, no routed parasitics, clock tree or physical repairs.",
+  "result": "violations",
+  "tool": "OpenSTA 3.1.0",
+  "image_id": "sha256:95c84e53d1859d0c2a1a766038679845b0cfd215d317785880c909d949818e07",
+  "clock_period_ns": 50,
+  "constraints": "src/mpe.sdc",
+  "commands": [
+    "MAP_VARIANT=day17 MAP_CORNER=typ sta -no_init -exit tools/monitor_timing.tcl",
+    "MAP_VARIANT=day17 MAP_CORNER=fast sta -no_init -exit tools/monitor_timing.tcl",
+    "MAP_VARIANT=day17 MAP_CORNER=slow sta -no_init -exit tools/monitor_timing.tcl",
+    "MAP_VARIANT=integrated MAP_CORNER=typ sta -no_init -exit tools/monitor_timing.tcl",
+    "MAP_VARIANT=integrated MAP_CORNER=fast sta -no_init -exit tools/monitor_timing.tcl",
+    "MAP_VARIANT=integrated MAP_CORNER=slow sta -no_init -exit tools/monitor_timing.tcl"
+  ],
+  "area_report": "reports/day18_area.json",
+  "inputs_sha256": {
+    "src/mpe.sdc": "a65ce47896576b5cca8626fd6d1caaffaf9a17a3d98932b2d3b01310fb15cf54",
+    "tools/monitor_timing.tcl": "52fe7aafc5b33a9d9afd804fadb81ba4450e5ea330d81d107e536c147fffbda5",
+    "reports/day18_area.json": "27e821ac69d9473b851e1060f8faf252ce777e2769d1fc923f2a3b840dcd6560"
+  },
+  "liberty_sha256": {
+    "sg13cmos5l_stdcell_typ_1p20V_25C.lib": "34163f3e7de9f854afac57332ba06f1739b78e7ac35660a8a5ddd39c570124ad",
+    "RM_IHPSG13_1P_512x32_c2_bm_bist_typ_1p20V_25C.lib": "1a7409f75c7107385d01f8b2e9cde5d22ee54e1e914643b70e19833e03f3e9b0",
+    "sg13cmos5l_stdcell_fast_1p32V_m40C.lib": "af12d75a72d19648fa690027d29843fbae550aa91f4e40dd3339c7116d6e425d",
+    "RM_IHPSG13_1P_512x32_c2_bm_bist_fast_1p32V_m55C.lib": "1e88cf828c81de2512d5294d0a3922854cebc8913de9af485f3e7c9fb08c3a42",
+    "sg13cmos5l_stdcell_slow_1p08V_125C.lib": "3ee222c580ba33acb2131ac2bf224ff8ee9700751835b73aaec72b670bb31d3c",
+    "RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib": "f23f9f8c41eff35014189b22a223295b91fd1db9d11655dba68f4591a2ed43e6"
+  },
+  "netlist_sha256": {
+    "day17": "6a20fad16e7672ffb8eeb91eeeeca9754569a6c12e4dc255bffb3f438e7a1de6",
+    "integrated": "8589c076f0b699479c8cf925f3adbcef4d50faf1e314ca4fa42785e719d42815"
+  },
+  "slack_ns": {
+    "day17": {
+      "typ": {
+        "logic": "typ_1p20V_25C",
+        "sram": "typ_1p20V_25C",
+        "top": {
+          "max": 0.695579,
+          "min": -0.548733
+        },
+        "recovery": 15.672035,
+        "register_data": {
+          "max": 12.828189,
+          "min": -0.548733
+        },
+        "removal": -0.057983
+      },
+      "fast": {
+        "logic": "fast_1p32V_m40C",
+        "sram": "fast_1p32V_m55C",
+        "top": {
+          "max": 14.896789,
+          "min": -0.473855
+        },
+        "recovery": 27.294483,
+        "register_data": {
+          "max": 25.319519,
+          "min": -0.473855
+        },
+        "removal": -0.125358
+      },
+      "slow": {
+        "logic": "slow_1p08V_125C",
+        "sram": "slow_1p08V_125C",
+        "top": {
+          "max": -18.097134,
+          "min": -0.699123
+        },
+        "recovery": 0.278586,
+        "register_data": {
+          "max": -3.931593,
+          "min": -0.699123
+        },
+        "removal": 0.073629
+      }
+    },
+    "integrated": {
+      "typ": {
+        "logic": "typ_1p20V_25C",
+        "sram": "typ_1p20V_25C",
+        "top": {
+          "max": -5.267658,
+          "min": -0.546558
+        },
+        "recovery": 10.406773,
+        "register_data": {
+          "max": 5.907488,
+          "min": -0.546558
+        },
+        "removal": -0.057983,
+        "to_record": {
+          "max": 42.771248,
+          "min": 0.027828
+        },
+        "pin_sync_to_record": {
+          "max": 42.814011,
+          "min": 0.112772
+        }
+      },
+      "fast": {
+        "logic": "fast_1p32V_m40C",
+        "sram": "fast_1p32V_m55C",
+        "top": {
+          "max": 11.120769,
+          "min": -0.472011
+        },
+        "recovery": 23.825983,
+        "register_data": {
+          "max": 21.0968,
+          "min": -0.472011
+        },
+        "removal": -0.125358,
+        "to_record": {
+          "max": 44.965988,
+          "min": -0.059243
+        },
+        "pin_sync_to_record": {
+          "max": 44.986378,
+          "min": -0.006747
+        }
+      },
+      "slow": {
+        "logic": "slow_1p08V_125C",
+        "sram": "slow_1p08V_125C",
+        "top": {
+          "max": -26.943748,
+          "min": -0.698194
+        },
+        "recovery": -7.36188,
+        "register_data": {
+          "max": -14.362271,
+          "min": -0.698194
+        },
+        "removal": 0.073629,
+        "to_record": {
+          "max": 38.937469,
+          "min": 0.173737
+        },
+        "pin_sync_to_record": {
+          "max": 39.00037,
+          "min": 0.310515
+        }
+      }
+    }
+  },
+  "interpretation": [
+    "Negative values flag violations. Worst max is reset release through the MISO output path. The unbuffered reset net drives 1638 and 1894 loads respectively.",
+    "The worst min path ends at an SRAM address input in each design. Fast-corner hold to the integrated record also fails on hit feedback and from synchronized GPIO.",
+    "Register data values are the clk path group ending at register data pins. Recovery and removal are the separate asynchronous group.",
+    "The fast corner pairs -40 C standard cells with a -55 C SRAM proxy. Verify with buffered reset and extracted parasitics after placement and routing."
+  ]
+}

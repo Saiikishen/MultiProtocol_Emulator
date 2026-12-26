@@ -57,7 +57,11 @@ module tb_host_faults;
         .wait_result(wait_result), .mailbox_counts(4'd0), .snapshot_valid(snapshot_valid),
         .snapshot_cause(snapshot_cause), .snapshot_pc(snapshot_pc),
         .snapshot_timestamp(snapshot_timestamp), .snapshot_pins(snapshot_pins),
-        .snapshot_mailbox_counts(snapshot_mailbox_counts)
+        .snapshot_mailbox_counts(snapshot_mailbox_counts),
+        .record_valid(1'b0), .record_rule(2'd0), .record_hits(3'd0),
+        .record_interval(17'd0), .record_timestamp(32'd0), .record_pins(8'd0),
+        .record_pc(34'd0), .record_phase(6'd0), .record_running(2'd0),
+        .record_mailbox_counts(4'd0)
     );
 
     always @(posedge clk or negedge rst_n) begin

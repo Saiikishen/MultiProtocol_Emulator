@@ -50,7 +50,25 @@ after `A5` and a NACK after `5A`. Each data and ACK clock has 100 low and
 phase by 37 ticks. The test checks both STARTs, STOP, bus release and the
 absence of any active high drive. Host SPI readback must show the two
 received bytes, one acknowledged write, two completed reads, success
-status and no failure snapshot.
+status and an empty core 0 failure snapshot.
+
+Day 18 repeats that register read with the timing monitor first disarmed
+and then armed. The host overwrites receive and status words before each
+run to expose stale results. The test compares GPIO outputs, output
+enables and resolved bus levels on every tick through 100 ticks after
+STOP. The two traces matched across 11,320 samples in RTL, the
+[pre-placement mapped design](../reports/day18_area.json) and the
+[routed post-fill netlist](../reports/day18_routed_gates.json).
+
+The [SPI monitor commands](../docs/host-interface.md#timing-monitor-commands)
+set a 130-tick upper bound on SCL low. The disarmed read must leave the
+slot empty. The armed read must save WIDTH, interval 137, GPIO `0xfd` and
+core 0 waiting at PC 77. The target resolves the fifth SCL rise between
+clock edges. Two input stages sample it and the monitor captures it on
+the third rising edge. The local runs observed the rise at tick 326,497
+and read the saved timestamp 326,500. The test derives this expectation
+from reset release and observed pin timing on every run. An acknowledgment
+must clear the record while keeping the monitor configured and armed.
 
 Each host SPI window checks reserved outputs, the MISO preamble, response CRC,
 sequence, zero padding and READY consumption. The simulated clock period is

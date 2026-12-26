@@ -1,9 +1,11 @@
 # Architecture contract: provisional implementation
 
-Updated **26 December 2026**. The Tiny Tapeout fabrication top
+Updated **27 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
-cores, their private SRAM banks and the validated serial loader through
-`mpe_system`. [Day 11](../daily_updates/Day11.md) added inter-core transfers.
+cores, their private SRAM banks, the serial loader and the
+[timing monitor](monitor-integration.md) through `mpe_system`. The host supports
+[21 commands](host-interface.md#commands) over the existing SPI pins.
+[Day 11](../daily_updates/Day11.md) added inter-core transfers.
 [Day 12](../daily_updates/Day12.md) records both FIFO counts at failure. The Day 11
 [local timing repair](../reports/day11_gds_repair.json) fixes a short
 SPI input path on the mailbox placement. The internal load edits are specific
@@ -107,8 +109,9 @@ rolled back.
 
 `mpe_system` asserts reset asynchronously and releases it after two system-clock
 edges. It synchronizes programmable inputs and gates outputs during reset or
-disable. Here, `ena=0` is destructive: cores, uploads and responses are reset,
-so re-enabling requires configuration and reload. The [wrapper](../src/project.v)
+disable. Setting `ena=0` resets the cores, uploads, responses, monitor
+configuration and saved records. Re-enabling requires configuration and reload.
+The [wrapper](../src/project.v)
 passes `ena` and `rst_n` through to this reset and output control logic.
 
 ## Three priority features
@@ -127,22 +130,23 @@ counts before any transfers on that edge. The selected
 record bank identifies the source. Tests cover retention,
 independent clearing, wrap and same-edge acknowledgment with capture taking
 priority. MAILBOX_STATUS returns live counts. [READ_SNAPSHOT_EXT](host-interface.md)
-returns the stored counts with the core's record. The [Day 17 monitor](timing-monitor.md#first-violation-record)
-has its own record and direct acknowledgment input. The [three-record bench](../test/core/tb_monitor_cores.v)
+returns the stored counts with the core's record. The [monitor](timing-monitor.md#first-violation-record)
+has its own record and ACK_MONITOR command. The [three-record bench](../test/core/tb_monitor_cores.v)
 checks concurrent captures and independent clearing.
 The standalone cores receive a shared timestamp input; Day 6's enclosing system
 now supplies its 32-bit tick counter. Serial status/snapshot responses capture
 their fields together before response CRC and transmission.
 
-**F3 · Independent two-signal timing monitor.** The [Day 16 detector](timing-monitor.md)
-checks pulse widths, response windows and missing events in standalone RTL.
-It samples two selected signals and excludes SDA transitions during SCL high
-from I2C data checks. The detector and first-violation record sample in
+**F3 · Independent two-signal timing monitor.** The [detector](timing-monitor.md)
+checks pulse widths, response windows and missing events. It shares the
+engines' synchronized GPIO byte and observes two selected lanes. I2C data
+checks ignore SDA transitions while SCL is high. The detector and record sample in
 parallel. When multiple rules fire, the record saves the full mask and
 the interval for the lowest rule ID. It also saves both PCs, phases,
 running flags and pre-transfer FIFO counts alongside the time and pins.
-The fabrication top still needs the monitor and host interface. Repeat
-isolation and physical checks after integration.
+The host can configure, arm, read and acknowledge the monitor while both
+cores run. The [wrapper test](../test/test.py) compares I2C pin traces
+with the monitor disarmed and armed.
 
 ## Decisions still open
 
@@ -150,11 +154,11 @@ The v0.1 encoding, 16-bit datapath and memory mapping now have executable model
 and RTL implementations. They remain provisional until complete firmware and
 physical evidence justify freezing them. Resolve the following:
 
-- Final program sizes, worst-case buffers and monitor storage needs.
+- Final program sizes, worst-case buffers and area for diagnostics.
 - Physical integration of the selected SRAMs, including power connections,
   timing views and available placement/routing margin. Functional read latency
   is tested; macro retention in generic synthesis is not a physical fit result.
-- SPI encoding and validation of monitor configuration, readback and acknowledgment.
+- Monitor isolation during concurrent UART and SPI workloads.
 - Establish physical synchronization margins and external timing constraints
   for the [implemented pin map](pin-map.md).
 - Supply a real host transport driver and validate it against hardware; the
@@ -189,10 +193,11 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-Connect the monitor to the shared synchronized inputs and measure its
-cost with both cores and SRAMs. Recheck routing, power and
-timing after integration. Use measured timing and storage needs to set
-the final capacities and supported rates.
+The [Day 18 routed design](monitor-integration.md#extracted-results)
+includes the monitor, both cores and both SRAMs. It meets the 50 ns target
+at the three local corners with nominal RC extraction. Repeat routing,
+power and timing checks on the submission revision and use the measured
+margins and storage needs to set final capacities and supported rates.
 
 Follow the [development checklist](development.md) and attach source revisions,
 assumptions and evidence to every claimed result.
