@@ -1,6 +1,6 @@
 # Architecture contract: provisional implementation
 
-Updated **25 December 2026**. The Tiny Tapeout fabrication top
+Updated **26 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
 cores, their private SRAM banks and the validated serial loader through
 `mpe_system`. [Day 11](../daily_updates/Day11.md) added inter-core transfers.
@@ -127,8 +127,9 @@ counts before any transfers on that edge. The selected
 record bank identifies the source. Tests cover retention,
 independent clearing, wrap and same-edge acknowledgment with capture taking
 priority. MAILBOX_STATUS returns live counts. [READ_SNAPSHOT_EXT](host-interface.md)
-returns the stored counts with the core's record. Monitor records and
-rule/interval fields remain planned.
+returns the stored counts with the core's record. The [Day 17 monitor](timing-monitor.md#first-violation-record)
+has its own record and direct acknowledgment input. The [three-record bench](../test/core/tb_monitor_cores.v)
+checks concurrent captures and independent clearing.
 The standalone cores receive a shared timestamp input; Day 6's enclosing system
 now supplies its 32-bit tick counter. Serial status/snapshot responses capture
 their fields together before response CRC and transmission.
@@ -136,9 +137,12 @@ their fields together before response CRC and transmission.
 **F3 · Independent two-signal timing monitor.** The [Day 16 detector](timing-monitor.md)
 checks pulse widths, response windows and missing events in standalone RTL.
 It samples two selected signals and excludes SDA transitions during SCL high
-from I2C data checks. It reports all violations on the deciding edge.
-The fabrication top still needs the monitor, its first-violation record and
-host configuration. Repeat isolation and physical checks after integration.
+from I2C data checks. The detector and first-violation record sample in
+parallel. When multiple rules fire, the record saves the full mask and
+the interval for the lowest rule ID. It also saves both PCs, phases,
+running flags and pre-transfer FIFO counts alongside the time and pins.
+The fabrication top still needs the monitor and host interface. Repeat
+isolation and physical checks after integration.
 
 ## Decisions still open
 
@@ -150,7 +154,7 @@ physical evidence justify freezing them. Resolve the following:
 - Physical integration of the selected SRAMs, including power connections,
   timing views and available placement/routing margin. Functional read latency
   is tested; macro retention in generic synthesis is not a physical fit result.
-- Monitor record layout, execution context and priority for simultaneous hits.
+- SPI encoding and validation of monitor configuration, readback and acknowledgment.
 - Establish physical synchronization margins and external timing constraints
   for the [implemented pin map](pin-map.md).
 - Supply a real host transport driver and validate it against hardware; the
@@ -185,8 +189,8 @@ CMOS5L boundary using the real memories and constraints.
 
 ## Next decision sequence
 
-Add the monitor record, test delayed acknowledgment and connect the detector
-to the shared synchronized inputs. Recheck both cores, routing, power and
+Connect the monitor to the shared synchronized inputs and measure its
+cost with both cores and SRAMs. Recheck routing, power and
 timing after integration. Use measured timing and storage needs to set
 the final capacities and supported rates.
 

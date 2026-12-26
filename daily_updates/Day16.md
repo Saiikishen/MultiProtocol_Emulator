@@ -96,4 +96,4 @@ AI assisted the implementation, tests and documentation. Hand-derived
 intervals, independent bus observations, RTL replay and a deliberately
 wrong expectation check the reported behavior.
 
-[Previous day](Day15.md) · [Daily index](README.md)
+[Previous day](Day15.md) · [Daily index](README.md) · [Next day](Day17.md)

@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 16](Day16.md) verifies three standalone timing rules.
-The [monitor guide](../docs/timing-monitor.md) shows how to replay the I2C experiment and interpret each result.
+**Latest update** · [Day 17](Day17.md) captures the first timing violation alongside both core records.
+The [monitor guide](../docs/timing-monitor.md) explains how to replay the I2C experiment and interpret the saved state.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-The next milestone is a retained first-violation record for the monitor. Earlier entries preserve the tests and plans from each day.
+The next milestone is to connect the monitor to the shared synchronized samples and measure the combined design. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -26,3 +26,4 @@ The next milestone is a retained first-violation record for the monitor. Earlier
 | [Day 14](Day14.md) | SPI controller modes 0–3, independent target, programmable timing and concurrent CRC |
 | [Day 15](Day15.md) | Open-drain I2C controller, repeated START, ACK/NACK and bounded clock stretching |
 | [Day 16](Day16.md) | Standalone timing detector, pulse and response boundaries, clock deadlines and I2C phase checks |
+| [Day 17](Day17.md) | First monitor violation, simultaneous core failures, independent acknowledgments and timestamp wrap |

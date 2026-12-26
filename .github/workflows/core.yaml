@@ -43,12 +43,14 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog yosys
       - name: Compare both cores with the Python model and inspect synthesis
         run: python tools/run_core_rtl.py
-      - name: Check standalone timing rules against synthetic and I2C traces
+      - name: Check timing rules and retained records against synthetic and I2C traces
         run: python tools/run_timing_rules.py --output reports/local/core-rtl/timing_rules.json
       - name: Check FIFO ordering and reachability over ten steps
         run: yosys -q -l reports/local/core-rtl/mailbox-formal.log -s test/core/mailbox_formal.ys
       - name: Check first-failure retention and same-edge replacement over ten steps
         run: yosys -q -l reports/local/core-rtl/snapshot-formal.log -s test/core/snapshot_formal.ys
+      - name: Check monitor capture, priority, retention and replacement over ten steps
+        run: yosys -q -l reports/local/core-rtl/monitor-record-formal.log -s test/core/monitor_record_formal.ys
       - uses: actions/upload-artifact@v7
         if: always()
         with:

@@ -22,7 +22,12 @@ module mpe_timing_rules (
     input wire [15:0] deadline,
     output reg [2:0] hits,
     output reg [16:0] width_interval,
-    output reg [16:0] window_interval
+    output reg [16:0] window_interval,
+    // Same decisions before the output registers, for synchronous capture
+    // alongside the timestamp, pins and execution state on this edge.
+    output wire [2:0] decision_hits,
+    output wire [16:0] decision_width,
+    output wire [16:0] decision_window
 );
     // Zero is idle. On the sample after an opening edge the age is one.
     // Keep 65536 distinct from the largest legal upper bound of 65535.
@@ -54,6 +59,10 @@ module mpe_timing_rules (
     wire missing_hit = enable[2] && !expected_edge &&
                        (remaining==1 || (remaining==0 && enter && deadline==0));
 
+    assign decision_hits = armed ? {missing_hit, window_hit, width_hit} : 3'b000;
+    assign decision_width = decision_hits[0] ? width_age : 17'd0;
+    assign decision_window = decision_hits[1] ? window_age : 17'd0;
+
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             sampled <= 1'b0;
@@ -71,9 +80,9 @@ module mpe_timing_rules (
             sampled <= armed;
             prev_a <= a;
             prev_b <= b;
-            hits <= armed ? {missing_hit, window_hit, width_hit} : 3'b000;
-            width_interval <= armed && width_hit ? width_age : 17'd0;
-            window_interval <= armed && window_hit ? window_age : 17'd0;
+            hits <= decision_hits;
+            width_interval <= decision_width;
+            window_interval <= decision_window;
 
             if (!armed || !enable[0] || leave_a)
                 width_age <= 0;

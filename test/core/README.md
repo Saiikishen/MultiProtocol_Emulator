@@ -7,6 +7,7 @@ python3 tools/run_core_rtl.py
 python3 tools/run_timing_rules.py
 yosys -s test/core/mailbox_formal.ys
 yosys -s test/core/snapshot_formal.ys
+yosys -s test/core/monitor_record_formal.ys
 ```
 
 After the pinned IHP models have been fetched, add `--offline` to avoid network
@@ -18,17 +19,47 @@ the SRAM hierarchy or core registers.
 ## Standalone monitor check
 
 The [timing rule runner](../../tools/run_timing_rules.py) uses Icarus and
-Yosys independently of the SRAM tests. It drives [the detector](../../src/mpe_timing_rules.v)
+Yosys independently of the SRAM tests. It drives the [monitor](../../src/mpe_timing_monitor.v)
 from a Python-generated trace with one sample per clock. It compares the
-hit mask and both measured intervals after each rising edge, including
-reset and disarmed cycles. A deliberately wrong reset expectation must
-fail a separate run. Temporary vectors and netlists are discarded.
+hit mask, both measured intervals and all 109 record bits after each rising
+edge, including reset and disarmed cycles. It also checks asynchronous
+clearing before the reset clock edge. Two separate runs must reject a
+false reset hit and a flipped bit in the expected saved FIFO count.
+Temporary vectors and netlists are discarded.
 
 The [testbench](tb_timing_rules.v) receives synthetic cases, deterministic
 random inputs and the synchronized input stream from the Day 15 I2C model.
+Synthetic traces vary both PCs, phases, running flags and counts. I2C
+traces replay the controller model's actual pre-edge context. The last
+five vector fields carry timestamp, ACK, live context, the 63-bit saved
+event and the 46-bit saved context.
 The [monitor guide](../../docs/timing-monitor.md) defines each interval,
 the timing of the result and the I2C phase filter. This test does not
 instantiate the dual-core wrapper. The processor counts below are separate.
+
+## Three independent first-failure records
+
+The [core runner](../../tools/run_core_rtl.py) also runs a
+[hand-scored bench](tb_monitor_cores.v) with two RTL cores, the pinned
+SRAM models and the monitor. The three records share a timestamp and GPIO
+sample. Both engines fail on the same edge as WIDTH and MISSING. The
+bench checks that a late response with ACK replaces only the monitor
+record, that both simultaneous FIFO pops use the old counts for capture,
+and that a later hit leaves the record unchanged. It also tests HALT,
+FIFO clear, independent ACKs, reconfiguration while disarmed and rearming.
+The success marker is `MONITOR_CORES_PASS`. The core synthesis report
+still covers the dual-core design alone.
+
+The [record harness](monitor_record_formal.v) explores ten steps with
+reset asserted on the first step. It leaves all later resets, ACKs,
+masks, intervals and context inputs unconstrained. The first SAT query
+checks clearing, stability, hit priority and coherent capture. The second
+uses `-falsify` to require a witness in which MISSING at timestamp zero
+replaces a WIDTH and WINDOW collision saved at `0xffffffff`. Yosys prints
+`model found: FAIL!` for this expected counterexample to "replacement never
+happens". Both commands must exit successfully. The proof covers the record
+interface. Detector reachability and actual core activity are separate
+simulation checks.
 
 ## What the oracle compares
 
@@ -148,5 +179,5 @@ to have validated image completeness and CRC. The test does not verify serial
 SPI framing, clock-domain crossings, image byte transfer integrity or the final
 Tiny Tapeout pin wrapper. SRAM `FUNCTIONAL` simulation omits characterized timing
 checks; neither the stimulus period nor generic synthesis establishes ASIC
-frequency, area, power or physical feasibility. The independent
-timing monitor and complete protocol stacks remain outside this milestone.
+frequency, area, power or physical feasibility. The monitor still needs
+integration into the fabrication top and serial host.

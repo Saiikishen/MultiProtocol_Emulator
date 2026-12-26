@@ -1,15 +1,16 @@
 # Independent timing monitor
 
-The Day 16 [rule detector](../src/mpe_timing_rules.v) compares two synchronized
-GPIO signals against three configurable rules. It can flag a long clock phase
-even when the protocol transfer succeeds. It has no output path to either
-engine or to the pins.
+The [monitor](../src/mpe_timing_monitor.v) checks two synchronized GPIO signals
+against three configurable rules. It can flag a long clock phase even when a
+protocol transfer succeeds. The [detector](../src/mpe_timing_rules.v) continues
+to report every hit while the [record](../src/mpe_monitor_record.v) holds the
+first violation and both cores' state until acknowledgment.
 
-This is a **standalone RTL block** with a [cycle reference](../emulator/timing_monitor.py).
-The signals, limits and enable bits are module inputs. The current Tiny Tapeout
-top, host commands and ISA do not include the monitor. Registering the first
-violation, connecting the synchronized samples, and exposing configuration and
-readback over SPI are separate integration steps.
+The monitor has a [Python cycle reference](../emulator/timing_monitor.py) and
+two RTL tests. One replays synthetic and I2C samples. The other observes
+both cores and their SRAMs through a synchronous testbench. The monitor
+has no output path to the cores or pins. Configuration and ACK are direct
+inputs. The fabrication top, SPI commands and ISA are unchanged.
 
 ## Try the I2C experiment
 
@@ -26,8 +27,8 @@ through the host model. An independent target stretches only the fifth clock.
 The experiment compares the synchronized inputs, controller outputs, output
 enables, resolved bus, completion counts and core snapshot against a run
 without the observer. The RTL command needs Icarus Verilog, vvp and Yosys.
-It replays those input samples on the standalone block and compares all three
-registered outputs on every tick.
+It replays those input samples and both cores' pre-edge state. The testbench
+compares the live decisions and all 109 saved bits after each edge.
 
 Start with SCL on lane 0 and SDA on lane 1. Allow SCL low phases of 100 through
 130 ticks. Require SCL to rise within 355 ticks. The two limits answer different
@@ -48,6 +49,13 @@ low period plus 255 ticks of permitted stretch for this firmware profile.
 The trace starts at the first instruction fetch. The raw fifth fall occurs
 at tick 1,049 and reaches the sampled input at tick 1,052.
 
+In the 137-tick case the monitor saves WIDTH at tick 1,189. Core 0 is
+waiting at PC 77, core 1 is stopped, both FIFOs are empty and the sampled
+GPIO byte is `0xfd`. The model reads the same record at halt on tick 9,901.
+With SCL held low, the monitor saves MISSING and core 0 independently
+records WAIT_TIMEOUT at tick 1,407. The two records agree on the time
+and pin sample `0xfc`.
+
 ## Signals, arming and timing
 
 Select two distinct pins A and B from synchronized GPIO 0–7. In the planned
@@ -65,8 +73,9 @@ A transition into `start_level` on A opens a measurement. A transition into
 - Elapsed ticks equal the closing sample index minus the opening sample index.
   The latency bound **K = 0 additional clock edges** applies from the decisive
   synchronized sample to the registered output just after that edge. A separate
-  sequential consumer can sample this output on the next edge. The interface
-  must align timestamp, pin and execution context with the original decision.
+  sequential consumer can sample this output on the next edge. The monitor
+  feeds the same combinational decision to the live and retained registers
+  in parallel, so capture requires no delayed copy of the core state.
 
 At 20 MHz a tick is 50 ns. An ideal sampled pulse lasting one tick is visible.
 A physical pulse can fall entirely between samples. Edge quantization, input
@@ -100,9 +109,59 @@ The registered three-bit `hits` mask reports only the current decision.
 Both 17-bit counters saturate at 65,536, meaning **65,536 ticks or longer**.
 This distinguishes an overflow from a valid 65,535-tick measurement.
 MISSING uses its own 16-bit countdown. The Python model uses absolute sample
-indices and exports the low 32 bits of the decision timestamp. Timestamp
-wrap cannot restart an interval. The hardware timestamp and first-violation
-record are still pending.
+indices and exports the low 32 bits of the decision timestamp. The RTL takes
+the common timestamp as an input. Timestamp wrap cannot restart an interval.
+
+## First-violation record
+
+Sample the GPIO byte, timestamp and execution context **before the edge's
+state changes**. A core can advance its PC, stop or transfer a word on the
+same edge. The saved context shows what the core saw when the violation
+occurred. It does not assign blame to either core.
+
+| RTL output | Bits | Meaning |
+| --- | ---: | --- |
+| `record_valid` | 1 | A violation is waiting for acknowledgment |
+| `record_rule` | 2 | Winning rule ID, with zero reserved for an empty slot |
+| `record_hits` | 3 | All rules that fired on the saved sample |
+| `record_interval` | 17 | Winning width, response delay or zero-extended deadline |
+| `record_timestamp` | 32 | Shared tick modulo 2³² |
+| `record_pins` | 8 | Entire synchronized GPIO byte |
+| `record_pc` | 34 | Two 17-bit program counters, including the fallthrough bit |
+| `record_phase` | 6 | Two 3-bit phase codes, STOPPED 0, FETCH 1, EXEC 2, LOAD 3, WAIT 4, SLEEP 5 |
+| `record_running` | 2 | One running bit per core |
+| `record_mailbox_counts` | 4 | Two 2-bit FIFO counts before any pushes or pops, indexed by sender |
+
+Core 0 occupies the low slice of each paired output, as in
+[`mpe_dual_core`](../src/mpe_dual_core.v). The monitor has a dedicated
+record bank. These signal widths describe the RTL interface. SPI byte
+packing remains open.
+
+**Lowest rule ID wins.** WIDTH has priority over WINDOW, then MISSING.
+For example, a retrigger can leave an old response window open while a
+new pulse begins. If a 2-tick pulse and a 4-tick window both violate their
+limits, the record holds mask `011`, ID 1 and interval 2. The live interval
+outputs still report both measurements. Later violations are never queued.
+
+| State before sampling | Monitor ACK | Current hits | Result after sampling |
+| --- | --- | --- | --- |
+| Empty | Either | Any hit | Save the current decision and context |
+| Full | No | Any or none | Hold every field |
+| Full | Yes | Any hit | Replace every field on this edge |
+| Either | Yes | None | Clear every field |
+| Empty | No | None | Stay empty |
+
+Active-low asynchronous reset clears the record and the detector. Disarming
+cancels pending measurements while preserving a saved violation. Changing
+settings while disarmed, rearming, stopping an engine and clearing a FIFO
+also preserve it. Apply `ack` for one sampling edge to acknowledge only the
+monitor. ACK leaves pending measurements and the two core records alone.
+Core acknowledgments cannot clear the monitor.
+
+The [three-record test](../test/core/tb_monitor_cores.v) uses two actual
+RTL cores on the same input and timestamp buses. The [bounded check](../test/core/monitor_record_formal.ys)
+exercises arbitrary masks and context at the record interface. See the
+[test instructions](../test/core/README.md) for commands and assumptions.
 
 ## I2C phase qualification
 
@@ -118,5 +177,6 @@ In I2C mode A is SCL and B is SDA. Set `start_level=0` for falling SCL.
 
 This is a phase filter. It does not decode addresses or determine whether a
 payload is correct. The [independent target](../emulator/i2c_target.py)
-and host readback check those properties. See the [verification record](../reports/day16_verification.json)
-for the input hashes, regression counts and synthesis scope.
+and host readback check those properties. The [Day 16 results](../reports/day16_verification.json)
+cover the original detector. The [Day 17 results](../reports/day17_verification.json)
+include the first-violation record and the three-record test.

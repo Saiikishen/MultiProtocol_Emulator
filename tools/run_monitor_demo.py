@@ -1,5 +1,6 @@
-"""Compare Day 15 controller results with independent I2C timing decisions."""
+"""Compare I2C controller results with timing decisions and retained monitor records."""
 import argparse
+from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
 import sys
@@ -7,11 +8,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from emulator.assembler import assemble
-from emulator.host import CAUSE_CODES, Command, HostClient, HostEndpoint
+from emulator.host import CAUSE_CODES, PHASE_CODES, Command, HostClient, HostEndpoint
 from emulator.i2c import I2C_PINS, controller_source
 from emulator.i2c_target import I2CTarget
 from emulator.model import Machine
-from emulator.timing_monitor import Rule, RuleConfig, TimingMonitor
+from emulator.timing_monitor import MonitorRecord, MonitorSnapshot, Rule, RuleConfig, TimingMonitor, Violation
 from tools.firmware_io import read_words, write_words
 from tools.run_i2c_demo import check_clocks
 
@@ -24,6 +25,25 @@ BUDGET = 12000
 SAMPLE_DELAY = 3
 
 
+@dataclass
+class Trial:
+    target: I2CTarget
+    trace: list[tuple[int, int, int, int]]
+    hits: list[Violation]
+    counts: list[int]
+    snapshot: bytes
+    contexts: list[dict]
+    record: MonitorSnapshot | None
+
+
+def _context(machine):
+    """Read the same pre-transfer buses as the RTL, core 0 in the low bits."""
+    a, b = machine.cores
+    sent0, sent1 = machine.mailbox_counts
+    return dict(pc=a.pc | (b.pc << 17), phase=PHASE_CODES[a.phase] | (PHASE_CODES[b.phase] << 3),
+                running=int(a.running) | (b.running << 1), mailbox_counts=sent0 | (sent1 << 2))
+
+
 def _trial(program, stretch, monitor):
     machine = Machine()
     host = HostClient(HostEndpoint(machine))
@@ -33,11 +53,15 @@ def _trial(program, stretch, monitor):
     host.transact(Command.START, 0)
     target = I2CTarget(0x50, b'\xa5\x5a', stretch_at=PULSE, stretch_ticks=stretch)
     lines = meta = sync = 3
-    trace, hits = [], []
+    trace, hits, contexts = [], [], []
+    record = MonitorRecord()
     for tick in range(BUDGET):
+        contexts.append(_context(machine))
         frame = machine.tick(0xfc | sync)
         if monitor is not None:
-            hits.extend(monitor.tick(frame.inputs, armed=True))
+            events = monitor.tick(frame.inputs)
+            hits.extend(events)
+            record.tick(events, **contexts[-1])
         sync, meta = meta, lines
         lines = target.step(tick, frame.output, frame.oe)
         trace.append((frame.inputs, frame.output, frame.oe, lines))
@@ -60,13 +84,18 @@ def _trial(program, stretch, monitor):
                 or target.read_acks != [True, False] or lines != 3 or any(snapshot)
                 or counts != [1, 2, 0] or read_words(host, 0, 128, 2) != [0xa5, 0x5a]):
             raise RuntimeError('register read or host readback mismatch')
-    return target, trace, hits, counts, snapshot
+    return Trial(target, trace, hits, counts, snapshot, contexts, record.snapshot)
+
+
+def controller_trace(stretch_ticks):
+    """Synchronized pin samples and pre-edge execution context for RTL replay."""
+    trial = _trial(assemble(controller_source(timeout=256)), stretch_ticks, None)
+    return bytes(frame[0] for frame in trial.trace), trial.contexts
 
 
 def controller_samples(stretch_ticks):
     """Synchronized GPIO inputs for a successful read or a clock held past the run budget."""
-    _, trace, _, _, _ = _trial(assemble(controller_source(timeout=256)), stretch_ticks, None)
-    return bytes(frame[0] for frame in trace)
+    return controller_trace(stretch_ticks)[0]
 
 
 def run_demo():
@@ -77,31 +106,44 @@ def run_demo():
                         width=WIDTH, window=(0, 99), deadline=DEADLINE, i2c=True)
     cases = []
     for stretch in (0, 29, 30, 31, 37, 255, 100000):
-        _, baseline, _, baseline_counts, baseline_snapshot = _trial(program, stretch, None)
-        target, trace, hits, counts, snapshot = _trial(program, stretch, TimingMonitor(config))
-        if (baseline, baseline_counts, baseline_snapshot) != (trace, counts, snapshot):
+        baseline = _trial(program, stretch, None)
+        trial = _trial(program, stretch, TimingMonitor(config))
+        if (baseline.trace != trial.trace or baseline.counts != trial.counts or
+                baseline.snapshot != trial.snapshot or baseline.contexts != trial.contexts):
             raise RuntimeError('observing synchronized inputs changed the trace or host results')
 
-        fall = target.falling_ticks[PULSE]
-        rise = target.rising_ticks[PULSE] if stretch < BUDGET else None
+        fall = baseline.target.falling_ticks[PULSE]
+        rise = baseline.target.rising_ticks[PULSE] if stretch < BUDGET else None
         width = rise - fall if rise is not None else None
+        snapshot = trial.snapshot
         timeout = int.from_bytes(snapshot[8:12], 'little') if snapshot[0] else None
         expected = []
         if rise is None:
             decision = fall + SAMPLE_DELAY + DEADLINE
             if timeout != decision:
                 raise RuntimeError('WAIT timeout and SCL watchdog must coincide for this profile')
-            expected.append((Rule.MISSING, DEADLINE, decision, trace[decision][0]))
+            expected.append((Rule.MISSING, DEADLINE, decision, baseline.trace[decision][0]))
         elif width > WIDTH[1]:
             decision = rise + SAMPLE_DELAY
-            expected.append((Rule.WIDTH, width, decision, trace[decision][0]))
-        if [(h.rule, h.interval, h.timestamp, h.pins) for h in hits] != expected:
-            raise RuntimeError(f'stretch {stretch}: expected {expected}, observed {hits}')
-        hit = hits[0] if hits else None
+            expected.append((Rule.WIDTH, width, decision, baseline.trace[decision][0]))
+        if [(h.rule, h.interval, h.timestamp, h.pins) for h in trial.hits] != expected:
+            raise RuntimeError(f'stretch {stretch}: expected {expected}, observed {trial.hits}')
+        # Read only after the controller stops. Score against the unmonitored
+        # run at the independently derived bus decision, not the final state.
+        saved = None if trial.record is None else {**asdict(trial.record), 'rule': trial.record.rule.name}
+        wanted = None
+        if expected:
+            rule, interval, when, pins = expected[0]
+            wanted = dict(rule=rule.name, hits=1 << (rule - 1), interval=interval,
+                          timestamp=when, pins=pins, **baseline.contexts[when])
+        if saved != wanted:
+            raise RuntimeError(f'stretch {stretch}: expected retained {wanted}, observed {saved}')
+        hit = trial.hits[0] if trial.hits else None
         cases.append({
             'stretch_ticks': stretch, 'held_low': rise is None, 'scl_low_ticks': width,
-            'raw_fall_tick': fall, 'raw_rise_tick': rise, 'halt_tick': len(trace) - 1,
-            'controller_result': counts[2], 'wait_timeout_tick': timeout,
+            'raw_fall_tick': fall, 'raw_rise_tick': rise, 'halt_tick': len(trial.trace) - 1,
+            'controller_result': trial.counts[2], 'wait_timeout_tick': timeout,
+            'record_at_halt': saved,
             'hit': None if hit is None else {
                 'rule': hit.rule.name, 'interval': hit.interval, 'timestamp': hit.timestamp, 'pins': hit.pins,
             },
@@ -122,10 +164,11 @@ def main():
     report = run_demo()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='ascii', newline='\n')
-    print('SCL low ticks   Controller result   Monitor')
+    print('SCL low ticks   Controller result   Monitor record at halt')
     for case in report['cases']:
-        hit = case['hit']
-        event = f"{hit['rule']} at tick {hit['timestamp']}" if hit else 'clear'
+        hit = case['record_at_halt']
+        event = (f"{hit['rule']} at tick {hit['timestamp']}, PC0={hit['pc'] & 0x1ffff}, "
+                 f"pins=0x{hit['pins']:02x}") if hit else 'clear'
         low = case['scl_low_ticks'] if not case['held_low'] else 'held'
         print(f"{low!s:<15} {case['controller_result']:<19} {event}")
     print(f"Identical pin traces with and without monitoring. Report in {args.output}")

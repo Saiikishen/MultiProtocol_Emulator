@@ -177,7 +177,9 @@ in each group describe the FIFO sent by core 0. The upper two describe
 the FIFO sent by core 1. READ_SNAPSHOT_EXT returns these counts with the
 same fields as READ_SNAPSHOT. MAILBOX_STATUS still reads the live queues.
 
-The [standalone timing rules](timing-monitor.md) have separate tests.
-Their connection to the two-core system remains open.
+The [monitor](timing-monitor.md) observes these live buses in a
+[direct-control test](../test/core/tb_monitor_cores.v). It shares the
+sample and timestamp with the cores and has a separate acknowledgment.
+Its connection to the fabrication top remains open.
 Physical clock rates, SRAM power connectivity and routed area require
 evidence from the integrated build described in [Day 7](../daily_updates/Day7.md).

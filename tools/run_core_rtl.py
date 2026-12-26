@@ -80,6 +80,18 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
              '-o', str(compiled), *rtl, *[str(model_dir / name) for name in FILES], testbench], 'compile.log')
     simulation = parse_simulation(execute(['vvp', '-n', str(compiled), f'+VECTORS={vector_dir}'],
                                          'simulation.log', timeout=300), vectors)
+
+    # Drive real instructions into both SRAMs. A separate, hand-scored
+    # trace checks monitor and core failures on the very same clock edge.
+    monitor = ['src/mpe_timing_rules.v', 'src/mpe_monitor_record.v', 'src/mpe_timing_monitor.v',
+               'test/core/tb_monitor_cores.v']
+    bench = output / 'monitor_cores.vvp'
+    execute(['iverilog', '-g2012', '-Wall', '-DFUNCTIONAL', '-s', 'tb_monitor_cores',
+             '-o', str(bench), *rtl, *[str(model_dir / name) for name in FILES], *monitor],
+            'monitor_compile.log')
+    if execute(['vvp', '-n', str(bench)], 'monitor_cores.log').strip() != 'MONITOR_CORES_PASS':
+        raise RuntimeError('missing clean three-record simulation result')
+
     netlist = output / 'core_netlist.json'
     script = output / 'core_check.ys'
     quote = lambda path: '"' + str(path).replace('\\', '/').replace('"', '\\"') + '"'
@@ -91,7 +103,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
         + f'write_json {quote(netlist)}\n', encoding='utf-8', newline='\n')
     execute(['yosys', '-s', str(script)], 'structural.log', timeout=300)
     structure = inspect_structure(json.loads(netlist.read_text(encoding='utf-8')))
-    tracked = sorted(set([*rtl, testbench, 'tools/run_core_rtl.py', 'tools/generate_core_vectors.py',
+    tracked = sorted(set([*rtl, testbench, *monitor, 'tools/run_core_rtl.py', 'tools/generate_core_vectors.py',
                           'tools/fetch_sram_models.py', 'tools/report_memory.py',
                           *[str(path.relative_to(ROOT)).replace('\\', '/') for path in ROOT.glob('emulator/*.py')],
                           *[path.relative_to(ROOT).as_posix() for path in ROOT.glob('firmware/examples/*.asm')],
@@ -101,15 +113,19 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
         'ci_source_sha': os.environ.get('GITHUB_SHA'),
         'source_files_sha256': {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in tracked},
         'pdk_models': manifest, 'tools': versions, 'simulation': simulation, 'structure': structure,
+        'monitor_cores': {'status': 'pass', 'bench': 'test/core/tb_monitor_cores.v',
+                          'scope': 'Three concurrent records, FIFO transfers, wrap, replacement and independent ACK'},
         'vector_manifest': vectors, 'commands': commands,
         'limits': ['FUNCTIONAL simulation and generic synthesis do not establish ASIC frequency, area or physical feasibility.',
                    'Control and memory requests are already synchronous; no serial SPI, CRC loader or CDC RTL is included.',
                    'COMMIT trusts the enclosing loader to validate complete image contents and CRC.',
                    'The timestamp is a shared external input; its final system counter is not integrated here.',
-                   'This run bypasses the serial host and Tiny Tapeout wrapper. The independent monitor remains open.']}
+                   'The monitor uses a separate direct-control simulation. Core synthesis excludes the monitor.',
+                   'Both simulations bypass the serial host and Tiny Tapeout wrapper.']}
     (output / 'core_rtl.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f"Core RTL PASS: {simulation['case_count']} cases, {simulation['clock_edges_compared']} edges, "
-          f"{simulation['assertion_checks']} checks; all {len(Opcode)} opcodes; two SRAM macros")
+          f"{simulation['assertion_checks']} checks; all {len(Opcode)} opcodes; two SRAM macros; "
+          "three-record test passed")
     print(f'Wrote {output / "core_rtl.json"}')
     return report
 

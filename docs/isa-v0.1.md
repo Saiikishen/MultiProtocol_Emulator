@@ -147,8 +147,9 @@ The Python load/start/stop APIs provide direct model controls. The separate
 [serial loader](host-rtl.md) validates the image before starting an RTL core.
 The [UART](uart.md), [SPI controller](spi-controller.md) and
 [I2C controller](i2c-controller.md) programs use these instructions.
-The [standalone detector](timing-monitor.md) runs outside the ISA. Its
-failure record and chip integration remain open.
+The [monitor](timing-monitor.md) runs outside the ISA. Its record has a
+separate acknowledgment input. A core's ACK instruction affects only its
+own snapshot. Monitor integration into the chip and SPI host remains open.
 This model covers instruction timing, bounded GPIO and mailbox waits, basic fault capture
 and independent execution. Change/version this contract if real memory latency
 or physical costs require it; do not claim it is frozen for fabrication.

@@ -1,8 +1,8 @@
 """Cycle reference for the independent two-input timing rules.
 
 Observe the same synchronized GPIO byte as the engines. Absolute cycle indices
-are deliberately independent of the RTL's finite interval counters. This layer
-reports every hit, leaving first-failure retention to the record interface.
+are deliberately independent of the RTL's finite interval counters. TimingMonitor
+reports every hit. MonitorRecord retains the first violation and its context.
 """
 from dataclasses import dataclass
 from enum import IntEnum
@@ -65,6 +65,64 @@ class Violation:
     interval: int
     timestamp: int
     pins: int
+
+
+@dataclass(frozen=True)
+class MonitorSnapshot:
+    """The winning rule, full hit mask and pre-edge dual-core state."""
+
+    rule: Rule
+    hits: int
+    interval: int
+    timestamp: int
+    pins: int
+    pc: int
+    phase: int
+    running: int
+    mailbox_counts: int
+
+
+class MonitorRecord:
+    """One record independent of arming, rule configuration and core snapshots."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.snapshot: MonitorSnapshot | None = None
+
+    def tick(self, events: tuple[Violation, ...], *, pc: int, phase: int, running: int,
+             mailbox_counts: int, ack: bool = False) -> MonitorSnapshot | None:
+        """Supply one TimingMonitor.tick result and the context sampled on that edge.
+
+        Core 0 occupies the low bits of each packed bus. FIFO counts are in
+        sender order and precede any transfer on the deciding edge.
+        """
+        _uint('pc', pc, (1 << 34) - 1)
+        _uint('phase', phase, 0x3f)
+        _uint('running', running, 3)
+        _uint('mailbox_counts', mailbox_counts, 0xf)
+        if (mailbox_counts & 3) == 3 or (mailbox_counts >> 2) == 3:
+            raise ValueError('each mailbox holds at most two words')
+        if type(ack) is not bool:
+            raise ValueError('ack must be boolean')
+
+        if self.snapshot is not None and not ack:
+            return self.snapshot
+        if not events:
+            self.snapshot = None
+        else:
+            # Lower rule ID wins, including when ACK frees the slot this tick.
+            winner = min(events, key=lambda event: event.rule)
+            hits = 0
+            for event in events:
+                if (event.timestamp, event.pins) != (winner.timestamp, winner.pins):
+                    raise ValueError('all events must describe the same sample')
+                hits |= 1 << (event.rule - 1)
+            self.snapshot = MonitorSnapshot(winner.rule, hits, winner.interval,
+                                            winner.timestamp, winner.pins,
+                                            pc, phase, running, mailbox_counts)
+        return self.snapshot
 
 
 class TimingMonitor:

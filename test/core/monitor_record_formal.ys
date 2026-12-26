@@ -1,0 +1,9 @@
+# Run from the repository root with yosys -s test/core/monitor_record_formal.ys
+read_verilog -formal src/mpe_monitor_record.v test/core/monitor_record_formal.v
+prep -top monitor_record_formal -flatten
+async2sync
+opt_clean
+# Only the first reset is constrained. Explore every hit mask and context.
+sat -verify -seq 10 -set-at 1 rst_n 0 -prove-asserts
+# Require ACK + MISSING at timestamp zero to replace WIDTH + WINDOW at 0xffffffff.
+sat -falsify -seq 10 -set-at 1 rst_n 0 -prove replaced 0 -show rst_n -show ack -show hits -show timestamp -show saved_hits -show saved_time -show replaced

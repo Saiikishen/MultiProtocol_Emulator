@@ -28,6 +28,18 @@ class MonitorI2CTests(unittest.TestCase):
         })
         self.assertEqual(cases[6]['wait_timeout_tick'], 1407)
 
+        # At all four decisions core 0 is executing the clock wait at PC
+        # 77. Its eventual halt must not be mistaken for the deciding edge.
+        for case in cases:
+            hit = case['hit']
+            saved = case['record_at_halt']
+            if hit is None:
+                self.assertIsNone(saved)
+            else:
+                self.assertGreater(case['halt_tick'], hit['timestamp'])
+                self.assertEqual(saved, {**hit, 'hits': 4 if case['held_low'] else 1,
+                                         'pc': 77, 'phase': 4, 'running': 1, 'mailbox_counts': 0})
+
     def test_every_data_edge_and_no_start_or_stop_edges(self):
         samples = controller_samples(0)
         # A 100-tick minimum deliberately rejects every data transition

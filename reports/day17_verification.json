@@ -1,0 +1,452 @@
+{
+  "scope": "Day 17 local verification of the monitor record and direct three-record simulation. The separate wrapper regression uses the unchanged fabrication manifest.",
+  "base_commit": "2bb30f8c7aa4171dd2f93e5bc34f07ca818a1a66",
+  "record": {
+    "bits": 109,
+    "capture_latency_additional_edges": 0,
+    "priority": [
+      "WIDTH",
+      "WINDOW",
+      "MISSING"
+    ],
+    "retains_full_mask": true,
+    "timing": "Shared pre-edge timestamp, GPIO, both PCs, phases, running flags and FIFO counts",
+    "ack": "Direct monitor ACK clears the record. A coincident hit captures the new decision."
+  },
+  "timing_monitor": {
+    "scope": "Standalone detector and first-violation RTL with synchronized samples and pre-edge context",
+    "status": "pass",
+    "simulation": {
+      "cases": {
+        "directed": 17,
+        "i2c": 7,
+        "phase": 2,
+        "seeded": 128
+      },
+      "seed": "0x5a16",
+      "context_seed": "0x5a17",
+      "rows_including_reset": 294077,
+      "record_actions": {
+        "capture": 705,
+        "retain_on_hit": 945,
+        "replace": 138,
+        "clear": 622
+      },
+      "captures_by_rule": {
+        "WIDTH": 342,
+        "MISSING": 223,
+        "WINDOW": 278
+      },
+      "rule_hits": {
+        "WIDTH": 768,
+        "WINDOW": 590,
+        "MISSING": 483
+      },
+      "i2c_hits_rule_interval_tick": {
+        "i2c_0": [],
+        "i2c_29": [],
+        "i2c_30": [],
+        "i2c_31": [
+          [
+            "WIDTH",
+            131,
+            1183
+          ]
+        ],
+        "i2c_37": [
+          [
+            "WIDTH",
+            137,
+            1189
+          ]
+        ],
+        "i2c_255": [
+          [
+            "WIDTH",
+            355,
+            1407
+          ]
+        ],
+        "i2c_100000": [
+          [
+            "MISSING",
+            355,
+            1407
+          ]
+        ]
+      }
+    },
+    "tools": {
+      "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+      "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+      "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+    },
+    "bad_expectations_rejected": [
+      "reset hit",
+      "saved FIFO count bit"
+    ],
+    "synthesis": {
+      "generic_cells": 1080,
+      "generic_flip_flops": 199
+    },
+    "limits": "No serial host or chip integration. Generic synthesis gives no physical timing or area."
+  },
+  "three_record_simulation": {
+    "status": "pass",
+    "bench": "test/core/tb_monitor_cores.v",
+    "scope": "Three concurrent records, FIFO transfers, wrap, replacement and independent ACK",
+    "simultaneous": {
+      "timestamp": "0xffffffff",
+      "pins": "0x55",
+      "fifo_counts": [
+        2,
+        1
+      ],
+      "core0": "MAILBOX_FULL at PC 2",
+      "core1": "WAIT_TIMEOUT at PC 1",
+      "monitor": {
+        "mask": "101",
+        "winner": "WIDTH",
+        "interval": 2
+      }
+    },
+    "monitor_ack_with_new_hit": {
+      "timestamp": 1,
+      "winner": "WINDOW",
+      "interval": 4,
+      "saved_counts": [
+        2,
+        1
+      ],
+      "live_counts": [
+        1,
+        0
+      ]
+    },
+    "retention": "A subsequent MISSING was ignored. After an ACK, a new MISSING was saved with both cores halted. Clearing queues, acknowledging both cores and rearming with a new deadline preserved it."
+  },
+  "i2c_demo": {
+    "scope": "Day 15 I2C controller and digital monitor model with two synchronized inputs",
+    "clock_hz": 20000000,
+    "width_limits_ticks": [
+      100,
+      130
+    ],
+    "deadline_ticks": 355,
+    "falling_sda_window_ticks": [
+      0,
+      99
+    ],
+    "wire_to_sample_ticks": 3,
+    "pulse_index": 4,
+    "pin_trace_differences": 0,
+    "cases": [
+      {
+        "stretch_ticks": 0,
+        "held_low": false,
+        "scl_low_ticks": 100,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1149,
+        "halt_tick": 9864,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "record_at_halt": null,
+        "hit": null
+      },
+      {
+        "stretch_ticks": 29,
+        "held_low": false,
+        "scl_low_ticks": 129,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1178,
+        "halt_tick": 9893,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "record_at_halt": null,
+        "hit": null
+      },
+      {
+        "stretch_ticks": 30,
+        "held_low": false,
+        "scl_low_ticks": 130,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1179,
+        "halt_tick": 9894,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "record_at_halt": null,
+        "hit": null
+      },
+      {
+        "stretch_ticks": 31,
+        "held_low": false,
+        "scl_low_ticks": 131,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1180,
+        "halt_tick": 9895,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "record_at_halt": {
+          "rule": "WIDTH",
+          "hits": 1,
+          "interval": 131,
+          "timestamp": 1183,
+          "pins": 253,
+          "pc": 77,
+          "phase": 4,
+          "running": 1,
+          "mailbox_counts": 0
+        },
+        "hit": {
+          "rule": "WIDTH",
+          "interval": 131,
+          "timestamp": 1183,
+          "pins": 253
+        }
+      },
+      {
+        "stretch_ticks": 37,
+        "held_low": false,
+        "scl_low_ticks": 137,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1186,
+        "halt_tick": 9901,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "record_at_halt": {
+          "rule": "WIDTH",
+          "hits": 1,
+          "interval": 137,
+          "timestamp": 1189,
+          "pins": 253,
+          "pc": 77,
+          "phase": 4,
+          "running": 1,
+          "mailbox_counts": 0
+        },
+        "hit": {
+          "rule": "WIDTH",
+          "interval": 137,
+          "timestamp": 1189,
+          "pins": 253
+        }
+      },
+      {
+        "stretch_ticks": 255,
+        "held_low": false,
+        "scl_low_ticks": 355,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": 1404,
+        "halt_tick": 10119,
+        "controller_result": 0,
+        "wait_timeout_tick": null,
+        "record_at_halt": {
+          "rule": "WIDTH",
+          "hits": 1,
+          "interval": 355,
+          "timestamp": 1407,
+          "pins": 253,
+          "pc": 77,
+          "phase": 4,
+          "running": 1,
+          "mailbox_counts": 0
+        },
+        "hit": {
+          "rule": "WIDTH",
+          "interval": 355,
+          "timestamp": 1407,
+          "pins": 253
+        }
+      },
+      {
+        "stretch_ticks": 100000,
+        "held_low": true,
+        "scl_low_ticks": null,
+        "raw_fall_tick": 1049,
+        "raw_rise_tick": null,
+        "halt_tick": 1525,
+        "controller_result": 3,
+        "wait_timeout_tick": 1407,
+        "record_at_halt": {
+          "rule": "MISSING",
+          "hits": 4,
+          "interval": 355,
+          "timestamp": 1407,
+          "pins": 252,
+          "pc": 77,
+          "phase": 4,
+          "running": 1,
+          "mailbox_counts": 0
+        },
+        "hit": {
+          "rule": "MISSING",
+          "interval": 355,
+          "timestamp": 1407,
+          "pins": 252
+        }
+      }
+    ]
+  },
+  "python_tests_passed": 208,
+  "bounded_checks": {
+    "monitor_record": {
+      "assertions": "pass",
+      "assertion_depth": 10,
+      "witness": "replaced",
+      "first_witness_step_in_trace": 4
+    },
+    "core_snapshots": {
+      "assertions": "pass",
+      "assertion_depth": 10,
+      "witness": "replaced",
+      "first_witness_step_in_trace": 9
+    },
+    "mailboxes": {
+      "assertions": "pass",
+      "assertion_depth": 10,
+      "witness": "exercised",
+      "first_witness_step_in_trace": 10
+    }
+  },
+  "monitor_formal_scope": "Initial reset only. Rule masks, intervals and context are unconstrained inputs to the record. The second SAT query requires a replacement witness.",
+  "verilator_lint": {
+    "version": "5.020",
+    "passed": [
+      "mpe_timing_monitor",
+      "tt_um_saiikishen_mpe"
+    ]
+  },
+  "processor_regressions": {
+    "core": {
+      "status": "pass",
+      "case_count": 431,
+      "clock_edges_compared": 428374,
+      "assertion_checks": 1285122,
+      "opcodes": 31,
+      "seed": "0x5a17"
+    },
+    "host": {
+      "status": "pass",
+      "case_count": 25,
+      "assertion_checks": 22636
+    },
+    "controller_faults": {
+      "status": "pass",
+      "case_count": 9,
+      "assertion_checks": 1237
+    },
+    "memory": {
+      "status": "pass",
+      "case_count": 10,
+      "assertion_checks": 16209,
+      "randomized_cycles": 500,
+      "seed": "0x1badf00d"
+    },
+    "sram_models_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+    "model_sha256": {
+      "RM_IHPSG13_1P_512x32_c2_bm_bist.v": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+      "RM_IHPSG13_1P_core_behavioral_bm_bist.v": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12"
+    }
+  },
+  "wrapper_rtl": {
+    "status": "pass",
+    "monitor_present": false,
+    "cocotb": "2.0.1",
+    "seed": 1798275741,
+    "test_durations_ns": {
+      "test_serial_dual_core_pins": 10257025,
+      "test_uart_duplex_pins": 11670775,
+      "test_spi_controller_pins": 26186775,
+      "test_i2c_controller_pins": 14046375
+    }
+  },
+  "reproduce_from_repository_root": [
+    "python3 -m unittest discover -s tests",
+    "python3 tools/run_monitor_demo.py",
+    "python3 tools/run_timing_rules.py",
+    "python3 tools/run_core_rtl.py --offline",
+    "python3 tools/run_host_rtl.py --offline",
+    "python3 tools/run_memory_rtl.py --offline",
+    "yosys -s test/core/monitor_record_formal.ys",
+    "yosys -s test/core/snapshot_formal.ys",
+    "yosys -s test/core/mailbox_formal.ys",
+    "verilator --lint-only --Wall --top-module mpe_timing_monitor src/mpe_timing_monitor.v src/mpe_timing_rules.v src/mpe_monitor_record.v",
+    "make -C test lint",
+    "make -C test OFFLINE=yes PWD=.",
+    "python3 -m cocotb_tools.check_results test/results.xml"
+  ],
+  "environment": "WSL Ubuntu 24.04, Python 3.12, cached functional SRAM models. Wrapper simulation used a clean copy of the manifest and test inputs.",
+  "limits": [
+    "The monitor is outside the fabrication manifest and SPI host. The three-record bench uses direct synchronous controls.",
+    "The I2C replay uses model-generated samples and execution state. Integrated isolation, physical timing and board behavior remain open.",
+    "The generic monitor synthesis includes live hit and interval outputs. Separate core synthesis excludes the monitor. No combined area or routing result."
+  ],
+  "source_files_sha256": {
+    ".github/workflows/core.yaml": "63cd40e31f6845e034b1092875e2a4838f13e0d15e45881ff456b320e5d91b04",
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "401d94d4aec2cc78fd801e3cb47bec507545b0a887f34b453b843aaf60a328b8",
+    "emulator/host.py": "9fcf0ed85e21b3437fdb30858804792edb0b9ff1835713007d35f271383b54f8",
+    "emulator/i2c.py": "9029c292a20d50a6d8b69a7efec912f0b57852d69f90c6ae6f060279d985c093",
+    "emulator/i2c_target.py": "2f2f9843de2d3a3470322430b35b9444fea491667312bd99f3fe46cfb3f5061a",
+    "emulator/isa.py": "82c3220ffccde5258f8bbdda4e83270e0e55d32642b950d22aead77904b32f69",
+    "emulator/modbus_crc.py": "7f0eef622afa74b3f495fedac700ed1154060396356d0579a87433f48ab42bcc",
+    "emulator/model.py": "27225969a4c43b5f04a5d3c36481e2f06864e593296dba0544b496bfd9a057fc",
+    "emulator/spi.py": "9e4d23db6bbfba3a38d14a0b3c1d59a88d1506217e51a7444d7cd6080e371e6c",
+    "emulator/spi_target.py": "8d97467ef94649413f097d7a84244c1808524db9833a66c7271688e6b7d4444a",
+    "emulator/timing_monitor.py": "3d32d0ecb4ced24d7b7e326e3620f8bd05cb9a8c5e3c09eac12a9bab0202062f",
+    "emulator/uart.py": "568ec657b2cfd547aa4eb30935cf1aa5827c443ac9b602a199c42a32b7879449",
+    "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
+    "firmware/examples/mailbox_client.asm": "9995e8736484d98528e5049d4b86befe7f81be7c0682a4023c8abef0a9dd50c7",
+    "firmware/examples/mailbox_failure.asm": "a16f8dc322b91a9dee63be826fc9d38ea6e29982f53aa1bb4eda63759d75d9f6",
+    "firmware/examples/mailbox_worker.asm": "f9610c0ebd8b8ba446ba92c2c2b85399acce3a283923ea91b747c3ca431a72c3",
+    "firmware/examples/modbus_crc.asm": "0855bb421fa0430d6f712fa98f8165949081b5365300d7fffd6290206a78b950",
+    "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
+    "firmware/i2c/controller.asm.in": "981381d5c590cc45d54b8afdcfc203f3a9d3a0061cd46a3497af887895837c41",
+    "firmware/spi/controller.asm.in": "97e27f93f22770b4ba1d58f223b8b079c8d5ec47cee5181d728d0938f04da2be",
+    "firmware/uart/rx.asm.in": "226e4e556f9fc2f9a3e3da353dc6c27a12cfa9f600d5b7297afb40b3e4f877dd",
+    "firmware/uart/tx.asm.in": "32aa7f93c81f2ce6c1eb6fdb4cbe08aa2139d26c408939aeaf2b1d9df294613d",
+    "info.yaml": "997206fdf837b3ac6f1aca9ee1dd2956d985ca53ce98b5d20b9bb3dac1a9c64f",
+    "src/mpe_core.v": "14703666871f1afaa4448e826cd18ac1a56821aba1f16a37bbad95cbebeb9507",
+    "src/mpe_core_memory.v": "ef640cb966fcd0b022d46f91dbc05fa23c68221ae91081373de3dfcd9aac21b1",
+    "src/mpe_dual_core.v": "26ce7b7b3ea4bbcf46de4f6b8bc794baaff595464468f796c6c0e1ec620a5948",
+    "src/mpe_dual_memory.v": "d5432ef0691e5ce01c346078387810eb5e824d77dc2217c3d44a7b2052cf7dbc",
+    "src/mpe_host_controller.v": "c544827471e45c8129be07b0e2cf20df27fc774895913ca4de7d9cd78a3f97a8",
+    "src/mpe_monitor_record.v": "628ba7c6385cefc92e545bc72c454fe36c4112550b3f334d49b2d6470ad4a21f",
+    "src/mpe_spi_link.v": "4879dac057367009a14a70ee8fcb3acb15ec75efa9d5567ffd9ff7dd76f4a4ed",
+    "src/mpe_system.v": "131b746efceaff7f855e1e727454e8761a9a8f1b020d5b02afa7063c68ecac3f",
+    "src/mpe_timing_monitor.v": "8a024662cfd854d40504998febfd46a7b33c484c62e166804a0f98df8cef45df",
+    "src/mpe_timing_rules.v": "d2a2e2fce549b639b238ea5f14afbf88bc8bc1678fd9186507b4c5c089a12d07",
+    "src/project.v": "ffb853c00771067b13a99328a25bb36adc59bd2c032cd749b85f60c7e75a3613",
+    "src/sram_bb.v": "5f2d23d0866f36699206a90756927c23e1e6e3353c88596552ac65b55a047252",
+    "test/Makefile": "f91d9b59c3e20fd6419af5054f47a3751e316b3b0d82d569dba8c737124e7ccf",
+    "test/core/mailbox_formal.v": "c5ec01ff12ff1dbdd9dfdc119bffb369555f5892ba8ab8a817d0e7f3a87f5220",
+    "test/core/mailbox_formal.ys": "3443235fb5b0c2db2d126064baa066e5c09227f525c5089b3ac7e1708e67f749",
+    "test/core/monitor_record_formal.v": "ea3b0ef4a85e7aac8dd5911e0107ce126a4347d5dcfed022bf3d38a242d8ba32",
+    "test/core/monitor_record_formal.ys": "34aeb22d205de36b06bb9140ce303af2af0020320a488c281482650a349c253f",
+    "test/core/snapshot_formal.v": "a42eb7d20fba94aaa08fcb94fb2c75bfb556279d4dc5ddfdfc9803c585110ef1",
+    "test/core/snapshot_formal.ys": "34672afbedcdd1cd32da5c8dde378b60a7b6e9bfec7ba7981676c39f2ce06843",
+    "test/core/tb_core.v": "7b177fcaa538a295bbacd6344d2c1eb441c08d60dfc496cfa288f37363fd0796",
+    "test/core/tb_monitor_cores.v": "6ac06a6bf95a16ab751bcc89ac52572fa479b1afe7af8e2857b47c61f23b0fc8",
+    "test/core/tb_timing_rules.v": "914c4fbaff58e34730384958ffb4096dfce0d65215de36068604ab0b5bb32efd",
+    "test/host/cases.json": "608b289127de1dce8d7a133afba725b22f5c1b9c1b79097a4b25f68467ac2fab",
+    "test/host/fault_cases.json": "704436dd15f97aa4ce94fb4a1e06d4fe7bb637c07bb8284762955135df09dd7f",
+    "test/host/tb_host.v": "6729d9fc73eebbc5f82fd3c71695c1ff36c9cc26372210ff2b81181a4eac2d46",
+    "test/host/tb_host_faults.v": "b87761910370070e7b6841f4e50f54dd4903a4fc58005c7971bf1c6f5eca72b6",
+    "test/memory/tb_memory.v": "2a5652889ab2d5a08f47b2498351b5d68d771d8b08d26e0f1e2b229d9333bc26",
+    "test/tb.v": "94977f48fbd4fea69e41b8101f4f65086481f7b3213d3cbe0501be40bc61f99d",
+    "test/test.py": "83306e9d949d006147910c5817a5dde2e65386335b372402dad717e2a7d08fa2",
+    "tests/test_monitor_i2c.py": "c846ab56e252dc2e1032b45137965831c1178521c2dba20cdc4e453260d097ae",
+    "tests/test_monitor_record.py": "7516950cee5e439ba4bb6b1d6b3c503e2d0fabe50aa5b2c73dc67a0a4b5a04c0",
+    "tests/test_timing_monitor.py": "1a7266c22ca82047a1621e63eff45f48c48b6f4951ffe60f71a09c9e628891c2",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/firmware_io.py": "124ced78c002e9452867949800ed69abcfb81d581bf9d069229cb98078de1a8b",
+    "tools/generate_core_vectors.py": "22c5857feaca85d649117ab5e7bf8959da3ba3735e3db85e62bcf2d65e398b67",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/run_core_rtl.py": "52b1834eba92d1fcd1b519111042a154b3496cb051a91d8da706f3b8405e3772",
+    "tools/run_host_rtl.py": "716bb76de4c3b3c2747fbf94d90bd8b4d3838f4ae8ba59bd4fa11a254a7f16ac",
+    "tools/run_i2c_demo.py": "56e84b74dba469269a49ae81b43cb957d1ddd8a9c10ce46a2e04f0768d6219c1",
+    "tools/run_memory_rtl.py": "3444456114f4dd9622a0736e18cedd1118b6005fc3d862897ae255cf3a1d4fa6",
+    "tools/run_monitor_demo.py": "aead30c8cd8d6714f922c7ff9d0cbfd281fa3c3fc7a31989976854fd60fdaa2d",
+    "tools/run_timing_rules.py": "493986bc5b6eca0092e7805e035319cded4cca061950042ab03afbc4da51aa20"
+  }
+}
