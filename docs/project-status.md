@@ -1,6 +1,19 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 27 December 2026
+Updated 28 December 2026
+
+**[Day 19](../daily_updates/Day19.md) checks the monitor during all three protocols.**
+The [pin tests](../test/README.md#compare-monitor-observations-across-rtl-and-gates)
+compare ten pairs of runs with the monitor disarmed and armed. The I2C
+monitor accepts 130 ticks low and flags 131. When the target withholds
+the fifth SCL rise, the monitor and core independently record the same
+timeout tick. The hardware remains at the Day 18 revision.
+
+The [competition answers and supporting tests](submission.md) use the
+[Day 18 commit](https://github.com/Saiikishen/MultiProtocol_Emulator/commit/97d0a8e8f891673a19c8c26650632ea8773db628).
+Its [Tiny Tapeout run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51995363281)
+passed GDS generation, precheck and all four gate-level pin tests.
+Repeat these checks on the revision chosen for submission.
 
 **[Day 18](../daily_updates/Day18.md) connects the timing monitor to the chip and SPI host.** The [integration tests](monitor-integration.md) checked 30 independent GPIO traces. RTL, mapped and [routed simulations](../reports/day18_routed_gates.json) recorded a 137-tick I2C clock low and preserved the same 11,320 pin samples as the disarmed run. The [local post-fill repair](../reports/day18_gds_repair.json) cleared setup, hold, slew, capacitance and fanout checks at all three corners with 25.531 ns minimum setup slack and 81.3 ps minimum hold slack at 50 ns. Local LVS matched the powered netlist.
 
@@ -54,6 +67,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 16, 25 December | Verified standalone timing rules against synthetic traces and synchronized I2C samples. | [Walkthrough](../daily_updates/Day16.md), [monitor guide](timing-monitor.md) and [verification](../reports/day16_verification.json) |
 | Day 17, 26 December | Added a 109-bit first-violation record. Verified simultaneous causes, retention, independent ACK, wrap and pre-transfer counts with two RTL cores. | [Walkthrough](../daily_updates/Day17.md), [record contract](timing-monitor.md#first-violation-record) and [verification](../reports/day17_verification.json) |
 | Day 18, 26–27 December | Connected the shared GPIO monitor, implemented four SPI commands and compared disarmed and armed I2C transfers in RTL and mapped simulation. | [Walkthrough](../daily_updates/Day18.md), [verification](../reports/day18_verification.json), [matched maps](../reports/day18_area.json), [routed timing](../reports/day18_gds_repair.json) and [post-fill pin tests](../reports/day18_routed_gates.json) |
+| Day 19, 28 December | Compared UART, SPI modes 0–3 and I2C with the monitor off and on. Checked the stretch boundary and forced a missing edge. | [Walkthrough](../daily_updates/Day19.md) and [verification](../reports/day19_monitor_isolation.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -87,13 +101,13 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 | --- | --- | --- |
 | F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests | Benchmark against polling and verify the recovery path in complete applications |
 | F2 First-failure records | Both core records and the monitor record support independent SPI reads and ACKs. Tests cover simultaneous causes, priority, wrap and capture on ACK. | Repeat through the pins on the final routed netlist |
-| F3 Independent timing monitor | [Integrated monitor](monitor-integration.md) with three rules, two selectable inputs, SPI control and a 109-bit record. The armed and disarmed I2C pin traces match. | Extend the pin comparison to UART and GPIO SPI. Repeat the checks on the release build. |
+| F3 Independent timing monitor | [Integrated monitor](monitor-integration.md) with three rules, two selectable inputs, SPI control and a 109-bit record. [Pin comparisons](../daily_updates/Day19.md) cover duplex UART, four SPI modes and I2C. | Repeat the comparisons on the release build. Measure physical input margins if hardware is available. |
 
 | Protocol | Existing evidence | Planned supported profile |
 | --- | --- | --- |
 | UART | [D1](uart.md) covers 8N1, 8E1 and 8N2, independent TX/RX, parity and framing recovery, false starts and timeouts | Measure hardware timing and validate other combinations at the pins |
 | SPI | [Controller firmware](spi-controller.md) in modes 0–3, 8-bit MSB-first duplex transfers and configurable CS setup and hold | Validate with external devices and measure board timing |
-| I2C | [100 kHz controller](i2c-controller.md) with seven-bit addressing, write/read, repeated START, ACK/NACK and bounded clock stretching | A stretched read passed with monitoring armed and disarmed. Repeat missing-edge tests with a stalled target at the wrapper. Measure bus timing if hardware is available. |
+| I2C | [100 kHz controller](i2c-controller.md) with seven-bit addressing, write/read, repeated START, ACK/NACK, bounded stretching and a stalled-clock test at the wrapper | Measure bus timing and target recovery if hardware is available. |
 
 [UART](uart.md), [SPI](spi-controller.md) and [I2C](i2c-controller.md) have digital simulation evidence. The fixed SPI host port accepts programming commands. Both programmable bus examples currently implement the controller role only. Board validation remains open. I2C at 400 kHz is conditional on measured margins. CAN, USB, Ethernet, additional cores, a history recorder and a large GUI remain outside the current commitment.
 
@@ -157,7 +171,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Completion sequence and principal risks
 
-Next, vary clock stretching across the I2C limit and compare UART and GPIO SPI edges with monitoring enabled and disabled. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, benchmark native waits against polling with the same input schedules and deadline. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

@@ -7,6 +7,12 @@ set limits, arm the monitor, fetch the first violation and acknowledge it.
 Neither core runs a sampling loop. The monitor has no path to the GPIO drivers,
 instruction control, mailbox requests or SRAM ports. It uses no additional pins.
 
+[Day 19](../daily_updates/Day19.md) extends the pin comparisons to duplex
+UART and all four GPIO SPI modes. It also checks the exact I2C stretch
+limit and a missing SCL rise. The original I2C run below remains the
+first case. See the [cross-check instructions](../test/README.md#compare-monitor-observations-across-rtl-and-gates)
+to compare the ten armed and disarmed pairs across RTL and routed gates.
+
 ## Which clock edge is recorded?
 
 Both cores and the monitor read the **same pre-edge value of `pin_sync`**.

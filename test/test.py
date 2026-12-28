@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: © 2024 Tiny Tapeout
 # SPDX-License-Identifier: Apache-2.0
 """Program the emulator through its external pins in both RTL and gate simulation."""
+from hashlib import sha256
 from pathlib import Path
 import sys
 
@@ -162,6 +163,46 @@ async def test_serial_dual_core_pins(dut):
     assert int(dut.uio_oe.value) == 0
 
 
+def check_isolation(dut, label, baseline, armed, record):
+    """Compare full pin traces before recording a compact result for each run."""
+    assert len(baseline) == len(armed) and baseline and len(baseline) % 3 == 0, label
+    if baseline != armed:
+        i = next(i for i, (a, b) in enumerate(zip(baseline, armed)) if a != b)
+        field = ("output", "enable", "input")[i % 3]
+        raise AssertionError(f"{label} tick {i // 3} {field}: {baseline[i]:02x} != {armed[i]:02x}")
+    assert len(record) == 24 and record[-1] == 3, label
+    dut._log.info("ISOLATION %s samples=%d sha256=%s record=%s", label, len(armed) // 3,
+                  sha256(armed).hexdigest(), record.hex())
+
+
+async def configure_width(host, lane, width):
+    # GPIO 0 is the unused second input. Make a known pulse one tick too
+    # long, so a disconnected or unarmed monitor cannot pass the comparison.
+    settings = bytes([lane, 1, 0, 0]) + (width - 1).to_bytes(2, "little") + bytes(6)
+    assert await host.command(Command.CONFIG_MONITOR, payload=settings) == b""
+
+
+async def check_width(host, trace, first_tick, lane, width, context):
+    """Derive the capture edge from the raw pin samples, without internal probes."""
+    pins = trace[2::3]
+    mask = 1 << lane
+    assert pins[0] & mask
+    start = next(i for i, value in enumerate(pins) if not (value & mask))
+    end = next(i for i in range(start + 1, len(pins)) if pins[i] & mask)
+    assert end - start == width
+    # The pin is sampled on the next rising edge. Two more edges later the
+    # record captures the synchronized byte and pre-transfer core context.
+    decision = (first_tick + end + 3) & 0xffffffff
+    expected = (bytes([1, 1, 1, pins[end]]) + width.to_bytes(4, "little")
+                + decision.to_bytes(4, "little") + context)
+    saved = await host.command(Command.READ_MONITOR)
+    assert saved == expected, f"Expected {expected.hex()}, received {saved.hex()}"
+    assert await host.command(Command.ACK_MONITOR) == b""
+    assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x03"
+    assert await host.command(Command.ARM_MONITOR, payload=b"\x00") == b""
+    return saved
+
+
 def frame_8e1(byte):
     """Reference wire order from the payload alone, independent of the firmware."""
     bits = [(byte >> i) & 1 for i in range(8)]
@@ -180,15 +221,16 @@ async def send_uart(dut, data, ticks):
             await Timer(ticks * CLOCK_NS, unit="ns")
 
 
-async def observe_uart(dut, tx, ticks, rx=None):
+async def observe_uart(dut, tx, ticks, tick_zero_ns, rx=None):
     # Start watching before the host sends START. The reply window alone
     # takes 5120 ticks, longer than two complete frames at this setting.
-    for _ in range(4096):
+    for latency in range(4096):
         await FallingEdge(dut.clk)
         if int(dut.uio_oe.value):
             break
     else:
         raise AssertionError("TX never enabled after start")
+    first_tick = int((get_sim_time(unit="ns") - tick_zero_ns) // CLOCK_NS)
     driver = cocotb.start_soon(send_uart(dut, rx, ticks)) if rx else None
     expected = [1]  # One driven idle bit before the first start bit.
     for byte in tx:
@@ -196,21 +238,27 @@ async def observe_uart(dut, tx, ticks, rx=None):
     trace = bytearray()
     for bit in expected:
         for _ in range(ticks):
-            assert int(dut.uio_oe.value) == 1, f"Unexpected enables at tick {len(trace)}"
+            oe = int(dut.uio_oe.value)
+            assert oe == 1, f"Unexpected enables at tick {len(trace) // 3}"
             level = int(dut.uio_out.value)
-            assert level == bit, f"TX tick {len(trace)} expected {bit}, got {level}"
-            trace.append(level)
+            assert level == bit, f"TX tick {len(trace) // 3} expected {bit}, got {level}"
+            # RX changes 7 ns after a falling edge. Read the input at its
+            # sampling edge so it is paired with the TX level it overlapped.
+            await RisingEdge(dut.clk)
+            trace.extend((level, oe, int(dut.uio_in.value)))
             await FallingEdge(dut.clk)
     assert int(dut.uio_oe.value) == 0, "TX did not release after the last stop bit"
     if driver is not None:
         await driver
-    return trace
+    return trace, first_tick, latency
 
 
 @cocotb.test()
 async def test_uart_duplex_pins(dut):
-    """Load D1 through SPI, then compare TX alone and with independent RX traffic."""
+    """Compare TX alone, concurrent RX and concurrent RX with an armed monitor."""
+    origin = cocotb.start_soon(first_active_edge(dut))
     host = await reset_chip(dut, 0xff)
+    tick_zero_ns = await origin
     baud = 115200
     ticks = bit_ticks(baud)
     assert ticks == 174
@@ -220,38 +268,57 @@ async def test_uart_duplex_pins(dut):
     await host.command(Command.CONFIG_PINS, 1, payload=bytes(2))
     await host.upload(0, tx_source("8E1", baud))
     await host.upload(1, rx_source("8E1", baud))
-    for core, data in enumerate(([len(tx), *tx], [len(rx)] + [0xdead] * len(rx))):
-        payload = b"".join(word.to_bytes(2, "little") for word in data)
-        await host.command(Command.WRITE_DATA, core, count=len(data), payload=payload)
-    await host.command(Command.WRITE_DATA, 1, address=254, count=2, payload=b"\xff" * 4)
-
-    observer = cocotb.start_soon(observe_uart(dut, tx, ticks))
+    payload = b"".join(word.to_bytes(2, "little") for word in [len(tx), *tx])
+    await host.command(Command.WRITE_DATA, 0, count=len(tx) + 1, payload=payload)
+    observer = cocotb.start_soon(observe_uart(dut, tx, ticks, tick_zero_ns))
     await host.command(Command.START, 0)
-    alone = await observer
-    observer = cocotb.start_soon(observe_uart(dut, tx, ticks, rx))
-    await host.command(Command.START_BOTH, payload=bytes(4))
-    status = await host.command(Command.STATUS, 1)
-    assert status[:2] == b"\x01\x01", "Expected a running receiver during STATUS"
-    concurrent = await observer
-    assert concurrent == alone
-    # The second byte must flag parity without losing any subsequent frames.
-    records = await host.command(Command.READ_DATA, 1, address=1, count=len(rx))
-    assert records == bytes.fromhex("93 00 00 01 e7 00 42 00 ff 00")
-    counters = await host.command(Command.READ_DATA, 1, address=254, count=2)
-    assert counters == bytes([0, 0, len(rx), 0])
-    for core in (0, 1):
-        assert await host.command(Command.READ_SNAPSHOT_EXT, core) == bytes(14)
+    alone, _, _ = await observer
+
+    # RX starts with 0x93, whose first data bit ends the one-bit start pulse.
+    await configure_width(host, 1, ticks)
+    for armed in (False, True):
+        if armed:
+            assert await host.command(Command.ARM_MONITOR, payload=b"\x01") == b""
+        # Make a stale result from the preceding transfer fail readback.
+        payload = len(rx).to_bytes(2, "little") + b"\xad\xde" * len(rx)
+        await host.command(Command.WRITE_DATA, 1, count=len(rx) + 1, payload=payload)
+        await host.command(Command.WRITE_DATA, 1, address=254, count=2, payload=b"\xff" * 4)
+        observer = cocotb.start_soon(observe_uart(dut, tx, ticks, tick_zero_ns, rx))
+        await host.command(Command.START_BOTH, payload=bytes(4))
+        status = await host.command(Command.STATUS, 1)
+        assert status[:2] == b"\x01\x01", "Expected a running receiver during STATUS"
+        trace, first_tick, latency = await observer
+        assert trace[::3] == alone[::3], "RX changed TX"
+        # The second byte must flag parity without losing any subsequent frames.
+        records = await host.command(Command.READ_DATA, 1, address=1, count=len(rx))
+        assert records == bytes.fromhex("93 00 00 01 e7 00 42 00 ff 00")
+        counters = await host.command(Command.READ_DATA, 1, address=254, count=2)
+        assert counters == bytes([0, 0, len(rx), 0])
+        for core in (0, 1):
+            assert await host.command(Command.READ_SNAPSHOT_EXT, core) == bytes(14)
+        if not armed:
+            assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x01"
+            baseline, delay = trace, latency
+        else:
+            assert latency == delay, "Monitoring changed UART start latency"
+            # TX fetching PC 17, RX sleeping at PC 22. Both engines running.
+            context = bytes.fromhex("11000000 16000000 29 03 00 03")
+            saved = await check_width(host, trace, first_tick, 1, ticks, context)
+            check_isolation(dut, "uart_8e1", baseline, trace, saved)
 
 
-async def gpio_spi_target(dut, mode, reply, half, setup, hold):
+async def gpio_spi_target(dut, mode, reply, half, setup, hold, tick_zero_ns):
     """Launch MISO and sample MOSI on observed GPIO edges, independent of host SPI."""
-    for _ in range(4096):
+    for latency in range(4096):
         await FallingEdge(dut.clk)
         if int(dut.uio_oe.value):
             break
     else:
         raise AssertionError(f"Mode {mode} never enabled the SPI outputs")
 
+    first_tick = int((get_sim_time(unit="ns") - tick_zero_ns) // CLOCK_NS)
+    trace = bytearray()
+    miso = 1
     idle, phase = divmod(mode, 2)
     total_edges = 16 * len(reply)
     first_edge = half + setup
@@ -260,7 +327,8 @@ async def gpio_spi_target(dut, mode, reply, half, setup, hold):
     received = edges = samples = 0
     for tick in range(deselect + half):
         context = f"mode {mode} tick {tick}"
-        assert int(dut.uio_oe.value) == 0x0b, context
+        oe = int(dut.uio_oe.value)
+        assert oe == 0x0b, context
         pins = int(dut.uio_out.value)
         sck, mosi, cs_n = pins & 1, (pins >> 1) & 1, (pins >> 3) & 1
         assert cs_n == int(tick < half or tick >= deselect), f"CS_N {context}"
@@ -272,8 +340,12 @@ async def gpio_spi_target(dut, mode, reply, half, setup, hold):
             assert mosi == previous_mosi, f"MOSI changed outside shift edge, {context}"
         # In CPHA=0 the target must have bit 7 ready before the first edge.
         if (tick == half and not phase) or (launch and samples < 8 * len(reply)):
-            bit = (reply[samples // 8] >> (7 - samples % 8)) & 1
-            dut.uio_in.value = 0xfb | (bit << 2)
+            miso = (reply[samples // 8] >> (7 - samples % 8)) & 1
+        # Model the pad levels between edges. The monitor sees the same
+        # CS, SCK and MOSI as the peer, alongside the peer's MISO.
+        lines = 0xf0 | (pins & oe) | (miso << 2)
+        dut.uio_in.value = lines
+        trace.extend((pins, oe, lines))
         if sample:
             received = (received << 1) | mosi
             samples += 1
@@ -284,32 +356,51 @@ async def gpio_spi_target(dut, mode, reply, half, setup, hold):
     assert edges == total_edges and samples == 8 * len(reply)
     assert int(dut.uio_oe.value) == 0, "SPI outputs must release after the idle guard"
     dut.uio_in.value = 0xff
-    return received.to_bytes(len(reply), "big")
+    return received.to_bytes(len(reply), "big"), trace, first_tick, latency
 
 
 @cocotb.test()
 async def test_spi_controller_pins(dut):
-    """Program the GPIO SPI controller over the separate mode-0 host port."""
+    """Compare all four GPIO SPI modes with the monitor disarmed and armed."""
+    origin = cocotb.start_soon(first_active_edge(dut))
     host = await reset_chip(dut, 0xff)
+    tick_zero_ns = await origin
     await host.command(Command.CONFIG_PINS, 0, payload=b"\x0b\x00")
     half, setup, hold = 50, 63, 57
     tx, reply = bytes.fromhex("96 03 81"), bytes.fromhex("42 d9 17")
+    # CS stays low across 48 edges, hence 47 half-periods between them.
+    width = setup + (16 * len(tx) - 1) * half + hold
+    await configure_width(host, 3, width)
+    words = [len(tx), *tx]
+    payload = b"".join(v.to_bytes(2, "little") for v in words)
     for mode in range(4):
         await host.upload(0, controller_source(mode, half, setup, hold))
-        words = [len(tx), *tx]
-        await host.command(Command.WRITE_DATA, 0, count=len(words),
-                           payload=b"".join(v.to_bytes(2, "little") for v in words))
-        await host.command(Command.WRITE_DATA, 0, address=255, count=1, payload=b"\xff\xff")
-        assert int(dut.uio_oe.value) == 0
-        # The transfer fits inside the host's START reply window.
-        target = cocotb.start_soon(gpio_spi_target(dut, mode, reply, half, setup, hold))
-        await host.command(Command.START, 0)
-        assert await target == tx, f"Wrong MOSI payload in mode {mode}"
-        data = await host.command(Command.READ_DATA, 0, address=1, count=len(reply))
-        assert data == b"".join(v.to_bytes(2, "little") for v in reply), f"Wrong MISO in mode {mode}"
-        count = await host.command(Command.READ_DATA, 0, address=255, count=1)
-        assert count == len(reply).to_bytes(2, "little")
-        assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
+        for armed in (False, True):
+            if armed:
+                assert await host.command(Command.ARM_MONITOR, payload=b"\x01") == b""
+            # SPI replaces transmitted words in place. Restore them before every START.
+            await host.command(Command.WRITE_DATA, 0, count=len(words), payload=payload)
+            await host.command(Command.WRITE_DATA, 0, address=255, count=1, payload=b"\xff\xff")
+            assert int(dut.uio_oe.value) == 0
+            target = cocotb.start_soon(gpio_spi_target(dut, mode, reply, half, setup, hold, tick_zero_ns))
+            await host.command(Command.START, 0)
+            mosi, trace, first_tick, latency = await target
+            assert mosi == tx, f"Wrong MOSI payload in mode {mode}"
+            data = await host.command(Command.READ_DATA, 0, address=1, count=len(reply))
+            assert data == b"".join(v.to_bytes(2, "little") for v in reply), f"Wrong MISO in mode {mode}"
+            count = await host.command(Command.READ_DATA, 0, address=255, count=1)
+            assert count == len(reply).to_bytes(2, "little")
+            assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
+            if not armed:
+                assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x01"
+                baseline, delay = trace, latency
+            else:
+                assert latency == delay, f"Monitoring changed mode {mode} start latency"
+                # Core 0 in its trailing idle guard. CPHA=0 has three extra instructions.
+                pc = 41 if mode & 1 else 44
+                context = pc.to_bytes(4, "little") + bytes(4) + bytes.fromhex("05 01 00 03")
+                saved = await check_width(host, trace, first_tick, 3, width, context)
+                check_isolation(dut, f"spi_mode{mode}", baseline, trace, saved)
 
 
 async def first_active_edge(dut):
@@ -319,7 +410,7 @@ async def first_active_edge(dut):
     return get_sim_time(unit="ns")
 
 
-async def gpio_i2c_target(dut, target, tick_zero_ns):
+async def gpio_i2c_target(dut, target, tick_zero_ns, stalled):
     """Resolve both open-drain lines between system clock edges, including stretches."""
     trace = bytearray()
     for tick in range(16384):
@@ -333,29 +424,55 @@ async def gpio_i2c_target(dut, target, tick_zero_ns):
         lines = target.step(tick, out, oe)
         trace.extend((out, oe, lines))
         dut.uio_in.value = 0xfc | lines
-        if target.stops:
+        if stalled and len(target.falling_ticks) == 5:
+            elapsed = tick - target.falling_ticks[4]
+            # The fifth address bit is zero. SCL is released after 100 ticks
+            # but held low by the peer. Timeout cleanup releases SDA at +470.
+            if 100 <= elapsed < 470:
+                assert oe == 2 and lines == 0, f"Unexpected stalled drive at +{elapsed}"
+            if elapsed >= 470:
+                assert oe == 0 and lines == 2, "Controller must release both lanes despite held SCL"
+            if elapsed == 512:
+                return trace, first_tick
+        elif target.stops:
             assert lines == 3 and oe == 0, "Both lanes must release at STOP"
             if tick - target.stops[0] >= 100:
                 return trace, first_tick
-    raise AssertionError("I2C STOP not seen within the transfer budget")
+    raise AssertionError("I2C transfer exceeded the observation budget")
 
 
-async def i2c_register_read(dut, host, tick_zero_ns):
+async def i2c_register_read(dut, host, tick_zero_ns, stretch):
     # Overwrite both receive and status slots before each run to catch stale results.
     await host.command(Command.WRITE_DATA, 0, address=128, count=2, payload=b"\xff" * 4)
     await host.command(Command.WRITE_DATA, 0, address=253, count=3, payload=b"\xff" * 6)
 
-    # The bus transaction continues beyond the host's START response window.
-    target = I2CTarget(0x50, b"\xa5\x5a", stretch_at=4, stretch_ticks=37)
-    driver = cocotb.start_soon(gpio_i2c_target(dut, target, tick_zero_ns))
+    # None means the peer holds SCL beyond the observation budget.
+    stalled = stretch is None
+    target = I2CTarget(0x50, b"\xa5\x5a", stretch_at=4, stretch_ticks=16384 if stalled else stretch)
+    driver = cocotb.start_soon(gpio_i2c_target(dut, target, tick_zero_ns, stalled))
     await host.command(Command.START, 0)
     trace, first_tick = await driver
+    rises, falls = target.rising_ticks, target.falling_ticks
+    data = await host.command(Command.READ_DATA, 0, address=128, count=2)
+    results = await host.command(Command.READ_DATA, 0, address=253, count=3)
+    snapshot = await host.command(Command.READ_SNAPSHOT_EXT, 0)
+    if stalled:
+        assert len(target.starts) == 1 and not target.stops
+        assert len(rises) == 4 and len(falls) == 5 and not target.addresses
+        assert data == b"\xff" * 4 and results == bytes.fromhex("00 00 00 00 03 00")
+        # Firmware releases SCL at +100, enters WAIT two ticks later and
+        # times out after 256 more ticks. Check the entire core record.
+        fall = first_tick + falls[4]
+        timeout = (fall + 100 + 2 + 256) & 0xffffffff
+        assert snapshot == (bytes.fromhex("01 01 00 fc 4d000000")
+                            + timeout.to_bytes(4, "little") + bytes(2))
+        return trace, fall, snapshot
+
     assert target.addresses == [0xa0, 0xa1] and target.writes == b"\x23"
     assert target.read_acks == [True, False]
     assert len(target.starts) == 2 and len(target.stops) == 1
 
     # Five 9-clock frames plus a raised SCL for repeated START and one for STOP.
-    rises, falls = target.rising_ticks, target.falling_ticks
     assert len(rises) == len(falls) == 47
     assert falls[0] - target.starts[0] >= 100
     assert target.starts[1] - rises[18] >= 100 and falls[19] - target.starts[1] >= 100
@@ -365,20 +482,18 @@ async def i2c_register_read(dut, host, tick_zero_ns):
         if i in (18, 46):
             assert low_ticks >= 100, f"Short SCL low before repeated START or STOP at {i}"
         else:
-            assert low_ticks == (137 if i == 4 else 100), f"SCL low {i} lasted {low_ticks} ticks"
+            assert low_ticks == (100 + stretch if i == 4 else 100), f"SCL low {i} lasted {low_ticks} ticks"
             assert falls[i + 1] - rise == 100, f"Wrong SCL high time at {i}"
 
-    data = await host.command(Command.READ_DATA, 0, address=128, count=2)
     assert data == bytes.fromhex("a5 00 5a 00")
-    results = await host.command(Command.READ_DATA, 0, address=253, count=3)
     assert results == bytes.fromhex("01 00 02 00 00 00")
-    assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
-    return trace, first_tick + rises[4]
+    assert snapshot == bytes(14)
+    return trace, first_tick + rises[4], snapshot
 
 
 @cocotb.test()
 async def test_i2c_controller_pins(dut):
-    """Compare identical register reads and verify the retained stretch through SPI."""
+    """Test both sides of the inclusive SCL limit, then withhold the fifth rise."""
     origin = cocotb.start_soon(first_active_edge(dut))
     host = await reset_chip(dut, 0xff)
     tick_zero_ns = await origin
@@ -390,21 +505,44 @@ async def test_i2c_controller_pins(dut):
     # 0..99 and clock return within 355. Encode the wire fields independently.
     settings = bytes.fromhex("08 0f 6400 8200 0000 6300 6301")
     assert await host.command(Command.CONFIG_MONITOR, payload=settings) == b""
-    baseline, _ = await i2c_register_read(dut, host, tick_zero_ns)
-    assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x01"
+    for stretch in (37, 29, 30, 31, None):
+        baseline, _, _ = await i2c_register_read(dut, host, tick_zero_ns, stretch)
+        assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x01"
+        if stretch is None:
+            # Release the simulated peer and clear its first timeout before
+            # repeating the same fault with monitoring enabled.
+            dut.uio_in.value = 0xff
+            assert await host.command(Command.ACK_SNAPSHOT, 0) == b""
+            assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == bytes(14)
 
-    assert await host.command(Command.ARM_MONITOR, payload=b"\x01") == b""
-    observed, fifth_rise = await i2c_register_read(dut, host, tick_zero_ns)
-    assert observed == baseline, "Monitoring changed the I2C pin trace"
-
-    # Resolve at the falling edge, then sample into two input stages and
-    # consume on the third rising edge. Core 0 is still at WAIT, PC 77.
-    decision = (fifth_rise + 3) & 0xffffffff
-    expected = (bytes.fromhex("01 01 01 fd 89000000") + decision.to_bytes(4, "little")
-                + bytes.fromhex("4d000000 00000000 04 01 00 03"))
-    saved = await host.command(Command.READ_MONITOR)
-    assert saved == expected, f"Expected {expected.hex()}, received {saved.hex()}"
-    dut._log.info("I2C monitor matched %d samples, fifth rise %d, decision %d, record %s",
-                  len(observed) // 3, fifth_rise, decision, saved.hex())
-    assert await host.command(Command.ACK_MONITOR) == b""
-    assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x03"
+        assert await host.command(Command.ARM_MONITOR, payload=b"\x01") == b""
+        observed, edge, snapshot = await i2c_register_read(dut, host, tick_zero_ns, stretch)
+        saved = await host.command(Command.READ_MONITOR)
+        # The fifth rise closes WIDTH. When held, the fifth fall instead
+        # starts a 355-tick deadline. Both edges take three ticks to reach
+        # the decision logic. Core 0 is still in WAIT at PC 77 in either case.
+        if stretch is None:
+            label = "i2c_stalled"
+            event = bytes.fromhex("01 03 04 fc 63010000")
+            decision = (edge + 3 + 355) & 0xffffffff
+            assert saved[8:12] == snapshot[8:12], "MISSING and WAIT_TIMEOUT must coincide"
+        else:
+            width = 100 + stretch
+            label = f"i2c_{width}"
+            event = bytes.fromhex("01 01 01 fd") + width.to_bytes(4, "little") if width > 130 else None
+            decision = (edge + 3) & 0xffffffff
+        expected = bytes(23) + b"\x03"
+        if event is not None:
+            expected = (event + decision.to_bytes(4, "little")
+                        + bytes.fromhex("4d000000 00000000 04 01 00 03"))
+        assert saved == expected, f"{label}: expected {expected.hex()}, received {saved.hex()}"
+        check_isolation(dut, label, baseline, observed, saved)
+        if stretch == 37:
+            dut._log.info("I2C monitor matched %d samples, fifth rise %d, decision %d, record %s",
+                          len(observed) // 3, edge, decision, saved.hex())
+        assert await host.command(Command.ACK_MONITOR) == b""
+        assert await host.command(Command.READ_MONITOR) == bytes(23) + b"\x03"
+        if stretch is None:
+            # Clearing the monitor must leave the core's own timeout intact.
+            assert await host.command(Command.READ_SNAPSHOT_EXT, 0) == snapshot
+        assert await host.command(Command.ARM_MONITOR, payload=b"\x00") == b""

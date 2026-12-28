@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 18](Day18.md) connects the monitor to both cores' synchronized inputs and makes it accessible over SPI.
-The [integration guide](../docs/monitor-integration.md) covers the pin tests, mapped cost and local timing closure at 50 ns.
+**Latest update** · [Day 19](Day19.md) compares armed and disarmed UART, SPI and I2C transfers.
+The [pin tests](../test/README.md) also check a stalled I2C clock and independent failure records.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, sweep the I2C stretch limit at the pins and extend the armed versus disarmed comparisons to UART and GPIO SPI. Earlier entries preserve the tests and plans from each day.
+Next, benchmark native waits against firmware polling. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -28,3 +28,4 @@ Next, sweep the I2C stretch limit at the pins and extend the armed versus disarm
 | [Day 16](Day16.md) | Standalone timing detector, pulse and response boundaries, clock deadlines and I2C phase checks |
 | [Day 17](Day17.md) | First monitor violation, simultaneous core failures, independent acknowledgments and timestamp wrap |
 | [Day 18](Day18.md) | Synchronized monitor integration, SPI control, I2C pin comparison, mapped cost and routed timing closure |
+| [Day 19](Day19.md) | UART and SPI monitor comparisons, inclusive I2C limits and a missing clock edge |

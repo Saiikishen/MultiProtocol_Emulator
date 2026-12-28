@@ -30,6 +30,14 @@ STATUS during reception. The external sender flips the second parity bit.
 SPI readback must show the error on that byte, three clean subsequent bytes,
 five complete records, no false starts and no core failure snapshots.
 
+Run the duplex exchange once disarmed and again armed. The monitor watches
+RX on GPIO 1. The low start bit of `93` lasts 174 ticks because its first
+data bit is high. Set a 173-tick limit so this valid byte deliberately
+triggers WIDTH. Check the captured edge, both PCs, both phases and flags.
+RX changes 7 ns after a falling clock edge. The test samples RX on the
+following rising edge and compares all 9,744 TX, enable and input samples.
+Both duplex runs must also start driving after the same number of ticks.
+
 The GPIO SPI controller test loads four programs, one per SPI mode, over the
 dedicated mode-0 host port. Core 0 drives SCK, MOSI and active-low CS on GPIO
 0, 1 and 3. The independent target supplies MISO on GPIO 2. It samples
@@ -39,6 +47,15 @@ CS setup and 57 clocks of CS hold. It checks both 50-clock idle guards,
 output release, the three received words, the completion count and the
 absence of a core failure. The GPIO exchange occurs while the host fetches
 the START reply.
+
+In every mode, the target returns the simulated levels of CS, SCK and
+MOSI to the input pins along with MISO. Without that feedback the
+monitor could see an idle select line throughout the exchange. Check the
+active-low CS pulse against an upper limit one tick shorter than the
+expected width. At the default settings the pulse spans 2,470 ticks.
+Compare all 2,570 samples per mode, including both idle guards, and the
+delay to the first enabled output. Restore the outgoing bytes before
+each START because the firmware overwrites them with received data.
 
 The I2C controller test configures GPIO 0 (SCL) and GPIO 1 (SDA) as
 open-drain outputs. A [simulated target](../emulator/i2c_target.py) resolves
@@ -69,6 +86,18 @@ the third rising edge. The local runs observed the rise at tick 326,497
 and read the saved timestamp 326,500. The test derives this expectation
 from reset release and observed pin timing on every run. An acknowledgment
 must clear the record while keeping the monitor configured and armed.
+
+Day 19 repeats the armed and disarmed reads with 29, 30 and 31 extra
+ticks on the fifth clock. Low intervals of 129 and 130 must leave the
+slot empty. At 131 only WIDTH must fire. All successful transfers must
+return the same two bytes. The firmware WAIT timeout stays at 256 ticks.
+
+The final pair withholds the fifth rise. Check the monitor's MISSING
+record and the core's WAIT_TIMEOUT independently. Both timestamps must
+equal the fifth falling edge plus 358 ticks. The controller must release
+both lines at +470 while the target keeps SCL low. A monitor ACK must
+leave the core record intact. The host releases the simulated target
+and acknowledges the disarmed run's timeout before repeating the fault.
 
 Each host SPI window checks reserved outputs, the MISO preamble, response CRC,
 sequence, zero padding and READY consumption. The simulated clock period is
@@ -107,3 +136,84 @@ The GL build uses the submitted netlist, CMOS5L cell models and the two
 functional SRAM views. It excludes project RTL. Power connectivity needs
 separate checks on the powered netlist and layout. Inspect the pin-only waveform
 from the test directory with `gtkwave tb.fst tb.gtkw`.
+
+## Compare monitor observations across RTL and gates
+
+Use the default firmware settings and separate fresh build directories.
+Capture the complete Make output including the Icarus compile command.
+For example, from a clean checkout in Bash with the gate netlist and
+PDK set up as described above, run the following.
+
+```sh
+set -eo pipefail
+mkdir -p reports/local/day19
+make -C test PWD=. 2>&1 | tee reports/local/day19/rtl.log
+python3 -m cocotb_tools.check_results test/results.xml
+make -C test PWD=. GATES=yes 2>&1 | tee reports/local/day19/gates.log
+python3 -m cocotb_tools.check_results test/results.xml
+python3 tools/compare_monitor_pins.py --rtl reports/local/day19/rtl.log \
+    --gates reports/local/day19/gates.log
+```
+
+The [comparator](../tools/compare_monitor_pins.py) accepts either a single
+log or a list of fresh filtered runs for each view. The four pin tests
+must each pass once per view. Each `ISOLATION` line represents a direct
+byte comparison of armed and disarmed traces inside the testbench.
+Across views, the script compares sample counts, SHA-256 hashes of the
+traces and every byte of the 24-byte monitor replies. Check the XML and
+the netlist checksum separately. See the [Day 19 results](../reports/day19_monitor_isolation.json)
+for the exact local build. Keep edited firmware experiments separate.
+
+## Try a different protocol without changing RTL
+
+The [request and acknowledgment example](../firmware/examples/request_ack.asm)
+is four instructions. Core 0 raises REQ on GPIO 0, waits for ACK on GPIO 1
+for up to 16 ticks, lowers REQ and halts. A timeout also saves a record.
+The [simulated peer](try_handshake.py) replies on the first run and stays
+silent on the second. The test only observes external pins and SPI replies.
+
+Use Linux with Python 3.11 or later, Make and Icarus Verilog. From the
+repository root in a virtual environment, run these commands. The first
+build fetches the pinned SRAM models. Use `OFFLINE=yes` with a populated
+cache.
+
+```sh
+python3 -m pip install -r test/requirements.txt
+make -C test PWD=. COCOTB_TEST_MODULES=try_handshake
+python3 -m cocotb_tools.check_results test/results.xml
+```
+
+The [pin host](test.py) assembles the file, assigns output ownership,
+sends the image and its CRC through the simulated mode-0 SPI port and
+starts the same image twice. Look for these lines in the log.
+
+```text
+ACK=True, REQ high for 11 ticks, cause=0
+ACK=False, REQ high for 20 ticks, cause=1
+```
+
+With no ACK, WAIT executes two ticks after REQ rises. Sixteen more ticks
+reach the deadline and the next PIN takes two ticks. SPI reads back
+`WAIT_TIMEOUT` at PC 1. HALT releases the pin in both runs.
+
+To change the deadline, edit `WAIT 1, HIGH, 16` to `WAIT 1, HIGH, 24`.
+Rerun the Make command. The original expectation should fail with
+`Expected 20 ticks, measured 28`. In `try_handshake.py`, change
+`(False, 20)` to `(False, 28)` and run again. Both runs should pass.
+The early reply still takes 11 ticks. For a different exchange, edit the
+firmware and specify the peer behavior and expected pin timing separately.
+
+This optional example is separate from the four default pin tests.
+For the [SPI controller](../docs/spi-controller.md), change
+`half, setup, hold = 50, 63, 57` to `100, 63, 57` in
+`test_spi_controller_pins` in [test.py](test.py). At 20 MHz, this changes
+SCK from 200 kHz to 100 kHz. The following command assembles the
+[template](../firmware/spi/controller.asm.in) and uploads each mode in turn.
+
+```sh
+make -C test PWD=. COCOTB_TEST_FILTER=test_spi_controller_pins
+python3 -m cocotb_tools.check_results test/results.xml
+```
+
+Run edits in a scratch copy so the original regression stays reproducible.
+Both examples use the simulated SPI pins. They require no physical board.

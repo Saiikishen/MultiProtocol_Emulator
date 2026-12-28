@@ -100,4 +100,4 @@ AI assisted design, implementation, tests, measurements and documentation.
 Explicit edge schedules, pin observations, deliberately incorrect expectations
 and bounded checks provide independent checks on the model and RTL.
 
-[Previous day](Day17.md) · [Daily index](README.md)
+[Previous day](Day17.md) · [Daily index](README.md) · [Next day](Day19.md)

@@ -1,6 +1,6 @@
 # Architecture contract: provisional implementation
 
-Updated **27 December 2026**. The Tiny Tapeout fabrication top
+Updated **28 December 2026**. The Tiny Tapeout fabrication top
 [`tt_um_saiikishen_mpe`](../src/project.v) instantiates the two programmable
 cores, their private SRAM banks, the serial loader and the
 [timing monitor](monitor-integration.md) through `mpe_system`. The host supports
@@ -145,8 +145,10 @@ parallel. When multiple rules fire, the record saves the full mask and
 the interval for the lowest rule ID. It also saves both PCs, phases,
 running flags and pre-transfer FIFO counts alongside the time and pins.
 The host can configure, arm, read and acknowledge the monitor while both
-cores run. The [wrapper test](../test/test.py) compares I2C pin traces
-with the monitor disarmed and armed.
+cores run. The [wrapper test](../test/test.py) compares UART, all four
+GPIO SPI modes and I2C with the monitor disarmed and armed. The
+[stalled-clock experiment](../daily_updates/Day19.md) exercises independent
+monitor and core records on the same clock edge.
 
 ## Decisions still open
 
