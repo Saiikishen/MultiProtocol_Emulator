@@ -91,4 +91,4 @@ AI assisted test development, inspection of results and documentation.
 under identical input schedules. Measure code size, detection latency,
 deadline behavior and missed events.
 
-[Previous day](Day18.md) · [Daily index](README.md)
+[Previous day](Day18.md) · [Daily index](README.md) · [Next day](Day20.md)

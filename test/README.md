@@ -164,6 +164,53 @@ traces and every byte of the 24-byte monitor replies. Check the XML and
 the netlist checksum separately. See the [Day 19 results](../reports/day19_monitor_isolation.json)
 for the exact local build. Keep edited firmware experiments separate.
 
+## Compare WAIT and polling
+
+From the repository root in Bash, use the Python environment described
+above. The first command exports the three standalone assembly files,
+checks the instruction samples against an independent schedule and
+reproduces the [reference measurements](../reports/day20_wait_benchmark.json).
+
+```sh
+set -eo pipefail
+out=reports/local/day20
+python3 tools/run_wait_benchmark.py --program-dir "$out/programs" --output "$out/model.json"
+cmp reports/day20_wait_benchmark.json "$out/model.json"
+make -C test PWD=. COCOTB_TEST_MODULES=benchmark_wait \
+  COCOTB_RESULTS_FILE="../$out/rtl.xml" 2>&1 | tee "$out/rtl.log"
+python3 -m cocotb_tools.check_results "$out/rtl.xml"
+python3 tools/run_wait_benchmark.py --rtl-log "$out/rtl.log" --output "$out/rtl-checked.json"
+```
+
+The [pin test](benchmark_wait.py) uploads one batch per method and
+runs it twice, alone and alongside the GPIO 2 pulse program. Look for
+six `BENCH` lines, 259 trials each. The bench checks every output and
+enable bit, including idle gaps and the peer waveform. The log checker
+compares SHA-256 hashes of the scheduled synchronized stimulus followed
+by the observed enable and output bytes. Retain the Make compile line
+and the cocotb summary. A partial run, a stale log from the wrong build
+or a mismatch fails the check. See the [timing table](../daily_updates/Day20.md)
+for definitions and limits.
+
+For a local LibreLane route, supply its run directory and matching
+CMOS5L PDK root. Use Icarus 13 or add `--icarus-prefix` with the path
+to its extracted `usr` directory. The [runner](../tools/run_routed_gates.py)
+checks the route metrics and both SRAM instances, then prints the path
+to a fresh simulation log. Use that path for `GATE_LOG` below.
+
+```sh
+python3 tools/run_routed_gates.py "$RUN_DIRECTORY" --pdk-root "$PDK_ROOT" \
+  --wait-benchmark --output "$out/gates.json"
+python3 tools/run_wait_benchmark.py --rtl-log "$out/rtl.log" --gate-log "$GATE_LOG" \
+  --output "$out/both-checked.json"
+cmp reports/day20_wait_benchmark.json "$out/both-checked.json"
+```
+
+The [RTL workflow](../.github/workflows/test.yaml) runs the RTL comparison
+separately before the standard four wrapper tests. The Tiny Tapeout
+gate workflow still runs those four tests. The optional benchmark on
+the local post-fill netlist has its [own report](../reports/day20_routed_gates.json).
+
 ## Try a different protocol without changing RTL
 
 The [request and acknowledgment example](../firmware/examples/request_ack.asm)

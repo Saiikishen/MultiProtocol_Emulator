@@ -72,26 +72,26 @@ and [serial host tests](https://github.com/Saiikishen/MultiProtocol_Emulator/act
 
 ## Candidate update for question 2
 
-The [Day 19 tests](../daily_updates/Day19.md) extend the coverage beyond
-the published Day 18 answers above. Use this 87-word alternative once
-the submission revision includes the [comparison report](../reports/day19_monitor_isolation.json)
-and the same checks have passed on that revision.
+Use this 87-word alternative once the submission revision passes the
+[monitor comparisons](../test/README.md#compare-monitor-observations-across-rtl-and-gates)
+and the [WAIT benchmark](../test/README.md#compare-wait-and-polling).
+The current evidence is in the [Day 19 comparison](../reports/day19_monitor_isolation.json)
+and [Day 20 routed test](../reports/day20_routed_gates.json).
 
-We tested three capabilities through the pins at 20 MHz in RTL and routed simulation (test/test.py, reports/day19_monitor_isolation.json).
+In 20 MHz RTL and routed simulations, native WAIT caught 64/64 one-tick pulses across 64 arrival times. Counted polling caught 8 and unrolled polling caught 16. Running the second core changed no response times (test/benchmark_wait.py, reports/day20_wait_benchmark.json).
 
-The I2C monitor accepted 130 ticks low and flagged 131 even though the read returned the right bytes.
+Arming the monitor left 68,278 paired samples unchanged across UART, SPI and I2C. It flagged a 131-tick I2C clock low even when the data was correct.
 
-Arming the monitor left all 68,278 paired samples unchanged across duplex UART, four SPI modes and five I2C cases.
+When a clock edge never arrived, the monitor and core recorded the same timeout tick (test/test.py, reports/day19_monitor_isolation.json).
 
-When the target withheld a clock edge, the monitor and core independently timestamped the same timeout. Clearing the monitor preserved the core record.
-
-Board timing and recovery of a physical target remain untested.
+Physical pulse capture and board timing remain untested.
 
 ## Before submitting a later revision
 
 - Run the [pin tests](../test/README.md) from a clean checkout, including
   the editable example. The new [request and acknowledgment exercise](../test/README.md#try-a-different-protocol-without-changing-rtl)
-  is separate from the four tests in the Day 18 GitHub run.
+  and the [WAIT benchmark](../test/README.md#compare-wait-and-polling)
+  are separate from the four tests in the Day 18 GitHub run.
 - Repeat GDS, precheck, gate simulation and the [verification commands](monitor-integration.md#reproduce-locally)
   for the proposed revision. Check the actual result counts, clock margins
   and any limitations before updating the answers.

@@ -41,6 +41,21 @@ class CoreEvidenceTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     passing_times(xml)
 
+    def test_gate_wait_benchmark_requires_its_own_single_passing_case(self):
+        with TemporaryDirectory() as directory:
+            xml = Path(directory) / 'results.xml'
+            case = '<testcase name="compare_wait_pins" sim_time_ns="45"/>'
+            xml.write_text(f'<testsuite>{case}</testsuite>')
+            self.assertEqual(passing_times(xml, wait_benchmark=True), {'compare_wait_pins': 45})
+            with self.assertRaises(ValueError):
+                passing_times(xml)
+            for body in ('', case * 2, case.replace('compare_wait_pins', 'test_uart_duplex_pins'),
+                         case.replace('/>', '><skipped/></testcase>'),
+                         case.replace('/>', '><failure/></testcase>')):
+                xml.write_text(f'<testsuite>{body}</testsuite>')
+                with self.subTest(body=body), self.assertRaises(ValueError):
+                    passing_times(xml, wait_benchmark=True)
+
     def test_complete_expected_cases_edges_and_opcode_coverage_are_required(self):
         manifest = {'cases': [{'name': 'arithmetic'}, {'name': 'timing'}],
                     'total_ticks': 42, 'executed_opcodes': list(range(31))}

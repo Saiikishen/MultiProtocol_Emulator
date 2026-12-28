@@ -2,6 +2,12 @@
 
 Updated 28 December 2026
 
+**[Day 20](../daily_updates/Day20.md) compares WAIT with two polling programs.**
+Through the [wrapper pins](../test/README.md#compare-wait-and-polling),
+WAIT caught all 64 one-tick pulses. Counted polling caught eight and
+unrolled polling caught 16. Running the second core changed no result
+or response tick in the comparison.
+
 **[Day 19](../daily_updates/Day19.md) checks the monitor during all three protocols.**
 The [pin tests](../test/README.md#compare-monitor-observations-across-rtl-and-gates)
 compare ten pairs of runs with the monitor disarmed and armed. The I2C
@@ -68,6 +74,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 17, 26 December | Added a 109-bit first-violation record. Verified simultaneous causes, retention, independent ACK, wrap and pre-transfer counts with two RTL cores. | [Walkthrough](../daily_updates/Day17.md), [record contract](timing-monitor.md#first-violation-record) and [verification](../reports/day17_verification.json) |
 | Day 18, 26–27 December | Connected the shared GPIO monitor, implemented four SPI commands and compared disarmed and armed I2C transfers in RTL and mapped simulation. | [Walkthrough](../daily_updates/Day18.md), [verification](../reports/day18_verification.json), [matched maps](../reports/day18_area.json), [routed timing](../reports/day18_gds_repair.json) and [post-fill pin tests](../reports/day18_routed_gates.json) |
 | Day 19, 28 December | Compared UART, SPI modes 0–3 and I2C with the monitor off and on. Checked the stretch boundary and forced a missing edge. | [Walkthrough](../daily_updates/Day19.md) and [verification](../reports/day19_monitor_isolation.json) |
+| Day 20, 28 December | Compared native WAIT, counted polling and unrolled polling with an idle and active peer. | [Walkthrough](../daily_updates/Day20.md), [measurements](../reports/day20_wait_benchmark.json) and [routed run](../reports/day20_routed_gates.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -99,7 +106,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 | Priority feature | Available now | Remaining acceptance work |
 | --- | --- | --- |
-| F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests | Benchmark against polling and verify the recovery path in complete applications |
+| F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests. [Polling comparison](../daily_updates/Day20.md) with 64 onset phases. | Verify the recovery path in complete applications |
 | F2 First-failure records | Both core records and the monitor record support independent SPI reads and ACKs. Tests cover simultaneous causes, priority, wrap and capture on ACK. | Repeat through the pins on the final routed netlist |
 | F3 Independent timing monitor | [Integrated monitor](monitor-integration.md) with three rules, two selectable inputs, SPI control and a 109-bit record. [Pin comparisons](../daily_updates/Day19.md) cover duplex UART, four SPI modes and I2C. | Repeat the comparisons on the release build. Measure physical input margins if hardware is available. |
 
@@ -113,7 +120,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Remaining checklist
 
-**23 of 36 baseline items complete, 13 open.** Gate 4 now includes the monitor on the chip and SPI interface. The optional final experiment is separate from this count.
+**24 of 36 baseline items complete, 12 open.** Gate 6 includes the wait, concurrency and diagnostic measurements. The optional final experiment is separate from this count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -163,7 +170,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 ### Gate 6 Package a reproducible submission
 
 - [ ] Preserve deterministic seeds, independent scoreboards and adversarial tests; missing responses, illegal unknowns and exceeded deadlines must fail the regression.
-- [ ] Benchmark native waits versus polling and concurrent versus isolated programs; report actual code size, latency, jitter and diagnostic overhead without assumed speedup.
+- [x] Measure [WAIT versus polling and concurrent versus isolated programs](../daily_updates/Day20.md), including code size, latency and jitter. Record [monitor effects on the bus](../daily_updates/Day19.md) and [mapped area overhead](monitor-integration.md#mapped-cost).
 - [ ] Perform FPGA/bench validation if hardware is available; otherwise clearly label its absence and provide independent RTL/gate-level evidence.
 - [ ] Finish the architecture/ISA, memory, host, reset, diagnostics and protocol documentation; include examples, known limitations and AI verification disclosure.
 - [ ] Retain licenses and vendor provenance; package final GDS/precheck evidence, netlists, constraints, tool versions and checksums for the submitted revision.
@@ -171,7 +178,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Completion sequence and principal risks
 
-Next, benchmark native waits against polling with the same input schedules and deadline. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, exercise the SPI host, peer and monitor simultaneously. Check mailbox order, stop and restart, deadline behavior and timestamp wrap under load. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

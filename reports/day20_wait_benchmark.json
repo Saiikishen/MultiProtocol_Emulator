@@ -1,0 +1,293 @@
+{
+  "scope": "Cycle model. GPIO 7 HIGH, synchronized inputs, ticks relative to first sample.",
+  "deadline_inclusive": 64,
+  "onset_range_inclusive": [
+    0,
+    63
+  ],
+  "latency_basis": "Hits only, from synchronized onset to sample or GPIO 0 enable.",
+  "trials_per_batch": 259,
+  "peer_words": 3,
+  "trace_order": "Synchronized stimulus, GPIO enables, GPIO output. One byte per tick per field.",
+  "methods": {
+    "wait": {
+      "standalone_words": 6,
+      "batch_words": 13,
+      "sample_period_ticks": 1,
+      "pulse_width_ticks": {
+        "1": {
+          "hits": 64,
+          "misses": 0,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.0,
+            "max": 0,
+            "peak_to_peak": 0
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.0,
+            "max": 4,
+            "peak_to_peak": 0
+          }
+        },
+        "2": {
+          "hits": 64,
+          "misses": 0,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.0,
+            "max": 0,
+            "peak_to_peak": 0
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.0,
+            "max": 4,
+            "peak_to_peak": 0
+          }
+        },
+        "4": {
+          "hits": 64,
+          "misses": 0,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.0,
+            "max": 0,
+            "peak_to_peak": 0
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.0,
+            "max": 4,
+            "peak_to_peak": 0
+          }
+        },
+        "8": {
+          "hits": 64,
+          "misses": 0,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.0,
+            "max": 0,
+            "peak_to_peak": 0
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.0,
+            "max": 4,
+            "peak_to_peak": 0
+          }
+        }
+      },
+      "boundary_probes": {
+        "tie": {
+          "hit": true,
+          "last_sample_tick": 64,
+          "output_tick": 68
+        },
+        "late": {
+          "hit": false,
+          "last_sample_tick": 64,
+          "output_tick": 68
+        },
+        "absent": {
+          "hit": false,
+          "last_sample_tick": 64,
+          "output_tick": 68
+        }
+      },
+      "ticks_per_batch": 12405,
+      "trace_sha256": {
+        "idle": "f083c222f64172f9b50a4623b6fdbdba4510f2bfb3938203545cf837b2584558",
+        "busy": "b5885b37d899d11808fac8a19483d89bfe2190990eaa1ed37ce71bb4c1614455"
+      }
+    },
+    "counted": {
+      "standalone_words": 10,
+      "batch_words": 17,
+      "sample_period_ticks": 8,
+      "pulse_width_ticks": {
+        "1": {
+          "hits": 8,
+          "misses": 56,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.0,
+            "max": 0,
+            "peak_to_peak": 0
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.0,
+            "max": 4,
+            "peak_to_peak": 0
+          }
+        },
+        "2": {
+          "hits": 16,
+          "misses": 48,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.5,
+            "max": 1,
+            "peak_to_peak": 1
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.5,
+            "max": 5,
+            "peak_to_peak": 1
+          }
+        },
+        "4": {
+          "hits": 32,
+          "misses": 32,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 1.5,
+            "max": 3,
+            "peak_to_peak": 3
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 5.5,
+            "max": 7,
+            "peak_to_peak": 3
+          }
+        },
+        "8": {
+          "hits": 64,
+          "misses": 0,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 3.5,
+            "max": 7,
+            "peak_to_peak": 7
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 7.5,
+            "max": 11,
+            "peak_to_peak": 7
+          }
+        }
+      },
+      "boundary_probes": {
+        "tie": {
+          "hit": true,
+          "last_sample_tick": 64,
+          "output_tick": 68
+        },
+        "late": {
+          "hit": false,
+          "last_sample_tick": 64,
+          "output_tick": 72
+        },
+        "absent": {
+          "hit": false,
+          "last_sample_tick": 64,
+          "output_tick": 72
+        }
+      },
+      "ticks_per_batch": 18965,
+      "trace_sha256": {
+        "idle": "a2e1e80e6d104c0b9bd64a851af4721cb6dd7d60eba2af0d2505724f600d004f",
+        "busy": "f30490cebfeff86e44fc0ca6834ec34532e0ebb2f9066881f9b2b8cc86aa8a57"
+      }
+    },
+    "unrolled": {
+      "standalone_words": 39,
+      "batch_words": 46,
+      "sample_period_ticks": 4,
+      "pulse_width_ticks": {
+        "1": {
+          "hits": 16,
+          "misses": 48,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.0,
+            "max": 0,
+            "peak_to_peak": 0
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.0,
+            "max": 4,
+            "peak_to_peak": 0
+          }
+        },
+        "2": {
+          "hits": 32,
+          "misses": 32,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 0.5,
+            "max": 1,
+            "peak_to_peak": 1
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 4.5,
+            "max": 5,
+            "peak_to_peak": 1
+          }
+        },
+        "4": {
+          "hits": 64,
+          "misses": 0,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 1.5,
+            "max": 3,
+            "peak_to_peak": 3
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 5.5,
+            "max": 7,
+            "peak_to_peak": 3
+          }
+        },
+        "8": {
+          "hits": 64,
+          "misses": 0,
+          "detection_ticks": {
+            "min": 0,
+            "mean": 1.5,
+            "max": 3,
+            "peak_to_peak": 3
+          },
+          "response_ticks": {
+            "min": 4,
+            "mean": 5.5,
+            "max": 7,
+            "peak_to_peak": 3
+          }
+        }
+      },
+      "boundary_probes": {
+        "tie": {
+          "hit": true,
+          "last_sample_tick": 64,
+          "output_tick": 68
+        },
+        "late": {
+          "hit": false,
+          "last_sample_tick": 64,
+          "output_tick": 68
+        },
+        "absent": {
+          "hit": false,
+          "last_sample_tick": 64,
+          "output_tick": 68
+        }
+      },
+      "ticks_per_batch": 15865,
+      "trace_sha256": {
+        "idle": "dae94cc7a7a7319ec846f9504cb969b4c0d170836f28bfc32f0089c9474b49ba",
+        "busy": "236d7cb189fd921424168ff419ac78b4bbc71dd2265eec0680e001377d1ea451"
+      }
+    }
+  }
+}

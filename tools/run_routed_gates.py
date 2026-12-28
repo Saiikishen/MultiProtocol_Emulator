@@ -3,6 +3,7 @@
 Activate the test virtual environment and run on Linux with Icarus 13.
 python3 tools/run_routed_gates.py RUN_DIRECTORY --pdk-root PDK_ROOT
 Use --icarus-prefix /path/to/extracted/usr for a relocatable Icarus install.
+Use --wait-benchmark to run only the WAIT versus polling pin comparison.
 No files in test/ or in the original run directory are modified.
 """
 import argparse
@@ -33,19 +34,20 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def stage_inputs(stage):
+def stage_inputs(stage, inputs=INPUTS):
     """Mirror the relative paths used by the testbench and its assembly files."""
-    for name in INPUTS:
+    for name in inputs:
         (stage / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, stage / name)
 
 
-def passing_times(results):
+def passing_times(results, *, wait_benchmark=False):
     """Require each expected pin test exactly once, without skips or errors."""
+    expected = ('compare_wait_pins',) if wait_benchmark else TESTS
     cases = ET.parse(results).findall('.//testcase')
-    if (len(cases) != len(TESTS) or {case.get('name') for case in cases} != set(TESTS)
+    if (len(cases) != len(expected) or {case.get('name') for case in cases} != set(expected)
             or any(len(case) for case in cases)):
-        raise ValueError(f'Expected passing cases {TESTS} in {results}')
+        raise ValueError(f'Expected passing cases {expected} in {results}')
     return {case.get('name'): float(case.get('sim_time_ns')) for case in cases}
 
 
@@ -66,7 +68,8 @@ def run(args):
     # an earlier results.xml, netlist or simulation build from being reused.
     WORK.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(dir=WORK, prefix='run-'))
-    stage_inputs(stage)
+    inputs = (*INPUTS, 'test/benchmark_wait.py') if args.wait_benchmark else INPUTS
+    stage_inputs(stage, inputs)
     test = stage / 'test'
     shutil.copyfile(netlist, test / 'gate_level_netlist.v')
     refs = args.pdk_root / 'ihp-sg13cmos5l/libs.ref'
@@ -86,6 +89,8 @@ def run(args):
 
     command = ['make', 'GATES=yes', 'OFFLINE=yes', 'SIM=icarus', 'PWD=.',
                'PDK_ROOT=' + os.path.relpath(args.pdk_root, test)]
+    if args.wait_benchmark:
+        command.append('COCOTB_TEST_MODULES=benchmark_wait')
     if args.icarus_prefix:
         prefix = os.path.relpath(args.icarus_prefix, test)
         command += ['ICARUS_BIN_DIR=' + prefix + '/bin',
@@ -96,7 +101,7 @@ def run(args):
     with log.open('w') as stream:
         subprocess.run(command, cwd=test, env=env, stdout=stream,
                        stderr=subprocess.STDOUT, check=True)
-    times = passing_times(test / 'results.xml')
+    times = passing_times(test / 'results.xml', wait_benchmark=args.wait_benchmark)
     text = log.read_text(errors='replace')
     simulator = re.search(r'Running on (Icarus Verilog version [^\n]+)', text)
     cocotb = re.search(r'Initialized cocotb v([\d.]+)', text)
@@ -109,7 +114,7 @@ def run(args):
         'tests_ns': times, 'result': 'pass', 'simulated_ns': sum(times.values()),
         'simulator': simulator[1], 'cocotb': cocotb[1], 'pdk_models_sha256': models,
         'source_files_sha256': {
-            p: digest(ROOT / p) for p in (*INPUTS, 'tools/run_routed_gates.py',
+            p: digest(ROOT / p) for p in (*inputs, 'tools/run_routed_gates.py',
                                          *(f'emulator/{p.name}' for p in sorted((ROOT / 'emulator').glob('*.py'))))
         },
         'limits': 'Functional cell and SRAM views, no SDF. Omits supply integrity and pad timing.',
@@ -121,11 +126,16 @@ def main():
     parser.add_argument('run', type=Path)
     parser.add_argument('--pdk-root', type=Path, required=True)
     parser.add_argument('--icarus-prefix', type=Path)
-    parser.add_argument('--output', type=Path, default=WORK / 'summary.json')
+    parser.add_argument('--wait-benchmark', action='store_true',
+                        help='Run the WAIT versus polling benchmark as a separate pin test')
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args()
+    output = args.output or WORK / ('wait-benchmark.json' if args.wait_benchmark else 'summary.json')
     result = run(args)
-    args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-    print(f"{len(TESTS)} pin tests passed, {result['simulated_ns']} ns. See {args.output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    count = len(result['tests_ns'])
+    print(f"{count} pin test{'s' if count != 1 else ''} passed, {result['simulated_ns']} ns. See {output}")
 
 
 if __name__ == '__main__':
