@@ -2,8 +2,8 @@
 
 Core 0 now controls an SPI peripheral on four GPIO lanes while the dedicated
 host port remains available for programming and readback. All four SPI modes
-exchanged different bytes in each direction. In the cycle model, running a
-Modbus CRC on core 1 changed **zero SPI output transitions**.
+exchanged different bytes in each direction. In the Day 14 cycle model,
+running core 1 concurrently changed **zero SPI output transitions**.
 
 ## Reproduce a three-byte exchange
 
@@ -14,8 +14,9 @@ python3 tools/run_spi_demo.py --mode 3 --half-ticks 50 \
   --setup-ticks 63 --hold-ticks 57 --tx 960381 --reply 42d917
 ```
 
-The [demo](../tools/run_spi_demo.py) compares an isolated transfer with a
-dual-core run. It writes assembly, program and data images, and a short
+The [current demo](../tools/run_spi_demo.py) compares an isolated transfer
+with a run that uses [bit counting](../firmware/examples/bit_count.asm)
+on core 1. It writes assembly, program and data images, and a short
 timing report to `reports/local/spi/`. The [controller guide](../docs/spi-controller.md)
 covers wiring, timing parameters, host loading and readback.
 
@@ -72,9 +73,9 @@ bit on the first clock edge. The bus releases 50 ticks after deselection.
   fixed and seeded payloads, 16-word host chunk boundaries, the maximum
   254-byte burst and invalid counts. Stopping partway through byte two
   released the bus and left a completed count of one.
-- Four [direct-core cases](../test/core/README.md) transfer five bytes each
-  while core 1 computes CRC `0xCDC5` for `01 03 00 00 00 0A`. Both results
-  are read back from the private SRAM banks.
+- Four [direct-core cases](../test/core/README.md) transferred five bytes
+  each while core 1 ran a separate program. The tests read back both
+  results from the private SRAM banks.
 - The [external-pin tests](../test/README.md) load each SPI mode over the
   dedicated host interface, then use a separate simulated peripheral on
   GPIO 0–3. The SPI transaction fits inside the host START reply window.

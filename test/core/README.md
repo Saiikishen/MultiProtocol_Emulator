@@ -93,8 +93,9 @@ physical word explicitly; instruction execution never relies on unknown data.
 
 ## Coverage
 
-The processor fixtures contain **431 cases, 428,374 clock edges and 1,285,122
-state/response-bundle comparisons**. A comparison checks a complete packed state
+The [current run](../../reports/core_bit_count.json) covers **431 cases,
+454,071 clock edges and 1,362,213 state/response-bundle comparisons**.
+A comparison checks a complete packed state
 or response bundle; these figures are not instruction counts or independent
 formal properties.
 
@@ -107,20 +108,28 @@ formal properties.
 | Records and control | First-record retention, instruction ACK, simultaneous host ACK/new capture, independent per-core clearing, atomic dual start and rejected controls |
 | Memory cancellation | Exact EXEC/ST edge with STOP, reset, accepted ACK, rejected START and colliding host/control requests; stopped-core readback detects lost or unintended stores |
 | Restart | STOP/reset during FETCH, LOAD, WAIT and SLEEP; stop/start without reload; reload retention of data, output latch, ownership and record |
-| Firmware | UART TX for all 256 byte values; I2C clock-wait event boundaries; CRC fixed vectors and seeded messages |
+| Firmware | UART TX for all 256 byte values, I2C clock-wait event boundaries and eight [bit-count fixtures](../../firmware/examples/bit_count.asm) |
 | [Full-duplex UART](../../docs/uart.md) | Three formats at 174 ticks per bit, false starts, corrupt parity or stop, recovery, exact TX waveform and RX data readback |
-| [GPIO SPI](../../docs/spi-controller.md) | Modes 0–3 with five independent bytes each way, an edge-driven target, continuous SCK across word boundaries, host readback and simultaneous CRC on core 1 |
+| [GPIO SPI](../../docs/spi-controller.md) | Modes 0–3 with five independent bytes each way, an edge-driven target, continuous SCK across word boundaries, host readback and simultaneous bit counting on core 1 |
 | [I2C controller](../../docs/i2c-controller.md) | Write, read, repeated START, wrong address, data NACK, three stretch durations around the deadline, and a held clock after one acknowledged byte. Check SRAM, pin release and saved timeout state. |
-| Parallel execution | Concurrent UART/CRC; UART while the peer waits, stops, reloads and restarts; simultaneous first-failure records |
+| Parallel execution | UART TX alongside bit counting, UART while the peer waits, stops, reloads and restarts, and simultaneous first-failure records |
 | Mailboxes | Both directions at occupancies 0, 1 and 2, ready-edge STOP, global clear, deadline ties, timestamp wrap, ACK priority and SRAM reply |
 | Saved FIFO counts | Pre-edge occupancy during peer transfers, independent records after simultaneous failures, retention through clear, host and firmware ACK, fault capture at tick zero |
 | Seeded mailboxes | 12 pairs of 96 randomized instructions plus setup and HALT, seed `0x5a17` |
 | Seeded arithmetic | 24 programs, each with 40 randomized register/ALU instructions, seed `0x5a17` |
 
-The existing Python regression supplies independently decoded UART/CRC
-expectations for the model itself. The RTL comparison then checks whether the
-hardware follows that model with real synchronous SRAM latency. A differential
-pass cannot establish correctness of behavior omitted from both models.
+The bit-count fixtures cover an empty buffer, a single zero, `01 7f 80 fe`,
+254 copies of `ff` and four seeded buffers of 1, 3, 8 and 15 bytes. The
+generator independently sums Python's `int.bit_count()` for each input byte
+and checks both R0 and data word 255. It presets word 255 to `0xdead`
+before every run and reads it through the stopped-core memory port afterward.
+The concurrent UART TX and four SPI cases use `00 ff a5 81 3c 7e 10 55`,
+which contains 29 set bits.
+
+The Python regression supplies independently decoded UART expectations.
+The RTL comparison checks whether the hardware follows the model with
+real synchronous SRAM latency. A differential pass cannot establish
+correctness of behavior omitted from both models.
 
 The `mailbox_snapshot_ack_wrap` case starts with two words from core 0 and
 one from core 1. Both cores fail at `0xfffffffc` and save `(2, 1)`. A peer

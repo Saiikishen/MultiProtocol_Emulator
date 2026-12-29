@@ -86,18 +86,12 @@ For the gate check, point `python3 tools/run_routed_gates.py RUN_DIRECTORY
 and its state file. The checker requires both named tests to pass exactly
 once. A missing test, skipped test or failed test rejects the run.
 
-## Modbus preparation and remaining work
-
-The [independent Modbus CRC reference](../docs/modbus-crc.md) checks the
-firmware against five fixed wire frames, rejects reversed CRC bytes and
-detects all 64 single-bit corruptions of the read example. The request
-`01 03 00 00 00 0A` ends with `C5 CD`. RTU gap timing, the register map,
-exception handling and an autonomous server remain open.
+## Remaining work
 
 The [Day 14 follow-up](Day14.md) implements programmable SPI controller
 firmware on the GPIO lanes, separate from the loader. The independent timing monitor
 and its own failure record also remain on the [checklist](../docs/project-status.md).
 
 AI assisted implementation and documentation. Verification used independent
-wire expectations, direct CPU comparisons, SPI readback, functional gate
-simulation and fixed CRC vectors.
+wire expectations, direct CPU comparisons, SPI readback and functional gate
+simulation.

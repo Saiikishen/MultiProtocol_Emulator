@@ -104,6 +104,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
     execute(['yosys', '-s', str(script)], 'structural.log', timeout=300)
     structure = inspect_structure(json.loads(netlist.read_text(encoding='utf-8')))
     tracked = sorted(set([*rtl, testbench, *monitor, 'tools/run_core_rtl.py', 'tools/generate_core_vectors.py',
+                          'tools/bit_count_fixture.py',
                           'tools/fetch_sram_models.py', 'tools/report_memory.py',
                           *[str(path.relative_to(ROOT)).replace('\\', '/') for path in ROOT.glob('emulator/*.py')],
                           *[path.relative_to(ROOT).as_posix() for path in ROOT.glob('firmware/examples/*.asm')],

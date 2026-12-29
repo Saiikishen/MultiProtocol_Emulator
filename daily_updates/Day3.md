@@ -19,7 +19,7 @@ SRAM integration, ASIC clock speed or complete protocol support.
 | [Proposed pin map](../docs/pin-map.md) | Dedicated host SPI/READY plus eight programmable protocol lanes |
 | [Memory study](../docs/memory-plan.md) | Actual pinned IHP macro views, logical-to-physical mapping, read timing and integration gates |
 | [Capacity report](../reports/memory_plan_v0.1.json) | Reproducible storage calculations, example occupancy and source provenance |
-| [Dual-core host demo](../tools/run_host_demo.py) | Load UART TX and CRC programs through packets, start together, verify both results |
+| [Dual-core host demo](../tools/run_host_demo.py) | Load two programs through packets, start both together and verify the UART frame and the peer's result |
 | [Host tests](../tests/test_host.py) and [memory tests](../tests/test_memory.py) | Corrupt/partial transfers, reset, bounds, concurrent operation and capacity evidence |
 
 The model workflow now runs all tests, the host demo and both reports, then
@@ -60,37 +60,31 @@ The [memory study](../docs/memory-plan.md#candidate-macro-source-evidence) links
 primary sources and lists unvalidated physical checks. Complete firmware size
 also remains unknown; the existing examples are small fragments.
 
-## Run the contribution
+## Day 3 results
 
-Use Python 3.11 or newer from the repository root; no extra packages are needed.
+The Day 3 suite passed **68 tests**, including 23 host and 12 memory tests.
+Core 0 sent `A5` and halted after 188 ticks. The harness checked all 160
+frame ticks against the expected 8N1 bit values. Both cores halted without
+failure records. The model assigned no serial duration to host exchanges.
+The 16 ticks per UART bit describe a test setting, not a validated baud rate.
+
+## Run the current examples
+
+Use Python 3.11 or newer from the repository root. The current demo pairs
+UART TX with [bit counting](../firmware/examples/bit_count.asm) on core 1.
+With the eight bytes `00 FF A5 81 3C 7E 10 55`, the current 18-word
+program stores 29 in data word 255 and halts after 871 model ticks.
+The demo uses host packets to load the programs, initialize data, start
+both cores and read the result. Inspect `reports/local/host_demo.json`
+for the current measurements.
+
+Generate the model report before the memory report. The memory tool checks
+the example input hashes and rejects stale evidence. These commands keep
+the outputs under `reports/local/`.
 
 ```sh
 python -m unittest discover -s tests -v
 python tools/run_host_demo.py
-python tools/report_model.py
-python tools/report_memory.py
-```
-
-The suite has **68 tests**: the previous 33 plus 23 host and 12 memory tests.
-The demo writes `reports/local/host_demo.json` and must report:
-
-```text
-Host-loaded dual start: UART A5 verified over 160 frame ticks; CRC = 0xcdc5
-Core 0 halted after 188 ticks; core 1 after 731 ticks; no failure records
-```
-
-All program loading, data initialization and start/readback operations in the
-demo use host packets. The harness supplies system ticks and checks every tick
-of the UART frame against the expected 8N1 bit values. The second core computes
-the CRC of `01 03 00 00 00 0a`; it is not yet a Modbus RTU responder. Host
-exchanges have no modeled serial duration, and 16 ticks per UART bit is not a
-validated baud rate.
-
-Generate reports in the shown order: the memory report checks the example
-report's input hashes and rejects stale executable evidence. To retain local
-reports without replacing the checked-in planning artifacts, use:
-
-```sh
 python tools/report_model.py --output reports/local/model_examples.json
 python tools/report_memory.py --model-report reports/local/model_examples.json --output reports/local/memory_plan.json
 ```
@@ -133,10 +127,10 @@ software requirements.
 Next, implement the exact SRAM wrapper and a minimal core/host RTL skeleton.
 Test real read latency, masks, reset, simultaneous private accesses and host/core
 handoff against the model; then run an 8x4 physical build with real macros and
-clock constraints. Full UART RX, SPI, I2C, Modbus RTU, mailboxes and independent
+clock constraints. Full UART RX, SPI, I2C, mailboxes and independent
 timing-monitor hardware remain later implementation work.
 
 AI assisted implementation, documentation and review. Checks include literal
-wire packets, an independently expressed CRC reference, adversarial boundaries,
+wire packets, an independent packet CRC reference, adversarial boundaries,
 full UART frame expectations and separate code review. Agent agreement is not
 substituted for simulation or physical validation.

@@ -28,6 +28,7 @@ class SpiFirmwareTests(unittest.TestCase):
                     self.assertEqual(result['last_edge'] - result['first_edge'], 63 * half)
                     self.assertEqual(result['deselected_tick'] - result['last_edge'], hold)
                     self.assertEqual(result['pin_transition_differences'], 0)
+                    self.assertEqual(result['peer_bit_count'], 29)
 
     def test_single_byte_and_nonrepeating_host_chunks(self):
         rng = random.Random(0x5a14)

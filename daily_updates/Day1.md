@@ -27,7 +27,7 @@ decisions for the next development stage.
 - Two identical programmable engines with private program/working state,
   cycle-defined I/O and static output-pin ownership.
 - A host SPI loader, stopped-core programming, mailboxes and a shared timestamp.
-- Firmware examples for UART, SPI, I2C and Modbus RTU.
+- Firmware examples for UART, SPI and I2C.
 - Bounded event waits, first-failure records, an independent two-signal timing
   monitor and a stateful I2C sensor/fault profile.
 

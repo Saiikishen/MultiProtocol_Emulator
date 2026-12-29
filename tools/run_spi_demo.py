@@ -1,4 +1,4 @@
-"""Load a GPIO SPI burst, compare it alone and with a CRC peer, and export firmware."""
+"""Compare a GPIO SPI burst alone and alongside a bit counter, then export firmware."""
 import argparse
 import json
 from pathlib import Path
@@ -11,10 +11,10 @@ from emulator.host import Command, HostClient, HostEndpoint
 from emulator.model import Machine
 from emulator.spi import MAX_BYTES, SPI_OUTPUTS, controller_source
 from emulator.spi_target import SpiTarget
+from tools.bit_count_fixture import EXPECTED_COUNT, PEER_BYTES
 from tools.firmware_io import read_words, write_words
 
 CLOCK_HZ = 20_000_000
-CRC_MESSAGE = bytes.fromhex('01 03 00 00 00 0a')
 
 
 def _trial(program, mode, tx, reply, half, setup, hold, peer):
@@ -25,9 +25,9 @@ def _trial(program, mode, tx, reply, half, setup, hold, peer):
     write_words(host, 0, [len(tx), *tx])
     host.transact(Command.WRITE_DATA, 0, address=255, count=1, payload=b'\xff\xff')
     if peer:
-        crc = (ROOT / 'firmware/examples/modbus_crc.asm').read_text(encoding='utf-8')
-        host.load_program(1, assemble(crc))
-        write_words(host, 1, [len(CRC_MESSAGE), *CRC_MESSAGE])
+        counter = (ROOT / 'firmware/examples/bit_count.asm').read_text(encoding='utf-8')
+        host.load_program(1, assemble(counter))
+        write_words(host, 1, [len(PEER_BYTES), *PEER_BYTES])
         host.transact(Command.START_BOTH, payload=bytes(4))
     else:
         host.transact(Command.START, 0)
@@ -36,7 +36,7 @@ def _trial(program, mode, tx, reply, half, setup, hold, peer):
     changes = []
     previous = (0, 0)
     meta = sync = 0
-    # Allow startup instructions and a full peer CRC even for a one-byte burst.
+    # Allow the counter to finish even for a one-byte burst.
     budget = max(1000, (16 * len(tx) + 1) * half + setup + hold + 128)
     for tick in range(budget):
         raw = (target.miso << 2) | (previous[1] & SPI_OUTPUTS) | ((tick & 15) << 4)
@@ -66,8 +66,8 @@ def _trial(program, mode, tx, reply, half, setup, hold, peer):
     for core in range(2 if peer else 1):
         if host.transact(Command.READ_SNAPSHOT_EXT, core).payload != bytes(14):
             raise RuntimeError(f'core {core} captured an unexpected failure')
-    if peer and read_words(host, 1, 255, 1) != [0xcdc5]:
-        raise RuntimeError('unexpected peer CRC')
+    if peer and read_words(host, 1, 255, 1) != [EXPECTED_COUNT]:
+        raise RuntimeError('unexpected peer bit count')
     return target, changes
 
 
@@ -95,7 +95,7 @@ def run_demo(mode=0, half_ticks=50, setup_ticks=63, hold_ticks=57,
         'enabled_tick': target.enabled_tick, 'selected_tick': target.selected_tick,
         'first_edge': edges[0], 'last_edge': edges[-1],
         'deselected_tick': target.deselected_tick, 'released_tick': target.released_tick,
-        'peer_crc': '0xcdc5', 'pin_transition_differences': 0,
+        'peer_bit_count': EXPECTED_COUNT, 'pin_transition_differences': 0,
     }
     if output_dir is not None:
         path = Path(output_dir)
@@ -124,7 +124,7 @@ def main():
         parser.error(str(error))
     print(f"SPI mode {args.mode} passed at {result['sck_hz']:g} Hz. "
           f"MOSI {result['tx_hex']}, MISO {result['rx_hex']}.")
-    print(f"Identical controller transitions with and without CRC peer. Outputs in {args.output_dir}")
+    print(f"Identical controller transitions with and without the bit counter. Outputs in {args.output_dir}")
 
 
 if __name__ == '__main__':

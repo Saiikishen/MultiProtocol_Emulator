@@ -29,28 +29,20 @@ samples every tick and gives an event priority on an exact deadline tie. The
 model rejects uninitialized reads as an oracle diagnostic, not a claimed silicon
 trap. Logical host APIs are not verification of the future SPI loader.
 
-## Programs and measurements
+## Day 2 GPIO measurements
 
 | Example | Program words | Program bytes | Ticks through HALT in reported fixture |
 | --- | ---: | ---: | ---: |
 | UART TX: one 8N1 byte | 33 | 132 | 188 |
 | Open-drain SCL release/wait primitive | 9 | 36 | 26 |
-| Modbus CRC kernel: six input bytes | 22 | 88 | 731 |
 
-See [the reproducible measurement report](../reports/model_examples_v0.1.json) for
+See the [current example report](../reports/model_examples_v0.1.json) for
 file hashes, GPIO transitions and initialized data locations. Default memories
 are candidate model capacities, not measured requirements for complete stacks.
-The CRC result's address255 is a fixture choice, not a minimum-memory argument.
 
 UART tests decode all 256 byte values and check every 16-tick frame cell, including
 output-enable continuity. The same trace is required with a peer that waits,
 stops and reloads. SCL tests cover just before/on/after the deadline and no event.
-The CRC kernel is checked against an MSB-first reference and fixed examples;
-it does not implement RTU framing, responses or wire serialization.
-
-The CRC polynomial and initialization follow appendix B of the
-[Modbus Serial Line Guide](https://www.modbus.org/file/secure/modbusoverserial.pdf).
-This is a short computation example, not a complete Modbus implementation.
 
 ## Run and inspect it
 
@@ -78,5 +70,5 @@ stacks remain future work. The candidate ISA can change when those measurements
 expose a requirement or cost.
 
 AI assisted the implementation, documentation and review. Checks include fixed
-instruction words, independent waveform/CRC expectations, adversarial boundaries
-and review by separate agents; agreement among agents alone is not verification.
+instruction words, independent waveform expectations, adversarial boundaries
+and review by separate agents. Simulation checks the expected behavior.

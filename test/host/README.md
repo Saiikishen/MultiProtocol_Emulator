@@ -5,10 +5,11 @@ Icarus Verilog and Yosys installed. Add `--offline` once the pinned IHP SRAM
 models have been cached. The runner generates the monitor traces, checks
 scenario order and saves logs and `host_rtl.json` under `reports/local/host-rtl/`.
 
-The [Day 21 run](../../reports/day21_host.json) passed **61 serial scenarios with 452,085 checks** and
-**nine controller fault scenarios with 1,237 checks**. The serial total
-includes 30 synthetic traces, two monitor control scenarios, four
-timestamp wrap scenarios and the 25 earlier host scenarios.
+The [current run](../../reports/host_bit_count.json) passed 61 serial cases
+with 452,074 checks and nine controller fault cases with 1,237 checks.
+Serial coverage includes synthetic
+traces, monitor controls, timestamp wrap, concurrent GPIO and bit counting,
+and the command and recovery cases below.
 
 ## Synchronized monitor tests
 
@@ -90,12 +91,17 @@ external SPI pins. The simulation-only counter seed described above is
 the only direct write to internal state. The bench never writes a
 processor register or RAM through the simulator hierarchy.
 
-The host driver independently constructs request packets and checks the full
-response: sequence, status, payload length, CRC and zero padding. The CRC helper
-is checked against the literal `123456789 -> 0x4b37` answer. Fixed instruction
-words and the CRC result `01 03 00 00 00 0a -> 0xcdc5` provide independent
-checks beyond packet round trips. The test does not reuse the RTL's CRC logic or
-the Python host dispatcher to compute its expected errors.
+The host driver independently constructs request packets and checks the
+response sequence, status, payload length, CRC and zero padding. The
+packet CRC helper must produce `0x4b37` for `123456789`. The test does
+not reuse the RTL's CRC logic or the Python host dispatcher to compute
+its expected errors.
+
+The host also uploads the [bit counter](../../firmware/examples/bit_count.asm)
+as fixed instruction words to core 1 and starts both cores together.
+The eight bytes `00 ff a5 81 3c 7e 10 55` contain 29 set bits. Both
+core 1's R0 and the SPI readback of data word 255 must return 29 while
+core 0 continues to drive the checked GPIO schedule.
 
 The [Day 8 run](../../reports/day8_host.json) covers all 14 host commands
 in **21 serial scenarios with 19,738 checks**, plus **seven controller fault
@@ -153,7 +159,7 @@ valid bit and checks zero masking. It checks packet encoding at timestamps
 | Busy window | A response that becomes ready after CS assertion cannot appear in or be consumed by that already-started busy transaction |
 | Reset and disable | Reset during request bits, processing, pending response and response bits; disable releases pins and requires image reload |
 | Reset release and GPIO sampling | Check asynchronous assertion, two-edge release and two-stage sampling on all eight lanes with reset release, enable and input changes 1 ps before and after an active clock edge |
-| Useful firmware | A serial-loaded CRC kernel executes in core 1 while core 0 generates the continuously checked pin schedule |
+| Useful firmware | Core 1 counts set bits in eight bytes while core 0 generates the continuously checked pin schedule |
 
 For coherent STATUS testing, a testbench-only history records each core-0 state
 before its clock edge. The response's timestamp selects one history entry, and

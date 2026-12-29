@@ -1,10 +1,10 @@
 # Development checklist
 
-Updated 25 December 2026. Historical starting notes remain in [Day 1](../daily_updates/Day1.md).
+Updated 29 December 2026. Historical starting notes remain in [Day 1](../daily_updates/Day1.md).
 
 See the [complete progress summary and remaining checklist](project-status.md)
 for current status. The [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
-is the historical Day 4 snapshot dated 30 November; it does not include later contributions.
+is generated from the same checklist with `python3 tools/build_status_pdf.py` and ReportLab.
 
 ## 1. Establish the 8x4 toolchain baseline
 
@@ -48,10 +48,10 @@ with real memories and sequential RTL, rather than treating them as waived.
 Deliverable: architecture/ISA v0.1, pin/register maps, executable model and a
 minimal assembler, with explicit unresolved choices.
 
-Completed in this contribution: provisional instruction/cycle contract,
-two-core Python model, assembler, UART TX example, SCL release/wait primitive,
-CRC kernel and independent behavioral tests. See [ISA v0.1](isa-v0.1.md) and
-[example measurements](../reports/model_examples_v0.1.json).
+Day 2 introduced the [instruction and cycle contract](isa-v0.1.md), two-core
+Python model, assembler, UART TX example, SCL release/wait primitive and
+behavioral tests. The [current example measurements](../reports/model_examples_v0.1.json)
+also cover the [bit counter](../firmware/examples/bit_count.asm) used in dual-core tests.
 
 Day 3 adds the [host command contract](host-interface.md), byte-level loader
 model/client, [pin map](pin-map.md), [candidate SRAM mapping](memory-plan.md),

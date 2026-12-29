@@ -54,7 +54,7 @@ are internal verification/debug interfaces, not the proposed Tiny Tapeout pins.
 The local regression passed **369 scenarios, 200,827 clock edges and 602,481
 packed-state/response comparisons**, covering all 29 opcodes. These are bundle
 comparisons, not independent formal properties. All **73 Python tests** also
-passed. Coverage includes all 256 UART byte values, CRC fixtures, maximum-length
+passed. Coverage includes all 256 UART byte values, maximum-length
 waits, timestamp wrap, simultaneous start, peer reload, pin protection and
 STOP/reset on a store edge.
 

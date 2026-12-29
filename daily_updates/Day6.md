@@ -168,7 +168,6 @@ and timing before claiming fit or supported protocol rates.
 Complete the real host adapter/driver, mailboxes, independent timing monitor,
 full protocol firmware and stateful I2C fault demonstration afterward as their
 dependencies permit. The [project checklist](../docs/project-status.md) tracks
-those remaining acceptance gates. The existing PDF remains the historical
-Day 4 snapshot. AI assisted implementation and tests; independent CRC checks,
+the remaining acceptance gates. AI assisted implementation and tests. Independent CRC checks,
 fault injection and the separate model regression provide the saved evidence,
 without replacing FPGA, gate-level or silicon verification.

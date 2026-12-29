@@ -86,7 +86,7 @@ def footer(canvas, document):
     canvas.saveState()
     canvas.setFont('Helvetica', 8)
     canvas.setFillColor(colors.HexColor('#666666'))
-    canvas.drawString(54, 30, 'MultiProtocol Emulator | Progress and remaining work | 30 November 2026')
+    canvas.drawString(54, 30, 'MultiProtocol Emulator | Progress and remaining work')
     canvas.drawRightString(letter[0] - 54, 30, str(document.page))
     canvas.restoreState()
 
@@ -135,17 +135,17 @@ def build(source, output):
             story.append(ChecklistItem(line[6:], line[3].lower() == 'x', checklist_count))
         else:
             paragraph = [line]
-            while index < len(lines) and lines[index].strip() and not re.match(r'[#|]|- \[', lines[index]):
+            while index < len(lines) and lines[index].strip() and not re.match(r'[#|]|- \[|\d+\. ', lines[index]):
                 paragraph.append(lines[index].strip())
                 index += 1
-            style = META if line.startswith('Status date:') else BODY
+            style = META if line.startswith(('Status date:', 'Updated ')) else BODY
             story.append(Paragraph(markup(' '.join(paragraph)), style))
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     document = ProgressDocument(str(output), pagesize=letter,
                                 leftMargin=54, rightMargin=54, topMargin=48, bottomMargin=48,
                                 title='MultiProtocol Emulator progress and remaining work',
-                                author='Saikishen', subject='Work completed through Day 4 and remaining acceptance checklist')
+                                author='Saikishen', subject='Project progress and remaining acceptance checklist')
     document.build(story, onFirstPage=footer, onLaterPages=footer)
     print(f'Created {output} with {checklist_count} interactive checklist items')
 

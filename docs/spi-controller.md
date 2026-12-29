@@ -15,9 +15,10 @@ python3 tools/run_spi_demo.py --mode 3 --half-ticks 50 \
 ```
 
 The [demo](../tools/run_spi_demo.py) loads core 0 with the binary host model.
-It first runs the controller alone, then starts it with core 1 calculating a
-[Modbus CRC](modbus-crc.md). The model compares all output transitions,
-checks the bytes decoded at both ends and reads the peer's CRC from SRAM.
+It first runs the controller alone, then repeats the transfer while core 1
+[counts set bits](../firmware/examples/bit_count.asm) in eight bytes.
+The model compares every output transition, checks the bytes decoded at
+both ends and reads back the expected count of 29 from core 1's SRAM.
 An [independent target](../emulator/spi_target.py) changes MISO in response
 to observed edges. The supplied reply belongs to this simulated target.
 

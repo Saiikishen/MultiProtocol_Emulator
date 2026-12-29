@@ -55,9 +55,9 @@ The actual baseline 8x4 boundary is **1724.16 x 710.64 micrometers**, from its g
 | --- | --- | --- | --- | --- |
 | UART TX, one 0xA5 frame | 33 words / 132 bytes | 223 words | 0 words | None |
 | I2C clock release/wait fragment | 9 words / 36 bytes | 247 words | 0 words | None |
-| MODBUS CRC kernel, six-byte fixture | 22 words / 88 bytes | 234 words | 8 words | 255 |
+| [Bit counter](../firmware/examples/bit_count.asm), eight input bytes | 18 words / 72 bytes | 238 words | 10 words | 255 |
 
-The CRC fixture writes its result at address 255 even though it initializes only eight data words. It remains a useful concurrent workload. The table records the original examples. See the [current memory budget](project-status.md) for the UART, SPI and I2C programs and recheck worst-case buffers before freezing capacity.
+The bit counter reads a length from word 0 and one byte per word from words 1 through 254. It stores the total at word 255. The eight-byte example therefore uses ten data words and leaves the GPIO pins free for the other core. See the [current memory budget](project-status.md) for the UART, SPI and I2C programs.
 
 ## Alternatives and decision gates
 

@@ -1,4 +1,4 @@
-"""Decode emitted UART samples and compare firmware CRC to a distinct oracle."""
+"""Decode emitted UART samples and verify the I2C and bit-count examples."""
 from pathlib import Path
 import random
 import unittest
@@ -11,21 +11,6 @@ EXAMPLES = Path(__file__).resolve().parents[1] / 'firmware/examples'
 
 def example(name):
     return (EXAMPLES / f'{name}.asm').read_text(encoding='utf-8')
-
-
-def reflected(value, width):
-    return int(f'{value:0{width}b}'[::-1], 2)
-
-
-def crc_oracle(message):
-    # MSB-first polynomial division with reflected bytes, unlike the firmware's
-    # LSB-first 0xA001 routine. Specification: Modbus Serial Line Guide appendix B.
-    remainder = 0xffff
-    for byte in message:
-        remainder ^= reflected(byte, 8) << 8
-        for _ in range(8):
-            remainder = ((remainder << 1) ^ (0x8005 if remainder & 0x8000 else 0)) & 0xffff
-    return reflected(remainder, 16)
 
 
 class ExampleTests(unittest.TestCase):
@@ -86,30 +71,32 @@ class ExampleTests(unittest.TestCase):
             if expected == 0xffff:
                 self.assertEqual(machine.cores[0].snapshot.timestamp, 19)
 
-    def test_crc_known_vectors_and_seeded_messages(self):
+    def test_bit_count_examples_and_buffer_boundaries(self):
         rng = random.Random(20261125)
-        vectors = [b'', b'123456789', bytes.fromhex('0207'), bytes.fromhex('01030000000a')]
+        vectors = [b'', b'\x00', b'\xff', bytes.fromhex('00 ff a5 81 3c 7e 10 55'), b'\xff' * 254]
         vectors += [bytes(rng.randrange(256) for _ in range(size)) for size in (1, 2, 8, 32, 64, 254)]
-        self.assertEqual(crc_oracle(b'123456789'), 0x4b37)
-        # Published worked example produces register0x1241, wire bytes41 12.
-        self.assertEqual(crc_oracle(bytes.fromhex('0207')), 0x1241)
-        words = assemble(example('modbus_crc'))
+        words = assemble(example('bit_count'))
         for message in vectors:
-            with self.subTest(length=len(message)):
+            with self.subTest(length=len(message), prefix=message[:4]):
                 machine = Machine()
                 machine.load(0, words)
                 machine.write_data(0, 0, len(message))
+                machine.write_data(0, 255, 0xdead)
                 for address, byte in enumerate(message, 1):
-                    machine.write_data(0, address, byte)
+                    # Only the low byte of each 16-bit SRAM word belongs to the input.
+                    machine.write_data(0, address, 0xab00 | byte)
                 machine.start(0)
-                for _ in range(60000):
-                    machine.tick()
+                for _ in range(15 + 107 * len(message)):
+                    frame = machine.tick()
+                    self.assertEqual(frame.oe, 0)
                     if not machine.cores[0].running:
                         break
                 self.assertFalse(machine.cores[0].running)
+                self.assertEqual(machine.cycle, 15 + 107 * len(message))
                 self.assertIsNone(machine.cores[0].snapshot)
-                self.assertEqual(machine.cores[0].regs[0], crc_oracle(message))
-                self.assertEqual(machine.cores[0].data[255], crc_oracle(message))
+                expected = sum(byte.bit_count() for byte in message)
+                self.assertEqual(machine.cores[0].regs[0], expected)
+                self.assertEqual(machine.cores[0].data[255], expected)
 
 
 if __name__ == '__main__':

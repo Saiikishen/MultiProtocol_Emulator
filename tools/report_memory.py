@@ -110,7 +110,8 @@ def report(root=ROOT, model_report=None):
     # Fail closed if executable inputs moved since the example report was made.
     paths = [examples_path, baseline_path, root / 'tools/report_memory.py']
     for relative, expected in examples['source_files_sha256'].items():
-        if relative.startswith(('emulator/', 'firmware/')) or relative == 'tools/report_model.py':
+        if relative.startswith(('emulator/', 'firmware/')) or relative in (
+                'tools/report_model.py', 'tools/bit_count_fixture.py'):
             source = root / relative
             if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
                 raise ValueError(f'stale example report: regenerate tools/report_model.py ({relative})')
@@ -172,8 +173,8 @@ def report(root=ROOT, model_report=None):
         'limits': [
             'Logical 3 KiB uses two 2 KiB macros: 1 KiB physical padding is unused high data halfwords.',
             'The 512-word layout has no spare physical words; full protocol firmware growth is unmeasured.',
-            'Small example occupancy is not proof that complete UART/SPI/I2C/MODBUS firmware fits.',
-            'CRC address 255 is a fixture choice, not a minimum data memory requirement.',
+            'Measure complete UART, SPI and I2C firmware separately before drawing capacity conclusions.',
+            'The bit counter reserves address 255 for its result even for short inputs.',
             'Separate program/data macros remain an alternative; no area ranking without exact chosen views.',
             'PDN, routing, SRAM timing, reset, wrapper simulation and precheck remain unvalidated.',
             'Fast SRAM characterization is at -55 C; any mapping to -40 C flow corner needs explicit review.',

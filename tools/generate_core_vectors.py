@@ -21,6 +21,7 @@ from emulator.model import Machine
 from emulator.spi import controller_source
 from emulator.spi_target import SpiTarget
 from emulator.uart import rx_source, tx_source
+from tools.bit_count_fixture import PEER_BYTES
 
 
 def pack(fields):
@@ -490,18 +491,31 @@ def uart_duplex_cases(v):
             v.memory(1, 0, 1, address)
 
 
-def spi_controller_cases(v, crc):
-    """Exercise GPIO SPI in each mode while the peer computes a known CRC."""
+def load_bit_counter(v, program, message=PEER_BYTES):
+    # Initialize the result to an impossible count so a missing store is visible.
+    v.load(1, program, data={0: len(message), 255: 0xdead, **dict(enumerate(message, 1))})
+
+
+def check_bit_counter(v, message=PEER_BYTES):
+    peer = v.machine.cores[1]
+    expected = sum(byte.bit_count() for byte in message)
+    if peer.running or peer.snapshot or peer.regs[0] != expected or peer.data[255] != expected:
+        raise RuntimeError(f'{v.name}: expected {expected} set bits, '
+                           f'got R0={peer.regs[0]}, data[255]={peer.data[255]}, fault={peer.snapshot}')
+    v.memory(1, 0, 1, 255)
+
+
+def spi_controller_cases(v, bit_counter):
+    """Exercise GPIO SPI in each mode while the peer counts set bits."""
     half, setup, hold = 50, 63, 57
-    message = bytes.fromhex('01030000000a')
     for mode in range(4):
-        v.begin_case(f'spi_mode_{mode}_duplex_with_crc_peer')
+        v.begin_case(f'spi_mode_{mode}_duplex_with_bit_count_peer')
         outgoing = bytes([0x80, 0x01, 0x00, 0xff, 0x96 ^ mode])
         reply = bytes([0x01, 0x80, 0xff, 0x00, 0x69 ^ mode])
         target = SpiTarget(mode, reply, half, setup, hold)
         v.load(0, controller_source(mode, half, setup, hold), owner=0x0b,
                data={0: len(outgoing), 255: 0xdead, **dict(enumerate(outgoing, 1))})
-        v.load(1, crc, data={0: len(message), **dict(enumerate(message, 1))})
+        load_bit_counter(v, bit_counter)
         v.command(6, 3)
         controller, peer = v.machine.cores
         for tick in range(16 * len(outgoing) * half + setup + hold + 2 * half + 128):
@@ -516,14 +530,14 @@ def spi_controller_cases(v, crc):
             raise RuntimeError(f'{v.name}: transfer did not terminate')
         if target.finish() != outgoing:
             raise RuntimeError(f'{v.name}: unexpected MOSI bytes')
-        if controller.snapshot or peer.snapshot or peer.data[255] != 0xcdc5:
-            raise RuntimeError(f'{v.name}: unexpected core fault or peer CRC')
+        if controller.snapshot:
+            raise RuntimeError(f'{v.name}: unexpected SPI controller fault')
         for address, value in {255: len(reply), **dict(enumerate(reply, 1))}.items():
             if controller.data[address] != value:
                 raise RuntimeError(f'{v.name}: expected data[{address}] = {value:#06x}, '
                                    f'got {controller.data[address]!r}')
             v.memory(0, 0, 1, address)
-        v.memory(1, 0, 1, 255)
+        check_bit_counter(v)
 
 
 def i2c_controller_cases(v):
@@ -816,16 +830,16 @@ HALT''', owner=255)
         v.command(3)
         start = v.time
         v.until_halt(pins=lambda s: int(when is not None and s.time - start >= when))
-    crc = (ROOT / 'firmware/examples/modbus_crc.asm').read_text(encoding='utf-8')
+    bit_counter = assemble((ROOT / 'firmware/examples/bit_count.asm').read_text(encoding='utf-8'))
     rng = random.Random(0x5a17)
-    messages = [b'', b'123456789', bytes.fromhex('01030000000a'), bytes.fromhex('0207')]
+    messages = [b'', b'\x00', bytes.fromhex('01 7f 80 fe'), b'\xff' * 254]
     messages += [bytes(rng.randrange(256) for _ in range(n)) for n in (1, 3, 8, 15)]
     for index, message in enumerate(messages):
-        v.begin_case(f'crc_fixture_{index}')
-        v.load(1, crc, data={0: len(message), **dict(enumerate(message, 1))})
+        v.begin_case(f'bit_count_fixture_{index}')
+        load_bit_counter(v, bit_counter, message)
         v.command(3, 1)
-        v.until_halt(limit=20000)
-        v.memory(1, 0, 1, 255)
+        v.until_halt(limit=30000)
+        check_bit_counter(v, message)
     v.begin_case('uart_with_peer_wait_stop_reload_and_restart')
     v.load(0, uart, owner=1)
     v.load(1, 'WAIT 1,LOW,100\nHALT')
@@ -836,13 +850,14 @@ HALT''', owner=255)
     v.load(1, 'LDI R0,0x99\nHALT')
     v.command(3, 1)
     v.until_halt()
-    v.begin_case('dual_uart_crc_concurrent')
+    v.begin_case('dual_uart_bit_count_concurrent')
     v.load(0, uart, owner=1)
-    message = bytes.fromhex('01030000000a')
-    v.load(1, crc, data={0: len(message), **dict(enumerate(message, 1))})
+    load_bit_counter(v, bit_counter)
     v.command(6, 3)
     v.until_halt()
-    v.memory(1, 0, 1, 255)
+    if v.machine.cores[0].snapshot:
+        raise RuntimeError(f'{v.name}: unexpected UART transmitter fault')
+    check_bit_counter(v)
     # Seeded arithmetic schedules vary all register indices and dependencies.
     for fixture in range(24):
         v.begin_case(f'seeded_arithmetic_{fixture:02d}')
@@ -863,7 +878,7 @@ HALT''', owner=255)
         v.until_halt()
     mailbox_cases(v)
     uart_duplex_cases(v)
-    spi_controller_cases(v, crc)
+    spi_controller_cases(v, bit_counter)
     i2c_controller_cases(v)
     manifest = v.finish()
     if manifest['executed_opcodes'] != [int(op) for op in Opcode]:

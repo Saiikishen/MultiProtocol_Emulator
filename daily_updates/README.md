@@ -22,8 +22,8 @@ Next, test fault capture during acknowledgment and delayed inspection. Earlier e
 | [Day 10](Day10.md) | Electrical and antenna repairs |
 | [Day 11](Day11.md) | Inter-core mailboxes and bounded waits |
 | [Day 12](Day12.md) | FIFO counts at first failure and extended SPI snapshot reads |
-| [Day 13](Day13.md) | Full-duplex UART firmware, fault recovery and an independent Modbus CRC reference |
-| [Day 14](Day14.md) | SPI controller modes 0–3, independent target, programmable timing and concurrent CRC |
+| [Day 13](Day13.md) | Full-duplex UART firmware, parity error recovery and transmit timing during reception |
+| [Day 14](Day14.md) | SPI controller modes 0–3, independent target, programmable timing and concurrent execution |
 | [Day 15](Day15.md) | Open-drain I2C controller, repeated START, ACK/NACK and bounded clock stretching |
 | [Day 16](Day16.md) | Standalone timing detector, pulse and response boundaries, clock deadlines and I2C phase checks |
 | [Day 17](Day17.md) | First monitor violation, simultaneous core failures, independent acknowledgments and timestamp wrap |

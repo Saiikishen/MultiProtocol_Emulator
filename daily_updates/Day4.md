@@ -45,7 +45,7 @@ passed at source `c6e435eb6d543d17bc61b02452f24889ad7ab82d`. Downloaded results
 match the local source hashes and test outputs. [CI evidence](../reports/day4_ci.json)
 records those runs. The [project summary](../docs/project-status.md) and
 [interactive PDF checklist](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
-cover all work through Day 4 and the remaining acceptance tasks.
+now track later contributions as well as the Day 4 work.
 
 | Check | Observed result |
 | --- | --- |

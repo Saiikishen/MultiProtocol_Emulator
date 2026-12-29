@@ -1,4 +1,4 @@
-"""Load and run UART TX plus a CRC kernel through the byte-level host model."""
+"""Load and run UART TX and a bit counter through the byte-level host model."""
 import argparse
 import hashlib
 import json
@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 from emulator.assembler import assemble
 from emulator.host import Command, HostClient, HostEndpoint
 from emulator.model import Machine
+from tools.bit_count_fixture import EXPECTED_COUNT, PEER_BYTES
 
 
 def run_demo():
@@ -22,12 +23,11 @@ def run_demo():
         raise RuntimeError('unexpected host geometry')
     host.transact(Command.CONFIG_PINS, core=0, payload=bytes([1, 0]))
     programs = {}
-    for core, name in enumerate(('uart_tx', 'modbus_crc')):
+    for core, name in enumerate(('uart_tx', 'bit_count')):
         words = assemble((ROOT / 'firmware/examples' / f'{name}.asm').read_text(encoding='utf-8'))
         host.load_program(core, words)
         programs[name] = len(words)
-    message = bytes.fromhex('01030000000a')
-    data = [len(message), *message]
+    data = [len(PEER_BYTES), *PEER_BYTES]
     host.transact(Command.WRITE_DATA, core=1, address=0, count=len(data),
                   payload=b''.join(value.to_bytes(2, 'little') for value in data))
     host.transact(Command.START_BOTH, payload=bytes(4))
@@ -57,16 +57,16 @@ def run_demo():
             frame = frames[cycle]
             if frame.output & 1 != expected or frame.oe & 1 != 1:
                 raise RuntimeError(f'UART mismatch at model cycle {cycle}')
-    crc_bytes = host.transact(Command.READ_DATA, core=1, address=255, count=1).payload
-    if crc_bytes != bytes.fromhex('c5cd') or halt_ticks != [188, 731]:
-        raise RuntimeError('CRC result or workload timing differs from the reference fixtures')
+    result = host.transact(Command.READ_DATA, core=1, address=255, count=1).payload
+    if result != EXPECTED_COUNT.to_bytes(2, 'little') or halt_ticks != [188, 871]:
+        raise RuntimeError('bit count or workload timing differs from the reference fixtures')
     snapshots = [host.transact(Command.READ_SNAPSHOT, core=core).payload for core in range(2)]
     if any(record != bytes(12) for record in snapshots):
         raise RuntimeError('unexpected first-failure record')
     if frames[-1].oe:
         raise RuntimeError('pins still driven after halt')
     paths = sorted([*ROOT.glob('emulator/*.py'), *ROOT.glob('firmware/examples/*.asm'),
-                    ROOT / 'tools/run_host_demo.py'])
+                    ROOT / 'tools/run_host_demo.py', ROOT / 'tools/bit_count_fixture.py'])
     return {
         'scope': 'Byte-level host model and cycle-level engines; no SPI RTL, CDC or baud-rate proof',
         'ci_source_sha': os.environ.get('GITHUB_SHA'),
@@ -75,17 +75,17 @@ def run_demo():
             for path in paths
         },
         'program_words': programs,
-        'halt_ticks': {'core0_uart_tx': halt_ticks[0], 'core1_modbus_crc': halt_ticks[1]},
+        'halt_ticks': {'core0_uart_tx': halt_ticks[0], 'core1_bit_count': halt_ticks[1]},
         'uart_byte': '0xa5',
         'uart_ticks_per_bit': 16,
         'uart_frame_ticks_checked': 160,
-        'crc_input_hex': message.hex(),
-        'crc_result': f'0x{int.from_bytes(crc_bytes, "little"):04x}',
+        'bit_count_input_hex': PEER_BYTES.hex(),
+        'peer_bit_count': int.from_bytes(result, 'little'),
         'first_failure_records_present': False,
         'gpio_changes': transitions,
         'limits': [
             'Host exchanges occur between ticks and have no modeled serial duration or CDC latency.',
-            'UART is a single-byte TX fragment; the second core computes CRC, not a complete RTU stack.',
+            'UART sends a single byte while the second core counts set bits in private SRAM.',
             'All program loads, data initialization and control use the binary host command interface.',
         ],
     }
@@ -98,8 +98,8 @@ def main():
     result = run_demo()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
-    print('Host-loaded dual start: UART A5 verified over 160 frame ticks; CRC = 0xcdc5')
-    print('Core 0 halted after 188 ticks; core 1 after 731 ticks; no failure records')
+    print(f"UART A5 verified over 160 frame ticks. Core 1 counted {result['peer_bit_count']} set bits.")
+    print('Core 0 halted after 188 ticks and core 1 after 871 ticks with no failure records.')
     print(f'Wrote {args.output}')
 
 
