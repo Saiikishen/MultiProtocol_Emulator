@@ -103,4 +103,4 @@ assisted with program generation, testing, result analysis and writing.
 together. Check mailbox order, pin ownership, deadlines, stop and
 restart behavior, and timestamp wrap under load.
 
-[Previous day](Day19.md) · [Daily index](README.md)
+[Previous day](Day19.md) · [Daily index](README.md) · [Next day](Day21.md)

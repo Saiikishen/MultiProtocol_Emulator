@@ -1,6 +1,10 @@
 [
   "monitor_validation_and_frozen_read",
   "monitor_running_cores_and_independent_ack",
+  "monitor_late_before_wrap",
+  "monitor_late_at_wrap",
+  "monitor_late_after_wrap",
+  "monitor_deadline_tie_at_wrap",
   "request_valid_and_response_take_adjacent_cs",
   "read_payload_staging_replay_and_padding",
   "reset_info_and_idle_poll",

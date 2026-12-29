@@ -1,0 +1,441 @@
+{
+  "scope": "Serial host, synchronized timing monitor and dual-core RTL with functional SRAM models",
+  "ci_source_sha": null,
+  "source_files_sha256": {
+    "emulator/__init__.py": "70576a995b79ac30d9983cf9270cb6c55b01b5742802a364a29fb1131cb26fb8",
+    "emulator/assembler.py": "401d94d4aec2cc78fd801e3cb47bec507545b0a887f34b453b843aaf60a328b8",
+    "emulator/host.py": "3b4bc1213993c55c6c0df1a1d57ca46dfc10733c111f27ea128953db43880b60",
+    "emulator/i2c.py": "9029c292a20d50a6d8b69a7efec912f0b57852d69f90c6ae6f060279d985c093",
+    "emulator/i2c_target.py": "2f2f9843de2d3a3470322430b35b9444fea491667312bd99f3fe46cfb3f5061a",
+    "emulator/isa.py": "82c3220ffccde5258f8bbdda4e83270e0e55d32642b950d22aead77904b32f69",
+    "emulator/modbus_crc.py": "7f0eef622afa74b3f495fedac700ed1154060396356d0579a87433f48ab42bcc",
+    "emulator/model.py": "fe9dcaebd6822fc77d840bc4451c4c72bfd812c6d0bb89dccbbbb1ca4eba6f9d",
+    "emulator/spi.py": "9e4d23db6bbfba3a38d14a0b3c1d59a88d1506217e51a7444d7cd6080e371e6c",
+    "emulator/spi_target.py": "8d97467ef94649413f097d7a84244c1808524db9833a66c7271688e6b7d4444a",
+    "emulator/stream_stress.py": "3c8c93fc082a61ea978c33a1e7d986ba8235c3288a3567e327fefa05c3f5c3aa",
+    "emulator/timing_monitor.py": "a1b19f0564fe44ab3d01136c326ef0abcf9470a07c5060b974546a0688c2c1a2",
+    "emulator/uart.py": "568ec657b2cfd547aa4eb30935cf1aa5827c443ac9b602a199c42a32b7879449",
+    "emulator/wait_benchmark.py": "a2d8bf534f49b4b152b6d7de3ee68055fceeccb2372c82bb51fff5518bf4d16c",
+    "src/mpe_core.v": "14703666871f1afaa4448e826cd18ac1a56821aba1f16a37bbad95cbebeb9507",
+    "src/mpe_core_memory.v": "ef640cb966fcd0b022d46f91dbc05fa23c68221ae91081373de3dfcd9aac21b1",
+    "src/mpe_dual_core.v": "26ce7b7b3ea4bbcf46de4f6b8bc794baaff595464468f796c6c0e1ec620a5948",
+    "src/mpe_dual_memory.v": "d5432ef0691e5ce01c346078387810eb5e824d77dc2217c3d44a7b2052cf7dbc",
+    "src/mpe_host_controller.v": "389f5d17dd913999b6f9628ac326715c74a0582e889a7f163625d9f2bcb806a3",
+    "src/mpe_monitor_record.v": "628ba7c6385cefc92e545bc72c454fe36c4112550b3f334d49b2d6470ad4a21f",
+    "src/mpe_spi_link.v": "4879dac057367009a14a70ee8fcb3acb15ec75efa9d5567ffd9ff7dd76f4a4ed",
+    "src/mpe_system.v": "6ed8f2b36258a05b935ae8d0c68d06c09ccdcc10472cafe53ce807517ae5dec1",
+    "src/mpe_timing_monitor.v": "8a024662cfd854d40504998febfd46a7b33c484c62e166804a0f98df8cef45df",
+    "src/mpe_timing_rules.v": "d2a2e2fce549b639b238ea5f14afbf88bc8bc1678fd9186507b4c5c089a12d07",
+    "test/host/cases.json": "9ca59c524923daa823385049233876066e05e13b9cb0526d73d98329f04d18c8",
+    "test/host/fault_cases.json": "704436dd15f97aa4ce94fb4a1e06d4fe7bb637c07bb8284762955135df09dd7f",
+    "test/host/monitor_checks.vh": "692f7bb24067ba606dacc9ae063a6fc7ec8f04ab14a931efbe58d35a764c1dfa",
+    "test/host/tb_host.v": "7e5c7ce45f2f85703b448f836e07fd1cb56e0aff8cfb9cef474054269b8d3dc8",
+    "test/host/tb_host_faults.v": "303b5f45381e55efc77bf4d705d98958b329b5dc3fac7fa54e5e1ca1d284759e",
+    "test/host/wrap_checks.vh": "dc2496e7bdeb19c09f132a465dbea30782b781770e33ac8f69445ac80ff98fa7",
+    "tools/fetch_sram_models.py": "2da6702311569afa8d8af2c9b9a36b24fa67e085f1162d817fa0fee7423e124c",
+    "tools/monitor_traces.py": "73ac38e634042007b47dfe8fdefb32d25e2afaf25d029e19559ff144a819eb3b",
+    "tools/report_memory.py": "a4ea234c069b3d41fdfbd8e9d16d629cbaa37ce9cc58d6d3fa81b6815baae1b6",
+    "tools/run_host_rtl.py": "c1c0516fb4aef677ddcee8b6406c60e69c72dcf4ba62ca3bf8ec4cad42618036"
+  },
+  "pdk_models": {
+    "repository": "https://github.com/IHP-GmbH/IHP-Open-PDK",
+    "revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+    "license": "Apache-2.0",
+    "models": [
+      {
+        "file": "RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+        "git_blob_sha1": "7c92612d91d791a41d9561c95b057f16b6a6f7ec",
+        "sha256": "2bec4b86c665f485e795da0321da2d8153947090e93d11555b19f222cbee7ed8",
+        "bytes": 7504,
+        "url": "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_512x32_c2_bm_bist.v"
+      },
+      {
+        "file": "RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+        "git_blob_sha1": "f6f009ecca80cb999fec6b76d2dbe54bf76a5957",
+        "sha256": "d0a6258f8e9c93d1d5b1f78c0a1d66f30d28b1ad8037e5e07f53d1a4e3670b12",
+        "bytes": 3951,
+        "url": "https://raw.githubusercontent.com/IHP-GmbH/IHP-Open-PDK/89d42ee6d2fd9b50b86a1aada6fee6673c3e6008/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v"
+      }
+    ]
+  },
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "simulation": {
+    "status": "pass",
+    "cases": [
+      "monitor_width_2",
+      "monitor_width_3",
+      "monitor_width_4",
+      "monitor_width_5",
+      "monitor_width_6",
+      "monitor_width_7",
+      "monitor_window_3",
+      "monitor_window_4",
+      "monitor_window_5",
+      "monitor_window_6",
+      "monitor_window_7",
+      "monitor_window_8",
+      "monitor_deadline_before",
+      "monitor_deadline_tie",
+      "monitor_deadline_late",
+      "monitor_deadline_absent",
+      "monitor_zero_tie",
+      "monitor_zero_absent",
+      "monitor_zero_window",
+      "monitor_width_window",
+      "monitor_width_missing",
+      "monitor_repeated_width",
+      "monitor_i2c_starts",
+      "monitor_i2c_stop",
+      "monitor_i2c_rise_tie",
+      "monitor_i2c_early",
+      "monitor_i2c_late",
+      "monitor_i2c_stuck",
+      "monitor_max_tie",
+      "monitor_saturation",
+      "monitor_validation_and_frozen_read",
+      "monitor_running_cores_and_independent_ack",
+      "monitor_late_before_wrap",
+      "monitor_late_at_wrap",
+      "monitor_late_after_wrap",
+      "monitor_deadline_tie_at_wrap",
+      "request_valid_and_response_take_adjacent_cs",
+      "read_payload_staging_replay_and_padding",
+      "reset_info_and_idle_poll",
+      "spi_phase_and_rate_sweeps",
+      "empty_partial_and_truncated_frames",
+      "frame_crc_header_and_overflow_rejection",
+      "pending_response_short_long_partial_replay",
+      "pending_wrong_marker_and_request_are_ignored",
+      "command_core_field_and_count_rejections",
+      "upload_order_length_crc_and_validity",
+      "maximum_image_and_address_boundaries",
+      "data_chunks_bounds_and_no_partial_writes",
+      "ownership_open_drain_and_atomic_dual_start",
+      "live_status_snapshot_and_independent_ack",
+      "live_response_is_coherent_and_frozen",
+      "running_target_rejection_and_peer_upload_isolation",
+      "response_created_during_busy_window_is_not_consumed",
+      "reset_during_partial_request_and_pending_response",
+      "reset_during_request_processing_discards_side_effects",
+      "disable_safely_releases_and_requires_reload",
+      "serial_loaded_crc_kernel_with_concurrent_gpio",
+      "mailbox_directional_counts_errors_and_clear",
+      "mailbox_live_replay_and_stopped_only_clear",
+      "asynchronous_reset_release_and_gpio_sampling",
+      "simultaneous_snapshot_counts_and_replay"
+    ],
+    "case_count": 61,
+    "assertion_checks": 452085
+  },
+  "controller_faults": {
+    "status": "pass",
+    "cases": [
+      "controller_partial_read_error_discards_payload",
+      "controller_missing_control_ack",
+      "controller_control_error",
+      "controller_missing_memory_ack",
+      "controller_memory_error_after_one_write",
+      "controller_pending_response_immutable",
+      "controller_reset_and_recovery",
+      "controller_mailbox_clear_requires_ack",
+      "controller_invalid_snapshot_masks_stale_counts"
+    ],
+    "case_count": 9,
+    "assertion_checks": 1237
+  },
+  "monitor": {
+    "trace_count": 30,
+    "raw_samples": 131416,
+    "no_hit_traces": 15,
+    "deciding_edges": 17,
+    "input_pipeline_edges": 2,
+    "additional_capture_edges": 0,
+    "one_tick_early_rejected": true,
+    "vectors_sha256": "40868951798a27647a4927717195b8ff76245757c6b4758c5c30ba392e640c34",
+    "events": {
+      "width_2": [
+        {
+          "tick": 5,
+          "mask": 1,
+          "width": 2,
+          "window": 0,
+          "interval": 2,
+          "rule": 1
+        }
+      ],
+      "width_3": [],
+      "width_4": [],
+      "width_5": [],
+      "width_6": [],
+      "width_7": [
+        {
+          "tick": 10,
+          "mask": 1,
+          "width": 7,
+          "window": 0,
+          "interval": 7,
+          "rule": 1
+        }
+      ],
+      "window_3": [
+        {
+          "tick": 6,
+          "mask": 2,
+          "width": 0,
+          "window": 3,
+          "interval": 3,
+          "rule": 2
+        }
+      ],
+      "window_4": [],
+      "window_5": [],
+      "window_6": [],
+      "window_7": [],
+      "window_8": [
+        {
+          "tick": 11,
+          "mask": 2,
+          "width": 0,
+          "window": 8,
+          "interval": 8,
+          "rule": 2
+        }
+      ],
+      "deadline_before": [],
+      "deadline_tie": [],
+      "deadline_late": [
+        {
+          "tick": 7,
+          "mask": 4,
+          "width": 0,
+          "window": 0,
+          "interval": 4,
+          "rule": 3
+        },
+        {
+          "tick": 8,
+          "mask": 2,
+          "width": 0,
+          "window": 5,
+          "interval": 5,
+          "rule": 2
+        }
+      ],
+      "deadline_absent": [
+        {
+          "tick": 7,
+          "mask": 4,
+          "width": 0,
+          "window": 0,
+          "interval": 4,
+          "rule": 3
+        }
+      ],
+      "zero_tie": [],
+      "zero_absent": [
+        {
+          "tick": 3,
+          "mask": 4,
+          "width": 0,
+          "window": 0,
+          "interval": 0,
+          "rule": 3
+        }
+      ],
+      "zero_window": [
+        {
+          "tick": 3,
+          "mask": 2,
+          "width": 0,
+          "window": 0,
+          "interval": 0,
+          "rule": 2
+        }
+      ],
+      "width_window": [
+        {
+          "tick": 9,
+          "mask": 3,
+          "width": 3,
+          "window": 6,
+          "interval": 3,
+          "rule": 1
+        }
+      ],
+      "width_missing": [
+        {
+          "tick": 9,
+          "mask": 5,
+          "width": 3,
+          "window": 0,
+          "interval": 3,
+          "rule": 1
+        }
+      ],
+      "repeated_width": [
+        {
+          "tick": 4,
+          "mask": 1,
+          "width": 1,
+          "window": 0,
+          "interval": 1,
+          "rule": 1
+        },
+        {
+          "tick": 7,
+          "mask": 1,
+          "width": 2,
+          "window": 0,
+          "interval": 2,
+          "rule": 1
+        }
+      ],
+      "i2c_starts": [],
+      "i2c_stop": [],
+      "i2c_rise_tie": [],
+      "i2c_early": [
+        {
+          "tick": 4,
+          "mask": 2,
+          "width": 0,
+          "window": 0,
+          "interval": 0,
+          "rule": 2
+        }
+      ],
+      "i2c_late": [
+        {
+          "tick": 6,
+          "mask": 2,
+          "width": 0,
+          "window": 2,
+          "interval": 2,
+          "rule": 2
+        }
+      ],
+      "i2c_stuck": [
+        {
+          "tick": 7,
+          "mask": 4,
+          "width": 0,
+          "window": 0,
+          "interval": 3,
+          "rule": 3
+        }
+      ],
+      "max_tie": [],
+      "saturation": [
+        {
+          "tick": 65542,
+          "mask": 3,
+          "width": 65536,
+          "window": 65536,
+          "interval": 65536,
+          "rule": 1
+        }
+      ]
+    }
+  },
+  "structure": {
+    "status": "pass",
+    "macro_count": 2,
+    "retained_sram_instances": [
+      "engines.memory.bank0.sram",
+      "engines.memory.bank1.sram"
+    ],
+    "generic_cells_including_macros": 33810,
+    "generic_flip_flop_cells": 1891,
+    "inferred_memories": 0,
+    "inferred_latches": 0,
+    "all_flip_flops_use_system_clock": true,
+    "limits": "Generic synthesis at the serial system boundary; no mapped area, STA or physical acceptance"
+  },
+  "commands": [
+    [
+      "iverilog",
+      "-V"
+    ],
+    [
+      "vvp",
+      "-V"
+    ],
+    [
+      "yosys",
+      "-V"
+    ],
+    [
+      "iverilog",
+      "-g2012",
+      "-Wall",
+      "-DFUNCTIONAL",
+      "-I",
+      "test/host",
+      "-s",
+      "tb_host",
+      "-o",
+      "reports/local/day21/host/host.vvp",
+      "src/mpe_core_memory.v",
+      "src/mpe_dual_memory.v",
+      "src/mpe_core.v",
+      "src/mpe_dual_core.v",
+      "src/mpe_spi_link.v",
+      "src/mpe_host_controller.v",
+      "src/mpe_timing_rules.v",
+      "src/mpe_monitor_record.v",
+      "src/mpe_timing_monitor.v",
+      "src/mpe_system.v",
+      "reports/local/pdk-sram/RM_IHPSG13_1P_512x32_c2_bm_bist.v",
+      "reports/local/pdk-sram/RM_IHPSG13_1P_core_behavioral_bm_bist.v",
+      "test/host/tb_host.v"
+    ],
+    [
+      "vvp",
+      "-n",
+      "reports/local/day21/host/host.vvp",
+      "+TRACES=reports/local/day21/host/monitor.hex",
+      "+NTRACES=30"
+    ],
+    [
+      "iverilog",
+      "-g2012",
+      "-Wall",
+      "-s",
+      "tb_host_faults",
+      "-o",
+      "reports/local/day21/host/host_faults.vvp",
+      "src/mpe_host_controller.v",
+      "test/host/tb_host_faults.v"
+    ],
+    [
+      "vvp",
+      "-n",
+      "reports/local/day21/host/host_faults.vvp"
+    ],
+    [
+      "yosys",
+      "-s",
+      "reports/local/day21/host/host_check.ys"
+    ]
+  ],
+  "serial_contract": {
+    "mode": 0,
+    "bit_order": "MSB first",
+    "minimum_sck_half_period_system_ticks": 8,
+    "minimum_cs_setup_hold_high_gap_system_ticks": 8,
+    "maximum_request_bytes": 43,
+    "response_fetch_bytes": 40
+  },
+  "limits": [
+    "FUNCTIONAL simulation and generic synthesis do not establish ASIC area, clock or pad timing.",
+    "Digital asynchronous-phase tests do not model metastability or prove MTBF; physical CDC/reset/timing review remains required.",
+    "This test exercises mpe_system directly. The Tiny Tapeout wrapper and physical flow have separate checks.",
+    "Reset or disable invalidates programs and uploads without clearing SRAM; reinitialize required data.",
+    "Uninitialized data has no hardware validity tracking; initialize it before reading.",
+    "INTERNAL_ERROR signals a bus integration failure; reset/reload after it, since acknowledged writes cannot be rolled back.",
+    "Full firmware and external wrapper tests run separately."
+  ]
+}

@@ -86,11 +86,20 @@ When a clock edge never arrived, the monitor and core recorded the same timeout 
 
 Physical pulse capture and board timing remain untested.
 
+## Candidate update for question 3
+
+Use this 80-word alternative after repeating the [Day 21 pin test](../test/README.md#stress-the-mailboxes-during-host-traffic)
+and [rollover checks](../test/host/README.md#deadlines-across-timestamp-wrap)
+on the submission revision.
+
+We compared RTL with a cycle model across 431 cases covering all 31 instructions. The SPI suite exercised 61 host scenarios and nine controller fault cases. We seeded the RTL timestamp near rollover to test deadlines at zero during an SPI read. Both cores exchanged 2,048 ordered words each way while the monitor checked GPIO timing. RTL and routed simulations matched across 95,354 ticks. The tests caught deliberately reversed words and a corrupted timestamp. Rerun using test/README.md, test/host/README.md and test/core/README.md.
+
 ## Before submitting a later revision
 
 - Run the [pin tests](../test/README.md) from a clean checkout, including
-  the editable example. The new [request and acknowledgment exercise](../test/README.md#try-a-different-protocol-without-changing-rtl)
-  and the [WAIT benchmark](../test/README.md#compare-wait-and-polling)
+  the editable example. The [request and acknowledgment exercise](../test/README.md#try-a-different-protocol-without-changing-rtl),
+  [WAIT benchmark](../test/README.md#compare-wait-and-polling)
+  and [concurrent stream](../test/README.md#stress-the-mailboxes-during-host-traffic)
   are separate from the four tests in the Day 18 GitHub run.
 - Repeat GDS, precheck, gate simulation and the [verification commands](monitor-integration.md#reproduce-locally)
   for the proposed revision. Check the actual result counts, clock margins

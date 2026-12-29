@@ -38,6 +38,17 @@ jobs:
             --output reports/local/wait/model.json
           cmp reports/day20_wait_benchmark.json reports/local/wait/model.json
 
+      - name: Check concurrent mailbox traffic, monitoring and peer restart
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p reports/local/day21
+          make -C test PWD=. COCOTB_TEST_MODULES=concurrent_stress \
+            COCOTB_RESULTS_FILE=../reports/local/day21/rtl.xml 2>&1 | tee reports/local/day21/rtl.log
+          python -m cocotb_tools.check_results reports/local/day21/rtl.xml
+          python tools/check_stream.py --rtl-log reports/local/day21/rtl.log
+          cmp reports/day21_stream.json reports/local/day21/stream.json
+
       - name: Program both cores over the Tiny Tapeout wrapper pins
         run: |
           cd test
@@ -52,6 +63,7 @@ jobs:
           paths: |
             test/results.xml
             reports/local/wait/rtl.xml
+            reports/local/day21/rtl.xml
         if: always()
 
       - name: upload waveform and test results
@@ -64,4 +76,5 @@ jobs:
             test/results.xml
             reports/local/pdk-sram/manifest.json
             reports/local/wait/
+            reports/local/day21/
             test/output/*

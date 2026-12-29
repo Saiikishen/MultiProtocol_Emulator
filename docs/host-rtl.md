@@ -150,3 +150,9 @@ now exposes the serial link through the [implemented pin map](pin-map.md).
 The [Day 11 wrapper test](../test/README.md) uploads two programs over SPI,
 checks the live FIFO counts and reads back the sample and reply from SRAM.
 [Day 11](../daily_updates/Day11.md) records the local functional checks and physical limits.
+
+The [Day 21 stream](../test/README.md#stress-the-mailboxes-during-host-traffic)
+checks both STATUS responses, queue order and peer restart under load.
+The [rollover bench](../test/host/README.md#deadlines-across-timestamp-wrap)
+seeds the simulation timestamp close to wrap and reads a frozen STATUS
+reply while both cores and the monitor reach a shared deadline.

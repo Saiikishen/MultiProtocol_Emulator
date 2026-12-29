@@ -355,6 +355,7 @@ module tb_host;
     endtask
 
     `include "monitor_checks.vh"
+    `include "wrap_checks.vh"
 
     initial begin
         #200000000;
@@ -366,6 +367,10 @@ module tb_host;
         run_monitor_traces();
         check_monitor_controls();
         check_three_records();
+        check_timestamp_wrap("monitor_late_before_wrap",32'hffffffff,0);
+        check_timestamp_wrap("monitor_late_at_wrap",32'd0,0);
+        check_timestamp_wrap("monitor_late_after_wrap",32'd1,0);
+        check_timestamp_wrap("monitor_deadline_tie_at_wrap",32'd0,1);
         current_case="request_valid_and_response_take_adjacent_cs";
         reset_system();
         // Deliberately violate the CS idle interval. One clock of CS high

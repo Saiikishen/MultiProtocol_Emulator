@@ -133,6 +133,7 @@ def run(output, model_dir=DEFAULT_DIRECTORY, offline=False):
     structure = inspect_structure(json.loads(netlist_path.read_text(encoding='utf-8')))
     tracked = sorted(set([*RTL, testbench, 'test/host/cases.json', fault_testbench,
                           'tools/monitor_traces.py', 'test/host/monitor_checks.vh',
+                          'test/host/wrap_checks.vh',
                           'test/host/fault_cases.json', 'tools/run_host_rtl.py',
                           'tools/fetch_sram_models.py', 'tools/report_memory.py',
                           *[p.relative_to(ROOT).as_posix() for p in ROOT.glob('emulator/*.py')]]))

@@ -1,0 +1,39 @@
+{
+  "scope": "GPIO loopback and mailbox traffic under SPI control, RTL pins and cycle model",
+  "clock_ns": 50,
+  "steady_stream": {
+    "pairs_per_direction": 1024,
+    "period_ticks": 40,
+    "ticks": 40960,
+    "words_per_direction": 2048,
+    "bits_per_word": 16,
+    "words_per_second_per_direction": 1000000,
+    "high_ticks": [
+      8,
+      10
+    ],
+    "response_delay_ticks": 8,
+    "response_jitter_ticks": 0,
+    "model_fifo_checks": 81920
+  },
+  "readback_little_endian": {
+    "core0": "ac2dad2e",
+    "core1": "2ffe30ff31003201"
+  },
+  "capture": {
+    "first": 163786,
+    "host_commands": 36,
+    "monitor": "0103040008000000d51f03001f0000001a00000025030203",
+    "restart1": 69012,
+    "sha256": "b7f5e0cc4dcebeaa4f9301a70d224c3a7cad917231d99921b7e0822fc72b9bd4",
+    "status": [
+      6560,
+      13157
+    ],
+    "stop0": 95351,
+    "stop1": 49029,
+    "ticks": 95354
+  },
+  "timing": "first is absolute. Control edges and STATUS ticks are relative to first GPIO 0 rise.",
+  "sha256_order": "Output bytes followed by enable bytes, from first enable to final STOP inclusive."
+}

@@ -5,10 +5,10 @@ Icarus Verilog and Yosys installed. Add `--offline` once the pinned IHP SRAM
 models have been cached. The runner generates the monitor traces, checks
 scenario order and saves logs and `host_rtl.json` under `reports/local/host-rtl/`.
 
-The Day 18 run passed **57 serial scenarios with 424,457 checks** and
+The [Day 21 run](../../reports/day21_host.json) passed **61 serial scenarios with 452,085 checks** and
 **nine controller fault scenarios with 1,237 checks**. The serial total
-includes 30 synthetic traces, two monitor control scenarios and the 25
-earlier host scenarios.
+includes 30 synthetic traces, two monitor control scenarios, four
+timestamp wrap scenarios and the 25 earlier host scenarios.
 
 ## Synchronized monitor tests
 
@@ -47,13 +47,48 @@ Two further scenarios check the command boundary.
   The new record wins and reports both cores stopped. A separate monitor
   ACK clears only that slot, leaving core 1's WAIT_TIMEOUT readable.
 
+## Deadlines across timestamp wrap
+
+Four [Day 21 scenarios](wrap_checks.vh) check the shared 32-bit
+timestamp while an SPI STATUS response is in flight. The bench loads
+both programs, configures MISSING, arms the monitor and starts both cores
+through the serial interface. With both engines waiting for GPIO 0 low,
+the bench seeds only the shared timestamp register on a falling edge.
+This simulation shortcut avoids a four-billion-cycle initial delay. The
+counter then increments normally. An independent tick loop checks every
+increment through zero. These are RTL tests with internal probes.
+
+The synchronized fall of GPIO 0 opens a 2,048-tick monitor deadline and
+releases both cores. Two ticks later, core 0 waits for GPIO 1 high and
+core 1 waits for GPIO 2 high. Their 2,046-tick waits expire on the same
+edge as the monitor. One input rises on that exact sample and the other
+rises one tick late.
+
+| Deadline timestamp | Input on time | Core 0 | Core 1 | Monitor watching GPIO 1 |
+| --- | --- | --- | --- | --- |
+| `0xffffffff`, `0`, `1` | GPIO 2 | TIMEOUT | EVENT | MISSING at the deadline |
+| `0` | GPIO 1 | EVENT | TIMEOUT | No hit |
+
+STATUS must preserve the pre-wrap WAIT state even though both programs
+halt before the response completes. Afterward the host reads all 24
+monitor bytes and both 14-byte core records. The bench checks the valid
+bit independently of the timestamp, including a valid failure at zero.
+It also checks the GPIO sample, both pre-resolution monitor PCs and
+phases, the captured queue counts and the absence of a peer fault.
+
+In a separate copy of `mpe_system.v`, replacing only the monitor's
+timestamp input with `timestamp == 0 ? 32'd1 : timestamp` caused
+`monitor_late_at_wrap` to fail on SPI readback. The immediately preceding
+trial with the decision at `0xffffffff` still passed.
+
 ## End-to-end pin tests
 
 `tb_host.v` connects the real serial link, command controller, shared timestamp,
 input/reset synchronizers, timing monitor, both processor cores and the pinned SRAM
 functional models through `mpe_system`. All program and data writes use the
-external SPI pins. The test never writes a processor register or RAM through
-the simulator hierarchy and never forces a hardware signal.
+external SPI pins. The simulation-only counter seed described above is
+the only direct write to internal state. The bench never writes a
+processor register or RAM through the simulator hierarchy.
 
 The host driver independently constructs request packets and checks the full
 response: sequence, status, payload length, CRC and zero padding. The CRC helper

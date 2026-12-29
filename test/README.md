@@ -211,6 +211,56 @@ separately before the standard four wrapper tests. The Tiny Tapeout
 gate workflow still runs those four tests. The optional benchmark on
 the local post-fill netlist has its [own report](../reports/day20_routed_gates.json).
 
+## Stress the mailboxes during host traffic
+
+Use the environment above and run these commands in Bash at the
+repository root. The [pin test](concurrent_stress.py) uploads two
+38-word programs, [core 0](../firmware/examples/stream_tx.asm) and
+[core 1](../firmware/examples/stream_rx.asm), through SPI. Both send
+two successive 16-bit words before reading the peer FIFO. Each compares
+every received word with the expected sequence. An out-of-order word
+halts the receiver and breaks the expected GPIO schedule.
+
+```sh
+set -eo pipefail
+out=reports/local/day21
+mkdir -p "$out"
+make -C test PWD=. COCOTB_TEST_MODULES=concurrent_stress \
+  COCOTB_RESULTS_FILE="../$out/rtl.xml" 2>&1 | tee "$out/rtl.log"
+python3 -m cocotb_tools.check_results "$out/rtl.xml"
+python3 tools/check_stream.py --rtl-log "$out/rtl.log" --output "$out/stream.json"
+cmp reports/day21_stream.json "$out/stream.json"
+```
+
+The test requires a request every 40 ticks on GPIO 0 and a response
+eight ticks later on GPIO 1. It feeds the driven pins back into the
+input port, with unused inputs low. After 1,024 pairs it withholds
+the response and checks the first MISSING record, queues, ownership
+and individual STOP and START effects. The [cycle replay](../tools/check_stream.py)
+uses the observed control ticks to check the complete pin trace,
+both mailbox contents on every stream tick and final RAM readback.
+The [saved report](../reports/day21_stream.json) includes the trace
+hash. The [workflow](../.github/workflows/test.yaml) repeats this RTL
+test separately from the standard wrapper suite.
+
+To repeat the [local gate run](../reports/day21_routed_gates.json),
+use the same setup as the WAIT comparison. Set `GATE_LOG` to the
+fresh simulation log path printed by the first command. Keep the
+complete build logs so the checker can distinguish RTL and gates.
+
+```sh
+python3 tools/run_routed_gates.py "$RUN_DIRECTORY" --pdk-root "$PDK_ROOT" \
+  --concurrent-stress --output "$out/gates.json"
+python3 tools/check_stream.py --rtl-log "$out/rtl.log" --gate-log "$GATE_LOG" \
+  --output "$out/both-checked.json"
+cmp reports/day21_stream.json "$out/both-checked.json"
+```
+
+Run the separate [timestamp rollover scenarios](host/README.md#deadlines-across-timestamp-wrap)
+with `python3 tools/run_host_rtl.py --output-dir reports/local/day21/host`.
+Only that integrated RTL bench seeds the timestamp. The wrapper tests
+use the reset value and external pins throughout.
+
 ## Try a different protocol without changing RTL
 
 The [request and acknowledgment example](../firmware/examples/request_ack.asm)

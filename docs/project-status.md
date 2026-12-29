@@ -1,6 +1,13 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 28 December 2026
+Updated 29 December 2026
+
+**[Day 21](../daily_updates/Day21.md) checks mailbox traffic while the host and monitor are active.**
+Each core received 2,048 ordered words during the steady stream.
+Stopping and restarting core 1 preserved two more queued words while
+core 0 continued its 40-tick pulse schedule. Separate [RTL rollover
+tests](../test/host/README.md#deadlines-across-timestamp-wrap) check a
+frozen SPI reply, deadlines at zero and late responses.
 
 **[Day 20](../daily_updates/Day20.md) compares WAIT with two polling programs.**
 Through the [wrapper pins](../test/README.md#compare-wait-and-polling),
@@ -75,6 +82,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 18, 26–27 December | Connected the shared GPIO monitor, implemented four SPI commands and compared disarmed and armed I2C transfers in RTL and mapped simulation. | [Walkthrough](../daily_updates/Day18.md), [verification](../reports/day18_verification.json), [matched maps](../reports/day18_area.json), [routed timing](../reports/day18_gds_repair.json) and [post-fill pin tests](../reports/day18_routed_gates.json) |
 | Day 19, 28 December | Compared UART, SPI modes 0–3 and I2C with the monitor off and on. Checked the stretch boundary and forced a missing edge. | [Walkthrough](../daily_updates/Day19.md) and [verification](../reports/day19_monitor_isolation.json) |
 | Day 20, 28 December | Compared native WAIT, counted polling and unrolled polling with an idle and active peer. | [Walkthrough](../daily_updates/Day20.md), [measurements](../reports/day20_wait_benchmark.json) and [routed run](../reports/day20_routed_gates.json) |
+| Day 21, 29 December | Exchanged ordered mailbox pairs under SPI traffic, stopped and restarted one core and checked deadlines across timestamp rollover. | [Walkthrough](../daily_updates/Day21.md), [stream](../reports/day21_stream.json), [serial tests](../reports/day21_host.json) and [routed run](../reports/day21_routed_gates.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -178,7 +186,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Completion sequence and principal risks
 
-Next, exercise the SPI host, peer and monitor simultaneously. Check mailbox order, stop and restart, deadline behavior and timestamp wrap under load. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, collide faults with acknowledgments and delay SPI inspection. Check that the first record survives until cleared and a new fault wins on the acknowledgment edge. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

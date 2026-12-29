@@ -4,6 +4,7 @@ Activate the test virtual environment and run on Linux with Icarus 13.
 python3 tools/run_routed_gates.py RUN_DIRECTORY --pdk-root PDK_ROOT
 Use --icarus-prefix /path/to/extracted/usr for a relocatable Icarus install.
 Use --wait-benchmark to run only the WAIT versus polling pin comparison.
+Use --concurrent-stress to run only the concurrent mailbox and monitor pin test.
 No files in test/ or in the original run directory are modified.
 """
 import argparse
@@ -41,9 +42,15 @@ def stage_inputs(stage, inputs=INPUTS):
         shutil.copyfile(ROOT / name, stage / name)
 
 
-def passing_times(results, *, wait_benchmark=False):
+def passing_times(results, *, wait_benchmark=False, concurrent_stress=False):
     """Require each expected pin test exactly once, without skips or errors."""
-    expected = ('compare_wait_pins',) if wait_benchmark else TESTS
+    if wait_benchmark and concurrent_stress:
+        raise ValueError('Select only one pin test suite')
+    expected = TESTS
+    if wait_benchmark:
+        expected = ('compare_wait_pins',)
+    elif concurrent_stress:
+        expected = ('concurrent_mailbox_pins',)
     cases = ET.parse(results).findall('.//testcase')
     if (len(cases) != len(expected) or {case.get('name') for case in cases} != set(expected)
             or any(len(case) for case in cases)):
@@ -68,7 +75,12 @@ def run(args):
     # an earlier results.xml, netlist or simulation build from being reused.
     WORK.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(dir=WORK, prefix='run-'))
-    inputs = (*INPUTS, 'test/benchmark_wait.py') if args.wait_benchmark else INPUTS
+    inputs = INPUTS
+    if args.wait_benchmark:
+        inputs += ('test/benchmark_wait.py',)
+    elif args.concurrent_stress:
+        inputs += ('test/concurrent_stress.py', 'firmware/examples/stream_tx.asm',
+                   'firmware/examples/stream_rx.asm')
     stage_inputs(stage, inputs)
     test = stage / 'test'
     shutil.copyfile(netlist, test / 'gate_level_netlist.v')
@@ -91,6 +103,8 @@ def run(args):
                'PDK_ROOT=' + os.path.relpath(args.pdk_root, test)]
     if args.wait_benchmark:
         command.append('COCOTB_TEST_MODULES=benchmark_wait')
+    elif args.concurrent_stress:
+        command.append('COCOTB_TEST_MODULES=concurrent_stress')
     if args.icarus_prefix:
         prefix = os.path.relpath(args.icarus_prefix, test)
         command += ['ICARUS_BIN_DIR=' + prefix + '/bin',
@@ -101,7 +115,8 @@ def run(args):
     with log.open('w') as stream:
         subprocess.run(command, cwd=test, env=env, stdout=stream,
                        stderr=subprocess.STDOUT, check=True)
-    times = passing_times(test / 'results.xml', wait_benchmark=args.wait_benchmark)
+    times = passing_times(test / 'results.xml', wait_benchmark=args.wait_benchmark,
+                          concurrent_stress=args.concurrent_stress)
     text = log.read_text(errors='replace')
     simulator = re.search(r'Running on (Icarus Verilog version [^\n]+)', text)
     cocotb = re.search(r'Initialized cocotb v([\d.]+)', text)
@@ -126,11 +141,19 @@ def main():
     parser.add_argument('run', type=Path)
     parser.add_argument('--pdk-root', type=Path, required=True)
     parser.add_argument('--icarus-prefix', type=Path)
-    parser.add_argument('--wait-benchmark', action='store_true',
-                        help='Run the WAIT versus polling benchmark as a separate pin test')
+    suite = parser.add_mutually_exclusive_group()
+    suite.add_argument('--wait-benchmark', action='store_true',
+                       help='Run the WAIT versus polling benchmark as a separate pin test')
+    suite.add_argument('--concurrent-stress', action='store_true',
+                       help='Run the concurrent mailbox and monitor stress test separately')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
-    output = args.output or WORK / ('wait-benchmark.json' if args.wait_benchmark else 'summary.json')
+    name = 'summary.json'
+    if args.wait_benchmark:
+        name = 'wait-benchmark.json'
+    elif args.concurrent_stress:
+        name = 'concurrent-stress.json'
+    output = args.output or WORK / name
     result = run(args)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 20](Day20.md) compares native WAIT with two firmware polling programs.
-The [pin benchmark](../test/README.md#compare-wait-and-polling) varies pulse width, arrival time and activity on the second core.
+**Latest update** · [Day 21](Day21.md) exercises simultaneous mailbox traffic, the SPI host and the timing monitor.
+The [pin test](../test/README.md#stress-the-mailboxes-during-host-traffic) stops and restarts one core with two words queued.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, stress the host, both cores and the monitor together. Earlier entries preserve the tests and plans from each day.
+Next, test fault capture during acknowledgment and delayed inspection. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -30,3 +30,4 @@ Next, stress the host, both cores and the monitor together. Earlier entries pres
 | [Day 18](Day18.md) | Synchronized monitor integration, SPI control, I2C pin comparison, mapped cost and routed timing closure |
 | [Day 19](Day19.md) | UART and SPI monitor comparisons, inclusive I2C limits and a missing clock edge |
 | [Day 20](Day20.md) | Native WAIT and polling, pulse coverage, latency, jitter and deadlines with an idle and active peer |
+| [Day 21](Day21.md) | Concurrent SPI and mailbox traffic, deadline checks, individual restart and timestamp rollover |
