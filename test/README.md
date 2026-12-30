@@ -1,5 +1,9 @@
 # Tiny Tapeout wrapper verification
 
+For all eight RTL pin tests, protocol examples, model comparisons and bounded proofs,
+follow the [digital regression guide](../docs/regression.md). The commands below
+also let you run individual examples and compare RTL with routed gates.
+
 The same cocotb tests drive the eight Tiny Tapeout ports in RTL and gate-level
 simulation. They use the project assembler and packet codec. All interaction with
 the design goes through the public pins, including program loading and readback.

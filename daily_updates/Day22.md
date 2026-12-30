@@ -97,4 +97,4 @@ constraints are unchanged. No board or silicon measurements were taken.
 from a clean checkout, collect seeds and proof assumptions, and verify
 that an intentionally failing test stops the regression.
 
-[Previous day](Day21.md) · [Daily index](README.md)
+[Previous day](Day21.md) · [Daily index](README.md) · [Next day](Day23.md)

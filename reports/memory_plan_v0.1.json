@@ -28,7 +28,7 @@
     "firmware/examples/stream_tx.asm": "ffdf2cc302a4feecb4e5d95dc3caccae311e6eabeffef590784a62cd0d17b63d",
     "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
     "reports/baseline_results_8x4.json": "21903913e07b4420a4c82c22306d3da8a8c5bdec3eba8568d7c8c8c1614a382e",
-    "reports/model_examples_v0.1.json": "8ca81a80e4ecdf1643ac93e3f3735fb4b0db2c315ef0ebac8234137f4019733c",
+    "reports/model_examples_v0.1.json": "dcd439c92e1b40cf7f9a87cfe247da294f6b4319862f6841d227120dde7a63f8",
     "tools/bit_count_fixture.py": "b219a52fe01543387ddf2563a841d8aa48b1e7c9daf020a0819af467fee81aac",
     "tools/report_memory.py": "c207f00e02e488e6b076d8f82aa264ffe1b09fdc9605ecdbd4f873d2acc343c1",
     "tools/report_model.py": "3347121b1bce2bcb8c029240f71f2098184d9f472faa2ecb30a4d5ae8992d0be"

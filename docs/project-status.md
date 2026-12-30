@@ -1,6 +1,12 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 29 December 2026
+Updated 30 December 2026
+
+**[Day 23](../daily_updates/Day23.md) combines the digital tests in [one command](regression.md).**
+Separate simulations caught a shortened deadline, a missing READY response and an unknown MISO value.
+The original firmware passed eight pin tests. The [results](../reports/day23_regression.json)
+include 256 Python tests and three ten-step formal checks. The [manifest](../reports/day23_manifest.json)
+records the seeds and 18 firmware images.
 
 **[Day 22](../daily_updates/Day22.md) checks fault recovery during an interrupted SPI read.**
 After 65,536 ticks, the [retry](../reports/day22_recovery.json) still returned the original failure.
@@ -89,6 +95,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 20, 28 December | Compared native WAIT, counted polling and unrolled polling with an idle and active peer. | [Walkthrough](../daily_updates/Day20.md), [measurements](../reports/day20_wait_benchmark.json) and [routed run](../reports/day20_routed_gates.json) |
 | Day 21, 29 December | Exchanged ordered mailbox pairs under SPI traffic, stopped and restarted one core and checked deadlines across timestamp rollover. | [Walkthrough](../daily_updates/Day21.md), [stream](../reports/day21_stream.json), [serial tests](../reports/day21_host.json) and [routed run](../reports/day21_routed_gates.json) |
 | Day 22, 29 December | Retried a frozen SPI response after firmware recovery and tested ACK timing on both cores. | [Walkthrough](../daily_updates/Day22.md), [pin test](../test/README.md#retry-a-snapshot-during-fault-recovery) and [serial tests](../test/host/README.md#fault-capture-during-serial-acknowledgment) |
+| Day 23, 30 December | Repeated the digital regression from a fresh clone and verified that three deliberate failures were detected. | [Results](../reports/day23_regression.json), [firmware and seeds](../reports/day23_manifest.json) and [proof assumptions](formal-checks.md) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -136,7 +143,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Remaining checklist
 
-**24 of 36 baseline items complete, 12 open.** Gate 6 includes the wait, concurrency and diagnostic measurements. The optional final experiment is separate from this count.
+**25 of 36 baseline items complete, 11 open.** Gate 6 includes the wait, concurrency and diagnostic measurements. The optional final experiment is separate from this count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -185,7 +192,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ### Gate 6 Package a reproducible submission
 
-- [ ] Preserve deterministic seeds, independent scoreboards and adversarial tests; missing responses, illegal unknowns and exceeded deadlines must fail the regression.
+- [x] Preserve deterministic seeds, independent scoreboards and adversarial tests. The [Day 23 regression](regression.md) requires failures for a missing response, an unknown pin value and a one-tick deadline error.
 - [x] Measure [WAIT versus polling and concurrent versus isolated programs](../daily_updates/Day20.md), including code size, latency and jitter. Record [monitor effects on the bus](../daily_updates/Day19.md) and [mapped area overhead](monitor-integration.md#mapped-cost).
 - [ ] Perform FPGA/bench validation if hardware is available; otherwise clearly label its absence and provide independent RTL/gate-level evidence.
 - [ ] Finish the architecture/ISA, memory, host, reset, diagnostics and protocol documentation; include examples, known limitations and AI verification disclosure.
@@ -194,7 +201,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Completion sequence and principal risks
 
-Next, run the regression, bounded proofs and protocol examples together from a clean checkout. Save the seeds and assumptions and confirm a failing test stops the run. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, check program and data memory headroom at the largest supported transfers before freezing the release parameters. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

@@ -96,9 +96,16 @@ See the [Day 22 results](../daily_updates/Day22.md) for the deliberate failure a
 
 We compared 431 dual-core RTL cases with a cycle model and exercised 67 SPI host scenarios. Both cores exchanged 2,048 ordered words each way under host traffic. We injected faults one tick before, on and after acknowledgment. RTL and routed simulations replayed the original SPI reply after firmware recorded a new fault. Removing the firmware ACK made the fresh read fail. Three ten-step proofs checked FIFO order and record retention. Rerun using test/README.md, test/host/README.md and test/core/README.md.
 
+## Candidate update for question 4
+
+Use this 84-word alternative after repeating the [digital regression](regression.md)
+and checking the [results](../reports/day23_regression.json) on the submission revision.
+
+Codex assisted with RTL, firmware, tests and documentation. To check that the tests could detect mistakes, we shortened a firmware timeout by one tick, blocked SPI READY and forced an unknown value on MISO in separate simulations. Each failed for the predicted reason. The unchanged firmware passed all eight pin tests. We compared GPIO observations with independent schedules and checked FIFO ordering and record retention with ten-step Yosys proofs. See docs/regression.md and docs/formal-checks.md for commands and assumptions. We have no FPGA or silicon measurements.
+
 ## Before submitting a later revision
 
-- Run the [pin tests](../test/README.md) from a clean checkout, including
+- Run the [digital regression](regression.md) from a clean checkout, including
   the editable example. The [request and acknowledgment exercise](../test/README.md#try-a-different-protocol-without-changing-rtl),
   [WAIT benchmark](../test/README.md#compare-wait-and-polling),
   [concurrent stream](../test/README.md#stress-the-mailboxes-during-host-traffic)

@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 22](Day22.md) checks delayed SPI reads during firmware recovery.
-The [pin test](../test/README.md#retry-a-snapshot-during-fault-recovery) retries the original reply and reads the new failure separately.
+**Latest update** · [Day 23](Day23.md) brings the digital regression together in [one command](../docs/regression.md).
+Three deliberately broken pin tests must fail for specific reasons before the healthy run can pass.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, repeat the verification suites and protocol examples from a clean checkout. Earlier entries preserve the tests and plans from each day.
+Next, check firmware and buffer headroom for the release parameters. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -32,3 +32,4 @@ Next, repeat the verification suites and protocol examples from a clean checkout
 | [Day 20](Day20.md) | Native WAIT and polling, pulse coverage, latency, jitter and deadlines with an idle and active peer |
 | [Day 21](Day21.md) | Concurrent SPI and mailbox traffic, deadline checks, individual restart and timestamp rollover |
 | [Day 22](Day22.md) | Delayed SPI replay, firmware recovery and failures before, on and after host acknowledgment |
+| [Day 23](Day23.md) | Reproducible digital regression, three deliberate failures, firmware hashes, seeds and proof assumptions |

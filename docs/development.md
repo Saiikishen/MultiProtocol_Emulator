@@ -1,6 +1,9 @@
 # Development checklist
 
-Updated 29 December 2026. Historical starting notes remain in [Day 1](../daily_updates/Day1.md).
+Updated 30 December 2026. Historical starting notes remain in [Day 1](../daily_updates/Day1.md).
+
+Run the [digital regression](regression.md) with `python3 tools/run_regression.py`.
+The [formal checks](formal-checks.md) document the assumptions behind each proof.
 
 See the [complete progress summary and remaining checklist](project-status.md)
 for current status. The [PDF with interactive checkboxes](../output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)

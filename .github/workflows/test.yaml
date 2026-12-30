@@ -3,6 +3,8 @@ on: [push, pull_request, workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-24.04
+    env:
+      COCOTB_RANDOM_SEED: '230023'
     steps:
       - name: Checkout repo
         uses: actions/checkout@v6
@@ -23,8 +25,20 @@ jobs:
         shell: bash
         run: pip install -r test/requirements.txt
 
+      - name: Verify firmware images and regression seeds
+        run: python tools/regression_manifest.py --check
+
       - name: Lint the fabrication RTL with the SRAM black box
         run: make -C test lint
+
+      - name: Run the editable request and acknowledgment example
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p reports/local/day23
+          make -C test PWD=. COCOTB_TEST_MODULES=try_handshake \
+            COCOTB_RESULTS_FILE=../reports/local/day23/handshake.xml 2>&1 | tee reports/local/day23/handshake.log
+          python -m cocotb_tools.check_results reports/local/day23/handshake.xml
 
       - name: Compare native WAIT and firmware polling through the wrapper
         shell: bash
@@ -68,6 +82,17 @@ jobs:
           # make will return success even if the tests fail, so check results.xml for failed tests
           python -m cocotb_tools.check_results results.xml
 
+      - name: Require every expected pin test with the candidate seed
+        run: |
+          python - <<'PY'
+          from tools.run_regression import check_xml
+          check_xml("test/results.xml", "test")
+          check_xml("reports/local/wait/rtl.xml", "benchmark_wait")
+          check_xml("reports/local/day21/rtl.xml", "concurrent_stress")
+          check_xml("reports/local/day22/rtl.xml", "fault_recovery")
+          check_xml("reports/local/day23/handshake.xml", "try_handshake")
+          PY
+
       - name: Test Summary
         uses: test-summary/action@v2.4
         with:
@@ -76,6 +101,7 @@ jobs:
             reports/local/wait/rtl.xml
             reports/local/day21/rtl.xml
             reports/local/day22/rtl.xml
+            reports/local/day23/handshake.xml
         if: always()
 
       - name: upload waveform and test results
@@ -90,4 +116,6 @@ jobs:
             reports/local/wait/
             reports/local/day21/
             reports/local/day22/
+            reports/local/day23/handshake.xml
+            reports/local/day23/handshake.log
             test/output/*

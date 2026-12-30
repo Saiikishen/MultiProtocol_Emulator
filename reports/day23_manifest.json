@@ -1,0 +1,182 @@
+{
+  "examples": {
+    "firmware/examples/bit_count.asm": {
+      "bytes": 72,
+      "sha256": "656561e24fdaf8c4b0d7482b08097841a59569cc356638931393c62a60a7df42",
+      "words": 18
+    },
+    "firmware/examples/fault_peer.asm": {
+      "bytes": 52,
+      "sha256": "059027b8c1ff1057ba5f190830d39223749ce3f160072500b3e05e3579b951e5",
+      "words": 13
+    },
+    "firmware/examples/fault_recovery.asm": {
+      "bytes": 52,
+      "sha256": "729191a182b15fe0d1863f51dbab46734a96abd99d6aeb7cd7909efa2a0ac6a0",
+      "words": 13
+    },
+    "firmware/examples/i2c_wait.asm": {
+      "bytes": 36,
+      "sha256": "c054837d42cd9a262ceb97b38d8831aa3f12b73176feaa81fdad549c922340b2",
+      "words": 9
+    },
+    "firmware/examples/mailbox_client.asm": {
+      "bytes": 32,
+      "sha256": "cbcb0361d44d1e18f03aa7f018356d72eb97ec39934c21430df1a829a459fa4d",
+      "words": 8
+    },
+    "firmware/examples/mailbox_failure.asm": {
+      "bytes": 20,
+      "sha256": "eb2059cbe5da35645cef180f62008699bac0a786cb07cf48efeeb84eaadc63cd",
+      "words": 5
+    },
+    "firmware/examples/mailbox_worker.asm": {
+      "bytes": 32,
+      "sha256": "e8acd16e55ca88f1b6243f0ebbdbd48df1fdd29f1115c9d948766459ff4bec43",
+      "words": 8
+    },
+    "firmware/examples/request_ack.asm": {
+      "bytes": 16,
+      "sha256": "d687aa45dd0b4a3d4808e2db3e1d4d074adbe0b752110f55aec21f2645b16854",
+      "words": 4
+    },
+    "firmware/examples/stream_rx.asm": {
+      "bytes": 152,
+      "sha256": "d9aea3487ae0bdcd7ac6468e1d11cbff0b3c6f21059d931a4c620dd93a756e28",
+      "words": 38
+    },
+    "firmware/examples/stream_tx.asm": {
+      "bytes": 152,
+      "sha256": "9fd8b63ef03a172d2fbe6ff1d5efde8de6d9dcad46cfe38184eefe6c9f286bd4",
+      "words": 38
+    },
+    "firmware/examples/uart_tx.asm": {
+      "bytes": 132,
+      "sha256": "3ac144a13c5f14321efde15a74c79f996742a099aaed71d8601d38774b759f15",
+      "words": 33
+    }
+  },
+  "generated": {
+    "i2c": {
+      "bytes": 632,
+      "parameters": {
+        "timeout": 256
+      },
+      "sha256": "3dd12e74d52cc121ac1e266faf663bec2ee39d20676bda067bef44ef9195870b",
+      "words": 158
+    },
+    "spi_mode0": {
+      "bytes": 224,
+      "parameters": {
+        "half_ticks": 50,
+        "hold_ticks": 57,
+        "mode": 0,
+        "setup_ticks": 63
+      },
+      "sha256": "0e7a85eb756894bfc8d3a3c18597a2452dcf70b90fdc554f2011794bae108dff",
+      "words": 56
+    },
+    "spi_mode1": {
+      "bytes": 212,
+      "parameters": {
+        "half_ticks": 50,
+        "hold_ticks": 57,
+        "mode": 1,
+        "setup_ticks": 63
+      },
+      "sha256": "7610d8846057f72409dbd2df1888b5fb255222a3d23d8065b17a9f50a7d11f78",
+      "words": 53
+    },
+    "spi_mode2": {
+      "bytes": 224,
+      "parameters": {
+        "half_ticks": 50,
+        "hold_ticks": 57,
+        "mode": 2,
+        "setup_ticks": 63
+      },
+      "sha256": "9b588028dc834d0e2688abd017f3f31db18f77f2b7ae508e5a5e5de75ca7152e",
+      "words": 56
+    },
+    "spi_mode3": {
+      "bytes": 212,
+      "parameters": {
+        "half_ticks": 50,
+        "hold_ticks": 57,
+        "mode": 3,
+        "setup_ticks": 63
+      },
+      "sha256": "8d73f3ab3d0ca98f24c2103529e29d7c16022491428fdc04efce572c78bb2d56",
+      "words": 53
+    },
+    "uart_rx": {
+      "bytes": 220,
+      "parameters": {
+        "baud": 115200,
+        "framing": "8E1"
+      },
+      "sha256": "b09d331f8229349dda0c515081ab9ed97da96454e1039d67028fb2672e9c4a11",
+      "words": 55
+    },
+    "uart_tx": {
+      "bytes": 124,
+      "parameters": {
+        "baud": 115200,
+        "framing": "8E1"
+      },
+      "sha256": "38ea8da770df5bc663f044ef4ea51682f6a0f2935c0adb6a18476c4bea5b7bf5",
+      "words": 31
+    }
+  },
+  "scope": "Simulation seeds and candidate firmware. Images are little-endian 32-bit program words.",
+  "seeds": {
+    "COCOTB_RANDOM_SEED": 230023,
+    "python_in_source_order": {
+      "tests/test_examples.py": [
+        20261125
+      ],
+      "tests/test_i2c.py": [
+        23061
+      ],
+      "tests/test_spi.py": [
+        23060
+      ],
+      "tests/test_uart.py": [
+        53523
+      ],
+      "tools/generate_core_vectors.py": [
+        23063,
+        23063
+      ],
+      "tools/run_timing_rules.py": [
+        23062,
+        23063
+      ]
+    },
+    "xorshift32": {
+      "test/memory/tb_memory.v": 464384013
+    }
+  },
+  "source_files_sha256": {
+    "emulator/assembler.py": "401d94d4aec2cc78fd801e3cb47bec507545b0a887f34b453b843aaf60a328b8",
+    "emulator/i2c.py": "9029c292a20d50a6d8b69a7efec912f0b57852d69f90c6ae6f060279d985c093",
+    "emulator/isa.py": "82c3220ffccde5258f8bbdda4e83270e0e55d32642b950d22aead77904b32f69",
+    "emulator/spi.py": "9e4d23db6bbfba3a38d14a0b3c1d59a88d1506217e51a7444d7cd6080e371e6c",
+    "emulator/uart.py": "568ec657b2cfd547aa4eb30935cf1aa5827c443ac9b602a199c42a32b7879449",
+    "firmware/examples/bit_count.asm": "441bb100d3593dc1f0f6488111209411451918770f21c2cde7ad60ce4c38bee2",
+    "firmware/examples/fault_peer.asm": "2ad38d4a36f31413f07671ff1c3609c30c7b1130ac4c8e3fee90063f250f363b",
+    "firmware/examples/fault_recovery.asm": "7de7ae4eb0fb3ae415480850eaebec9557225afa24388b911fdeffdd655b4ab0",
+    "firmware/examples/i2c_wait.asm": "96f33253c0807039ae88263807f26e2d6bd991b86ede4d22c14635de7e08e4e4",
+    "firmware/examples/mailbox_client.asm": "9995e8736484d98528e5049d4b86befe7f81be7c0682a4023c8abef0a9dd50c7",
+    "firmware/examples/mailbox_failure.asm": "a16f8dc322b91a9dee63be826fc9d38ea6e29982f53aa1bb4eda63759d75d9f6",
+    "firmware/examples/mailbox_worker.asm": "f9610c0ebd8b8ba446ba92c2c2b85399acce3a283923ea91b747c3ca431a72c3",
+    "firmware/examples/request_ack.asm": "576b9ebfa09a16d27a7c75de9341bfc34c5fa5f40e7487802227d0a9fd407ce7",
+    "firmware/examples/stream_rx.asm": "60620f937f990c23b6ad55791ecb8a861014a9e4c105d4fd8bc02da324679c57",
+    "firmware/examples/stream_tx.asm": "ffdf2cc302a4feecb4e5d95dc3caccae311e6eabeffef590784a62cd0d17b63d",
+    "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
+    "firmware/i2c/controller.asm.in": "981381d5c590cc45d54b8afdcfc203f3a9d3a0061cd46a3497af887895837c41",
+    "firmware/spi/controller.asm.in": "97e27f93f22770b4ba1d58f223b8b079c8d5ec47cee5181d728d0938f04da2be",
+    "firmware/uart/rx.asm.in": "226e4e556f9fc2f9a3e3da353dc6c27a12cfa9f600d5b7297afb40b3e4f877dd",
+    "firmware/uart/tx.asm.in": "32aa7f93c81f2ce6c1eb6fdb4cbe08aa2139d26c408939aeaf2b1d9df294613d"
+  }
+}
