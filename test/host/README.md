@@ -5,11 +5,43 @@ Icarus Verilog and Yosys installed. Add `--offline` once the pinned IHP SRAM
 models have been cached. The runner generates the monitor traces, checks
 scenario order and saves logs and `host_rtl.json` under `reports/local/host-rtl/`.
 
-The [current run](../../reports/host_bit_count.json) passed 61 serial cases
-with 452,074 checks and nine controller fault cases with 1,237 checks.
-Serial coverage includes synthetic
-traces, monitor controls, timestamp wrap, concurrent GPIO and bit counting,
-and the command and recovery cases below.
+The [Day 22 run](../../reports/day22_host.json) passed 67 serial cases
+with 457,462 checks and nine controller fault cases with 1,237 checks.
+It repeats the [bit-count workload](../../reports/host_bit_count.json)
+and adds six checks of fault timing around a serial acknowledgment.
+
+## Fault capture during serial acknowledgment
+
+The [ACK tests](ack_checks.vh) run the same three timings on each core.
+Both programs first time out waiting for GPIO 7 at PC 0, send data and
+wait for GPIO 6 at PC 3. An unrelated one-tick low pulse on GPIO 0
+violates a two-tick WIDTH rule, filling the third record.
+
+The host sends a real `ACK_SNAPSHOT` packet. The selected core consumes
+the acknowledgment on the 16th rising system clock edge after CS rises.
+The bench shifts a one-tick GPIO 6 pulse to release both programs two
+ticks before the desired failure. The selected core tries to send to
+its full FIFO on the same edge that the peer receives from it.
+
+| SEND failure relative to ACK | Selected record after both programs halt |
+| --- | --- |
+| One tick before | The first timeout blocks the second fault. ACK then clears the slot. |
+| Same tick | The new MAILBOX_FULL failure replaces the timeout. |
+| One tick after | ACK clears the slot first. The next failure fills it. |
+
+Read-only probes check the ACK pulse, execution edge and slot validity.
+The host checks both live queue depths, the peer's original timeout and
+the monitor's WIDTH record before reading the selected slot. All 14
+bytes must match, including an all-zero reply for an empty slot. Each
+replacement must show PC 4, GPIO `0xa1`, the predicted timestamp and
+the pre-transfer counts `(2, 1)` or `(1, 2)` in sender order. Both live
+counts are already one. The serial checks also compare all 24 bytes
+of the monitor reply against the earlier waiting context.
+
+As a negative control, a temporary simulation copy allowed capture only
+when the old slot was empty. The one-tick-early case still passed and
+`core0_fault_on_ack` failed at the check for a valid replacement on
+the ACK edge. The unmodified RTL passed all six cases.
 
 ## Synchronized monitor tests
 

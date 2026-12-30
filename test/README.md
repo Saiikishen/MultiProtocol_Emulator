@@ -261,6 +261,59 @@ with `python3 tools/run_host_rtl.py --output-dir reports/local/day21/host`.
 Only that integrated RTL bench seeds the timestamp. The wrapper tests
 use the reset value and external pins throughout.
 
+## Retry a snapshot during fault recovery
+
+The [recovery test](fault_recovery.py) loads [core 0](../firmware/examples/fault_recovery.asm)
+and [core 1](../firmware/examples/fault_peer.asm) through the serial port.
+It starts both cores with empty FIFOs and GPIO 6 and 7 low. Run these
+commands from the repository root in the same environment as the
+regular wrapper tests.
+
+```sh
+set -eo pipefail
+out=reports/local/day22
+mkdir -p "$out"
+make -C test PWD=. COCOTB_TEST_MODULES=fault_recovery \
+  COCOTB_RESULTS_FILE="../$out/rtl.xml" 2>&1 | tee "$out/rtl.log"
+python3 -m cocotb_tools.check_results "$out/rtl.xml"
+python3 tools/check_recovery.py --rtl-log "$out/rtl.log"
+cmp reports/day22_recovery.json "$out/recovery.json"
+```
+
+The host cuts a 40-byte fetch short at **22 bytes**, after the CRC.
+While READY stays high, GPIO 7 releases the firmware. Core 0 executes
+ACK and later encounters a full outgoing mailbox when core 1 removes
+the first word. The missing-response rule fires on that same edge.
+The host waits 65,536 more ticks, retries the fetch from byte zero,
+then submits a new read. The retry must contain the original failure.
+The new command must return the replacement with saved queue depths
+(2, 0). The peer must store `0x1234` and `0x1235` in order.
+
+The [checker](../tools/check_recovery.py) replays the observed start
+time and input schedule in the cycle model. It checks the 22-byte
+prefix including CRC, all 40 replay bytes, both snapshots, the monitor
+record and the GPIO output and enable trace. The
+[Day 22 walkthrough](../daily_updates/Day22.md) gives exact expectations.
+The [unit tests](../tests/test_fault_recovery.py) also exercise a missing
+trigger, rollover, altered response bytes and incomplete logs.
+
+For the [routed test](../reports/day22_routed_gates.json), use the same
+route and PDK settings as the WAIT benchmark. Set `GATE_LOG` to the
+simulation log path printed by the first command.
+
+```sh
+python3 tools/run_routed_gates.py "$RUN_DIRECTORY" --pdk-root "$PDK_ROOT" \
+  --fault-recovery --output "$out/gates.json"
+python3 tools/check_recovery.py --rtl-log "$out/rtl.log" --gate-log "$GATE_LOG" \
+  --output "$out/both-checked.json"
+cmp reports/day22_recovery.json "$out/both-checked.json"
+```
+
+The separate [serial ACK tests](host/README.md#fault-capture-during-serial-acknowledgment)
+use internal RTL probes to check the one-tick boundaries on each core.
+Run `python3 tools/run_host_rtl.py --output-dir reports/local/day22/host`.
+The wrapper test above uses only external pins.
+
 ## Try a different protocol without changing RTL
 
 The [request and acknowledgment example](../firmware/examples/request_ack.asm)

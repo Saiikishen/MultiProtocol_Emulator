@@ -2,7 +2,6 @@
 import argparse
 import json
 from pathlib import Path
-import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 from emulator.assembler import assemble
 from emulator.host import Command, HostClient, HostEndpoint
 from emulator.model import Machine
+from tools.pin_capture import pin_capture
 from emulator.stream_stress import (
     CONFIG, PAIRS, PERIOD, RESUME_PC, STREAM, WORDS, check_pins, check_status, last_words,
     missing_record, word,
@@ -17,17 +17,7 @@ from emulator.stream_stress import (
 
 
 def read_capture(log, *, gates=False):
-    builds = [line for line in log.splitlines() if "iverilog -o " in line]
-    if (len(builds) != 1 or ("-DGL_TEST" in builds[0]) != gates
-            or ("gate_level_netlist.v" in builds[0]) != gates
-            or ("src/mpe_system.v" in builds[0]) == gates):
-        raise ValueError("Expected a fresh " + ("gate" if gates else "RTL") + " build")
-    summaries = re.findall(r"TESTS=(\d+)\s+PASS=(\d+)\s+FAIL=(\d+)\s+SKIP=(\d+)", log)
-    rows = [line.split("STREAM ", 1)[1] for line in log.splitlines() if "STREAM " in line]
-    if (len(rows) != 1 or summaries != [("1", "1", "0", "0")]
-            or log.count("concurrent_stress.concurrent_mailbox_pins passed") != 1):
-        raise ValueError("Missing, duplicated or failing concurrent pin test")
-    capture = json.loads(rows[0])
+    capture = pin_capture(log, "STREAM", "concurrent_stress.concurrent_mailbox_pins", gates=gates)
     fields = {"first", "host_commands", "status", "monitor", "sha256", "ticks",
               "stop1", "restart1", "stop0"}
     if (set(capture) != fields or capture["host_commands"] != 36

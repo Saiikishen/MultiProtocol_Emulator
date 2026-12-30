@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 21](Day21.md) exercises simultaneous mailbox traffic, the SPI host and the timing monitor.
-The [pin test](../test/README.md#stress-the-mailboxes-during-host-traffic) stops and restarts one core with two words queued.
+**Latest update** · [Day 22](Day22.md) checks delayed SPI reads during firmware recovery.
+The [pin test](../test/README.md#retry-a-snapshot-during-fault-recovery) retries the original reply and reads the new failure separately.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, test fault capture during acknowledgment and delayed inspection. Earlier entries preserve the tests and plans from each day.
+Next, repeat the verification suites and protocol examples from a clean checkout. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -31,3 +31,4 @@ Next, test fault capture during acknowledgment and delayed inspection. Earlier e
 | [Day 19](Day19.md) | UART and SPI monitor comparisons, inclusive I2C limits and a missing clock edge |
 | [Day 20](Day20.md) | Native WAIT and polling, pulse coverage, latency, jitter and deadlines with an idle and active peer |
 | [Day 21](Day21.md) | Concurrent SPI and mailbox traffic, deadline checks, individual restart and timestamp rollover |
+| [Day 22](Day22.md) | Delayed SPI replay, firmware recovery and failures before, on and after host acknowledgment |

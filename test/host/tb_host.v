@@ -356,6 +356,7 @@ module tb_host;
 
     `include "monitor_checks.vh"
     `include "wrap_checks.vh"
+    `include "ack_checks.vh"
 
     initial begin
         #200000000;
@@ -371,6 +372,12 @@ module tb_host;
         check_timestamp_wrap("monitor_late_at_wrap",32'd0,0);
         check_timestamp_wrap("monitor_late_after_wrap",32'd1,0);
         check_timestamp_wrap("monitor_deadline_tie_at_wrap",32'd0,1);
+        check_snapshot_ack("core0_fault_before_ack",0,-1);
+        check_snapshot_ack("core0_fault_on_ack",0,0);
+        check_snapshot_ack("core0_fault_after_ack",0,1);
+        check_snapshot_ack("core1_fault_before_ack",1,-1);
+        check_snapshot_ack("core1_fault_on_ack",1,0);
+        check_snapshot_ack("core1_fault_after_ack",1,1);
         current_case="request_valid_and_response_take_adjacent_cs";
         reset_system();
         // Deliberately violate the CS idle interval. One clock of CS high

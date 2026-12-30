@@ -180,6 +180,12 @@ acknowledged the record. Neither read acknowledges it. Use one extended read
 to obtain the record and its counts together. Two separate reads can span an
 acknowledgment and a new failure. Older devices return BAD_COMMAND for `42`.
 
+The [recovery example](../daily_updates/Day22.md) retries a short response
+after the firmware has acknowledged and replaced the record. It issues
+a new extended read after the retry. An ACK has no record ID. Use one
+owner for acknowledgment or stop the program before the host inspects
+and clears a live slot. A delayed ACK can otherwise clear a newer fault.
+
 Phase values: STOPPED=0, FETCH=1, EXEC=2, LOAD=3, WAIT=4, SLEEP=5.
 Wait values: none=0, EVENT=1, TIMEOUT=2. Timestamp is the low 32 bits of the shared
 tick count. Snapshot causes: WAIT_TIMEOUT=1, PC_RANGE=2, ILLEGAL_ENCODING=3,

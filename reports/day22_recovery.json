@@ -1,0 +1,42 @@
+{
+  "scope": "RTL wrapper pins and cycle replay. Host model exchanges occur between ticks.",
+  "clock_ns": 50,
+  "capture": {
+    "first": 98186,
+    "host_commands": 29,
+    "monitor": "010304900e0000009bdf01000a0000000500000012030203",
+    "peer": "01010110010000008e7f01000000",
+    "pin_sha256": "035f3284600061aded92f505845ae6e0d0283d06258cb07b509b34953cadeaec",
+    "prefix": "005a010d000e01090010010000008c7f0100000036ad",
+    "received": "34123512",
+    "replacement": "010800900a0000009bdf01000200",
+    "retry": "005a010d000e01090010010000008c7f0100000036ad000000000000000000000000000000000000",
+    "short_end": 20667
+  },
+  "relative_ticks_from_first_gpio": {
+    "empty_inbox": 2,
+    "peer_timeout": 4,
+    "read_request": 16384,
+    "raise_gpio7": 24576,
+    "wait_resolved": 24579,
+    "firmware_ack": 24583,
+    "full_pop_missing": 24593,
+    "both_halted": 24607,
+    "retry": 90129
+  },
+  "retry_delay_from_collision_ticks": 65536,
+  "saved_counts": [
+    2,
+    0
+  ],
+  "counts_after_pop": [
+    1,
+    0
+  ],
+  "final_counts": [
+    0,
+    0
+  ],
+  "pin_samples": 24608,
+  "hash_order": "Interleaved GPIO output and enable from first through both HALTs"
+}

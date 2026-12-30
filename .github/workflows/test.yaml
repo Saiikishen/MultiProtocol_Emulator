@@ -49,6 +49,17 @@ jobs:
           python tools/check_stream.py --rtl-log reports/local/day21/rtl.log
           cmp reports/day21_stream.json reports/local/day21/stream.json
 
+      - name: Check delayed fault inspection and recovery over SPI
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p reports/local/day22
+          make -C test PWD=. COCOTB_TEST_MODULES=fault_recovery \
+            COCOTB_RESULTS_FILE=../reports/local/day22/rtl.xml 2>&1 | tee reports/local/day22/rtl.log
+          python -m cocotb_tools.check_results reports/local/day22/rtl.xml
+          python tools/check_recovery.py --rtl-log reports/local/day22/rtl.log
+          cmp reports/day22_recovery.json reports/local/day22/recovery.json
+
       - name: Program both cores over the Tiny Tapeout wrapper pins
         run: |
           cd test
@@ -64,6 +75,7 @@ jobs:
             test/results.xml
             reports/local/wait/rtl.xml
             reports/local/day21/rtl.xml
+            reports/local/day22/rtl.xml
         if: always()
 
       - name: upload waveform and test results
@@ -77,4 +89,5 @@ jobs:
             reports/local/pdk-sram/manifest.json
             reports/local/wait/
             reports/local/day21/
+            reports/local/day22/
             test/output/*

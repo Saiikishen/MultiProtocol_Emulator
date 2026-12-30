@@ -2,6 +2,11 @@
 
 Updated 29 December 2026
 
+**[Day 22](../daily_updates/Day22.md) checks fault recovery during an interrupted SPI read.**
+After 65,536 ticks, the [retry](../reports/day22_recovery.json) still returned the original failure.
+A fresh command returned the replacement. The [routed simulation](../reports/day22_routed_gates.json)
+matched RTL. Six [serial cases](../reports/day22_host.json) tested faults one tick before, on and after acknowledgment across both cores.
+
 **[Day 21](../daily_updates/Day21.md) checks mailbox traffic while the host and monitor are active.**
 Each core received 2,048 ordered words during the steady stream.
 Stopping and restarting core 1 preserved two more queued words while
@@ -83,6 +88,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 19, 28 December | Compared UART, SPI modes 0–3 and I2C with the monitor off and on. Checked the stretch boundary and forced a missing edge. | [Walkthrough](../daily_updates/Day19.md) and [verification](../reports/day19_monitor_isolation.json) |
 | Day 20, 28 December | Compared native WAIT, counted polling and unrolled polling with an idle and active peer. | [Walkthrough](../daily_updates/Day20.md), [measurements](../reports/day20_wait_benchmark.json) and [routed run](../reports/day20_routed_gates.json) |
 | Day 21, 29 December | Exchanged ordered mailbox pairs under SPI traffic, stopped and restarted one core and checked deadlines across timestamp rollover. | [Walkthrough](../daily_updates/Day21.md), [stream](../reports/day21_stream.json), [serial tests](../reports/day21_host.json) and [routed run](../reports/day21_routed_gates.json) |
+| Day 22, 29 December | Retried a frozen SPI response after firmware recovery and tested ACK timing on both cores. | [Walkthrough](../daily_updates/Day22.md), [pin test](../test/README.md#retry-a-snapshot-during-fault-recovery) and [serial tests](../test/host/README.md#fault-capture-during-serial-acknowledgment) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -117,7 +123,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 | Priority feature | Available now | Remaining acceptance work |
 | --- | --- | --- |
 | F1 Event or timeout | Model and RTL pin and FIFO waits, deadline ties, timestamp wrap, zero overshoot and a two-tick recovery branch in the direct tests. [Polling comparison](../daily_updates/Day20.md) with 64 onset phases. | Verify the recovery path in complete applications |
-| F2 First-failure records | Both core records and the monitor record support independent SPI reads and ACKs. Tests cover simultaneous causes, priority, wrap and capture on ACK. | Repeat through the pins on the final routed netlist |
+| F2 First-failure records | Both cores and the monitor retain independent records. [Day 22](../daily_updates/Day22.md) covers SPI replay, same-edge replacement and independent clears. | Repeat through the pins on the final routed netlist |
 | F3 Independent timing monitor | [Integrated monitor](monitor-integration.md) with three rules, two selectable inputs, SPI control and a 109-bit record. [Pin comparisons](../daily_updates/Day19.md) cover duplex UART, four SPI modes and I2C. | Repeat the comparisons on the release build. Measure physical input margins if hardware is available. |
 
 | Protocol | Existing evidence | Planned supported profile |
@@ -188,7 +194,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Completion sequence and principal risks
 
-Next, collide faults with acknowledgments and delay SPI inspection. Check that the first record survives until cleared and a new fault wins on the acknowledgment edge. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, run the regression, bounded proofs and protocol examples together from a clean checkout. Save the seeds and assumptions and confirm a failing test stops the run. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

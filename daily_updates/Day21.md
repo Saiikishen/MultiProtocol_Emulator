@@ -110,4 +110,4 @@ or new physical sign-off are included.
 record inspection, and test whether a frozen SPI reply preserves the
 original failure throughout recovery.
 
-[Previous day](Day20.md) · [Daily index](README.md)
+[Previous day](Day20.md) · [Daily index](README.md) · [Next day](Day22.md)

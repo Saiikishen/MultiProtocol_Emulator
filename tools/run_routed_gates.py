@@ -5,6 +5,7 @@ python3 tools/run_routed_gates.py RUN_DIRECTORY --pdk-root PDK_ROOT
 Use --icarus-prefix /path/to/extracted/usr for a relocatable Icarus install.
 Use --wait-benchmark to run only the WAIT versus polling pin comparison.
 Use --concurrent-stress to run only the concurrent mailbox and monitor pin test.
+Use --fault-recovery to test delayed inspection and recovery through the SPI pins.
 No files in test/ or in the original run directory are modified.
 """
 import argparse
@@ -42,15 +43,17 @@ def stage_inputs(stage, inputs=INPUTS):
         shutil.copyfile(ROOT / name, stage / name)
 
 
-def passing_times(results, *, wait_benchmark=False, concurrent_stress=False):
+def passing_times(results, *, wait_benchmark=False, concurrent_stress=False, fault_recovery=False):
     """Require each expected pin test exactly once, without skips or errors."""
-    if wait_benchmark and concurrent_stress:
+    if sum((wait_benchmark, concurrent_stress, fault_recovery)) > 1:
         raise ValueError('Select only one pin test suite')
     expected = TESTS
     if wait_benchmark:
         expected = ('compare_wait_pins',)
     elif concurrent_stress:
         expected = ('concurrent_mailbox_pins',)
+    elif fault_recovery:
+        expected = ('fault_recovery_pins',)
     cases = ET.parse(results).findall('.//testcase')
     if (len(cases) != len(expected) or {case.get('name') for case in cases} != set(expected)
             or any(len(case) for case in cases)):
@@ -81,6 +84,9 @@ def run(args):
     elif args.concurrent_stress:
         inputs += ('test/concurrent_stress.py', 'firmware/examples/stream_tx.asm',
                    'firmware/examples/stream_rx.asm')
+    elif args.fault_recovery:
+        inputs += ('test/fault_recovery.py', 'firmware/examples/fault_recovery.asm',
+                   'firmware/examples/fault_peer.asm')
     stage_inputs(stage, inputs)
     test = stage / 'test'
     shutil.copyfile(netlist, test / 'gate_level_netlist.v')
@@ -105,6 +111,8 @@ def run(args):
         command.append('COCOTB_TEST_MODULES=benchmark_wait')
     elif args.concurrent_stress:
         command.append('COCOTB_TEST_MODULES=concurrent_stress')
+    elif args.fault_recovery:
+        command.append('COCOTB_TEST_MODULES=fault_recovery')
     if args.icarus_prefix:
         prefix = os.path.relpath(args.icarus_prefix, test)
         command += ['ICARUS_BIN_DIR=' + prefix + '/bin',
@@ -116,7 +124,7 @@ def run(args):
         subprocess.run(command, cwd=test, env=env, stdout=stream,
                        stderr=subprocess.STDOUT, check=True)
     times = passing_times(test / 'results.xml', wait_benchmark=args.wait_benchmark,
-                          concurrent_stress=args.concurrent_stress)
+                          concurrent_stress=args.concurrent_stress, fault_recovery=args.fault_recovery)
     text = log.read_text(errors='replace')
     simulator = re.search(r'Running on (Icarus Verilog version [^\n]+)', text)
     cocotb = re.search(r'Initialized cocotb v([\d.]+)', text)
@@ -146,6 +154,8 @@ def main():
                        help='Run the WAIT versus polling benchmark as a separate pin test')
     suite.add_argument('--concurrent-stress', action='store_true',
                        help='Run the concurrent mailbox and monitor stress test separately')
+    suite.add_argument('--fault-recovery', action='store_true',
+                       help='Run the delayed inspection and fault recovery pin test separately')
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     name = 'summary.json'
@@ -153,6 +163,8 @@ def main():
         name = 'wait-benchmark.json'
     elif args.concurrent_stress:
         name = 'concurrent-stress.json'
+    elif args.fault_recovery:
+        name = 'fault-recovery.json'
     output = args.output or WORK / name
     result = run(args)
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -44,15 +44,18 @@ class CoreEvidenceTests(unittest.TestCase):
     def test_gate_optional_suites_require_their_own_single_passing_case(self):
         with TemporaryDirectory() as directory:
             xml = Path(directory) / 'results.xml'
-            for flag, name in (('wait_benchmark', 'compare_wait_pins'),
-                               ('concurrent_stress', 'concurrent_mailbox_pins')):
+            suites = {'wait_benchmark': 'compare_wait_pins',
+                      'concurrent_stress': 'concurrent_mailbox_pins',
+                      'fault_recovery': 'fault_recovery_pins'}
+            for flag, name in suites.items():
                 case = f'<testcase name="{name}" sim_time_ns="45"/>'
                 xml.write_text(f'<testsuite>{case}</testsuite>')
                 self.assertEqual(passing_times(xml, **{flag: True}), {name: 45})
                 with self.assertRaises(ValueError):
                     passing_times(xml)
-                with self.assertRaises(ValueError):
-                    passing_times(xml, wait_benchmark=True, concurrent_stress=True)
+                for other in suites.keys() - {flag}:
+                    with self.subTest(flag=flag, other=other), self.assertRaisesRegex(ValueError, 'only one'):
+                        passing_times(xml, **{flag: True, other: True})
                 for body in ('', case * 2, case.replace(name, 'test_uart_duplex_pins'),
                              case.replace('/>', '><skipped/></testcase>'),
                              case.replace('/>', '><failure/></testcase>')):

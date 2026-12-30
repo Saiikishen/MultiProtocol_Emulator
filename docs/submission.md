@@ -88,18 +88,21 @@ Physical pulse capture and board timing remain untested.
 
 ## Candidate update for question 3
 
-Use this 80-word alternative after repeating the [Day 21 pin test](../test/README.md#stress-the-mailboxes-during-host-traffic)
-and [rollover checks](../test/host/README.md#deadlines-across-timestamp-wrap)
-on the submission revision.
+Use this 76-word alternative after repeating the [stream](../test/README.md#stress-the-mailboxes-during-host-traffic),
+[recovery](../test/README.md#retry-a-snapshot-during-fault-recovery),
+[serial ACK tests](../test/host/README.md#fault-capture-during-serial-acknowledgment)
+and [bounded proofs](../test/core/README.md) on the submission revision.
+See the [Day 22 results](../daily_updates/Day22.md) for the deliberate failure and simulation limits.
 
-We compared RTL with a cycle model across 431 cases covering all 31 instructions. The SPI suite exercised 61 host scenarios and nine controller fault cases. We seeded the RTL timestamp near rollover to test deadlines at zero during an SPI read. Both cores exchanged 2,048 ordered words each way while the monitor checked GPIO timing. RTL and routed simulations matched across 95,354 ticks. The tests caught deliberately reversed words and a corrupted timestamp. Rerun using test/README.md, test/host/README.md and test/core/README.md.
+We compared 431 dual-core RTL cases with a cycle model and exercised 67 SPI host scenarios. Both cores exchanged 2,048 ordered words each way under host traffic. We injected faults one tick before, on and after acknowledgment. RTL and routed simulations replayed the original SPI reply after firmware recorded a new fault. Removing the firmware ACK made the fresh read fail. Three ten-step proofs checked FIFO order and record retention. Rerun using test/README.md, test/host/README.md and test/core/README.md.
 
 ## Before submitting a later revision
 
 - Run the [pin tests](../test/README.md) from a clean checkout, including
   the editable example. The [request and acknowledgment exercise](../test/README.md#try-a-different-protocol-without-changing-rtl),
-  [WAIT benchmark](../test/README.md#compare-wait-and-polling)
-  and [concurrent stream](../test/README.md#stress-the-mailboxes-during-host-traffic)
+  [WAIT benchmark](../test/README.md#compare-wait-and-polling),
+  [concurrent stream](../test/README.md#stress-the-mailboxes-during-host-traffic)
+  and [delayed snapshot read](../test/README.md#retry-a-snapshot-during-fault-recovery)
   are separate from the four tests in the Day 18 GitHub run.
 - Repeat GDS, precheck, gate simulation and the [verification commands](monitor-integration.md#reproduce-locally)
   for the proposed revision. Check the actual result counts, clock margins
