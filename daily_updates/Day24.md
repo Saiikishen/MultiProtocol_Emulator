@@ -67,4 +67,4 @@ There were no new gate-level, physical timing or board measurements.
 Gate 1 is complete. Next, implement an SPI host driver and document how
 to load, start, diagnose and safely reload a program.
 
-[Previous day](Day23.md) · [Daily index](README.md)
+[Previous day](Day23.md) · [Daily index](README.md) · [Next day](Day25.md)

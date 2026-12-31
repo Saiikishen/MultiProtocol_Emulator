@@ -61,5 +61,6 @@ SCK high/low and CS setup/hold/high-gap interval. Digital phase tests check that
 contract; physical CDC/reset and extracted timing review remain required before
 publishing a supported chip clock or SPI rate.
 
-See the [host command contract](host-interface.md) and
+See the [Linux GPIO setup and reload procedure](host-driver.md#connect-a-linux-host),
+the [host command contract](host-interface.md) and
 [memory integration gates](memory-plan.md).

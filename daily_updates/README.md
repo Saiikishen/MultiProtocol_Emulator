@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 24](Day24.md) measures 79 firmware profiles and tests full buffers.
-All three protocols fit the existing [memory layout](../docs/memory-plan.md#day-24-transfer-limits).
+**Latest update** · [Day 25](Day25.md) adds a [Linux SPI host driver](../docs/host-driver.md)
+and exercises program loading, diagnostics and recovery through simulated wrapper pins.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, build a host driver and document how to reload the chip. Earlier entries preserve the tests and plans from each day.
+Next, extend the bounded checks to GPIO ownership and wait deadlines. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -34,3 +34,4 @@ Next, build a host driver and document how to reload the chip. Earlier entries p
 | [Day 22](Day22.md) | Delayed SPI replay, firmware recovery and failures before, on and after host acknowledgment |
 | [Day 23](Day23.md) | Reproducible digital regression, three deliberate failures, firmware hashes, seeds and proof assumptions |
 | [Day 24](Day24.md) | Firmware sizes, full data banks, oversized requests and readback with functional SRAM |
+| [Day 25](Day25.md) | Linux SPI host, verified program reload, preserved diagnostics and interrupted response recovery |

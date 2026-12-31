@@ -1,0 +1,6 @@
+{
+  "1": {
+    "program": "../examples/bit_count.asm",
+    "data": [4, 1, 255, 170, 85]
+  }
+}

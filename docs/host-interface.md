@@ -1,5 +1,10 @@
 # Host interface v0.1: command and transaction model
 
+For the working Linux client, see [load and reload programs over SPI](host-driver.md).
+The [driver](../tools/spi_host.py) uses the packet codec below and exchanges
+requests through GPIO. The [wrapper test](../test/host_driver.py) runs the same
+driver against the chip pins in simulation.
+
 28 November 2026. `emulator/host.py` defines a provisional binary command
 contract and a byte-transaction oracle around the Day 2 machine. It does not
 implement SPI pins, clock-domain crossings or SRAM RTL. The wrapper's electrical

@@ -3,7 +3,7 @@
 Use a fresh checkout of the revision you want to verify. The
 [runner](../tools/run_regression.py) covers the Python model and demos,
 functional SRAM models, RTL, wrapper pins, lint and bounded proofs.
-See the [Day 24 results](../reports/day24_regression.json) and
+See the [Day 25 results](../reports/day25_regression.json) and
 [firmware and seed manifest](../reports/day23_manifest.json).
 
 ## One command after setup
@@ -51,11 +51,15 @@ together. An older summary says nothing about a new run.
    memory, core, serial host and monitor checks. See [formal assumptions](formal-checks.md)
    for the three ten-step proofs and the counterexample each script must
    find in a separate reachability query.
-5. Five cocotb invocations must contain all eight expected tests, with the
+5. Six cocotb invocations must contain all nine expected tests, with the
    recorded seed and no skips. The runner compares the [monitor traces](../reports/day19_monitor_isolation.json)
    with the saved records and digests. It compares the [WAIT](../reports/day20_wait_benchmark.json),
    [stream](../reports/day21_stream.json) and [recovery](../reports/day22_recovery.json)
-   reports byte for byte.
+   reports byte for byte. The [SPI host test](../test/host_driver.py)
+   uses the [editable configuration](../firmware/host/bit_count.json)
+   and records the interrupted fetch, earlier faults, ownership change
+   and result in `pins.host_driver`. Only the physical GPIO adapter is
+   replaced by simulation pins. Hardware remains untested.
 6. The [memory checks](memory-plan.md#day-24-transfer-limits) compare
    `capacity.json` and `capacity/capacity_rtl.json` byte for byte with
    the [model](../reports/day24_capacity.json) and

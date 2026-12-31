@@ -25,6 +25,7 @@ PIN_SUITES = {
     "benchmark_wait": ("compare_wait_pins",),
     "concurrent_stress": ("concurrent_mailbox_pins",),
     "fault_recovery": ("fault_recovery_pins",),
+    "host_driver": ("reload_pins",),
     "test": TESTS,
 }
 MISMATCH = "Expected 20 ticks, measured 19"
@@ -179,6 +180,10 @@ def digital(out):
 def pin_checks(out):
     for module in PIN_SUITES:
         pins(ROOT, out, module)
+    driver_log = (out / "host_driver.log").read_text(encoding="utf-8")
+    observations = re.findall(r"HOST_DRIVER (\{.*\})$", driver_log, re.M)
+    if len(observations) != 1:
+        raise ValueError("Missing or duplicate host driver observation")
     comparisons = collect([(out / "test.log").read_text(encoding="utf-8")], gates=False)
     saved = read(ROOT / "reports/day19_monitor_isolation.json")["trace_comparison"]["comparisons"]
     if comparisons != saved:
@@ -193,6 +198,7 @@ def pin_checks(out):
         if result.read_bytes() != (ROOT / f"reports/{reference}.json").read_bytes():
             raise ValueError(f"{module} differs from {reference}")
     return {"passed": [case for names in PIN_SUITES.values() for case in names],
+            "host_driver": json.loads(observations[0]),
             "monitor_comparisons": len(comparisons),
             "samples": sum(item["samples"] for item in comparisons.values()),
             "matched_reports": ["day19_monitor_isolation", "day20_wait_benchmark",
@@ -216,7 +222,7 @@ def demo_results(out, images):
 def fingerprint():
     """Identify the tested source, including uncommitted changes, without a self-referential report."""
     patterns = ("info.yaml", "src/*.v", "emulator/*.py", "firmware/*/*.asm*", "tools/*.py",
-                "tests/*.py", "test/*.py", "test/Makefile", "test/requirements.txt",
+                "tests/*.py", "test/*.py", "test/Makefile", "test/requirements.txt", "firmware/host/*.json",
                 "test/tb.v", "test/*/*.v", "test/*/*.vh", "test/*/*.ys", "test/*/*.json",
                 "reports/day19_monitor_isolation.json", "reports/day20_wait_benchmark.json",
                 "reports/day21_stream.json", "reports/day22_recovery.json", "reports/day23_manifest.json",
@@ -236,7 +242,7 @@ def regression(out, offline):
         raise ValueError("Firmware or seeds differ from reports/day23_manifest.json")
     models = fetch_models(offline=offline)
     controls = {fault: negative_control(out, fault) for fault in FAILURES}
-    # Keep the five make invocations serial because they share the waveform file.
+    # Keep the make invocations serial because they share the waveform file.
     with ThreadPoolExecutor(max_workers=3) as pool:
         wrappers = pool.submit(pin_checks, out)
         rtl = pool.submit(digital, out)

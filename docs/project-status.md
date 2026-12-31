@@ -1,36 +1,34 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 30 December 2026
+Updated 31 December 2026
 
-**[Day 24](../daily_updates/Day24.md) confirms that the current firmware fits.**
-The largest of [79 assembled profiles](../reports/day24_capacity.json) uses
-158 of 256 instructions. UART receive, SPI and I2C use all 256 data words
-at maximum length. The [RTL tests](../reports/day24_capacity_rtl.json)
-checked three full transfers and four oversized requests.
+**[Day 25](../daily_updates/Day25.md) adds a [Linux SPI host driver](host-driver.md).**
+The [wrapper test](../test/host_driver.py) recovered a 39-byte fetch, saved both faults
+and moved GPIO ownership during a two-core reload. The bit counter returned 17.
+
+**[Day 24](../daily_updates/Day24.md) confirms that the firmware fits.**
+The largest of [79 profiles](../reports/day24_capacity.json) uses 158 of 256 instructions.
+UART RX, SPI and I2C fill their data banks. [Seven RTL tests](../reports/day24_capacity_rtl.json)
+check maximum and oversized transfers.
 
 **[Day 23](../daily_updates/Day23.md) combines the digital tests in [one command](regression.md).**
-Separate simulations caught a shortened deadline, a missing READY response and an unknown MISO value.
-The original firmware passed eight pin tests. The [results](../reports/day23_regression.json)
-include 256 Python tests and three ten-step formal checks. The [manifest](../reports/day23_manifest.json)
-records the seeds and 18 firmware images.
+The [run](../reports/day23_regression.json) caught three deliberate faults and passed
+256 Python tests, eight pin tests and three ten-step proofs. The [manifest](../reports/day23_manifest.json)
+records seeds and 18 images.
 
 **[Day 22](../daily_updates/Day22.md) checks fault recovery during an interrupted SPI read.**
 After 65,536 ticks, the [retry](../reports/day22_recovery.json) still returned the original failure.
 A fresh command returned the replacement. The [routed simulation](../reports/day22_routed_gates.json)
 matched RTL. Six [serial cases](../reports/day22_host.json) tested faults one tick before, on and after acknowledgment across both cores.
 
-**[Day 21](../daily_updates/Day21.md) checks mailbox traffic while the host and monitor are active.**
-Each core received 2,048 ordered words during the steady stream.
-Stopping and restarting core 1 preserved two more queued words while
-core 0 continued its 40-tick pulse schedule. Separate [RTL rollover
-tests](../test/host/README.md#deadlines-across-timestamp-wrap) check a
-frozen SPI reply, deadlines at zero and late responses.
+**[Day 21](../daily_updates/Day21.md) checks concurrent mailbox traffic.**
+Each core received 2,048 ordered words. Restarting core 1 preserved two queued words and
+core 0's 40-tick pulse schedule. [Rollover tests](../test/host/README.md#deadlines-across-timestamp-wrap)
+covered SPI replay, deadlines at zero and late responses.
 
-**[Day 20](../daily_updates/Day20.md) compares WAIT with two polling programs.**
-Through the [wrapper pins](../test/README.md#compare-wait-and-polling),
-WAIT caught all 64 one-tick pulses. Counted polling caught eight and
-unrolled polling caught 16. Running the second core changed no result
-or response tick in the comparison.
+**[Day 20](../daily_updates/Day20.md) compares WAIT with polling.**
+WAIT caught all 64 one-tick pulses at the [wrapper pins](../test/README.md#compare-wait-and-polling).
+Counted polling caught eight and unrolled polling caught 16. Peer activity left results and timing unchanged.
 
 **[Day 19](../daily_updates/Day19.md) checks the monitor during all three protocols.**
 The [pin tests](../test/README.md#compare-monitor-observations-across-rtl-and-gates)
@@ -103,6 +101,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 22, 29 December | Retried a frozen SPI response after firmware recovery and tested ACK timing on both cores. | [Walkthrough](../daily_updates/Day22.md), [pin test](../test/README.md#retry-a-snapshot-during-fault-recovery) and [serial tests](../test/host/README.md#fault-capture-during-serial-acknowledgment) |
 | Day 23, 30 December | Repeated the digital regression from a fresh clone and verified that three deliberate failures were detected. | [Results](../reports/day23_regression.json), [firmware and seeds](../reports/day23_manifest.json) and [proof assumptions](formal-checks.md) |
 | Day 24, 30 December | Verified maximum firmware and buffer use on both cores and checked rejection of oversized requests. | [Memory limits](memory-plan.md#day-24-transfer-limits), [direct RTL](../reports/day24_capacity_rtl.json) and [full regression](../reports/day24_regression.json) |
+| Day 25, 31 December | Loaded firmware through SPI, recovered a short response and reloaded both cores under simulation. | [Host guide](host-driver.md), [editable example](../firmware/host/bit_count.json) and [results](../reports/day25_regression.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -154,7 +153,7 @@ Board timing and final routed checks remain open.
 
 ## Remaining checklist
 
-**26 of 36 baseline items complete, 10 open.** All seven items in Gate 1 are complete. The optional final experiment is separate from this count.
+**27 of 36 baseline items complete, 9 open.** Gate 1 is complete. Gate 2 still needs board timing measurements. The optional final experiment is separate from this count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -173,7 +172,7 @@ Board timing and final routed checks remain open.
 - [x] Pass BEGIN/WRITE/COMMIT, data access and run-control checks through the serial pins, including running-target rejection and peer isolation.
 - [x] Pass coherent status/snapshot response and simultaneous-start checks through the serial interface.
 - [x] Connect the ownership and open-drain logic to the wrapper. The pin test checks reset, disable and selective release. The serial regression checks conflicting ownership and invalid open-drain drive.
-- [ ] Add a real host driver and reload procedure; a clean host can configure, load, start, diagnose and recover the chip through documented pins.
+- [x] Add a [Linux SPI host and reload procedure](host-driver.md). The [driver](../tools/spi_host.py) configures, loads, starts, diagnoses and recovers the simulated chip through its documented pins. The Linux GPIO adapter has mock tests.
 
 ### Gate 3 Establish physical feasibility early
 
@@ -212,7 +211,7 @@ Board timing and final routed checks remain open.
 
 ## Completion sequence and principal risks
 
-Next, implement the SPI host driver and document how to configure, load, start, diagnose and reload the chip. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, extend the [bounded checks](formal-checks.md) to GPIO ownership and wait deadlines. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

@@ -74,6 +74,16 @@ jobs:
           python tools/check_recovery.py --rtl-log reports/local/day22/rtl.log
           cmp reports/day22_recovery.json reports/local/day22/recovery.json
 
+      - name: Run the SPI host driver against the wrapper pins
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p reports/local/day25
+          python tools/mpe_host.py check firmware/host/bit_count.json
+          make -C test PWD=. COCOTB_TEST_MODULES=host_driver \
+            COCOTB_RESULTS_FILE=../reports/local/day25/driver.xml 2>&1 | tee reports/local/day25/driver.log
+          python -m cocotb_tools.check_results reports/local/day25/driver.xml
+
       - name: Program both cores over the Tiny Tapeout wrapper pins
         run: |
           cd test
@@ -91,6 +101,7 @@ jobs:
           check_xml("reports/local/day21/rtl.xml", "concurrent_stress")
           check_xml("reports/local/day22/rtl.xml", "fault_recovery")
           check_xml("reports/local/day23/handshake.xml", "try_handshake")
+          check_xml("reports/local/day25/driver.xml", "host_driver")
           PY
 
       - name: Test Summary
@@ -102,6 +113,7 @@ jobs:
             reports/local/day21/rtl.xml
             reports/local/day22/rtl.xml
             reports/local/day23/handshake.xml
+            reports/local/day25/driver.xml
         if: always()
 
       - name: upload waveform and test results
@@ -118,4 +130,5 @@ jobs:
             reports/local/day22/
             reports/local/day23/handshake.xml
             reports/local/day23/handshake.log
+            reports/local/day25/
             test/output/*

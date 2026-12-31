@@ -1,12 +1,15 @@
 # Tiny Tapeout wrapper verification
 
-For all eight RTL pin tests, protocol examples, model comparisons and bounded proofs,
+For all nine RTL pin tests, protocol examples, model comparisons and bounded proofs,
 follow the [digital regression guide](../docs/regression.md). The commands below
 also let you run individual examples and compare RTL with routed gates.
 
-The same cocotb tests drive the eight Tiny Tapeout ports in RTL and gate-level
-simulation. They use the project assembler and packet codec. All interaction with
-the design goes through the public pins, including program loading and readback.
+The four tests in [test.py](test.py) run at both RTL and gate level. They
+use the project assembler and packet codec. All interaction with the design
+goes through the public pins, including program loading and readback.
+The [Linux driver test](host_driver.py) runs in RTL and exercises an interrupted
+fetch and a warm reload. See the [host guide](../docs/host-driver.md) to run
+it separately or try the example with a Linux host.
 
 The mailbox test resets the chip and checks INFO against the literal memory geometry.
 It loads different images into the two private SRAM banks and starts them with
