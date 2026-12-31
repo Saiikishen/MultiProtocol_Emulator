@@ -2,7 +2,7 @@
 %ìåãû ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R /F3 42 0 R
+/F1 2 0 R /F2 3 0 R /F3 45 0 R
 >>
 endobj
 2 0 obj
@@ -18,340 +18,190 @@ endobj
 4 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day23.md)
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day24.md)
 >> /Border [ 0 0 0 ] /Rect [ 60 634.9 93.852 647.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 5 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/regression.md)
->> /Border [ 0 0 0 ] /Rect [ 240.894 634.9 312.0735 647.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day24_capacity.json)
+>> /Border [ 0 0 0 ] /Rect [ 359.3445 634.9 461.4675 647.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day23_regression.json)
->> /Border [ 0 0 0 ] /Rect [ 125.9505 605.9 156.873 618.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day24_capacity_rtl.json)
+>> /Border [ 0 0 0 ] /Rect [ 473.1645 620.4 518.094 633 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day23_manifest.json)
->> /Border [ 0 0 0 ] /Rect [ 456.858 605.9 496.5375 618.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day23.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 583.4 93.852 596 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day22.md)
->> /Border [ 0 0 0 ] /Rect [ 60 568.9 93.852 581.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/regression.md)
+>> /Border [ 0 0 0 ] /Rect [ 240.894 583.4 312.0735 596 ] /Subtype /Link /Type /Annot
 >>
 endobj
 9 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day22_recovery.json)
->> /Border [ 0 0 0 ] /Rect [ 468.5025 568.9 489.5025 581.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day23_regression.json)
+>> /Border [ 0 0 0 ] /Rect [ 125.9505 554.4 156.873 567 ] /Subtype /Link /Type /Annot
 >>
 endobj
 10 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day22_routed_gates.json)
->> /Border [ 0 0 0 ] /Rect [ 378.0555 554.4 458.0025 567 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day23_manifest.json)
+>> /Border [ 0 0 0 ] /Rect [ 456.858 554.4 496.5375 567 ] /Subtype /Link /Type /Annot
 >>
 endobj
 11 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day22_host.json)
->> /Border [ 0 0 0 ] /Rect [ 60 539.9 115.4295 552.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day22.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 517.4 93.852 530 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day21.md)
->> /Border [ 0 0 0 ] /Rect [ 60 517.4 93.852 530 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day22_recovery.json)
+>> /Border [ 0 0 0 ] /Rect [ 468.5025 517.4 489.5025 530 ] /Subtype /Link /Type /Annot
 >>
 endobj
 13 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/host/README.md#deadlines-across-timestamp-wrap)
->> /Border [ 0 0 0 ] /Rect [ 366.9675 488.4 449.235 501 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day22_routed_gates.json)
+>> /Border [ 0 0 0 ] /Rect [ 378.0555 502.9 458.0025 515.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 14 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day20.md)
->> /Border [ 0 0 0 ] /Rect [ 60 451.4 93.852 464 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day22_host.json)
+>> /Border [ 0 0 0 ] /Rect [ 60 488.4 115.4295 501 ] /Subtype /Link /Type /Annot
 >>
 endobj
 15 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/README.md#compare-wait-and-polling)
->> /Border [ 0 0 0 ] /Rect [ 375.0945 451.4 435.1965 464 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day21.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 465.9 93.852 478.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 16 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day19.md)
->> /Border [ 0 0 0 ] /Rect [ 60 399.9 93.852 412.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/host/README.md#deadlines-across-timestamp-wrap)
+>> /Border [ 0 0 0 ] /Rect [ 366.9675 436.9 449.235 449.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 17 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/README.md#compare-monitor-observations-across-rtl-and-gates)
->> /Border [ 0 0 0 ] /Rect [ 349.422 399.9 388.524 412.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day20.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 399.9 93.852 412.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 18 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/submission.md)
->> /Border [ 0 0 0 ] /Rect [ 81.0105 333.9 274.179 346.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/README.md#compare-wait-and-polling)
+>> /Border [ 0 0 0 ] /Rect [ 375.0945 399.9 435.1965 412.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 19 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/commit/97d0a8e8f891673a19c8c26650632ea8773db628)
->> /Border [ 0 0 0 ] /Rect [ 314.457 333.9 384.471 346.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day19.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 348.4 93.852 361 ] /Subtype /Link /Type /Annot
 >>
 endobj
 20 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51995363281)
->> /Border [ 0 0 0 ] /Rect [ 404.316 333.9 483.6855 346.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/README.md#compare-monitor-observations-across-rtl-and-gates)
+>> /Border [ 0 0 0 ] /Rect [ 349.422 348.4 388.524 361 ] /Subtype /Link /Type /Annot
 >>
 endobj
 21 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day18.md)
->> /Border [ 0 0 0 ] /Rect [ 60 282.4 93.852 295 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/submission.md)
+>> /Border [ 0 0 0 ] /Rect [ 81.0105 282.4 274.179 295 ] /Subtype /Link /Type /Annot
 >>
 endobj
 22 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md)
->> /Border [ 0 0 0 ] /Rect [ 387.327 282.4 461.4465 295 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/commit/97d0a8e8f891673a19c8c26650632ea8773db628)
+>> /Border [ 0 0 0 ] /Rect [ 314.457 282.4 384.471 295 ] /Subtype /Link /Type /Annot
 >>
 endobj
 23 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_routed_gates.json)
->> /Border [ 0 0 0 ] /Rect [ 271.281 267.9 356.478 280.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51995363281)
+>> /Border [ 0 0 0 ] /Rect [ 404.316 282.4 483.6855 295 ] /Subtype /Link /Type /Annot
 >>
 endobj
 24 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_gds_repair.json)
->> /Border [ 0 0 0 ] /Rect [ 369.309 253.4 456.8265 266 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day18.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 230.9 93.852 243.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 25 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/emulator/i2c_target.py)
->> /Border [ 0 0 0 ] /Rect [ 81.0105 187.4 174.9645 200 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md)
+>> /Border [ 0 0 0 ] /Rect [ 387.327 230.9 461.4465 243.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 26 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/firmware/examples/bit_count.asm)
->> /Border [ 0 0 0 ] /Rect [ 314.4465 187.4 363.471 200 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_routed_gates.json)
+>> /Border [ 0 0 0 ] /Rect [ 271.281 216.4 356.478 229 ] /Subtype /Link /Type /Annot
 >>
 endobj
 27 0 obj
 <<
-/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 
-  14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 
-  24 0 R 25 0 R 26 0 R ] /Contents 251 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_gds_repair.json)
+>> /Border [ 0 0 0 ] /Rect [ 369.309 201.9 456.8265 214.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 28 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day15.md)
->> /Border [ 0 0 0 ] /Rect [ 60 725.4 93.852 738 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/emulator/i2c_target.py)
+>> /Border [ 0 0 0 ] /Rect [ 81.0105 135.9 174.9645 148.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 29 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/i2c-controller.md)
->> /Border [ 0 0 0 ] /Rect [ 269.5065 725.4 309.753 738 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/firmware/examples/bit_count.asm)
+>> /Border [ 0 0 0 ] /Rect [ 314.4465 135.9 363.471 148.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 30 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day14.md)
->> /Border [ 0 0 0 ] /Rect [ 60 673.9 93.74578 686.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-31 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
->> /Border [ 0 0 0 ] /Rect [ 250.848 659.4 277.1085 672 ] /Subtype /Link /Type /Annot
->>
-endobj
-32 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day13.md)
->> /Border [ 0 0 0 ] /Rect [ 60 622.4 93.852 635 ] /Subtype /Link /Type /Annot
->>
-endobj
-33 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/uart.md)
->> /Border [ 0 0 0 ] /Rect [ 280.5525 622.4 337.137 635 ] /Subtype /Link /Type /Annot
->>
-endobj
-34 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51565919823)
->> /Border [ 0 0 0 ] /Rect [ 131.7885 593.4 243.8445 606 ] /Subtype /Link /Type /Annot
->>
-endobj
-35 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day12.md)
->> /Border [ 0 0 0 ] /Rect [ 60 570.9 93.852 583.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-36 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day12_gds_repair.json)
->> /Border [ 0 0 0 ] /Rect [ 246.753 556.4 309.774 569 ] /Subtype /Link /Type /Annot
->>
-endobj
-37 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml)
->> /Border [ 0 0 0 ] /Rect [ 369.9075 541.9 436.4145 554.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-38 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day11.md)
->> /Border [ 0 0 0 ] /Rect [ 60 504.9 93.852 517.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-39 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day11_gds_repair.json)
->> /Border [ 0 0 0 ] /Rect [ 466.7595 490.4 544.953 503 ] /Subtype /Link /Type /Annot
->>
-endobj
-40 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day10.md)
->> /Border [ 0 0 0 ] /Rect [ 439.05 438.9 499.1625 451.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-41 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day10_physical.json)
->> /Border [ 0 0 0 ] /Rect [ 103.7745 395.4 167.3835 408 ] /Subtype /Link /Type /Annot
->>
-endobj
-42 0 obj
-<<
-/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
->>
-endobj
-43 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50791842486)
->> /Border [ 0 0 0 ] /Rect [ 81.0105 358.4 191.637 371 ] /Subtype /Link /Type /Annot
->>
-endobj
-44 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day11.md#stabilization-before-day-12)
->> /Border [ 0 0 0 ] /Rect [ 81.0105 306.9 207.6405 319.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-45 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/reset-and-cdc.md)
->> /Border [ 0 0 0 ] /Rect [ 310.3515 306.9 448.08 319.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-46 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml)
->> /Border [ 0 0 0 ] /Rect [ 400.8195 292.4 501.168 305 ] /Subtype /Link /Type /Annot
->>
-endobj
-47 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/output/pdf/Jane_Street_ASIC_Competition_Project_Plan.pdf)
->> /Border [ 0 0 0 ] /Rect [ 81.0105 255.4 181.3695 268 ] /Subtype /Link /Type /Annot
->>
-endobj
-48 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
->> /Border [ 0 0 0 ] /Rect [ 502.3335 255.4 550.182 268 ] /Subtype /Link /Type /Annot
->>
-endobj
-49 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
->> /Border [ 0 0 0 ] /Rect [ 60 240.9 124.176 253.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-50 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
->> /Border [ 0 0 0 ] /Rect [ 81.0105 185.4 228.084 198 ] /Subtype /Link /Type /Annot
->>
-endobj
-51 0 obj
-<<
-/Annots [ 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 
-  38 0 R 39 0 R 40 0 R 41 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 
-  49 0 R 50 0 R ] /Contents 252 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 
+  14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 
+  24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R ] /Contents 260 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -359,72 +209,243 @@ endobj
 >> /Type /Page
 >>
 endobj
+31 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day15.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 688.4 93.852 701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+32 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/i2c-controller.md)
+>> /Border [ 0 0 0 ] /Rect [ 269.5065 688.4 309.753 701 ] /Subtype /Link /Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day14.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 636.9 93.74578 649.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
+>> /Border [ 0 0 0 ] /Rect [ 250.848 622.4 277.1085 635 ] /Subtype /Link /Type /Annot
+>>
+endobj
+35 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day13.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 585.4 93.852 598 ] /Subtype /Link /Type /Annot
+>>
+endobj
+36 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/uart.md)
+>> /Border [ 0 0 0 ] /Rect [ 280.5525 585.4 337.137 598 ] /Subtype /Link /Type /Annot
+>>
+endobj
+37 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/51565919823)
+>> /Border [ 0 0 0 ] /Rect [ 131.7885 556.4 243.8445 569 ] /Subtype /Link /Type /Annot
+>>
+endobj
+38 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day12.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 533.9 93.852 546.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+39 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day12_gds_repair.json)
+>> /Border [ 0 0 0 ] /Rect [ 246.753 519.4 309.774 532 ] /Subtype /Link /Type /Annot
+>>
+endobj
+40 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml)
+>> /Border [ 0 0 0 ] /Rect [ 369.9075 504.9 436.4145 517.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+41 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day11.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 467.9 93.852 480.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+42 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day11_gds_repair.json)
+>> /Border [ 0 0 0 ] /Rect [ 466.7595 453.4 544.953 466 ] /Subtype /Link /Type /Annot
+>>
+endobj
+43 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day10.md)
+>> /Border [ 0 0 0 ] /Rect [ 439.05 401.9 499.1625 414.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+44 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day10_physical.json)
+>> /Border [ 0 0 0 ] /Rect [ 103.7745 358.4 167.3835 371 ] /Subtype /Link /Type /Annot
+>>
+endobj
+45 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+46 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50791842486)
+>> /Border [ 0 0 0 ] /Rect [ 81.0105 321.4 191.637 334 ] /Subtype /Link /Type /Annot
+>>
+endobj
+47 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day11.md#stabilization-before-day-12)
+>> /Border [ 0 0 0 ] /Rect [ 81.0105 269.9 207.6405 282.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+48 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/reset-and-cdc.md)
+>> /Border [ 0 0 0 ] /Rect [ 310.3515 269.9 448.08 282.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+49 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/workflows/gds.yaml)
+>> /Border [ 0 0 0 ] /Rect [ 400.8195 255.4 501.168 268 ] /Subtype /Link /Type /Annot
+>>
+endobj
+50 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/output/pdf/Jane_Street_ASIC_Competition_Project_Plan.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 81.0105 218.4 181.3695 231 ] /Subtype /Link /Type /Annot
+>>
+endobj
+51 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 502.3335 218.4 550.182 231 ] /Subtype /Link /Type /Annot
+>>
+endobj
 52 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/output/pdf/MultiProtocol_Emulator_Progress_and_Checklist.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 60 203.9 124.176 216.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+53 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
+>> /Border [ 0 0 0 ] /Rect [ 81.0105 148.4 228.084 161 ] /Subtype /Link /Type /Annot
+>>
+endobj
+54 0 obj
+<<
+/Annots [ 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 
+  41 0 R 42 0 R 43 0 R 44 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 
+  52 0 R 53 0 R ] /Contents 261 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+55 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day7_ci.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 187.6 463.9065 199 ] /Subtype /Link /Type /Annot
 >>
 endobj
-53 0 obj
+56 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day7_area_screen.json)
 >> /Border [ 0 0 0 ] /Rect [ 469.1885 187.6 525.1625 199 ] /Subtype /Link /Type /Annot
 >>
 endobj
-54 0 obj
+57 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day7_area_screen.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 175.1 397.9005 186.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-55 0 obj
+58 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day7.md)
 >> /Border [ 0 0 0 ] /Rect [ 419.0285 175.1 547.3165 186.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-56 0 obj
+59 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day8_host.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 121.6 448.07 133 ] /Subtype /Link /Type /Annot
 >>
 endobj
-57 0 obj
+60 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day8_area_screen.json)
 >> /Border [ 0 0 0 ] /Rect [ 453.352 121.6 526.217 133 ] /Subtype /Link /Type /Annot
 >>
 endobj
-58 0 obj
+61 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day8_sram_stripes.json)
 >> /Border [ 0 0 0 ] /Rect [ 531.499 121.6 554.7265 133 ] /Subtype /Link /Type /Annot
 >>
 endobj
-59 0 obj
+62 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day8_sram_stripes.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 109.1 391.564 120.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-60 0 obj
+63 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day8_physical.json)
 >> /Border [ 0 0 0 ] /Rect [ 412.692 109.1 484.2938 120.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-61 0 obj
+64 0 obj
 <<
-/Annots [ 52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R ] /Contents 253 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
+/Annots [ 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R ] /Contents 262 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -432,314 +453,314 @@ endobj
 >> /Type /Page
 >>
 endobj
-62 0 obj
+65 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_routed.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 690.1 419.019 701.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-63 0 obj
+66 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_replay.json)
 >> /Border [ 0 0 0 ] /Rect [ 424.301 690.1 477.0925 701.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-64 0 obj
+67 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_eco.json)
 >> /Border [ 0 0 0 ] /Rect [ 482.3745 690.1 527.775 701.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-65 0 obj
+68 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_eco.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 677.6 391.564 689 ] /Subtype /Link /Type /Annot
 >>
 endobj
-66 0 obj
+69 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_eco_gates.json)
 >> /Border [ 0 0 0 ] /Rect [ 412.692 677.6 443.32 689 ] /Subtype /Link /Type /Annot
 >>
 endobj
-67 0 obj
+70 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day9.md)
 >> /Border [ 0 0 0 ] /Rect [ 468.1435 677.6 534.121 689 ] /Subtype /Link /Type /Annot
 >>
 endobj
-68 0 obj
+71 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day10.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 636.6 415.3235 648 ] /Subtype /Link /Type /Annot
 >>
 endobj
-69 0 obj
+72 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day10_electrical.json)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 636.6 511.416 648 ] /Subtype /Link /Type /Annot
 >>
 endobj
-70 0 obj
+73 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day10_physical.json)
 >> /Border [ 0 0 0 ] /Rect [ 516.698 636.6 551.012 648 ] /Subtype /Link /Type /Annot
 >>
 endobj
-71 0 obj
+74 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day10_physical.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 624.1 391.564 635.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-72 0 obj
+75 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day10_gates.json)
 >> /Border [ 0 0 0 ] /Rect [ 412.692 624.1 485.025 635.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-73 0 obj
+76 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50736128530)
 >> /Border [ 0 0 0 ] /Rect [ 506.153 624.1 535.717 635.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-74 0 obj
+77 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/50736128530)
 >> /Border [ 0 0 0 ] /Rect [ 362 611.6 391.564 623 ] /Subtype /Link /Type /Annot
 >>
 endobj
-75 0 obj
+78 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day11.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 583.1 415.3235 594.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-76 0 obj
+79 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day11_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 583.1 470.756 594.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-77 0 obj
+80 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day11_formal.json)
 >> /Border [ 0 0 0 ] /Rect [ 476.038 583.1 537.294 594.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-78 0 obj
+81 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day11_formal.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 570.6 386.814 582 ] /Subtype /Link /Type /Annot
 >>
 endobj
-79 0 obj
+82 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day11_area.json)
 >> /Border [ 0 0 0 ] /Rect [ 407.942 570.6 465.493 582 ] /Subtype /Link /Type /Annot
 >>
 endobj
-80 0 obj
+83 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day12.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 517.1 415.3235 528.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-81 0 obj
+84 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day12_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 517.1 466.006 528.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-82 0 obj
+85 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day12_area.json)
 >> /Border [ 0 0 0 ] /Rect [ 487.134 517.1 544.685 528.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-83 0 obj
+86 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day13.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 451.1 415.3235 462.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-84 0 obj
+87 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/uart.md)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 451.1 472.3425 462.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-85 0 obj
+88 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day13_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 493.4705 451.1 538.871 462.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-86 0 obj
+89 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day14.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 410.1 415.3235 421.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-87 0 obj
+90 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 410.1 461.7975 421.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-88 0 obj
+91 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day14_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 482.9255 410.1 528.326 421.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-89 0 obj
+92 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day15.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 356.6 415.3235 368 ] /Subtype /Link /Type /Annot
 >>
 endobj
-90 0 obj
+93 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/i2c-controller.md)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 356.6 461.2655 368 ] /Subtype /Link /Type /Annot
 >>
 endobj
-91 0 obj
+94 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day15_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 482.3935 356.6 527.794 368 ] /Subtype /Link /Type /Annot
 >>
 endobj
-92 0 obj
+95 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day16.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 303.1 415.3235 314.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-93 0 obj
+96 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/timing-monitor.md)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 303.1 478.1565 314.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-94 0 obj
+97 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day16_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 499.2845 303.1 544.685 314.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-95 0 obj
+98 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day17.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 249.6 415.3235 261 ] /Subtype /Link /Type /Annot
 >>
 endobj
-96 0 obj
+99 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/timing-monitor.md#first-violation-record)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 249.6 483.961 261 ] /Subtype /Link /Type /Annot
 >>
 endobj
-97 0 obj
+100 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day17_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 505.089 249.6 550.4895 261 ] /Subtype /Link /Type /Annot
 >>
 endobj
-98 0 obj
+101 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day18.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 183.6 415.3235 195 ] /Subtype /Link /Type /Annot
 >>
 endobj
-99 0 obj
+102 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_verification.json)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 183.6 466.006 195 ] /Subtype /Link /Type /Annot
 >>
 endobj
-100 0 obj
+103 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_area.json)
 >> /Border [ 0 0 0 ] /Rect [ 471.288 183.6 533.589 195 ] /Subtype /Link /Type /Annot
 >>
 endobj
-101 0 obj
+104 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_gds_repair.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 171.1 416.91 182.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-102 0 obj
+105 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_routed_gates.json)
 >> /Border [ 0 0 0 ] /Rect [ 438.038 171.1 506.1435 182.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-103 0 obj
+106 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day19.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 117.6 415.3235 129 ] /Subtype /Link /Type /Annot
 >>
 endobj
-104 0 obj
+107 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day19_monitor_isolation.json)
 >> /Border [ 0 0 0 ] /Rect [ 436.4515 117.6 481.852 129 ] /Subtype /Link /Type /Annot
 >>
 endobj
-105 0 obj
+108 0 obj
 <<
-/Annots [ 62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 
-  72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 80 0 R 81 0 R 
-  82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 
-  92 0 R 93 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 
-  102 0 R 103 0 R 104 0 R ] /Contents 254 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
+/Annots [ 65 0 R 66 0 R 67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 
+  75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 80 0 R 81 0 R 82 0 R 83 0 R 84 0 R 
+  85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 92 0 R 93 0 R 94 0 R 
+  95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 102 0 R 103 0 R 104 0 R 
+  105 0 R 106 0 R 107 0 R ] /Contents 263 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -747,345 +768,257 @@ endobj
 >> /Type /Page
 >>
 endobj
-106 0 obj
+109 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day20.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 690.1 415.3235 701.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-107 0 obj
+110 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day20_wait_benchmark.json)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 690.1 483.429 701.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-108 0 obj
+111 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day20_routed_gates.json)
 >> /Border [ 0 0 0 ] /Rect [ 504.557 690.1 547.858 701.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-109 0 obj
+112 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day21.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 636.6 415.3235 648 ] /Subtype /Link /Type /Annot
 >>
 endobj
-110 0 obj
+113 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day21_stream.json)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 636.6 449.6375 648 ] /Subtype /Link /Type /Annot
 >>
 endobj
-111 0 obj
+114 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day21_host.json)
 >> /Border [ 0 0 0 ] /Rect [ 454.9195 636.6 500.32 648 ] /Subtype /Link /Type /Annot
 >>
 endobj
-112 0 obj
+115 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day21_routed_gates.json)
 >> /Border [ 0 0 0 ] /Rect [ 521.448 636.6 548.3805 648 ] /Subtype /Link /Type /Annot
 >>
 endobj
-113 0 obj
+116 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day21_routed_gates.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 624.1 375.7275 635.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-114 0 obj
+117 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day22.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 570.6 415.3235 582 ] /Subtype /Link /Type /Annot
 >>
 endobj
-115 0 obj
+118 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/README.md#retry-a-snapshot-during-fault-recovery)
 >> /Border [ 0 0 0 ] /Rect [ 420.6055 570.6 451.2335 582 ] /Subtype /Link /Type /Annot
 >>
 endobj
-116 0 obj
+119 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/host/README.md#fault-capture-during-serial-acknowledgment)
 >> /Border [ 0 0 0 ] /Rect [ 472.3615 570.6 517.762 582 ] /Subtype /Link /Type /Annot
 >>
 endobj
-117 0 obj
+120 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day23_regression.json)
 >> /Border [ 0 0 0 ] /Rect [ 362 517.1 393.673 528.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-118 0 obj
+121 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day23_manifest.json)
 >> /Border [ 0 0 0 ] /Rect [ 398.955 517.1 481.8425 528.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-119 0 obj
+122 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/formal-checks.md)
 >> /Border [ 0 0 0 ] /Rect [ 502.9705 517.1 524.621 528.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
-120 0 obj
+123 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/formal-checks.md)
 >> /Border [ 0 0 0 ] /Rect [ 362 504.6 415.3235 516 ] /Subtype /Link /Type /Annot
 >>
 endobj
-121 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500)
->> /Border [ 0 0 0 ] /Rect [ 182.5455 402.4 239.7285 415 ] /Subtype /Link /Type /Annot
->>
-endobj
-122 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/baseline_results_8x4.json)
->> /Border [ 0 0 0 ] /Rect [ 245.5665 402.4 307.422 415 ] /Subtype /Link /Type /Annot
->>
-endobj
-123 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46134762710)
->> /Border [ 0 0 0 ] /Rect [ 281.838 365.4 344.859 378 ] /Subtype /Link /Type /Annot
->>
-endobj
 124 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day3.md)
->> /Border [ 0 0 0 ] /Rect [ 350.697 365.4 407.3025 378 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/memory-plan.md#day-24-transfer-limits)
+>> /Border [ 0 0 0 ] /Rect [ 362 463.6 420.577 475 ] /Subtype /Link /Type /Annot
 >>
 endobj
 125 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/tools/run_host_demo.py)
->> /Border [ 0 0 0 ] /Rect [ 116.6055 342.9 165.63 355.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day24_capacity_rtl.json)
+>> /Border [ 0 0 0 ] /Rect [ 425.859 463.6 469.673 475 ] /Subtype /Link /Type /Annot
 >>
 endobj
 126 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/core_bit_count.json)
->> /Border [ 0 0 0 ] /Rect [ 408.4215 328.4 500.034 341 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day24_regression.json)
+>> /Border [ 0 0 0 ] /Rect [ 490.801 463.6 549.929 475 ] /Subtype /Link /Type /Annot
 >>
 endobj
 127 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/host_bit_count.json)
->> /Border [ 0 0 0 ] /Rect [ 523.386 328.4 548.4705 341 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500)
+>> /Border [ 0 0 0 ] /Rect [ 182.5455 348.9 239.7285 361.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 128 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/host_bit_count.json)
->> /Border [ 0 0 0 ] /Rect [ 60 313.9 104.94 326.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/baseline_results_8x4.json)
+>> /Border [ 0 0 0 ] /Rect [ 245.5665 348.9 307.422 361.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 129 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386324859)
->> /Border [ 0 0 0 ] /Rect [ 60 262.4 115.4295 275 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46134762710)
+>> /Border [ 0 0 0 ] /Rect [ 281.838 311.9 344.859 324.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 130 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386329699)
->> /Border [ 0 0 0 ] /Rect [ 121.2675 262.4 189.549 275 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day3.md)
+>> /Border [ 0 0 0 ] /Rect [ 350.697 311.9 407.3025 324.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 131 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/memory_rtl_v0.1.json)
->> /Border [ 0 0 0 ] /Rect [ 195.387 262.4 251.9925 275 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/tools/run_host_demo.py)
+>> /Border [ 0 0 0 ] /Rect [ 116.6055 289.4 165.63 302 ] /Subtype /Link /Type /Annot
 >>
 endobj
 132 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day5.md)
->> /Border [ 0 0 0 ] /Rect [ 312.084 181.9 371.0205 194.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/core_bit_count.json)
+>> /Border [ 0 0 0 ] /Rect [ 408.4215 274.9 500.034 287.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 133 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/core-rtl.md)
->> /Border [ 0 0 0 ] /Rect [ 376.8585 181.9 436.9605 194.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/host_bit_count.json)
+>> /Border [ 0 0 0 ] /Rect [ 523.386 274.9 548.4705 287.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 134 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/core_rtl_v0.1.json)
->> /Border [ 0 0 0 ] /Rect [ 442.7985 181.9 499.404 194.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/host_bit_count.json)
+>> /Border [ 0 0 0 ] /Rect [ 60 260.4 104.94 273 ] /Subtype /Link /Type /Annot
 >>
 endobj
 135 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767529740)
->> /Border [ 0 0 0 ] /Rect [ 105.5175 130.4 163.866 143 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386324859)
+>> /Border [ 0 0 0 ] /Rect [ 60 208.9 115.4295 221.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 136 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767534352)
->> /Border [ 0 0 0 ] /Rect [ 169.704 130.4 237.9855 143 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/46386329699)
+>> /Border [ 0 0 0 ] /Rect [ 121.2675 208.9 189.549 221.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 137 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day5_ci.json)
->> /Border [ 0 0 0 ] /Rect [ 243.8235 130.4 330.1965 143 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/memory_rtl_v0.1.json)
+>> /Border [ 0 0 0 ] /Rect [ 195.387 208.9 251.9925 221.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 138 0 obj
 <<
-/Annots [ 106 0 R 107 0 R 108 0 R 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R 
-  116 0 R 117 0 R 118 0 R 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 125 0 R 
-  126 0 R 127 0 R 128 0 R 129 0 R 130 0 R 131 0 R 132 0 R 133 0 R 134 0 R 135 0 R 
-  136 0 R 137 0 R ] /Contents 255 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day5.md)
+>> /Border [ 0 0 0 ] /Rect [ 312.084 128.4 371.0205 141 ] /Subtype /Link /Type /Annot
 >>
 endobj
 139 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day6.md)
->> /Border [ 0 0 0 ] /Rect [ 445.749 725.4 504.6855 738 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/core-rtl.md)
+>> /Border [ 0 0 0 ] /Rect [ 376.8585 128.4 436.9605 141 ] /Subtype /Link /Type /Annot
 >>
 endobj
 140 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-rtl.md)
->> /Border [ 0 0 0 ] /Rect [ 510.5235 725.4 530.3685 738 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/core_rtl_v0.1.json)
+>> /Border [ 0 0 0 ] /Rect [ 442.7985 128.4 499.404 141 ] /Subtype /Link /Type /Annot
 >>
 endobj
 141 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-rtl.md)
->> /Border [ 0 0 0 ] /Rect [ 60 710.9 79.8345 723.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767529740)
+>> /Border [ 0 0 0 ] /Rect [ 105.5175 76.9 163.866 89.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 142 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-link.md)
->> /Border [ 0 0 0 ] /Rect [ 85.6725 710.9 164.454 723.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/47767534352)
+>> /Border [ 0 0 0 ] /Rect [ 169.704 76.9 237.9855 89.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 143 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/host_rtl_v0.1.json)
->> /Border [ 0 0 0 ] /Rect [ 170.292 710.9 225.7215 723.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day5_ci.json)
+>> /Border [ 0 0 0 ] /Rect [ 243.8235 76.9 330.1965 89.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 144 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940160847)
->> /Border [ 0 0 0 ] /Rect [ 409.566 673.9 471.0728 686.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-145 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940163354)
->> /Border [ 0 0 0 ] /Rect [ 477.837 673.9 549.081 686.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-146 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940166094)
->> /Border [ 0 0 0 ] /Rect [ 60 659.4 128.2815 672 ] /Subtype /Link /Type /Annot
->>
-endobj
-147 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day6_ci.json)
->> /Border [ 0 0 0 ] /Rect [ 134.1195 659.4 220.4925 672 ] /Subtype /Link /Type /Annot
->>
-endobj
-148 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/src/project.v)
->> /Border [ 0 0 0 ] /Rect [ 240.3375 531.4 342.4605 544 ] /Subtype /Link /Type /Annot
->>
-endobj
-149 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_area.json)
->> /Border [ 0 0 0 ] /Rect [ 285.8445 421.9 354.0023 434.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-150 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/memory-plan.md)
->> /Border [ 0 0 0 ] /Rect [ 112.521 392.9 178.4505 405.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-151 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-interface.md)
->> /Border [ 0 0 0 ] /Rect [ 212.3235 217.4 274.179 230 ] /Subtype /Link /Type /Annot
->>
-endobj
-152 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/pin-map.md)
->> /Border [ 0 0 0 ] /Rect [ 280.017 217.4 317.3655 230 ] /Subtype /Link /Type /Annot
->>
-endobj
-153 0 obj
-<<
-/Annots [ 139 0 R 140 0 R 141 0 R 142 0 R 143 0 R 144 0 R 145 0 R 146 0 R 147 0 R 148 0 R 
-  149 0 R 150 0 R 151 0 R 152 0 R ] /Contents 256 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
+/Annots [ 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 117 0 R 118 0 R 
+  119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 127 0 R 128 0 R 
+  129 0 R 130 0 R 131 0 R 132 0 R 133 0 R 134 0 R 135 0 R 136 0 R 137 0 R 138 0 R 
+  139 0 R 140 0 R 141 0 R 142 0 R 143 0 R ] /Contents 264 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -1093,77 +1026,211 @@ endobj
 >> /Type /Page
 >>
 endobj
+145 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day6.md)
+>> /Border [ 0 0 0 ] /Rect [ 445.749 681.9 504.6855 694.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+146 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-rtl.md)
+>> /Border [ 0 0 0 ] /Rect [ 510.5235 681.9 530.3685 694.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+147 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-rtl.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 667.4 79.8345 680 ] /Subtype /Link /Type /Annot
+>>
+endobj
+148 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-link.md)
+>> /Border [ 0 0 0 ] /Rect [ 85.6725 667.4 164.454 680 ] /Subtype /Link /Type /Annot
+>>
+endobj
+149 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/host_rtl_v0.1.json)
+>> /Border [ 0 0 0 ] /Rect [ 170.292 667.4 225.7215 680 ] /Subtype /Link /Type /Annot
+>>
+endobj
+150 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940160847)
+>> /Border [ 0 0 0 ] /Rect [ 409.566 630.4 471.0728 643 ] /Subtype /Link /Type /Annot
+>>
+endobj
+151 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940163354)
+>> /Border [ 0 0 0 ] /Rect [ 477.837 630.4 549.081 643 ] /Subtype /Link /Type /Annot
+>>
+endobj
+152 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/48940166094)
+>> /Border [ 0 0 0 ] /Rect [ 60 615.9 128.2815 628.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+153 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day6_ci.json)
+>> /Border [ 0 0 0 ] /Rect [ 134.1195 615.9 220.4925 628.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
 154 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day20.md)
->> /Border [ 0 0 0 ] /Rect [ 241.0925 652.6 321.339 664 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/src/project.v)
+>> /Border [ 0 0 0 ] /Rect [ 240.3375 487.9 342.4605 500.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 155 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day22.md)
->> /Border [ 0 0 0 ] /Rect [ 255.884 599.1 285.98 610.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/memory-plan.md#day-24-transfer-limits)
+>> /Border [ 0 0 0 ] /Rect [ 243.267 421.9 306.2775 434.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 156 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md)
->> /Border [ 0 0 0 ] /Rect [ 164 545.6 241.0925 557 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day18_area.json)
+>> /Border [ 0 0 0 ] /Rect [ 356.4465 392.9 425.3055 405.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 157 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day19.md)
->> /Border [ 0 0 0 ] /Rect [ 196.205 520.6 266.4195 532 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-interface.md)
+>> /Border [ 0 0 0 ] /Rect [ 212.3235 202.9 274.179 215.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 158 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/uart.md)
->> /Border [ 0 0 0 ] /Rect [ 164 438.1 176.141 449.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/pin-map.md)
+>> /Border [ 0 0 0 ] /Rect [ 280.017 202.9 317.3655 215.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 159 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
->> /Border [ 0 0 0 ] /Rect [ 164 384.6 244.2275 396 ] /Subtype /Link /Type /Annot
+/Annots [ 145 0 R 146 0 R 147 0 R 148 0 R 149 0 R 150 0 R 151 0 R 152 0 R 153 0 R 154 0 R 
+  155 0 R 156 0 R 157 0 R 158 0 R ] /Contents 265 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 160 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/i2c-controller.md)
->> /Border [ 0 0 0 ] /Rect [ 164 331.1 240.551 342.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/regression.md)
+>> /Border [ 0 0 0 ] /Rect [ 81.0105 698.4 160.1443 711 ] /Subtype /Link /Type /Annot
 >>
 endobj
 161 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/uart.md)
->> /Border [ 0 0 0 ] /Rect [ 60 261.9 88.581 274.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/memory-plan.md#day-24-transfer-limits)
+>> /Border [ 0 0 0 ] /Rect [ 308.598 698.4 370.5951 711 ] /Subtype /Link /Type /Annot
 >>
 endobj
 162 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
->> /Border [ 0 0 0 ] /Rect [ 94.419 261.9 111.345 274.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day20.md)
+>> /Border [ 0 0 0 ] /Rect [ 241.0925 585.6 321.339 597 ] /Subtype /Link /Type /Annot
 >>
 endobj
 163 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/i2c-controller.md)
->> /Border [ 0 0 0 ] /Rect [ 134.697 261.9 151.035 274.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day22.md)
+>> /Border [ 0 0 0 ] /Rect [ 255.884 532.1 285.98 543.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 164 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md)
+>> /Border [ 0 0 0 ] /Rect [ 164 478.6 241.0925 490 ] /Subtype /Link /Type /Annot
+>>
+endobj
+165 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day19.md)
+>> /Border [ 0 0 0 ] /Rect [ 196.205 453.6 266.4195 465 ] /Subtype /Link /Type /Annot
+>>
+endobj
+166 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/uart.md)
+>> /Border [ 0 0 0 ] /Rect [ 164 371.1 176.141 382.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+167 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
+>> /Border [ 0 0 0 ] /Rect [ 164 317.6 244.2275 329 ] /Subtype /Link /Type /Annot
+>>
+endobj
+168 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/i2c-controller.md)
+>> /Border [ 0 0 0 ] /Rect [ 164 264.1 240.551 275.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+169 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/uart.md)
+>> /Border [ 0 0 0 ] /Rect [ 60 194.9 88.581 207.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+170 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
+>> /Border [ 0 0 0 ] /Rect [ 94.419 194.9 111.345 207.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+171 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/i2c-controller.md)
+>> /Border [ 0 0 0 ] /Rect [ 134.697 194.9 151.035 207.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+172 0 obj
+<<
+/Annots [ 160 0 R 161 0 R 162 0 R 163 0 R 164 0 R 165 0 R 166 0 R 167 0 R 168 0 R 169 0 R 
+  170 0 R 171 0 R ] /Contents 266 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+173 0 obj
 <<
 /BBox [ 0 0 10 10 ] /Filter [ /FlateDecode ] /FormType 1 /Length 418 /Matrix [ 1 0 0 1 0 0 ] /Resources << /ProcSet [/PDF] >> 
   /Subtype /Form /Type /XObject
@@ -1172,7 +1239,7 @@ stream
 xúeìIr1E˜:O¿¬<ú¿kÁ
 ™ƒY8;ã\?T“QU™Aè |∞?nºﬁØ<s}æ-¬≈Á˛¸∫æ›∂≠«˝Âe—Œıoı«´∑ûé?oØ∑èKìBnæõ©…Wn6Íıc≈Œ2*^µÖ≈D◊˚,ß∞7XòÜÃ"ô´åÚôIsæ¿Ví4ää4>ôíH3`8Q[Ç˘6/∂Z∂]√B¿t£¨“X≤Y≈—Œ0ór≠≈€ ∆0Kã√4≥µáP∑ëq¢t™ÁÕè;á¬S¨Ï“öæ˛Å®D˘∏©°E{ÚëH©g¿Õ%> ïA5˙Sà¢›÷SDªEw2.ƒÒNNßw(“'A'’¥3cÈg°Ry¬.V»:Zë’!≠íuv1'π1û¬Ùœv…ÜÌlZ@≥o€,Ñµù˛Q⁄Ω»¥ÁMQÚÏ,®Ô9Sdå<ÿè{¥ò∏jqËçô≤hÃ(e7$äa&HR00∑™´c¸¢ô∏˛œ "ﬁO.8¡uëìƒÑÊ∞¿@Ö5Í˛Óﬂ◊w|NØøÓ[≠ƒendstream
 endobj
-165 0 obj
+174 0 obj
 <<
 /BBox [ 0 0 10 10 ] /Filter [ /FlateDecode ] /FormType 1 /Length 60 /Matrix [ 1 0 0 1 0 0 ] /Resources << /ProcSet [/PDF] >> 
   /Subtype /Form /Type /XObject
@@ -1181,7 +1248,7 @@ stream
 xú+‰2THW0Tpb,JW0 BC0*JUH„“3QÄ† w=sÖr il
 !,ıå¡®∞ò+ MÖëendstream
 endobj
-166 0 obj
+175 0 obj
 <<
 /BBox [ 0 0 10 10 ] /Filter [ /FlateDecode ] /FormType 1 /Length 419 /Matrix [ 1 0 0 1 0 0 ] /Resources << /ProcSet [/PDF] >> 
   /Subtype /Form /Type /XObject
@@ -1191,7 +1258,7 @@ xúeìIn1E˜}
 ù@‡<ú¿kÁ
 çƒY8;ã\?ü≤]i ®°YO$≈O™ﬂnº^Øßµ˚Û~YÑãœ˝˛}˝∏mçıı|{Z¥s˝¡[˝„’[œﬂﬂ∑Á€€	ßØ<ÑêõÔfjÚïõÕÖz˝Z±≥åäWma1—ı:À)Ï¶!≥HÊ™£ºEfE“ú/páï$ÕÉ¢"çO¶$“N‘ñ`æÕã≠ñm◊∞0›(´ L6´8‰s)◊Zº≠<a≥¥8L3[{u˚∑!Jßzﬁ\∏ÉpÒ!<≈ .≠—ıD% ø¿HÌ¡G"•7ó¯ÄT˛"tÛ†œj@î¯Ì∂û"⁄-"`∏ìq!éwr:Â∏£#}tRçúK?Çï v±≤@÷ÈY“*Ygsíi7∆Sò˛Ÿ.Ÿ∞ùç1˚∂Õ¢°±ñ°£AÓEFû7E…£W∞†æ«Lë1Ì¡~‹”ãâ´Gø1Sç•ÏFãbò	íÃ≠ÍRå_àâÎ{âÒ~p¡1Æcàú$&4á*¨ÈÓˇÁ˛u˝ƒ?Í˘/C⁄Øendstream
 endobj
-167 0 obj
+176 0 obj
 <<
 /BBox [ 0 0 10 10 ] /Filter [ /FlateDecode ] /FormType 1 /Length 62 /Matrix [ 1 0 0 1 0 0 ] /Resources << /ProcSet [/PDF] >> 
   /Subtype /Form /Type /XObject
@@ -1199,7 +1266,7 @@ endobj
 stream
 xú+‰2THW0TpW–≥Ñ¢¢t 4£¢TÖ4.=c3rW0–3W(í∆¶¬RœåÅjãπ∞“endstream
 endobj
-168 0 obj
+177 0 obj
 <<
 /BBox [ 0 0 10 10 ] /Filter [ /FlateDecode ] /FormType 1 /Length 419 /Matrix [ 1 0 0 1 0 0 ] /Resources << /ProcSet [/PDF] >> 
   /Subtype /Form /Type /XObject
@@ -1208,7 +1275,7 @@ stream
 xúeìIr‹0E˜}
 ûÄÖy8Å◊ˆ∫g·,Ï,r˝|–é“U)âÙà‘˚ç◊Î‚ıÑ5◊«Î"\|ÓèoÎ˚m[¨øÎÂi—ŒıOıœGo=∫ønœ∑˜µ˘ÎÜ´K~y∫˘n¶&_πŸ\®◊œ;À®x’]o≥ù¬ﬁ`a2õdÆj [dv$Õ˘wHI“<(*“¯xJ"ÕÄ‡Dm	Ê€ºÿjŸv”ç¥Jc…fGQ√\ µo+O√,-”Ã÷B›>DFmà“…û74Ó B|O≤≤KkÍ˙¢È_‡§ÜÌAG"•7ó¯ÄT˛4"tÛ†Øl@î¯Ì∂û$⁄-" ∏ìq¡éwr:Â®£#}tRM93ñ~*ï«ÏbeØ”+≤:§U≤Nsíi7∆Sò˛	ólgSíò∏m≥ih¨eË‘èåPÓE¶<oäíG≠`A~èû"c⁄Éx‹”ã±´Gø1Sç•ÏFãbò	úÃ≠Í™o◊˜&‚˝†Çc\G9NLhdX”›ˇœ˝€˙ÅˇÍ˘˙«ØÄendstream
 endobj
-169 0 obj
+178 0 obj
 <<
 /BBox [ 0 0 10 10 ] /Filter [ /FlateDecode ] /FormType 1 /Length 61 /Matrix [ 1 0 0 1 0 0 ] /Resources << /ProcSet [/PDF] >> 
   /Subtype /Form /Type /XObject
@@ -1217,896 +1284,711 @@ stream
 xú+‰2THW0Tpb,JW0 BC0*JUH„“31SÄ· w=sÖr il
 !,ıå¡®∂ò+ }‚3endstream
 endobj
-170 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 171 0 R /Rect [ 60 102.5 70 112.5 ] /Subtype /Widget /T (work_01) 
-  /TU (Validate the SRAM adapters against the pinned model; retain two macro instances in generic synthesis and record versions/hashes in the Day 4 result.) /Type /Annot /V /Yes
->>
-endobj
-171 0 obj
-<<
-/Annots [ 154 0 R 155 0 R 156 0 R 157 0 R 158 0 R 159 0 R 160 0 R 161 0 R 162 0 R 163 0 R 
-  170 0 R ] /Contents 257 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
->>
-endobj
-172 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 726 70 736 ] /Subtype /Widget /T (work_02) 
-  /TU (Integrate the adapter into a reusable core implementing all 31 provisional opcodes. Differential tests match register, PC, pin and fault behavior against the Python model.) /Type /Annot /V /Yes
->>
-endobj
-173 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 689 70 699 ] /Subtype /Widget /T (work_03) 
-  /TU (Verify FETCH/EXEC/LOAD and ST edge timing with the actual SRAM response; no additional instruction pipeline stage is needed for the tested contract.) /Type /Annot /V /Yes
->>
-endobj
-174 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 652 70 662 ] /Subtype /Widget /T (work_04) 
-  /TU (Implement declared image length/validity and address protection; unloaded starts, malformed instructions, out-of-range branches and data accesses fail predictably. Serial upload completeness and CRC acceptance are tracked in Gate 2.) /Type /Annot /V /Yes
->>
-endobj
-175 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 600.5 70 610.5 ] /Subtype /Widget /T (work_05) 
-  /TU (Implement and test reset, stop and restart across execution phases; STOP suppresses canceled requests, including an EXEC store.) /Type /Annot /V /Yes
->>
-endobj
-176 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 563.5 70 573.5 ] /Subtype /Widget /T (work_06) 
-  /TU (Instantiate both cores and test private simultaneous accesses; tested peer start/wait/stop/reload cases preserve disjoint workload execution through the direct interface.) /Type /Annot /V /Yes
->>
-endobj
-177 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Off /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 526.5 70 536.5 ] /Subtype /Widget /T (work_07) 
-  /TU (Measure full firmware and buffer requirements before freezing capacities; resize and rerun affected tests if any required workload exceeds its budget.) /Type /Annot /V /Off
->>
-endobj
-178 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 457.5 70 467.5 ] /Subtype /Widget /T (work_08) 
-  /TU (Pass Day 6 serial SPI framing, CRC, READY and replay checks; tested truncated, overlong and partial-bit requests do not partially change state.) /Type /Annot /V /Yes
->>
-endobj
 179 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/reset-and-cdc.md)
->> /Border [ 0 0 0 ] /Rect [ 427.2455 419.9 529.9355 432.5 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 197 0 R /Rect [ 60 704 70 714 ] /Subtype /Widget /T (work_01) 
+  /TU (Validate the SRAM adapters against the pinned model; retain two macro instances in generic synthesis and record versions/hashes in the Day 4 result.) /Type /Annot /V /Yes
 >>
 endobj
 180 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
->> /AS /Off /BS <<
+>> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 420.5 70 430.5 ] /Subtype /Widget /T (work_09) 
-  /TU (Validate external SCK/CS margins including the chip pads and board. The [reset and CDC review]\(reset-and-cdc.md\) covers the internal synchronizers and digital timing tests under the eight-system-tick SPI contract. Board timing and metastabi) /Type /Annot /V /Off
+>> /P 197 0 R /Rect [ 60 667 70 677 ] /Subtype /Widget /T (work_02) 
+  /TU (Integrate the adapter into a reusable core implementing all 31 provisional opcodes. Differential tests match register, PC, pin and fault behavior against the Python model.) /Type /Annot /V /Yes
 >>
 endobj
 181 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 369 70 379 ] /Subtype /Widget /T (work_10) 
-  /TU (Pass BEGIN/WRITE/COMMIT, data access and run-control checks through the serial pins, including running-target rejection and peer isolation.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 630 70 640 ] /Subtype /Widget /T (work_03) 
+  /TU (Verify FETCH/EXEC/LOAD and ST edge timing with the actual SRAM response; no additional instruction pipeline stage is needed for the tested contract.) /Type /Annot /V /Yes
 >>
 endobj
 182 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 332 70 342 ] /Subtype /Widget /T (work_11) 
-  /TU (Pass coherent status/snapshot response and simultaneous-start checks through the serial interface.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 593 70 603 ] /Subtype /Widget /T (work_04) 
+  /TU (Implement declared image length/validity and address protection; unloaded starts, malformed instructions, out-of-range branches and data accesses fail predictably. Serial upload completeness and CRC acceptance are tracked in Gate 2.) /Type /Annot /V /Yes
 >>
 endobj
 183 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 309.5 70 319.5 ] /Subtype /Widget /T (work_12) 
-  /TU (Connect the ownership and open-drain logic to the wrapper. The pin test checks reset, disable and selective release. The serial regression checks conflicting ownership and invalid open-drain drive.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 541.5 70 551.5 ] /Subtype /Widget /T (work_05) 
+  /TU (Implement and test reset, stop and restart across execution phases; STOP suppresses canceled requests, including an EXEC store.) /Type /Annot /V /Yes
 >>
 endobj
 184 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Off /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 272.5 70 282.5 ] /Subtype /Widget /T (work_13) 
-  /TU (Add a real host driver and reload procedure; a clean host can configure, load, start, diagnose and recover the chip through documented pins.) /Type /Annot /V /Off
->>
-endobj
-185 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 203.5 70 213.5 ] /Subtype /Widget /T (work_14) 
-  /TU (Use the emulator top and the same source list in simulation and fabrication. Verify both cores through the external pins.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 504.5 70 514.5 ] /Subtype /Widget /T (work_06) 
+  /TU (Instantiate both cores and test private simultaneous accesses; tested peer start/wait/stop/reload cases preserve disjoint workload execution through the direct interface.) /Type /Annot /V /Yes
+>>
+endobj
+185 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/memory-plan.md#day-24-transfer-limits)
+>> /Border [ 0 0 0 ] /Rect [ 321.584 466.9 410.8445 479.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 186 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_eco.json)
->> /Border [ 0 0 0 ] /Rect [ 300.6155 165.9 467.513 178.5 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 197 0 R /Rect [ 60 467.5 70 477.5 ] /Subtype /Widget /T (work_07) 
+  /TU (Measure full firmware and buffer requirements. The [maximum transfers]\(memory-plan.md#day-24-transfer-limits\) fit the existing banks. The largest image leaves 98 instruction words free.) /Type /Annot /V /Yes
 >>
 endobj
 187 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 166.5 70 176.5 ] /Subtype /Widget /T (work_15) 
-  /TU (Connect both SRAMs to the intended supplies. [Geometry, rail connectivity and LVS]\(../reports/day9_eco.json\) cover both VDD! and VDDARRAY! on VPWR and VSS! on VGND. Repeat these checks when the floorplan changes.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 398.5 70 408.5 ] /Subtype /Widget /T (work_08) 
+  /TU (Pass Day 6 serial SPI framing, CRC, READY and replay checks; tested truncated, overlong and partial-bit requests do not partially change state.) /Type /Annot /V /Yes
 >>
 endobj
 188 0 obj
 <<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Off /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 129.5 70 139.5 ] /Subtype /Widget /T (work_16) 
-  /TU (Define clock, I/O and memory timing constraints; document corner mapping and explain every relevant warning.) /Type /Annot /V /Off
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/reset-and-cdc.md)
+>> /Border [ 0 0 0 ] /Rect [ 427.2455 360.9 529.9355 373.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 189 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Off /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 190 0 R /Rect [ 60 92.5 70 102.5 ] /Subtype /Widget /T (work_17) 
-  /TU (Run matched one-core, two-core and diagnostics-inclusive builds; compare retained logic, memory, routing and timing under identical constraints.) /Type /Annot /V /Off
+>> /P 197 0 R /Rect [ 60 361.5 70 371.5 ] /Subtype /Widget /T (work_09) 
+  /TU (Validate external SCK/CS margins including the chip pads and board. The [reset and CDC review]\(reset-and-cdc.md\) covers the internal synchronizers and digital timing tests under the eight-system-tick SPI contract. Board timing and metastabi) /Type /Annot /V /Off
 >>
 endobj
 190 0 obj
 <<
-/Annots [ 172 0 R 173 0 R 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 179 0 R 180 0 R 181 0 R 
-  182 0 R 183 0 R 184 0 R 185 0 R 186 0 R 187 0 R 188 0 R 189 0 R ] /Contents 258 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 197 0 R /Rect [ 60 310 70 320 ] /Subtype /Widget /T (work_10) 
+  /TU (Pass BEGIN/WRITE/COMMIT, data access and run-control checks through the serial pins, including running-target rejection and peer isolation.) /Type /Annot /V /Yes
 >>
 endobj
 191 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_ci.json)
->> /Border [ 0 0 0 ] /Rect [ 101.0105 710.9 153.5315 723.5 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 197 0 R /Rect [ 60 273 70 283 ] /Subtype /Widget /T (work_11) 
+  /TU (Pass coherent status/snapshot response and simultaneous-start checks through the serial interface.) /Type /Annot /V /Yes
 >>
 endobj
 192 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 726 70 736 ] /Subtype /Widget /T (work_18) 
-  /TU (Demonstrate 8\3274 placement and routing with documented layout, LVS, antenna and timing checks. The [Day 9 build]\(../reports/day9_ci.json\) passed all ten official precheck cases. Repeat on the final revision under Gate 6.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 250.5 70 260.5 ] /Subtype /Widget /T (work_12) 
+  /TU (Connect the ownership and open-drain logic to the wrapper. The pin test checks reset, disable and selective release. The serial regression checks conflicting ownership and invalid open-drain drive.) /Type /Annot /V /Yes
 >>
 endobj
 193 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_eco_gates.json)
->> /Border [ 0 0 0 ] /Rect [ 203.165 688.4 305.8865 701 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Off /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 197 0 R /Rect [ 60 213.5 70 223.5 ] /Subtype /Widget /T (work_13) 
+  /TU (Add a real host driver and reload procedure; a clean host can configure, load, start, diagnose and recover the chip through documented pins.) /Type /Annot /V /Off
 >>
 endobj
 194 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 689 70 699 ] /Subtype /Widget /T (work_19) 
-  /TU (Repeat the pin test on the [routed local candidate]\(../reports/day9_eco_gates.json\) with both SRAMs. Repeat on the exact release netlist after the workflow build.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 144.5 70 154.5 ] /Subtype /Widget /T (work_14) 
+  /TU (Use the emulator top and the same source list in simulation and fabrication. Verify both cores through the external pins.) /Type /Annot /V /Yes
 >>
 endobj
 195 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/isa-v0.1.md)
->> /Border [ 0 0 0 ] /Rect [ 385.802 619.4 402.728 632 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_eco.json)
+>> /Border [ 0 0 0 ] /Rect [ 300.6155 106.9 467.513 119.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 196 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-interface.md)
->> /Border [ 0 0 0 ] /Rect [ 426.08 619.4 445.925 632 ] /Subtype /Link /Type /Annot
->>
-endobj
-197 0 obj
-<<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 620 70 630 ] /Subtype /Widget /T (work_20) 
-  /TU (Define mailbox width, depth, ordering and overflow behavior. The [ISA]\(isa-v0.1.md\) and [host]\(host-interface.md\) contracts cover simultaneous requests at all three occupancies.) /Type /Annot /V /Yes
+>> /P 197 0 R /Rect [ 60 107.5 70 117.5 ] /Subtype /Widget /T (work_15) 
+  /TU (Connect both SRAMs to the intended supplies. [Geometry, rail connectivity and LVS]\(../reports/day9_eco.json\) cover both VDD! and VDDARRAY! on VPWR and VSS! on VGND. Repeat these checks when the floorplan changes.) /Type /Annot /V /Yes
+>>
+endobj
+197 0 obj
+<<
+/Annots [ 179 0 R 180 0 R 181 0 R 182 0 R 183 0 R 184 0 R 185 0 R 186 0 R 187 0 R 188 0 R 
+  189 0 R 190 0 R 191 0 R 192 0 R 193 0 R 194 0 R 195 0 R 196 0 R ] /Contents 267 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 198 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day11.md)
->> /Border [ 0 0 0 ] /Rect [ 214.232 582.4 246.7684 595 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Off /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 227 0 R /Rect [ 60 726 70 736 ] /Subtype /Widget /T (work_16) 
+  /TU (Define clock, I/O and memory timing constraints; document corner mapping and explain every relevant warning.) /Type /Annot /V /Off
 >>
 endobj
 199 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
->> /AS /Yes /BS <<
+>> /AS /Off /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 583 70 593 ] /Subtype /Widget /T (work_21) 
-  /TU (Add bounded mailbox waits. [Day 11]\(../daily_updates/Day11.md\) tests a waiting receiver one tick after a send, exact timeout edges and a recovery branch two ticks after resolution.) /Type /Annot /V /Yes
+>> /P 227 0 R /Rect [ 60 689 70 699 ] /Subtype /Widget /T (work_17) 
+  /TU (Run matched one-core, two-core and diagnostics-inclusive builds; compare retained logic, memory, routing and timing under identical constraints.) /Type /Annot /V /Off
 >>
 endobj
 200 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/timing-monitor.md#first-violation-record)
->> /Border [ 0 0 0 ] /Rect [ 139.535 545.4 231.137 558 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_ci.json)
+>> /Border [ 0 0 0 ] /Rect [ 101.0105 636.9 153.5315 649.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 201 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day18.md)
->> /Border [ 0 0 0 ] /Rect [ 512.4425 545.4 545.7065 558 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 227 0 R /Rect [ 60 652 70 662 ] /Subtype /Widget /T (work_18) 
+  /TU (Demonstrate 8\3274 placement and routing with documented layout, LVS, antenna and timing checks. The [Day 9 build]\(../reports/day9_ci.json\) passed all ten official precheck cases. Repeat on the final revision under Gate 6.) /Type /Annot /V /Yes
 >>
 endobj
 202 0 obj
 <<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 546 70 556 ] /Subtype /Widget /T (work_22) 
-  /TU (Connect the [first-violation record]\(timing-monitor.md#first-violation-record\) to the synchronized pins, timestamp and execution context. [Day 18]\(../daily_updates/Day18.md\) checks timing against independent raw input traces.) /Type /Annot /V /Yes
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day9_eco_gates.json)
+>> /Border [ 0 0 0 ] /Rect [ 203.165 614.4 305.8865 627 ] /Subtype /Link /Type /Annot
 >>
 endobj
 203 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-interface.md#timing-monitor-commands)
->> /Border [ 0 0 0 ] /Rect [ 124.3625 508.4 416.7455 521 ] /Subtype /Link /Type /Annot
->>
-endobj
-204 0 obj
-<<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 509 70 519 ] /Subtype /Widget /T (work_23) 
-  /TU (Integrate [monitor configuration, readback and acknowledgment over SPI]\(host-interface.md#timing-monitor-commands\). The serial tests cover simultaneous causes, independent acknowledgments and a new hit on the monitor ACK edge.) /Type /Annot /V /Yes
+>> /P 227 0 R /Rect [ 60 615 70 625 ] /Subtype /Widget /T (work_19) 
+  /TU (Repeat the pin test on the [routed local candidate]\(../reports/day9_eco_gates.json\) with both SRAMs. Repeat on the exact release netlist after the workflow build.) /Type /Annot /V /Yes
+>>
+endobj
+204 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/isa-v0.1.md)
+>> /Border [ 0 0 0 ] /Rect [ 385.802 545.4 402.728 558 ] /Subtype /Link /Type /Annot
 >>
 endobj
 205 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/timing-monitor.md)
->> /Border [ 0 0 0 ] /Rect [ 131.933 471.4 453.4535 484 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-interface.md)
+>> /Border [ 0 0 0 ] /Rect [ 426.08 545.4 445.925 558 ] /Subtype /Link /Type /Annot
 >>
 endobj
 206 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 472 70 482 ] /Subtype /Widget /T (work_24) 
-  /TU (Implement [standalone pulse-width, cross-signal-window and missing-event rules]\(timing-monitor.md\) with configurable inputs, explicit arming, limits and latency.) /Type /Annot /V /Yes
+>> /P 227 0 R /Rect [ 60 546 70 556 ] /Subtype /Widget /T (work_20) 
+  /TU (Define mailbox width, depth, ordering and overflow behavior. The [ISA]\(isa-v0.1.md\) and [host]\(host-interface.md\) contracts cover simultaneous requests at all three occupancies.) /Type /Annot /V /Yes
 >>
 endobj
 207 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day16_verification.json)
->> /Border [ 0 0 0 ] /Rect [ 109.757 434.4 183.8765 447 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day11.md)
+>> /Border [ 0 0 0 ] /Rect [ 214.232 508.4 246.7684 521 ] /Subtype /Link /Type /Annot
 >>
 endobj
 208 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 435 70 445 ] /Subtype /Widget /T (work_25) 
-  /TU (Verify [boundary cases]\(../reports/day16_verification.json\) one tick below, at and above each threshold. Distinguish I2C START and STOP from data-phase checks and document sampling uncertainty.) /Type /Annot /V /Yes
+>> /P 227 0 R /Rect [ 60 509 70 519 ] /Subtype /Widget /T (work_21) 
+  /TU (Add bounded mailbox waits. [Day 11]\(../daily_updates/Day11.md\) tests a waiting receiver one tick after a send, exact timeout edges and a recovery branch two ticks after resolution.) /Type /Annot /V /Yes
 >>
 endobj
 209 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/core/README.md)
->> /Border [ 0 0 0 ] /Rect [ 295.334 397.4 371.795 410 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/timing-monitor.md#first-violation-record)
+>> /Border [ 0 0 0 ] /Rect [ 139.535 471.4 231.137 484 ] /Subtype /Link /Type /Annot
 >>
 endobj
 210 0 obj
 <<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Off /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 398 70 408 ] /Subtype /Widget /T (work_26) 
-  /TU (Prove focused invariants where practical. The [bounded checks]\(../test/core/README.md\) cover FIFO count and order, core snapshots and monitor record capture and retention over ten steps. Ownership and wait bounds remain open.) /Type /Annot /V /Off
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day18.md)
+>> /Border [ 0 0 0 ] /Rect [ 512.4425 471.4 545.7065 484 ] /Subtype /Link /Type /Annot
 >>
 endobj
 211 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day13.md)
->> /Border [ 0 0 0 ] /Rect [ 143.021 313.9 187.94 326.5 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 227 0 R /Rect [ 60 472 70 482 ] /Subtype /Widget /T (work_22) 
+  /TU (Connect the [first-violation record]\(timing-monitor.md#first-violation-record\) to the synchronized pins, timestamp and execution context. [Day 18]\(../daily_updates/Day18.md\) checks timing against independent raw input traces.) /Type /Annot /V /Yes
 >>
 endobj
 212 0 obj
 <<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 314.5 70 324.5 ] /Subtype /Widget /T (work_27) 
-  /TU (Demonstrate [D1 UART]\(../daily_updates/Day13.md\) in simulation with independent streams, error recovery and comparison against isolated runs.) /Type /Annot /V /Yes
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/host-interface.md#timing-monitor-commands)
+>> /Border [ 0 0 0 ] /Rect [ 124.3625 434.4 416.7455 447 ] /Subtype /Link /Type /Annot
 >>
 endobj
 213 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day14.md)
->> /Border [ 0 0 0 ] /Rect [ 131.933 276.9 247.475 289.5 ] /Subtype /Link /Type /Annot
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 227 0 R /Rect [ 60 435 70 445 ] /Subtype /Widget /T (work_23) 
+  /TU (Integrate [monitor configuration, readback and acknowledgment over SPI]\(host-interface.md#timing-monitor-commands\). The serial tests cover simultaneous causes, independent acknowledgments and a new hit on the monitor ACK edge.) /Type /Annot /V /Yes
 >>
 endobj
 214 0 obj
 <<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Yes /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 277.5 70 287.5 ] /Subtype /Widget /T (work_28) 
-  /TU (Implement [SPI controller modes 0-3]\(../daily_updates/Day14.md\) and independently check clock polarity, phase, bit order, CS intervals and payloads in simulation.) /Type /Annot /V /Yes
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/timing-monitor.md)
+>> /Border [ 0 0 0 ] /Rect [ 131.933 397.4 453.4535 410 ] /Subtype /Link /Type /Annot
 >>
 endobj
 215 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day15.md)
->> /Border [ 0 0 0 ] /Rect [ 127.8485 239.9 249.806 252.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-216 0 obj
-<<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 240.5 70 250.5 ] /Subtype /Widget /T (work_29) 
-  /TU (Complete [I2C controller transactions]\(../daily_updates/Day15.md\) and bounded stretching in simulation. Test ACK/NACK, repeated START, absent targets and stuck lines.) /Type /Annot /V /Yes
+>> /P 227 0 R /Rect [ 60 398 70 408 ] /Subtype /Widget /T (work_24) 
+  /TU (Implement [standalone pulse-width, cross-signal-window and missing-event rules]\(timing-monitor.md\) with configurable inputs, explicit arming, limits and latency.) /Type /Annot /V /Yes
+>>
+endobj
+216 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/reports/day16_verification.json)
+>> /Border [ 0 0 0 ] /Rect [ 109.757 360.4 183.8765 373 ] /Subtype /Link /Type /Annot
 >>
 endobj
 217 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
->> /AS /Off /BS <<
+>> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 203.5 70 213.5 ] /Subtype /Widget /T (work_30) 
-  /TU (Document pull-ups, voltage levels, wiring and host configuration for UART, SPI and I2C. Claim only demonstrated combinations and rates.) /Type /Annot /V /Off
+>> /P 227 0 R /Rect [ 60 361 70 371 ] /Subtype /Widget /T (work_25) 
+  /TU (Verify [boundary cases]\(../reports/day16_verification.json\) one tick below, at and above each threshold. Distinguish I2C START and STOP from data-phase checks and document sampling uncertainty.) /Type /Annot /V /Yes
 >>
 endobj
 218 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/regression.md)
->> /Border [ 0 0 0 ] /Rect [ 465.749 133.9 550.946 146.5 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/test/core/README.md)
+>> /Border [ 0 0 0 ] /Rect [ 295.334 323.4 371.795 336 ] /Subtype /Link /Type /Annot
 >>
 endobj
 219 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Off /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 227 0 R /Rect [ 60 324 70 334 ] /Subtype /Widget /T (work_26) 
+  /TU (Prove focused invariants where practical. The [bounded checks]\(../test/core/README.md\) cover FIFO count and order, core snapshots and monitor record capture and retention over ten steps. Ownership and wait bounds remain open.) /Type /Annot /V /Off
+>>
+endobj
+220 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day13.md)
+>> /Border [ 0 0 0 ] /Rect [ 143.021 239.9 187.94 252.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+221 0 obj
+<<
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 134.5 70 144.5 ] /Subtype /Widget /T (work_31) 
-  /TU (Preserve deterministic seeds, independent scoreboards and adversarial tests. The [Day 23 regression]\(regression.md\) requires failures for a missing response, an unknown pin value and a one-tick deadline error.) /Type /Annot /V /Yes
->>
-endobj
-220 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day20.md)
->> /Border [ 0 0 0 ] /Rect [ 123.764 96.9 410.2775 109.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-221 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day19.md)
->> /Border [ 0 0 0 ] /Rect [ 162.866 82.4 283.679 95 ] /Subtype /Link /Type /Annot
+>> /P 227 0 R /Rect [ 60 240.5 70 250.5 ] /Subtype /Widget /T (work_27) 
+  /TU (Demonstrate [D1 UART]\(../daily_updates/Day13.md\) in simulation with independent streams, error recovery and comparison against isolated runs.) /Type /Annot /V /Yes
 >>
 endobj
 222 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md#mapped-cost)
->> /Border [ 0 0 0 ] /Rect [ 307.031 82.4 415.5905 95 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day14.md)
+>> /Border [ 0 0 0 ] /Rect [ 131.933 202.9 247.475 215.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 223 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 224 0 R /Rect [ 60 97.5 70 107.5 ] /Subtype /Widget /T (work_32) 
-  /TU (Measure [WAIT versus polling and concurrent versus isolated programs]\(../daily_updates/Day20.md\), including code size, latency and jitter. Record [monitor effects on the bus]\(../daily_updates/Day19.md\) and [mapped area overhead]\(monitor-int) /Type /Annot /V /Yes
+>> /P 227 0 R /Rect [ 60 203.5 70 213.5 ] /Subtype /Widget /T (work_28) 
+  /TU (Implement [SPI controller modes 0-3]\(../daily_updates/Day14.md\) and independently check clock polarity, phase, bit order, CS intervals and payloads in simulation.) /Type /Annot /V /Yes
 >>
 endobj
 224 0 obj
 <<
-/Annots [ 191 0 R 192 0 R 193 0 R 194 0 R 195 0 R 196 0 R 197 0 R 198 0 R 199 0 R 200 0 R 
-  201 0 R 202 0 R 203 0 R 204 0 R 205 0 R 206 0 R 207 0 R 208 0 R 209 0 R 210 0 R 
-  211 0 R 212 0 R 213 0 R 214 0 R 215 0 R 216 0 R 217 0 R 218 0 R 219 0 R 220 0 R 
-  221 0 R 222 0 R 223 0 R ] /Contents 259 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 
-  /Trans <<
-
->> /Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day15.md)
+>> /Border [ 0 0 0 ] /Rect [ 127.8485 165.9 249.806 178.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 225 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
->> /AS /Off /BS <<
+>> /AS /Yes /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 233 0 R /Rect [ 60 726 70 736 ] /Subtype /Widget /T (work_33) 
-  /TU (Perform FPGA/bench validation if hardware is available; otherwise clearly label its absence and provide independent RTL/gate-level evidence.) /Type /Annot /V /Off
+>> /P 227 0 R /Rect [ 60 166.5 70 176.5 ] /Subtype /Widget /T (work_29) 
+  /TU (Complete [I2C controller transactions]\(../daily_updates/Day15.md\) and bounded stretching in simulation. Test ACK/NACK, repeated START, absent targets and stuck lines.) /Type /Annot /V /Yes
 >>
 endobj
 226 0 obj
 <<
 /AP <<
 /D <<
-/Off 167 0 R /Yes 166 0 R
+/Off 176 0 R /Yes 175 0 R
 >> /N <<
-/Off 165 0 R /Yes 164 0 R
+/Off 174 0 R /Yes 173 0 R
 >> /R <<
-/Off 169 0 R /Yes 168 0 R
+/Off 178 0 R /Yes 177 0 R
 >>
 >> /AS /Off /BS <<
 /S /S /W .7
 >> /F 4 /FT /Btn /Ff 2 
   /H /N /MK <<
 /BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 233 0 R /Rect [ 60 689 70 699 ] /Subtype /Widget /T (work_34) 
-  /TU (Finish the architecture/ISA, memory, host, reset, diagnostics and protocol documentation; include examples, known limitations and AI verification disclosure.) /Type /Annot /V /Off
+>> /P 227 0 R /Rect [ 60 129.5 70 139.5 ] /Subtype /Widget /T (work_30) 
+  /TU (Document pull-ups, voltage levels, wiring and host configuration for UART, SPI and I2C. Claim only demonstrated combinations and rates.) /Type /Annot /V /Off
 >>
 endobj
 227 0 obj
 <<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Off /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 233 0 R /Rect [ 60 652 70 662 ] /Subtype /Widget /T (work_35) 
-  /TU (Retain licenses and vendor provenance; package final GDS/precheck evidence, netlists, constraints, tool versions and checksums for the submitted revision.) /Type /Annot /V /Off
->>
-endobj
-228 0 obj
-<<
-/AP <<
-/D <<
-/Off 167 0 R /Yes 166 0 R
->> /N <<
-/Off 165 0 R /Yes 164 0 R
->> /R <<
-/Off 169 0 R /Yes 168 0 R
->>
->> /AS /Off /BS <<
-/S /S /W .7
->> /F 4 /FT /Btn /Ff 2 
-  /H /N /MK <<
-/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
->> /P 233 0 R /Rect [ 60 615 70 625 ] /Subtype /Widget /T (work_36) 
-  /TU (Reproduce the release from a clean checkout, tag the verified candidate, check the submission form and prepare the repository link and evidence.) /Type /Annot /V /Off
->>
-endobj
-229 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md#extracted-results)
->> /Border [ 0 0 0 ] /Rect [ 210.57 521.9 320.274 534.5 ] /Subtype /Link /Type /Annot
->>
-endobj
-230 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/density.md)
->> /Border [ 0 0 0 ] /Rect [ 320.274 507.4 392.6295 520 ] /Subtype /Link /Type /Annot
->>
-endobj
-231 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
->> /Border [ 0 0 0 ] /Rect [ 384.4605 371.4 462.654 384 ] /Subtype /Link /Type /Annot
->>
-endobj
-232 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
->> /Border [ 0 0 0 ] /Rect [ 395.601 305.4 458.622 318 ] /Subtype /Link /Type /Annot
->>
-endobj
-233 0 obj
-<<
-/Annots [ 225 0 R 226 0 R 227 0 R 228 0 R 229 0 R 230 0 R 231 0 R 232 0 R ] /Contents 260 0 R /MediaBox [ 0 0 612 792 ] /Parent 250 0 R /Resources <<
+/Annots [ 198 0 R 199 0 R 200 0 R 201 0 R 202 0 R 203 0 R 204 0 R 205 0 R 206 0 R 207 0 R 
+  208 0 R 209 0 R 210 0 R 211 0 R 212 0 R 213 0 R 214 0 R 215 0 R 216 0 R 217 0 R 
+  218 0 R 219 0 R 220 0 R 221 0 R 222 0 R 223 0 R 224 0 R 225 0 R 226 0 R ] /Contents 268 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -2114,445 +1996,635 @@ endobj
 >> /Type /Page
 >>
 endobj
+228 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/regression.md)
+>> /Border [ 0 0 0 ] /Rect [ 465.749 703.4 550.946 716 ] /Subtype /Link /Type /Annot
+>>
+endobj
+229 0 obj
+<<
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 242 0 R /Rect [ 60 704 70 714 ] /Subtype /Widget /T (work_31) 
+  /TU (Preserve deterministic seeds, independent scoreboards and adversarial tests. The [Day 23 regression]\(regression.md\) requires failures for a missing response, an unknown pin value and a one-tick deadline error.) /Type /Annot /V /Yes
+>>
+endobj
+230 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day20.md)
+>> /Border [ 0 0 0 ] /Rect [ 123.764 666.4 410.2775 679 ] /Subtype /Link /Type /Annot
+>>
+endobj
+231 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/daily_updates/Day19.md)
+>> /Border [ 0 0 0 ] /Rect [ 162.866 651.9 283.679 664.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+232 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md#mapped-cost)
+>> /Border [ 0 0 0 ] /Rect [ 307.031 651.9 415.5905 664.5 ] /Subtype /Link /Type /Annot
+>>
+endobj
+233 0 obj
+<<
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Yes /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 242 0 R /Rect [ 60 667 70 677 ] /Subtype /Widget /T (work_32) 
+  /TU (Measure [WAIT versus polling and concurrent versus isolated programs]\(../daily_updates/Day20.md\), including code size, latency and jitter. Record [monitor effects on the bus]\(../daily_updates/Day19.md\) and [mapped area overhead]\(monitor-int) /Type /Annot /V /Yes
+>>
+endobj
 234 0 obj
 <<
-/AcroForm 261 0 R /Outlines 236 0 R /PageMode /UseNone /Pages 250 0 R /Type /Catalog
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Off /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 242 0 R /Rect [ 60 630 70 640 ] /Subtype /Widget /T (work_33) 
+  /TU (Perform FPGA/bench validation if hardware is available; otherwise clearly label its absence and provide independent RTL/gate-level evidence.) /Type /Annot /V /Off
 >>
 endobj
 235 0 obj
 <<
-/Author (Saikishen) /CreationDate (D:20261230095311+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261230095311+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Project progress and remaining acceptance checklist) /Title (MultiProtocol Emulator progress and remaining work) /Trapped /False
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Off /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 242 0 R /Rect [ 60 593 70 603 ] /Subtype /Widget /T (work_34) 
+  /TU (Finish the architecture/ISA, memory, host, reset, diagnostics and protocol documentation; include examples, known limitations and AI verification disclosure.) /Type /Annot /V /Off
 >>
 endobj
 236 0 obj
 <<
-/Count 14 /First 237 0 R /Last 249 0 R /Type /Outlines
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Off /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 242 0 R /Rect [ 60 556 70 566 ] /Subtype /Widget /T (work_35) 
+  /TU (Retain licenses and vendor provenance; package final GDS/precheck evidence, netlists, constraints, tool versions and checksums for the submitted revision.) /Type /Annot /V /Off
 >>
 endobj
 237 0 obj
 <<
-/Dest [ 51 0 R /Fit ] /Next 238 0 R /Parent 236 0 R /Title (Competition and submission requirements)
+/AP <<
+/D <<
+/Off 176 0 R /Yes 175 0 R
+>> /N <<
+/Off 174 0 R /Yes 173 0 R
+>> /R <<
+/Off 178 0 R /Yes 177 0 R
+>>
+>> /AS /Off /BS <<
+/S /S /W .7
+>> /F 4 /FT /Btn /Ff 2 
+  /H /N /MK <<
+/BC [ .4 .4 .4 ] /BG [ 1 1 1 ] /CA (4)
+>> /P 242 0 R /Rect [ 60 519 70 529 ] /Subtype /Widget /T (work_36) 
+  /TU (Reproduce the release from a clean checkout, tag the verified candidate, check the submission form and prepare the repository link and evidence.) /Type /Annot /V /Off
 >>
 endobj
 238 0 obj
 <<
-/Dest [ 61 0 R /Fit ] /Next 239 0 R /Parent 236 0 R /Prev 237 0 R /Title (Work completed so far)
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/monitor-integration.md#extracted-results)
+>> /Border [ 0 0 0 ] /Rect [ 139.38 425.9 249.084 438.5 ] /Subtype /Link /Type /Annot
 >>
 endobj
 239 0 obj
 <<
-/Dest [ 153 0 R /Fit ] /Next 240 0 R /Parent 236 0 R /Prev 238 0 R /Title (Architecture and memory decisions)
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/density.md)
+>> /Border [ 0 0 0 ] /Rect [ 250.827 411.4 323.1825 424 ] /Subtype /Link /Type /Annot
 >>
 endobj
 240 0 obj
 <<
-/Dest [ 153 0 R /Fit ] /Next 241 0 R /Parent 236 0 R /Prev 239 0 R /Title (Feature and protocol status)
+/A <<
+/S /URI /Type /Action /URI (https://blog.janestreet.com/protocol-emulator-asic-competition/#faq)
+>> /Border [ 0 0 0 ] /Rect [ 384.4605 275.4 462.654 288 ] /Subtype /Link /Type /Annot
 >>
 endobj
 241 0 obj
 <<
-/Count 6 /Dest [ 171 0 R /Fit ] /First 242 0 R /Last 247 0 R /Next 248 0 R /Parent 236 0 R 
-  /Prev 240 0 R /Title (Remaining checklist)
+/A <<
+/S /URI /Type /Action /URI (https://github.com/Saiikishen/MultiProtocol_Emulator/blob/main/docs/spi-controller.md)
+>> /Border [ 0 0 0 ] /Rect [ 395.601 209.4 458.622 222 ] /Subtype /Link /Type /Annot
 >>
 endobj
 242 0 obj
 <<
-/Dest [ 171 0 R /Fit ] /Next 243 0 R /Parent 241 0 R /Title (Gate 1 Integrate memory and the programmable core)
+/Annots [ 228 0 R 229 0 R 230 0 R 231 0 R 232 0 R 233 0 R 234 0 R 235 0 R 236 0 R 237 0 R 
+  238 0 R 239 0 R 240 0 R 241 0 R ] /Contents 269 0 R /MediaBox [ 0 0 612 792 ] /Parent 259 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 243 0 obj
 <<
-/Dest [ 190 0 R /Fit ] /Next 244 0 R /Parent 241 0 R /Prev 242 0 R /Title (Gate 2 Implement the real host and pin interfaces)
+/AcroForm 270 0 R /Outlines 245 0 R /PageMode /UseNone /Pages 259 0 R /Type /Catalog
 >>
 endobj
 244 0 obj
 <<
-/Dest [ 190 0 R /Fit ] /Next 245 0 R /Parent 241 0 R /Prev 243 0 R /Title (Gate 3 Establish physical feasibility early)
+/Author (Saikishen) /CreationDate (D:20261230163937+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261230163937+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Project progress and remaining acceptance checklist) /Title (MultiProtocol Emulator progress and remaining work) /Trapped /False
 >>
 endobj
 245 0 obj
 <<
-/Dest [ 224 0 R /Fit ] /Next 246 0 R /Parent 241 0 R /Prev 244 0 R /Title (Gate 4 Complete coordination and diagnostics)
+/Count 14 /First 246 0 R /Last 258 0 R /Type /Outlines
 >>
 endobj
 246 0 obj
 <<
-/Dest [ 224 0 R /Fit ] /Next 247 0 R /Parent 241 0 R /Prev 245 0 R /Title (Gate 5 Finish firmware and useful demonstrations)
+/Dest [ 54 0 R /Fit ] /Next 247 0 R /Parent 245 0 R /Title (Competition and submission requirements)
 >>
 endobj
 247 0 obj
 <<
-/Dest [ 224 0 R /Fit ] /Parent 241 0 R /Prev 246 0 R /Title (Gate 6 Package a reproducible submission)
+/Dest [ 64 0 R /Fit ] /Next 248 0 R /Parent 245 0 R /Prev 246 0 R /Title (Work completed so far)
 >>
 endobj
 248 0 obj
 <<
-/Dest [ 233 0 R /Fit ] /Next 249 0 R /Parent 236 0 R /Prev 241 0 R /Title (Completion sequence and principal risks)
+/Dest [ 159 0 R /Fit ] /Next 249 0 R /Parent 245 0 R /Prev 247 0 R /Title (Architecture and memory decisions)
 >>
 endobj
 249 0 obj
 <<
-/Dest [ 233 0 R /Fit ] /Parent 236 0 R /Prev 248 0 R /Title (Last step only \267 Optional SPI target demonstration)
+/Dest [ 172 0 R /Fit ] /Next 250 0 R /Parent 245 0 R /Prev 248 0 R /Title (Feature and protocol status)
 >>
 endobj
 250 0 obj
 <<
-/Count 10 /Kids [ 27 0 R 51 0 R 61 0 R 105 0 R 138 0 R 153 0 R 171 0 R 190 0 R 224 0 R 233 0 R ] /Type /Pages
+/Count 6 /Dest [ 172 0 R /Fit ] /First 251 0 R /Last 256 0 R /Next 257 0 R /Parent 245 0 R 
+  /Prev 249 0 R /Title (Remaining checklist)
 >>
 endobj
 251 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2326
+/Dest [ 197 0 R /Fit ] /Next 252 0 R /Parent 250 0 R /Title (Gate 1 Integrate memory and the programmable core)
 >>
-stream
-Gatm<?$"c/&q/*0fLOg\Z78`o<ZZ[Q[,[QbRTaGfI=t-^6:1f*!*W6t5JCb2IT_tR27ISF[U9[DER*tn0VJfeP41UbM>ju]n%MRG8SPl7A2^%,qBLDj^\Qnao9Ud'iU(m;XCFWqDg/i=Bo\\/BKDi08QVPL_Q2#6Ga"PI5*U15]Wq)F@;TYRF!Pj&<gH'dV0@#8p<.r!rB%.]bNBD^S572sH.j=0%!MRPs4V=J#q_GlK#-.dX?C`D6IRA*nD3gfV,NC$?#hXFH!1[TCe\5!lgIVFI$r=$oB=GD)ZJ.KcVsl+dCfZsSi8@IK82Zm\aVB;%(qpp/2u!T3_:,@fq0qT[e:d\RGEgSSb@"t7l#o*a2ol(DAI2qq)Q&icDCmfV5s@MLpR>DD0G0$1/i(TQB(lL;Qb2cMh8T`hN?5#G/&-td?9P=gD'B0O2L-Gai:kA>00B=,_DNn+=X'+AYS&K4UH.UA%gBt#:l,b0AtXlIk?q,%,:`9g\8I6G-8^"12p''Wq@0F%[oT;Xa[&N;:KV[CID\a6IH-RX)*%m<`166!tnMJBP481X<Hg&e>m#q4?2M!PGrY)e@DAs^7`eB^GjE:_+VPP;W>$sG$\4V27A0Ffj88t/iAPDX"=fD[;0>cC`Y:s6?5udd;ZDXUK=;E8N2*\GLPXkf#?)7-I/G`3#?&$X[!AKmgmhf.Bb>`$S[k>db;:lMHPAA_\SB,UXSTGqbX2cq/eo/iQP/lnHJE-HT^uDGuYQ_j_Hs=TRXm(To.QU>IUsC#PKbD]>oMO/#u"0b,+fuo#]B$CgRsUcBZ6kCH:4S5E9HS^:*ICFJtC(0uJ[.:RK;3`,PeZ7pO$'5MAZT''0>WL;F9(()b_)+nH^EKTF]WWG[[XnEh`BRbae>Fq76;i=d,VYq]V->I!"aN"127a8j<<3$/2ONE/.[\.h?neUp!)Wt-D4TeSPR2W^0`-F7:(#o&l9=?V>;CP^/gOAq>anH5"-!L,NC'hQXaEF)bn+2cb<#*]6[I(VZ\pkHaPC0;(g(Ce;J_F'^`7cOnn+pI%>PNr3R<>T>'N]BuRi+LYU?_ne\7Fi.V(LcZ2B@DbK]X?ltWOX2Xe$LTb,AR*4qMhC;V)9FSK'g%,qA#<lPI%U`s6)M-1Qr;/JWIS&hQ?%85[R95L"I9,TGBr[c4OO!7tL+%QSk+^'ifrm!r15DNhYoaih>0ZAj*-#*+4VcnBTOPMmW/]Gq;XlOPj:uE)1['M_X&>>'I&9MoBid:hMB7$baHQg/&c$BQF&N%=[e?grh$_ar1.%K[]b`?^E:bgLj-LrG$,YSK#X^*3iM="J:89!XLkJn-k(sMF0o_Mq5Eb>=6@t4q6XmkFQ_2Q84L1Q%+]Ji@]Q1\"bL<'rj9F4q)Lk$?HI`C^[N.ojgb2mUZM(?">=0mD>1`VMO7SPC<m0<prl7b/r&+9SnK,5W4so`&I(AA"t(h;aeacQP/m<GS5Dk9^RPYK8bU93g;]j(9gtOog(V2)G_^/$OXS&XO$l7cnRl8/"WGjf,^ZH,08;7ARbBsMeqeAA`_adb(F&l$F)>A!QA-$==\fq[AZEX_4FS4)N"=.qc0!Y*H\Oqb$`.tUM7io.+!EYC.gX1gZq0iaFXV2p)Z1`O:Ybt4@V7Z-)-*)j$51ira%_<S"R5t_(na6ZSfKg^U`?j:J4GuRJFpA:m2K-$11IR:jZ2rA?]1s=oZa#ccU;FoDHHV$l?H,=+atV+$ST\aSI.Arf,#\JgeGhLrKD?<T"P^YuLN]oRr\n0"@$SKu%\%e*(^-]tS/q4%VojF:oFBcW.e+]=n)!I0tY?:pn.goOW`0?Z2]_k+;>nAVCgLQ5h/j2'Qp<URl.Q4H(u'.Zr]PWO$iCgBu3%dI:026$#QoRVOtVgCuSgpjts<=s.Tl1dV]C4-moB),I5PI91=[Ynudc:\+n<(t6M:cc9BnS_WAG<9=b1SsI)e/[q<#Lu]oY7k1B3e#KH.W&R_HeYPLfhQKG#j=CAMm#Ok(:nV1\DL6o>XnG6@P[`*4a^1'7elWklb%PWGK8*GU1tb4cb66>?5l+bUVi:c=61[4tOSgSFL3_oVoh=9E\C/,IYj*A]mUK($0>fZ8^\#+:PqGE<\lUp4d\B9l%0)>W"\!R,9s*-#SCaLF%^*t:`Di??6$j)-Oa7fh[+gAj8Z_//Y4)VrK,Jlh&lka;G2m]RV(q)DKSf(9$qAn+eldC6&qluh!iQ>>jK&14:UC_FIHc9"U,'`2TNlM_4mADL]T-n6f4LdVd\OSO3Z]5R4<bk^kY]Ai?3PRV*Cgp3[qZ]^gS5/M:ndAqT-%k*Z((kdDuKrTq@Rr~>endstream
 endobj
 252 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2659
+/Dest [ 197 0 R /Fit ] /Next 253 0 R /Parent 250 0 R /Prev 251 0 R /Title (Gate 2 Implement the real host and pin interfaces)
 >>
-stream
-Gatm<?$"a[&q&$/Qq-&!UknlOXaAOn,Oq@rGU)V,4^?MQ6p_O;+Me&N'rC?=?OoD!ZE2,2?co?M-7N?"]4\"WKY$qM_Z+=FoZNKU?RM*1BKE&%cl(4&QEI+R^:pZ:SF__;kHqs`#N@t[i$X\6\`&)8?(0ntE`ZtYm]H"+24C]=8dfPgrJ,?/@AS#jMN"X\Kdp',TTubmJ"u782#TM>^UrX4h\coNRtZ2N:]6%C2NODPl#\cG%$=;D3b_LYp\C9bhaI,*YBuLUq=C+;aWO1#:8u^GIh0iM#Q4d.dE/4e;_ecnFi+_s,`uXD*=HuRiT#-nl!7,#$?(pTdWWLV!Q]S>':LO"L!.O1ROal2KU)GHXfV)6"-p[I<Cu%tVBO48Hq0'98Lq(6d#Ho_F0`aU)E4cLV=678a`RGlg>^a(j>5`uI2ZJj1]BBj<KZ7^<1EN2S@?qE9CUB'0f`ADMfm+?5blPlS\207kp`t(&c6jLMD&#=Ls,D,W@2FoF;Ac6e[8P&SrgHXj.QE>'&25;dQQtD,FYdl`ou=cN0^P<Olp2N-%3;<q+R"LRhrRTCJAkK=isHnr(H"=N1%h,?J7a0G,YfM;;REakf`UAPB`E-3+7JZS\G2=KVm0Whju@"]3rPbl*YQGo/[Ut1,o*`V'ZFo9TI7_SLM=l74SD=Jk?)9@Y$#)ePb@Ej`.m^]PC&]@!JQ]Mbu_c.LiC],$%SF&tOq[f!Po7+,/,D7DH4,=tED06\_qi,*cZ^%nFaf0&Z^m+:M-KJI=*&H)5XFX%FtYdI4#r2](sp69hJY-];e>_PmrtU/5VO0$D+%<.HR-Zn8>TPnM6F\aYT[1552oG2TO+6tM6H$DcD,7W8O'?R7coiebqSCRqT/-qe9D]qEIYS;Od_c8;1d+-ce-c([g5hg8KJVn"`K8Ftbu0n1Fq]m\[eQE`](At\qbS*SD.Y";#AJhQ>3%^B&"eBDDUAU"`bi60[Go$>FUnbqP/kNSU?s-hN0cL$]?K:_@f),L@.MM:3HE$Z?`Y:Sb%&GL+:m'DT#&h68r@]N`@=7IA16Q9'G$[G\u9#K2D2\F%FK:;G<'cR1H^hSC.2!cLN$'gO%#lQeSCZcDoW,L[Ue=h_`YLCRJb=NQ7F0tfBn=aT3TUJkQB<<Mr'$r3V7Ka*>YqpE&kf4Ap(lj'ZU6:.m_QQXLHEe)c=>#39RA#hF:R<5W038s>*7E7M$S@Z#f-eHVf1f#pBXA3g/(SX'9GD8JF9/eB>a>CS\Bkuu&/D.%(tS@$VHB4tW[Oq"NfkE^*0alf&#tA^6O]>cb+l:+<=Vh)>,rXa$X/5u=jaMI`GB#O%31aB:d_rQ,K"\"$Vo!pH.(q(").J.<;L7&"%#$8rCA8>rduW1s*O^pU](,JrSH3M@f#dY'4V<+m)q3Yq;&;]Q*#R6$R!Pk$YHISWUccSj4p8bJqnEob8pc@e(G7LLq'M%hgsQ$[j>[)9hslBIWEG&"<M^8%BdCG"WS_@;BUp89uE-gP);R_+X!^ZdP#,s[sq*:N1R&BEMG1&=KK!b4`<\9<r+GN+gruiN(XAtI6b4Q)tnD1/tBA9O&BJd(/XgQo?bsb]Za#YKjE0gbP3^b6/=LE%I;!T!u:!]GR=b\:oj^&EUD6`HL77DnO2lah;3,Ge.!c1`;=k'-$=]g*,:c4BbVgB#2*CGAC%X[9S8!!d%[Khehe,<A/:36p7Mu;ou"\%&U\>Wj#:D$n0+RS.@E\?[4#a,`?LX2e:DId5e*oX.Wcp?3/'bG!e[R]fEJdb/G5G_3bMs'i:%+l`/ii"gNg?%F6PRjDRc^GjXb/=DabQo7G5&"H/:s2G;o6o(r&4Qn?V*QIjp*>AkK,md1IEPM3Lm!F3n:0"/7AplZM5/Er\]5L*W:YSB+@JB8m#-&/APtPD:?l?i-ZK)U,;lmfc%**/Re=#3HmIq#/#i2ZMUD'U.e.n*UYIKU.KcfQnVHD^(6:E5<KZ9.1q,7Hl;hq'd;AaIuP.4L9'mq/NS7LLs>&^2Hp+bdNdtMFHp^\+WG:#:d,0%e:T8l`Q]<.UqgD;mJ!n[nn:=a;PR@lk!a1R9/*t@#tLme[@p'?XCcA\0RXHNi*uaQp_GDdo;WQ:n`$o#_d1HY1eRlNcDP2Vp4LRNf]A5o0)$T0+r0ej8u5ikuB,A:3m-]/&,,hC8&fjgNRacYYC1AT1#fLcW-tJ[iPrp!5fD&@'@Vc4f^=RJm:SJ]cg\@fU:']D:*quR_U0^)%&2?HKo+VofFPC3W1FbMJ$(qgH3:mBIHQ;IgehHjtn^AX/4le;ZSgmrURLkM+Y;l(53FQEQcLOIc6sQ%gAoJkO\XfT60\pShBFp:PQ@>@<C>!*@=Gn5hI,#WgQ=h6"aRqb5EN+Eh%,R;:7%Fdj)_+GWMJD(#Cl*b#W=Q&37+aH9NB*c8Ur,ZVb>_M@%qf)"[m)dq*c`_E5nYg]Sqla7!*p3DuaqhWhML&k'7ZWYl$t^7f:_4u@F+$3b@Ro+&cEK9P@W*%l=!*/A3E9m0%kp&0YcaH]i/2clD(a9O5^r/e]smaipmn.Y:C9B!+CgM+U\G@?jVIbi_+Bp&W9\\6tO,1au%'YdZm51#f$!!tTZk_qTF_*Bq`Ek/e9`:phU^B5Xf;*+P$GX%,s<=5>n1HFVC=P]\E])o\C00KoT-i~>endstream
 endobj
 253 0 obj
+<<
+/Dest [ 197 0 R /Fit ] /Next 254 0 R /Parent 250 0 R /Prev 252 0 R /Title (Gate 3 Establish physical feasibility early)
+>>
+endobj
+254 0 obj
+<<
+/Dest [ 227 0 R /Fit ] /Next 255 0 R /Parent 250 0 R /Prev 253 0 R /Title (Gate 4 Complete coordination and diagnostics)
+>>
+endobj
+255 0 obj
+<<
+/Dest [ 227 0 R /Fit ] /Next 256 0 R /Parent 250 0 R /Prev 254 0 R /Title (Gate 5 Finish firmware and useful demonstrations)
+>>
+endobj
+256 0 obj
+<<
+/Dest [ 242 0 R /Fit ] /Parent 250 0 R /Prev 255 0 R /Title (Gate 6 Package a reproducible submission)
+>>
+endobj
+257 0 obj
+<<
+/Dest [ 242 0 R /Fit ] /Next 258 0 R /Parent 245 0 R /Prev 250 0 R /Title (Completion sequence and principal risks)
+>>
+endobj
+258 0 obj
+<<
+/Dest [ 242 0 R /Fit ] /Parent 245 0 R /Prev 257 0 R /Title (Last step only \267 Optional SPI target demonstration)
+>>
+endobj
+259 0 obj
+<<
+/Count 10 /Kids [ 30 0 R 54 0 R 64 0 R 108 0 R 144 0 R 159 0 R 172 0 R 197 0 R 227 0 R 242 0 R ] /Type /Pages
+>>
+endobj
+260 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2437
+>>
+stream
+Gatm<?'Eu%(4FN4\<"=-Zj.ODduV16Au_npRS:Wce343a5SIAm89,AAqr@EUaYj98R`QnIiksE[+6VF+O-J'(Iqa-Z.\_F;l)1.P8i)p>-lj[FRX_")o/D04Bn)QA&,42A]oF&kJ%Oi)dWW0K9VWcU/%YQ/P[8dD`gai0oY,'4iJj]6'!A@=FH2#\P*M;/>3Rn]NW&bcRf>tNJ+EGkCZ_B;ca.NJo\cn0i*U]_A4VnuL1"t;(p8;Qg5ncK?Jq`R1Wi0,9fD*@?LkHen?Xoro:j"7SbSB28KPQ:7c>F0^E<?>8,#oW3H&?IK874n9B"uq1[n-TZ<BdlfeAn#Zp,O#lXs,B/^11bLXB4eNmmW<!pA;3n_J:L9&V&O]G!BL`kbiF=h:<Dk`rH=,JOg309V44>,a[TjfPa"+1t7`F+ISuW>h;dk#0j>FIp^6_B"s_\@X-I*!.dU"TYl,V0'cW1ep)(o-pl1jaD/eP]knAKi^aUKRSDqRY,d;<6oSMZVQX5LQC+mI\&r1o!=!s$\im4pcVX:MlN5'8u^EkP6CVep%\n#p'C0/ceq^+Oi:sdi\sm^9+@tK/$rMP)s^sE)GB31?e&6"Ab&p?9-oo9cUZG?Ll_"fr4=[*SRPnWPa3r;]i8e/72_jGV-hQ*d?9ip\rtdNI#]L/=UPVsP>e/')*fZ>Zefp>j>P#(WTCiRQVoA-GW3FAQ#_o.o]c=l]Dj"'Y/\@7jAor/oOi$LRQ`p\I\g[S2DTl!/4.bjWFp1p]N^Ou0\RJG&Sh[K8h.V=HHZ\(PqL3k.0JNmmJOu2Ws14%2%\]Jo<JQDC^%QTENV0W1oh?,4LPXk#A+(U4sVN;1)`ocqrh$+:nnh02kEdU551g59m4Cb&2gQmZ5C5E@I.[\=@O-H.da(?:!Gha/)#R\k6Uab_L:XlK7#L!YH[.3&GZY5^"j]Ujh*q9ihsd;ZI"*=,GE9"JmAno!Xgn,qtnEcI4OV]TWb,7?HXbGE3T5V3-MG;*a)\[\kk^Loqc`ud\9K?`>fQZ[(.qHZ!;gp&_Ac#NtrAH7)=GcTsR.<7D[N.<k[XOnC8G9d=q*1^3tu:g$gPbri\MO^;)-*o5\9RE:[A;<'f7J#"sJW@ka?2UrmAiEe)>!@#-qgF3Jq`MATSW>*bB^L?!!o$5B#;\/K!P93jH/[#3rTD]im#W4]+q88BQ/o>5hQ)V.Y<q]o"tjo*cG2dF:3BFa5B%E(NK6UMpE=9CJo`\EI.[fO(O.FA\IZ_T%dd(\7@2;,&[9.n,',Ha`o](!k2Y>TF9*[mtug^U4JeR?1@Q.CV=9=E_8lcVC.:%!LIf,:0JFiXhNr8ZaU:0RnuEme_kcA2UO.&n*U%173j\ZWJZXf-#G'!NH*EY*)31Crkb1>Yr%b6'"E'],9JF-1Ve[Z?-q("1iML@+VnFHY!LUNOmSZrl,/o]`Im)kkl.<#^_T$r(V(=+_SW'fWGCRrUu*#&lQu_.B4p^JO(Z<EI5se6pB57Vpm1rtgCSWrVj6hus>T'ShcHcutMJ[Xj<mCc[ru]mIm.>KLGmVu.u=";[qa.k1m/UQSRB#Jq1MdVP[p/B+']V[<=,OV&)L3d\&9f^d%HEVs=pYMdLg/IGZA3VXq"U87j/?-6@17Jh,WWe\Y/;).^.`&%gm"CHLS)e#(!7`8S2.!9ti?o>pRBB@Vn/BRJT.XA9(D4gj/^gi>!=$/h^Z.jF/gbj4k@dcI</ajIX.do9!*rP;*MC%m#*+)u\Y4Rb:U(2GQIu\qk7HuPpAps+!:rYCAK)lLB[NRH)5l@ju=JOL)QL\1EFJ*9=J96GNn[7IgFK8:`?FXekaG%aNQ]KB8..10`9^gCc=AH0jY5%7L9rXG4O6d'.)8D3YhSfE#;0>D591>HDhd-#Y44c41(Zo,X\0(',qdQ:,5!Anfg8!ToNN"sh+MfI^`W,Zii/.83Wk9C!_He,sgdm=Ni)AAep:Hd,[chHf9a@G0)#/[NFii[Tg\\C,$?WpYZbe-?AW;B#Y+ft!Sp6F(;@413%Ka0^&@\[USn=hS%PY;*;./RdMn#Hb$-e1OZ;p[Pk)T3o=*3Z8=e=^D"cWep#TNVJKH.pS/<4G5N2UpsY2%mS??EZ%b(mn_#p2Jr+9"Fh`AT*@2VTAH[.L3[\Fi`[V"]@[n$Gm?XKOTs3)cGLV0pi+cT##.L=pMBj,SabrI,8bG1GHlRn>58+h<qLf/;-FQSM`+QpQR4-oBUTnSnW&"RUp#FbEpHJ0$Pn$&dj\Baa%VK8Kao':8d.ljjQ,HB*;u(DPLj^nt7ifD-*"FIMiWGT@4k.3?P%9d`Ggs$X&BUtX7k;;FoP2PRhn^<6.#16.264qCMQH6!^,gP!gC/F,L(E/9%tN%IGO6;h(&EBf3C)"CYD`-r1/+!-P5V<F9IlC%>?m-3IR/VNQ;*RIV^_8%+'MVe7A28a'd~>endstream
+endobj
+261 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2749
+>>
+stream
+Gatm<?$"c/&q/*0fLOhZUknlQFPg&I,];Y\Z..'I\2,.]KI#%m_#U->AbtG6(8.T:.uNY)OuP3'!P<!jT%uh'D>]7gcT!0GGtN"Y,DnN=SQ"$Rok=2QY,6-O]W'`rq8K9iW1IKbphLYX,-&*;pSciDBguaEAa7d9d8%_CV5p[kL!teU,!9'HBe>0(+X8e:Eg8:kV9Qo-B_j)NJ)^ENp[!*.rI/CcEG&q7B@s[r2JCQbHN\!NXR2YIRtcF1<hHkjNjebiGI>aLSRjjEbr/;aDJ6#O,F(?)js$*:i`HuA;CA2@B,Sq%1l!T\(("2OYX9V@%D9uWd:pa!jcbWrVf_>KcdeaHGeC<[bUk,P3`h83!$Z4`A,r-:m5]IMk+I26UV3FLrcPj>h8Z5!f:CX=<n*&%o)Z81ec3>S@BUUN+Zd4LCPquf]FA\!7O!DM!ZSN2iVcihl!2`p8JA2[L%1,!E6(7-Fk0fcCaG$&4DeYoPI:\4;H]+1?t5g@CORKs]VLfp\*1i^(bW'W`ChE`.@a(F1*,7J)f0jqYXCH:+3,24L0nT)bS.(:;]S)aF[ire$/A`A-7]I4YRamufd`2&["MRQ7u:*(30.R)0:!pqg[iFiaMF?&nLqfJWEu,*@sd^i+?%uVW'0?4,FYcA(X_(u,$M6/'=1Zd]=XP.T(8dh4&/^.^,3c"@]9pib2B7H6C-[VD&+TK":Ak;F1RumfJq`"#L4/04QgV_)NdpK'Pku/p0BB3\TFgVY4XOc,r3r)hB=Ze4V!Lp]UUCZ`'YaMWWGh@OMh306`['#n&jU3R6+UXfcn9hL"u9#J0c]=X?)Gq+Ba6c;5i!>ka"])Mkr%spMa.O\8j(irI43*-ZJek&-aQg_$-a_]M-dd;AQ6ZU>M%WY>4$!Lq].l<jFE6'TT"c'STdBn6"g*TE8rGV&^.);R2U#_UZ"c'Ya%)5'BpQ6:F7<5h.4)/sZsMU)b>\@e9PUB.G3a6CRa%E7,]'_X$Z;l;=C%b.TH@JYgTZ"0YLT\MkKL%<Lu#e=fqI\oWZhd*`->cSQJgI<5@di\cQX8&Pf5SV+!i&CpBFV$ufI(>N8V0E7De*8aKIJ"$@VotP4;FEXj.0qYIu),PlLjbo@E_\S&aHsn3(LKM<F1=%^:Q!bJm(.Vq6fTL`H.C`e#9?<mVJJts(H#6uO)!%KVN?A@S!kSJf;83hT,:Y5HiUo6a['L-]j>X=f[:gcGb;f(\EoQt^3McZ$I-qP\W+MkuP=BCs!U,g^-%ZH6fI8gSoTP7!FFH?IU8+!jX`P,fOGQX^)o17Yd)jhY9CK^qe]%!t\9,\X$gGn2a`*#`UHoP[>Jm^TrW^LJZ;sQ[;=i"C)W68@ZB-;-5'-hC.c5Xho6"-r7JYA0Z9snP2"^KmeS*E>"0.Z-:ptf7E:pEElFXXV>Qkk1d6[V\2o55,%b*/9+kruYr]$ASG0\MiC:0fX3.-l=h-T7M;$NS0d:=2G:Q"j1cbHKe&-(PSSG*)^YHKau#/A8'4bM&KQL1tkG`3O@8ZpEZMaGA)M*)8jIkGaocCQZo&R\>rIW,sVgC!j!aGmX_i672+B\;T>k:@h@;+GIfS.l]h]u=@dLp>3=[%td=4;YC30^>ET$^oJ!h^=[Zq^e\XdI2-YXLI%LQQ[V)I?d88[k5jX;[1HoJ@>Oumd"JT36bDdaqR9%#Kt_g7Jg+GR2+E]Z_kkCpt#1lC#'AtBYE&DTOJo]O$V`ijS;9@CTC5%[DP8$lA+,bIXf*ONfK4qjm7jSI/t?<Q?I!'.4TX8Y88M2\GM5;KEBMnWQNgL'nt]sS<S3C&Bjme`J+u[Dj/'td1"u$6DFSG7qkjud+jFG-Fp&WgMW)A=O!+4,R-447C`IE=?gjC@*>98f4:PEF^'P05A)-g6u9?TbBhI5>Aq$.<>A^2U?_?0Ljc-K':3C(2cfM(:&BAp^>70E3o5?*;XeS$;Y;nhKZ@"8AlO$cq@e+([(0tbXPBQ\?pnBnr7kgO<qoPl87.130:gC9'&9VF;Wfq"7f)E]D]`1-(:&[_0,ODPA0&U<[k7hs>4e;47<:dg`?f>K#_g_NNjWl@2_:8&J?On114iS9/0YIuLo%ig;;[4QqcN7=>eg2eBH-cGR+,/"2-3[>:m$Y5BUluIDTc1[!p2Dl"h03\(/cE:XC5f$%T-8sH"$U.)^N7&[?\hFbNlA=Vo1C,Z210"8S"=&-"!SnSJb,[Q\r+m+\uPe%8Pc&otj-6l?g&')Ym%/$V\[j.A%UHoF<KCIOW[EH'LBM]8hoooI0Q%U"/bFMNqT66.#ljClp[MHMmSAQ8'!4$;B[Ukn7K=2Nt"($guCF.[`hhTRQ+(`-g>.S4,gA7H>cH1@XrVFeB4Q'`GL*U*?@P^0WB;O%hXG=lYgoqjG6a>@EUQINQ0QS`:*5PkuU72<+H0r2NQ(H%/=#\">#G&*2+$g1)L(3(s<\4$]%:'ZpJgi/X&p_CIWYgd[rYK5Z'h0+.UL$**L'Y#2(Wec_:kHa2W$OE&"&N9c*/*L@ar9cF0dctU/bf-l$@Ht!\PHlh1K<->!WgY_9Rb6!7!Yu*;8Apcu-Aj4^V+``:nAEOHB)3%4.m>&jn-\imL[3iM^o_S"3f_`h'<em_DCA<FP$XP)4bPb<c$\'1d'h_tTR,&A6m9LQDL0HT[023):7;cI7[0Se!kMhh+KE_#_!(^4N6>,)J$O41+P1/7`,(?1WHj<!n7\uf.6LT]XTaJUnIjX>@JlN/#W!`1ZD]'Dg5Q~>endstream
+endobj
+262 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2490
 >>
 stream
 GatU4gN)%.&q0LUo\4\i.%,9Vl_f]4b[r>rn^uRLh+*8(-,^M>+[@QXg5k+nn1#f[a)^8c('pQPVb`q&clj?X*:nZm,Pl[S=.^IQ>[!ubpiE'.?g-P8im3PV9r),Ik@$H4$-h@BULuRRG(EG\9rf:?hUS#,pJmoE\B*moY0NCa.f(5qCf>=&M<,%DI)eW-ndXuElKRcEqF[f\o`!l6")f4`DRZl0Re6p`l_]@o/Y"*sK/),>*P5pIYLd-0EleX3.@9l^QiDeKMMkc.EQ&TS"f8:]ZLPe((bXr:A*7NPcdVan]0Ph#d'VuU;WeNqY-si5G+aerGpZ*.4BE^i^j`F9Z*'??EbSBW-p8i$N0.aJ1!=g5YY)*aF4.Z7=i)\PinJ:qq%K#2bDju;IqsLDGD+/sMJ'Y-o4iHlA+P4V'F4UPVlc&:MST4'#87F8p3Hk`:1P?nEiaiD`SR[qn0+s8$4#cHnRm9CR*R/=$c3+^(ZSARl?qhLD3p94&Bl+mK5aD5mF0:=0HGV<5932)J_c"2m4$gnM87H9ZgqUdGTB;?:$<S+$0UDU#K"Th3H4<^rGR"l?Y%$Y&J%^.DrbCI+Hq/?fEij"=oqh"@bQhUk^@XZoTuFm_/dR_P'tBg8HA_1S[Re;Vepm7Y&()=f9qH2NO"WIlonMcIIl^cme=c[9CE><.i"Pb@QNU%.Rfp2q\8\2-nCAjrCeZ!G[]<+-?=5T<E7'H.l3'l4FT%Xf$@r.]G6=i#tT29i<_"^j683E:[CQKcF`)o%'gVAN&fD)KU&NC8UuAD]^k-pGHXU57W@ih;HX`AiM0.l9nu2C&h_/#GPZ@)[4\OrOX]!?Bl[R'[TNYT3h>dQq7cGa)S$Wo_&I+L:0)tqOJ4d!$OQ/2h9V-(/7MMo>fJ:Pe@q=?Hm8h)\;Ur<`bAL"4L=6Y+!+Iiq@BD;g[(Sk-6/Z6Rpe42oebDZU&$du`&RK*-q1F4e_UQhA.)iE]h1]<&:"E7&6N!P;XA*W%*mHEKp2S>YNa64R@jXgEB^;X$;Hj(`Ok?m^O1Pt'_Z1*$!fP(n3do;C8)&'j@.IC(u^#XdG#MsL#0AGnoFog[ZIL<e1=X%E@)5\$PH;!:OL7`XC)$SA'rQ=9red?)$s.kk68)PMH.e;j@(e'b:B!e;JoA+/'\bY!RT1H^^4SH*@hAG!N@+^52;h\-s8+N!?9V3@?O1<,+)-Ado6[L(K:G=cb+j>JE"0Fi1&t5TKLq$"'CK%S/ur%OAq;8T9&X8k4Y\4NaA%f)'g'2CMfK((!h$[6Qt=g12iu8q%c]?=MdZM9(pf48[aj6n>$s>+nC;QkkDH;BZSdRfisB7)N-(tm*4_8E4a<4\QiK$FFR+k7)B*(=uTA@_^,WuX$f7CWi/QN39u6`CG/2C&8d%oP4M(?7*?f5J[4nU$kulu(`F">QRE9iL?!e.*`D$[UXVgXVg.,(iHoe\=L@9$Frg-!%:%4>(Yo=&986o-#gJ6i2pI,o2_HRDJ==t=S*;)2d8GA@FXg*]0ubWu<^j0V`J@HT2.9$DRW=si@arS#gt]SLlUY:DPn#V>:*&k_m[a>C$h"7[4>cKgTM4ngI9bO8,'Q=8g$m#Mcuq!*Em4IaN0>Yg6i6H3669Z-[M$!9p-NUR^BPlra@<_i'$XB/fk?Ju,\.Of(2rZ<rVU\_OQJU"]:EJiGL#3=h/S8=fR4_3SFB2e^OstYCa6[X@@pr\TBVA3"5^=1)bU_lb7drY@`LC^<3efa;9cNt#(qLXYsX?#Y&&%K;D68;>)deh8N4\<"j1cc8mLE2Y]^p2YFN[Sr'eemCC8*fIs]aLb#"6kCDP='?N@BlQ66Y6C$(A4n;,kSLnb.SoZ7ST,%g`se3E9lSF/IJU#92W1>O2ICJpl'c'5@'<SV9)^1([,WkHf1NgKpTomK]HOK<<lop6AEWoR*[NPbFPFoglQD^0,o9)CgrQns),H]a6L4`5K$_p`UfL-+,!\Zj>i^5ASCb!h2DR9%&8&/oX\JlJKAW+K_*7ELC9;n,nOrCgU_DOF5c`f.cF5X07Ref5c^rup7TM+8]4*T(j%[COogqMWEbmEsgRmR>%,2WZtsDd4,C2d'YqVKU[-+;=]FLCJ*j`$*NX^"CRHHZd546/`J49Ffqu9RN^$34S\Za;H"HDtludS@jTHf$d,c!+fF$BuU+RFX5PGY.#07Dha0ibY9<H._N(:+8!qXJMA+'E+/V>2M/G\N[3.cI$td=eUQ14af?MFWq#tGP\U):m7nmc7bc38e-QW`KajL+lOL$C+E3lj@</mjkd,MJFI>$iZ.@\]lL.uIe#dL21,uIEO-70'&T'sd(+I](27<Ats1Vg`UVL2*FStb"b6;@[mltFPbi_[uKY*?a[4u9S7eD')`4Y5<2\HrVD.f=#mZ#!Nq_uc@s2K2mEBJB=?I6sJ:YhrgFoL[(Iaf7:2UC1ua'&+SRciO+DfF4la-WJ['RkdX]$'7.qR7FB_u-3drr]i;MeN~>endstream
 endobj
-254 0 obj
+263 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2165
 >>
 stream
 Gb!$H>Bed\&BE]".HWA>"4UDfO'.on]=Ya&D"h);"fS\;.a(DiB0Z=>8@C60QiK]:-V[H[fBB.4N._QKrj_+j3!8qu$El*fE'9T6^^UJK9`Ke;l,gDuWand,d9p)<@g2a*c)HG%FVb8?4#"q;oR3-BnO_h'O7O(2ZSH)Q=7@kNhH]TF!%&@U4C^\b3JY4Oh>@?'Y:tAnrO;Y4rBV9HFiQeKen:L[?#Af@aMkPpefY;Da+O$qS>aA`_r1kf-\/oi*eZL:b[-i"V@1!K@g0nT_/!j`O"lAt0Z7R8P]eRd0rIg2I!stIX[:bMIK#'-&LfAT0)=6!gFI5_>)2i:ag5R$2,?,)\NYh1VDrsbo37>r)0<-0WQ9`F[Z6$\El.6a>Uh["\N^MqL>>5H"4*qO3.8\SSm?EfBtuFn]12G4gW'+5,k&c99gQj3W?L4Lc9UnG'<2:=QY5bqRGY,95J?/NbXB[^aCPn*$Jh<\CsKe2`F><p?0'WS>,u?qB:;12b^mPjh&EaWi.H3R-f8+R^^XOm1k^EeI0QHdi4EY.3;oeo>Y(04_F[l?CFd58%noGoHYX%q$*J(Dk/KftO2`+.K#]gh7ULnQh;&AD)NWB;irND)rg:+Cb1"5;eOp.u,Xt9hm5deG]-l-Xe:!LgF$7Y,9W/AB_42pp-+juh\+7*80hMXK=JG9TAj0qSP('Z0L"9e*!b'Z-/pJu#[!d=U1J`:t'cr"WPV];LPRMFuDY`.l%g7,m>n8K!:V?^>l&B!lg[iD`E)rkPNFAq5MX#$GL\TlC+Bpr3hr^"IRo6M006XP2kL0T]&<2b"E7`nfpL*'+%iRF^#<b]mMfbRaXmR>u?B#pLU)38N4r1hD10<W\hRpQbT6rr4B1[t%TKoLVoF@j5\h)ES)h%I$ach0+dsHmLcI;ikG<%3'Smbd,3YC90"d=#uOd.FG(qF7*5)agEDmq]sMO)MZ6M?I$(MQW7)Zr!Wk;Kkr7.]`WPdDHApiQiQU)DL=!G]?iR,/lT+go%.,de[klg79G1HLiUK&'JI65_8L/mud9-<3KqCf,pRCRRf&//GcCh9)r7;Rt_ijrC@L+puci;A9M%EgW,k4V#7aba:poMM5'%JR11!4\`mILMnIlWQe+XErL'=Oj>Y3K896pIl=t,&FEVGo7oCOlCGT`aBPkjDat6tWI=eRB9uP).:,],8WXn8B5,N;2>JJaGg^EC7HKsaQs^db\oI40d7_9k//=42Z5NO'%Yc'=g;8GcjK6H3OG.XL(>K"q4]ZdJk@JpjVqgM]M3Ul[fQFdRK#31eJ7en*KRu^NJl:ap-Eln.8qZ)d/7r.h*21>#iCae5M(P-aF4;WPK'WKW+27qda=PZ_M`3]b3YCdUM\dF^SZ)H#^ZDbN/Mt-3-EF7=.PP2==WsOTfC?`IUA.e/L&jb6'PksQ'iAeSBEcW'qKWA,Ug0&*l6aIh#7ngH5FiNE`:L=p*ZL(L&"plZ*lc>=ZRE[ZUCjSgZ17pq9IZd)iuPcIU_NP9UCSqc67T.@S<t2SVF^4fp4QIQeM^k/%OLXmpEe1KiV_s=o@XFiLWAp>69^/$n_j\tED\C,DBbi&1SG03D]TE_\=o'tLKd0oXVe%sjF:W>(3FUbYsCTA%rY0p[f8@Wr6^-Y`KjPL'^sYj[CVdYT_hLJ"l1<[&gp8upC>:"dHG.tOL:GFc1IIpS=i<u;4NW&ZbABP&%,8R-u"lM8oEL0:gp#!R+V0#Vfs5V3gqX486.Jk#&DHR;OQaI\m;GQ#rE0+Ge7GINQp8,9WG3oNJ"%rR[Bga)5HqZf)&3$A'mXeo`+G*cuH%2N"@`Q#e4%9&'kRTqB,5WB&1O:n&EUFI=4]Tq@:F3N2q/3:>]H<pLASu39%%j?#Mm'2l::6BdF7M6LC33g!!D^%Uh[I\ihO4YoK,I*JQL<W]\I)C]lj678[uZH(IRhI)co:_d@7CX^jVPir+nP?V^mdd##cHrc.c-"K-IqI']3.mhR@;_NiC=.:UK#niGC-3Mt$_R<DTdofhRmVp9.eE7X?a8to`m7*2;R03X?DdMk!J,Lng5\F,ha9s3qCA(l$1&e)[T`2;i55DkmBRr1j8eI$-(.<1f(B9he:X3kdq/obkiCd+\a>i2T'1"FonfGJmF0rM<XbDp*XVm]Ths4R=caa_/%\L7~>endstream
 endobj
-255 0 obj
+264 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2822
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2729
 >>
 stream
-Gau`UgN)%.&q0LUo\4\iA=6MUWdXFtRG$q;C-@TcVY1T)5m[ih0YCN=e:.=e"tu-N=\e%[SP!A5+G"De:7j_0\E)S/COaKskf4uTs5]@/d5!",Qj0qq8FMl]?SD7'&O0AkBDjerkl+U5I`(Q>$Nor?>39r&CR[3XXtl!!-DU<\Ru,-aoH1s&W`!t6U.D4\\^6$_<jXU3QbUu>1G++7p%R&HrFm*p_ntBh>JJ"hiO,(@60)N3(n3.0L#^S0%sV:99eQo(F99&EU1jl<./i,AZ"nGcZ!hTf(q_R/K9:sP5JT*kAUg"-`m\QRYCH*SXKYo_5<g>93`C02$M@p3qce$uf(nXhR_6jDUQWMs4uM=E'^$E\s.C$*87bRMe%'A](G/):0)X1AglU.4D9ref]b=W@S-aJg@,^[IOt)MmFY\PdjIS-k75#P>!/_-R.n$-S'`ELP@6#KFg4Fr\ROeP;7pe4UD,F_`pQ.;E=X,c!PH5.SOM'(&WDomdSj"'*ep7;n49e=MI%S!$lcs-"p&!'C*X099:"/4m,5]fi/(:ZPf&@5N\t"j&3&N]tU2H*aWost<2r!cdeHK?IUK4eA.=;9DS'^*q*K0ASLO0YqJb-1hpQ'>HMA:;GW^JR<5[IT0*iTjbWe#n8BDh>Lh$7[EOeu;W#^KdCR*]hZh2$r@""jSd.eNpCEinC=4A:u1J11YrPa)8V2EL#hGr`Uai%knI+_hGVdFeF_5ufk/')<F:<2E#Q%CZ9P0^dqD&sW"G9pkRe+-SMT1eYPV=neqq1ujJAb5@q?@akEdV($-j:tk7:1=]C=!PdU(ACPF4lo:qGi9'_L#1u,UR=\lM3b*ioV]ci#L(4'kXB"Q&DWiX54@@eAG^.LQ9:A(2be=T1dCJHhQ/L,.eqt*RdLGnO.4`.iNYe))8aHG/E?'2B[)<OY7WbZtFOB#:V05OtW(b*EXA138&>c+u%6+s,eL1`nY>r-.J2rgXmSs_(Gt8D%J<qu:Ge:@]aa*MV<lUps'!LUZ0,k&h(l\HFJ"JBk;<TPTHMVX]o*+j!)-(EhFXhmakYjG*EMDRno3p/57dRI!bg,P3IC]X_jp\#31RrI7kslMqE=)V*Y2CmTCYS;Jr-Q/h488Vlr\fcto3i?jL/HP!rNQ5]qW%4^m&eJQ3.iU=phpD!j5+0]H\945k;X#c*lIKiR6(<U/@ON'BLJZ^FHG:oA@^hh50.Z)5R1-@l3tN@BM^jF=AKHK0=f'K`Klga<2`PkJsEn;P8(FiRNp+q'f,,*;\(A4&_k#1QW*b-e5VpGP%/Yrm.$pT#I?TGm(5(2RjX+skXDK28T[Tt-6hu.V0jXn"GiZ`7k4.k=lCt+U+el=JCY=2+L'hM]jU-N.,NAln'?S?&TS?>Os;5P4f+3OV<)jTVC>t!<L20GUhn4+7@lSHGWsYb>>E/N=asr@ip=Uu_U,4XRpR>L=:GiU4]lF*AYVDbgW[_l=-+;WOOr8ieonKJ/1iALMB9--_egApXBFbV!i2b9"eQihRN]$p>XFiUE#;#P)IhM;B=_\l5FPP=:Fk*HaAdS)d2Hl"Y7nq3H<Y1,ADA\tmup,u5p_/A0@DDu%I>.6fr1h%PG%&IjkJlMs3c>F7rUSK\r&Kj*O-/Y[d=)h5O7J#D>YAMKSk@+5lWf[?k9,$Wk"l?_NF7+]D%K,M>[1n#t-H`.WYGHo]FHs(ee9GT&!BoZHjp9Rfdg(;W(jLQlP[(&%Z>8[]7\u^$a/!e-ub&D@W^J[lqSoO:-7Nc+fY\1@\^1pIdbOj=hgYC<K?;!D>D5,!6Xp>Ne<h=:7k4.kLdtLiNSL0IDK2e\CEn]lOX'7WE8nk0-0O._T$G[r'Uch#<2YgnfH/%`PIl86V-]YsP:6`:Ws;TbDq92JcobYEj_`e>'%>L;LAu_UgB-&LSh7c2cXG>U+_#-lB;,aTUXG3]KSh;h6$jGa=#6T=FJpcJ7(BK$[0(+GppYR>X&qP*\du+8W?B"l^`HY]RO[$^nC/2S\K:=Vp#:67PX\#RLDbCZ_AWH-u7Yl)*]UA8*lnD$oW[<G>Mbf)dfuTmc/D[5!aj73BBhDAqDLRl+Z!mdto/5'?"*FKG*%[)M>Y*Zf:(4nsI$0"_"\\nfboZ/XMiIM0DnCG)=p]"=M0\V@3$#EEOc$s$,NS6FBU?O5W%\a#IXY"qN^==$=L.O!D2];UmX@[N8E,WhkhQCF%A!`m#KLkXXV4_@q"*U?HXn.UqX%-MsH3Qe4-O77+up:/sYU)\i@<d7Mp['&%82lkP.PRW#2d&5tin$l+K2Qc?QEV<]F.J]:?;P-h^1&U[,`=rEt%b]Sk:9DOi^FT.p>KC,!#XmS,MY0S.%2#kND.7M2S(ls9`"7K9E&P?8b;33?^Y"")YYK[NL?R=$fZQ3QZ8ZpK2LA-F<'hXLbQ#`gY]oHsO^:h"PsT\[['K.0D.;-J$&blKObY0.c@V1K1]+/>MPVE8Z)>Gqo$`9uP0f+ckR9,(K8"B""c&)2$ZI,)JMr9`ooGVYN0uLYRmH^@X>>^d'T=<Ig?J.n#FrD7HE5YGXfJj0N<%FM]e-I`>49sQ/fIKiomr4n'>H-5!>N!3ri*8Lqgh`HT*,BlS?.eCq&>4O%!`"+'W`\_l(Te)eQA6W$"gA$=D[O/-o<'PW@`C<h+0];DIb%UMZ.-_:o07\e?7!)]a'fdLeK2IPg77*UYQ]12-)0HIT,J87ORCa=RIk9=Q6]A&uuaZPC^Z>69<VhDbtqfhn*C5giKF/b3N-DIt.(Xhc"jQhrWKPAuiZ#g,:sZQ5YHY(P#YK\d[GM],gMH!%5T!KkV(0#.jR_Crg_F~>endstream
+Gb!#]gN)=4&q0LUo\2DU=lu8SjiMKham@=&3Z]Sm#!l)&$qYC<d]udJn_4LZ6u-=I/5KidHk?f!B].h@l#,,W#JXO@S!O+>0&cY>(L.K:3OlmfJE8k;Zb6'\dJ"p9Z'\%0420'ilP7+lp="]rp^SiJ\:!0LNP*`?;-Xk*VJHXk-k61WCg1U^%'V2`/P7??=fl),oV_.cq%8qMe,7ZT6[p/3hCrq/H0[Cohsah15i=6V+`7NhkDNa,Gjt>-f37.F^6@JjTbG5,7o*;Rrr%O\kNTEbTl;Osh?_&--iktm3\/Z6mYIf;lb*5M"'U\TK0J09-F+2[;3cC3L$9ph>h$<jhl<t76mK!c/>&C#&VtL&]QoU,W49'E=3+8tk#jbO;\1%WieB:*Bu/XboFou2kKIn=_u,ic#qjA"ki:=k_8(T=7_RkCP6;uVLgJ%=q&nVAS%$QYE7ItlBs!6oBf`DO!,*mBXh.?\aC^FYJBWl\,0">sEDS6?Sf^1aE+JI)-Sd5qZMM*N\8E;&h![I[3!jsK[ge[RZJnfheuE#XXj$kX\=A+e3&\8\bd?T)U?[ea2qm]dj90._E78ZHKH]d#5CQib3T;5Q(,+^()^WOa#0ug0h`UHeX&c_dV)(DZ5liK6oa!F=g)qcKSb^G>GAj2&/C,W7!IB3#j+'o!9Z&[fKPH#_e)C\?pfd/_fU3&3+gV</-.`J]Z]QPn/F2hKU7cfl`N'<l#P%aSWFZu"=F%nGTd;4^5lb4YaW5EBWThC*Uo&>?2;L(-lWuDO'"9"8l7Z!80b6iVX3.(LjirIC\^]^FPn*[O0kY:L,?Sr;S(iE)aeht6.S(9])mRn_TNU4N5DWAm/%_F[=RlX?%eCnT?:>?RL4Hsr*0GScBY,(g@!'!)>!OE9ZG?ub@FHoea,?H:JaE_pm<ICi8J=CE*0Ie=_c_W,[+M?X-45S;a4VV++iKIN@"Z%Hda\V`2NJM`5k/'7d_.?%F7)]==3tN##hl?l,!/S,C9:ILPAt*dZ>L61UFDAt8s'EdcD./6ht&,i@phUE*bF#jn-$2,c#]SP2<(iX^bi-,nI`;tbaST%;Iniq[ek,=hKPJN^Aj1gk.N/XMVobNI1^f]M)sA+rUScIXNB4+lAGnUr(m7dGVMu\B9C!YO8E9:E.=?K<E%V_VL'rRKC/1A#MYf_euk#/\sC^/*mT<SkjP3npV&Gl%5!L:T)]t1j1WDc1Hca^g]#Eg(QEe+Sqe@GElO^=H0fP1TcKb[<iR2;B)=QjZsW"A.]mPij3[YW*q-&IFScJpYMC:XSL8fD4<ijO1O&a&\[eE^HK:shFQD4SB"=dLE%'aKL:JRUQ7T8Y5Wo]BSZ":_`a2Q2.]Y-P=Y2>BJK!34D?cW!hX*kS=/aJIKm40J/i$2RE&i]_N<,eXbsrRnBZ6=d$taoifQSRtMmGhdH:dOL4@jk91R@jN&AF>[!^&1b9gn1cZ9hd^M[NJnXKF=5cA+=5fF-hZ"R-\2Hp7s-ALJiO^El4@boGT>Q/pQ1gi-+)"r-6;]nOCGk6oT@o=6/IRZ.)o!Zq^`r_s4ggu#b7'r-^+-r[p[2VPHMcf)</r6lB-WWH#Vk^p\(dGhF>;%7QBE?HkQO"6Jp19(\6Wd&&rHC4%L5W,5LN+*D@7THDl.!JGpBrFWD9o@nIKTf7A`[$$Khp,#Ua5)&W,c>&,kHZa6W7cf'gKiGoUp\-XpJ>&V-@M7F8nj/\^7G2m+5M]4^u?d,'!?fKL]f5cD,4O675hohl'HJnbX_.&:q2;B:IrX<L`Na.%X2F<]9d)(il@/pYTRO%EVqZc@OF?-dZ`&2?$5](N0(<t95^AQh$_7iokBNZ:W%(8Ut$CLpXAG2/(7nC<iZ*(enkuf-qJ0Z0VH0[Nb-6!2tot@.P&mTds=[=++#Kr4L4Gf\@7h9TResFa0;BH;CR/p@4jQ$Kf.DqlZT`k#,N3dZNa=u/9G,?=)7_Lg[mNcSM>t,kiX'::.Oi?'j$X!:`t6VNS.;Bj#/HoLM&,6,/g8'>[iD!V1c#=$H8%$bX;g$:n7>"8e>WfUCKc][!.<g&qM-^1s3\NceLMAOdeC<&:1l',ftXL0hW05HS1udTarYN+Y%jBV,M56nY49Il^M4CAVKDOEFIrIiP9B[b`[+X-<dW6gb`:K;CdUB<Yb%QC76bQXr0\CJ]2P/k`7D=/K,2'F5?V/gT2"!F,*QQpXk>72?A+V[lAfuiL]o"US!j%]Y!tr?+MYg(#:kBKBPI4.#?1,mWJg-)Uf&k^r)TAOd-n.c`QHS!3?K#F4F?D]:0ReSs9bf.2ZD&f*rp.#pK`/RtsgRd*#E`,ph):1JAR#H>\WLNVln&=Te?$!lJt;\^J<uWG"`Q3F&+\D`"MM6ph=J0dp4,A=+u2XuWO%>jDe^/H:,gELPNoD9maFpPNrcs/d,RQDYOAWZ"i[nD6o[N#6()0'MJ8`VW&S+o:nU[Eg,:J;?qSAsW8"\VZUpL/_mFg!D(Ic<PMg@de(4kNOX*&Nr2kp[T'(lr@+=epgZLBZBeM>J?d=`92lk?IuR"i]M"%Ig';p_UbQL<kTRckOkYW-9NXF'9PhrT;JS8_E@A["UhW_963c_]K?W=c2eLsG(h5mlZe=AZmk[/jCgrK]MP(@l'^5DA85$TNGtk&14K1PLTX2(bdn=,7bX(=R<3;S(%0/a?)h&5LAYi#Qc8]*hc=+##TIpdVlG"=(.A2;VS+GPK-OY!(]E9GV>~>endstream
 endobj
-256 0 obj
+265 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2914
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2936
 >>
 stream
-GatU4>u)E]&q/*0W0c'-?@eO7G`45GLdMdh#cr#fpI^QEH`"jO0ONSjK5n7_rgrDHYmnefP,jR#_/rc1a/N"8*)_=e6MLMU+F62KUUMD#".Ej:%f8V^?dRL(eR,N6hi.@IPQ%NZ*!cB`^#Ti8CG$Z+'[XLchIVmTFfd/u,um]Q7?\*`C&4=gfhtIQ8<bQ;=U8$-E_5Rhhu-=A0/W\fgY]IX8,YCgFG<;4VuD3rh6BgBa2%npGb;ljJDn![o1_UfZhH)tJH)1N1BCsX?G-t@;O(f_>'!#R,r_'EZE,TKA&TWnAjqE\Jq$V-Z5]fd[HRULd-B0$W'o]GX-0P6&65?mZi+h[L;tP(8+#3Oj7+f1h7N\!q41gUW`cL[fptV<5JFe1N:#'@S'<U8hSRP13=02aU:.'Oc-I=_;Cf\eAR0$IjEgi'WLaf>'Ha(Shj,dMIU&s5@RD1A]mojm$nA-NUj'tqD\`gW=^J3>eVHtt,chO<k\W^$2V&hdE@</R&do:COi\^Ta&*D-a2`a)V2Pt$)Ttsaf62$S.r/]tPiPi.FqGc"rEqAt%<,cN4e]"#6t-T?_BpeQ2ZQ9l`UGQ]UD$57gIh;paI4mCoS`Xg=PY72d4V7"4_.lLTc7?kA0mGO?RT>\Bo1GH=2Kln#.b?J%dc8<f,M?%b$T>0LjKhNH;=$;V6WeU:SDJVm*O8<GRUVrU[%(1J3m>UE5Li(SSD-E9$XqgV'okOkmaIE;.ePos6sV_R!]^da.nt4c5_AU`'T)3\FsI6RP@*O>nP+q*LFifWCjtEXFt1&$&2`+kBpi37>&L3Z:m4$;FO<WWU!e4Oc)rsq[W3d/T8nR=BYPHWb\a)Kp?aC2$XNsL""bn<'JC!EPCE]/,R7.J->=HWo37>c)D'O"g)O=?!OTXeT/'mWGpo\hO2C*2GEj;)j)Uu/$Ojo>rB'./62!K2ccq*ALLR@9;P7-6Ap`U&Lcdj!uEUU9)!B'U=kb;(q*CNOVUs6&6l5IH'i>?+3Fb"3(;c\U2/n3/TZbod&3;M4?,UA<II.$:G:kE@>..[RGe)2c>K8TS?E,MH,kdlQ+=L2L@.:&U$#%b'S'oYmOjWA6_3W;8sYtIbU&Yu[%m7iQ9;(fjjk.us(W7G-)o$\/K8&[p39o#eCX2FXZ9JEL?>4rGb<Pje>V&amc5`facpF>.#nfETQV_X\7?G7k1Lf9-K4^=pE4]`1T@+oAV%j`gGTg-;m)#r5.(\<lk2F:8,GR3Z'"m)o5@N+\c%==aoM=I7R0k^X*rS_EB&3!#';X_^"hHJ2J_mif:8G7C@D`;LP%R0*k9hVr%T[&,/7anAG[Ta1`D'X2feh=\:#3L@@p:.>sVuf3ob`7qOh0T5--?lMZC.#9?EHO!.aHFG@Kl;Hc3aR),eXJe%iLJ%)rnZn0kVS7Ae)p-h2U<J"Ol<-Zm8!nkgX]X=XT[&8CF:e>LdKS8d';/8#1FSH%hoKp9j]I,nH!;4a2],i%A,\8:eoKo`PT8)3TpJ`&9@?Pu,XemcPQdae\`?'X9n(=*JAkCY32e*8F/&W8Fe`oCth".)dq#(][.#?<Saj^:Hf1;5[Tn<S3UK_HP0NT2-tjbA6jijU.4!e^?9:^74lpW*`Sh.[XB,2i-.Q^\__.'Nu1_r#\IPc<$o@3Q9pC*aF+UA*?f(W/r_],(pg`\+QI`>uGs\HJ9o=Z]HWGa^1P/G!$"::lg,_:T]=U4ph$Y;-BuYPY\nLfu(H.es_IFQodAfI#E:b>&PQht#60n1o=L\c.9ZB:$*jn#pZdL!aa^IHroR2At:&MVEi"Q2T`o:^HLTY%&o>qEalqG:[AS<>&6&B*<rS4.a'\^e]SXi]/W7GBVE`cRHn+E!iT<A,WCQj%29O83'9I=ZT^(_.#M>Tb+1?Ab^@h*$p^e"i9t\SIUEu9\Jq;bB2Vk%Nq<KG,W)U&e[CW<T/CPrT44Y36.8'qM$WP6H]a1Di4C"5L<!cK?hEl>3$+NUsrMqcpLV@4:Di..O]BekHB=t3!>(c*fP]MmsVZ%TSHY-4RaVqb,'YAUVgNeT'P<1%0,-slcg^PmH7lN*akpp[`*#*mPr(BV_`EI]ZPpXStD!p0`F;EVJA'0:'d>E;S`fEo/83.?<0@,3<F>,VhWZ$kbYY7H@>MTr$.[&?K<SY.`>[^PZ<>X$4M`SS_.sK=hg"Sj]tN(D,5Ln4.=HlISJa*aL8MB*#-3[S(pZ=]Td;[_I2'<XVqGVV\0&kAMSYqIG9kl!0#=GJGBP#"L-Kk'Zk\aEpoXQE*Y9^8ASi6=c&%.KY63pbK?\aYUiMLm;)VG5Ut4e_E.33UaQdSbGVH`l7gFdW#(kTCAYA6DiS_4+-%tWDU&b4&Tg&D-ap3`T&3cnc-B)Ar-(4IS8nh%V\!iRRsMKbVX*s1Q*!56F;8=J<(`"@+s.@E?\3TG9B[uT?77)&'30>(ol@LseOB'Bg3gXGVk7>ipcB,4QffJ%iV37Bf3s.No3EFtaRe!dZ.E=%.aI3E?#c,PXE7s>7=8]]H?FLY5516HM9%W(GBnl;\]/ZAS]a"J1Xppo[r:`]ib1HG3"aZpS,[X8>2fD7H#CMtR3UsqDje$M+Pr;Mf%.)/lEG*7WHLUmD/nh<*GukC,#?^K0b'cGEV/K.$EDMXN+*FVFZW"G_qW1QC]B`e:0VUVe*s;qJg<f>2#WHh5*a2tHNS^hXXj#N^f\AU\"G'la;MFL-+>XJ8(aq:3r_0(RsdE4\36>+Y%I;DCZ+C5:E2mm27:DVEcV+4'.W194Q1:p?";YRFQ?L>09Ri5b3b$lJ-XN!CB5N%-An<tHaDmug^:":>%@"+d&.U/gX>NBJhuOEDY@.hPF[l-^@="rJ&g0l:G@"fY;:J"/Y?VGnaWf1=n,OMmIq<#n%2T4H1l"\f-Yb/O&tu=Ii-V(Zi~>endstream
+GatU4CJPm@(B'h3EPIHu=b5u6/"h86KHqrW=Q=(-V+@Q??#<[,Y3N!d`]0D/^ZSX?[gcaOfi=b3m!@I-\`]Pg#n?AO$3-kKdG$\Sh^=WsBqA6YmYtq0:8d\bJ%f[33TMiRHIM"t/;SfCP#ipREK`,:"uIuIn"MGI]!B>Fe.d".eqNV5dU.[RQ<$%:6>'h?.?mkZ8S_gSJ#E*$RfASth`Z$9l:iVCp>G2\Wdhk!G1gt&e*3YeJNM9EUiUN:jIPdT_U\rV#Q/oi<XdmgmCa/PRZ`l"Yej%'h?rX"@m/pSP\acG9hD<59/^&;\P0^&d@$n$NW3,$hc5C&&mkN>9BY+pV(7tj3iYSo.t)4.hT>+pTC,+@Z>c'Y`DU/ZXg)skF(6MuXn&uDT@Q>S8,/%=869mr42)i-VTl]6fs6jrmtXHr<m'lIpI]W'lkfk,[$0nAZd[rYs67om[8^HHFFA:$SdhP8CZKnDW)S%of;boF;VFbOF(<@GgZW`jNAe31DQ6_=4&);.l.m::@RI-Ag3CKF@SnP_U/H<Rs&"L@)lfuB[(jMjC:/%2Ke\k@j:t1t8)aAP1/="a;sK@2TB"OYj&$Gpp2<g`H5KR6=(1JSTDLk1]J=AoPM,m3f2(>?$0UTZnd=pco`L_k$9h\98:._WpAjE<Tq748!;^C$6D0+/p\kbS0PGtXqOmc,H4_V]0?fknl^UA_I<;:bIRH\Rf\U^*8]9"%SHps5,+!p53?/JtLPN&<16Z_]:U>mO7'g`G#%Fl=IRRsZlE'[I@*fi4%AuRp=OWkG?KD6r7A]M<MCT3VU;ATDS>g?T$#!Pb#fjU/.0j2oIHPI<qV$[S3q/2W!J7Ia#%F;*H3."t-S#:o_2?8<Zn;j@[HGiGgA$r\s0ES<g`]NBB-cqF-?Uef"\Y&s,\!`Yrt&.>``3!:OHP^BjG:(KGANB\00.lE,bgO"YoChrWa&U6IrjZFE;B]`?V_Ob5Juq0@*$=(Jh/nMjA!U<+MThQ^AG\i;D4:>7,1C:L6,faV749=L=9g\YQ2XnBUGF7MHjG<p(50]VR:f0pTfr@DWAA\rta"I<Hhhl\iKlZ!tYg?D1nk#QY@IV`Dp7<Lg:#Zh1\,1fX'o(hu]'U.VXNB3(9k/C.hCF1g%CR)Clac__$j<9#i^F,C4H7ql9@#ef$VNWZpOQ;sp+UVn\pZiDKf1\^nR5$dd;W[XGMNYJ)549&h$XZ'+r+Zfp+B#``j.a14=abi2Y=&tP[c1Pnl2%u3le:EPYDkHS+m\!pWAD745llV+Mtm8-<j8s@@@C]cWj*`LF,.H0hf*t!@]TuFHQY?+VC!76j=[bjW;"0&gul"+K72fQ`E8WD$GZApAJQ5<#$0o%tFbIQ%?RYsetI^F2o+_QicPHW=a,lgR`-b9FW#F)*U1,MDnD#KA\iVZeR8'0)Xl'%?3)qs7/K#>]P(J3BqZ5?C:#-pZS+#+$=5sH[s:slR!Mb,\:*t=umC%hULeQ,$'!gilS"@9\6E%meUJd(-,-9r!OPpl&[`Hed&(*6/4UdrJ)2:.aqPjd)"]C(l/b?G=[%$psm2Q/=b?@rp,HHh>mNb1jR4`d3[:BXE3EYX)sd/9fYo0l#`F\QhYAoL0$i)/?!S50c#(=^]h+P4tZOE3WQm1*2+-R4]m=%,rMCT`'@.:;pl4I\:gl>.D+f0@u@.M[M?_$qrJk(!#9Il(%_Ua\Sos)ChYc.VT^(!aY%m]I1UirbR^Ll<(J6e%,WihM3B8fP#FGRC-jBm<`Y^uPuO45k00TLiP48]JM^8^QKI@C(Sc('Wkg^l?i!F%,)$(q)?/<GW[+b:&jRAE:)94$7hh'u"3f@=PiP4X.o!`Qd)VX6U;<kU*jOM04$+%W<-EbsF:>pE<b,Jd\E/4scu\+Sh"jc`Ugd;o==r'F`[eY#[&CWbf(=+KDYYX2uQBLO+\PaC4F\O)7'Cb/QdtVqEcMNY[hpic$@[+Ykdsn`f]=-lpFo?uYm?)=:n2.lu7b&NV'uXcNs1\Pj-p2GA2ijjgt=5\0s'%aCWke\]IMZo/iqP2=!O8T[!044?MU#V2ajoE(PW]lIm_;%JbkOHeXtDE\&5I2u&f-NP-.:t#CtGQ7OLM8JJQK4ps2nXs%:if+dn>Me8,8[^]=M,N0iT]Xs?UasE$*)_(Ue1%IKKIWU4*5b)5J'"npF25f%dnK'RK>6CH?^+u22S.Np:I#+`0\HiGPeKY+:Ht@t7Y0pM^gSI8`)ITZi]#U)$nh?(e&.7ek"s28,HQD"nuFrdlDU:7&i*u5;cSD>iu'jPgPtceU&X%9N@B:Rs'ubrL)"52W%&Q@i/:@IE;:".cjeD?D@u\h`J1^f1Gpm3nrj+<+aZT(DN$*W/f1VA1=P(!PAqqURR_4l_rb6uTs7':Zj>gQ/F'G.&.l^-Eo"Joq:*0h]KY'\1sei7XQXQ434lokLLEE%$k*n>,rd`6^1iK^$9:;]C*%1Pl$*apaQJYN&fjR#_bo7n@23C\X\YW0YgPH+Nq4"2%U0bB91H1I]5[W>)2K@E5jQ_s4rI%dRrhipmioKJJcL%eSL7:H33P<1pQa\W6'0aQ0n[ESd`LUi`S!BI!/.&uoI.F-Bb1qC;1rdPY;9q1&@sq6A!T:sKm>W\`"WC5i)cQcNm;M&29]5mBYa-A.96LLD48Vi#DPJZQ8P#Y<l"6.S@H(ab9f!cK2Hbe3EPgPkXU[d+A%MDEG0aCMJ"d]gm)H<KtfKEg@/"e,Q5W?mbOrHbnl?V2EP<E[+:mJ!6#QtKZWVt@i(18(caIEI@d(V4s-ESSBb`51]!")kj.\U!^H+;Zq#<IgAN-1Wo-`3ji6-@q_0GjUSa+3dbn%V:/h9GO<Ij:fYIG^'O9:[*Kt[=)o(#s_#2-T4Oei''caIiEFuYZ#_XJ>%pcY*Go-?FI.h=G-^ZpRq^>6oqD"2_X8`6QI%W@~>endstream
 endobj
-257 0 obj
+266 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2456
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2370
 >>
 stream
-GauHMhfIP^&UsI]Z&`clP5.``21;cYG3\dak%pl8Y7M"3\<$h$J<kW45JF`P5uNS.4%cCagZ3kbG-Ur3m^Iu_*rbcuh]rH:=i/_&%t4N%2>GQEK&s1T\%MM17Iqh&%u\Q2)93'VO4qqh^Y*KC60Q-?LW`InB#GK3ND*jeGBoH.,8L+]E,;;Zf"d.W'[N0q7'V<6<8[ZVb<KD1JbJR$3=R@bC#Cn@pLaAYqRL;r&#.#E%teAU7C;OcfRKQk"jROn"\cT8`^)_TU&qRuE8fJ5lD%H;Gh*9hCBQ"1L;9]u<_@k,hqBk3/[+RE1tK%jKq?&rjVK5=''9q[S=*">]lWgAihL\[Mn+:K,%I[46QpY$AV=`Yo4:%mDIZ8T9>cX?+*qm5?4?g\4tOsNddFYg^nF"5\pNRn!NDTF9-\I0.l1j.5OrQOH]k9"?uGS-4Js%5=/J*d&:MJGV't^-rPSRu@E4&KUK3A=ZSW=!#:$`"!GSA>b=gJ:<fZ*6Y%0Uq5'*R0;B!.d"1+2$,EcsN_h>b;_FgLR\*X6]CUP3\JJ/G/gf[FgI\$7rn'>W#$(GQaO/((2b(#OV7a=S9?8<h6/F8PfFKcFU'/GJ2(7H0j[nLj+)$J2[\aa$3M=mo4;L@DdR4[>W8_K&l2CpI`=_8jd7\Fc(\8j<R#,hU5(J:1e)C)*qOI)c48l#g@ABgko^l#d.g*!b?,T[d+n2^`90lgD&b)V>uN2rQE;dOMBK>;DIHAD6E@BU4FLE<qUf'r=nTm+^9A$7-(/E^N7DTF7dP44tEU2EI98M\T@)^%/u-]][2+k!hl<h$3K%L/OpJD0b*-s-]Kc1"K?Jt#Htdto3%0K^:!+Zsk%n)k`!Yf:U65`'t!-UXJR-k+u]L1fD-Hk=n?4H@.W17O>J?2Dr2__bh<K.+kLZP_X%ThuXQZR.'qhI=,1jrbMtPBE<:Xtu)%$:%-4%.]a.o<6c,b7UgeV5u"(B&,Kt*eN-TL]uXS)@GI_+iaEE3eSrh&S==2<?b(?'eV`0+JoE<Ofo[e;H=_JEi(_t:U,X+;sB>$'VW,Qk%aFkZhthns1"H7;f<8cro<P/"Y.-"q+>NB$b^-@A4O=FbhF*,H?8AThldH9Z<T2'hq])5%%;0^F/-'E1Pd^WfOAGO`^dLVYc+DGduF?Mi&5%XZ-<^7NR!QC#'&^/4NQ\J+/f&?U[r!q9KlOAgL1/(k2pk@R*d>$n7R<?-TTEeD,ELk#T5-"bU0nN9;s>CPY/)IG$5fQCDsjD21?Wl'^W`W$<h=e,aNp6=oREQ."Uo$Ig#;4Dt?[#3>d<,P2VbB?TnBP!_NtofkK_T0q7eUF2>N.1>T2>A:;TW28,laV\t/1RcC80?BnbRC3*-KO%At#b=%4F!g%$`N\+b@>@I'/C^QX'8!Wa`Ap)PH4c8cYk&coIDsP9*@9m"DQ'3L(I?$1a/h5^;7'H>8gXr!?@2tr)*Er+"B"THGfMj7Q8At1in3TU`'"JdI8l73blTMlLp'HgA=/DIrQ!$03o6BsBjOlQE(4#mg\0<\m@YRFBWgVJKBUul##`o61"-/D=B1=^Yl2MRonN@DsrU!BN<\f,oqe2",iZ<SXBhHtdBRpc(AA[gdKcSp(\1Y6il=ig8Un*!`qi@f(ph'^[=^b(@ltDKI-X.BpX<6u2830L$M*2i$B.gKgpFH&R@RsT\T9QqV?WFZZq3ZXigiT*P=LXama9hc?8;Sq0%>h=XD\A8jX?C=(\([I0Ne61n46eJ&C%_A8a@U=54aPP:+!E&K]HJ;Nj*hrXqe2Q[BT>,1>>k+uSD.6"!I45p`HJ5gLO+"=S*O=Lp==*61YjQt"C`4TYkN3@)d9s1JYhbC?78.%RVsLHRn,kejeIY^?o*u?Esl!9*&YSkeTSK@MJY?ZXo*lMQ`hR3PeqI1+\HIaG+:E7Dc8\\Y_X%I.rC%9D1se]NjPqW&!=M7q4:F35QM]ZW<0>bgSKL6iZW;fP93`DgF$rerHSNQT5I,;8*(@fa\b9D\@&bN+(9B#79V#m[d("$[B,jpN'\%=IXPld!il65aSJU'=fL/sKqY95DJ]r"IN/iqj2fV.^J5/pK0-VSbEHjs*AL-BNW\"l$17gTBE?r*#HO_,6TB]5p.G&P$PR<YgIn%K`bFfSX$]*$0&\#iYo/ki,cdk#gP!\%)3MOG@jO"o8d3r`#X"6V:2*s(<n&urA_B&B^)Z&aR!=;g'EUO@A8if4X^mHT/1.C+4RcBmfm07)0=SFMQhFZJZs>`0/LRX0>FrNA+@H\'cs<ug_8(-boL-ZS]8GR+mC_)6#?'XInbNp'Pa08ZRgk'Jb6SK&]9)UMYK_2(>p3Uk,YA-_UUsi,]P>=l1j%murEA+p>.C&M$4n?"9pG6abOi5L7rmgR.`+3Wap)**7QZR"+XV934md_\?nq5/ACOoCbaX8a4EQ+M$EI`OJ$I_`I'>]L`I@n"*H&C~>endstream
+GauHLgN)%.&q0LUoV3`ZaTP%(e>)E9ZejMK1U]'(=,I,,9L+1;JsJR-+$\Q]8Puc]43H&R/n@6j]$ZknVji6mJ!g1!c2b#6E-]KSq63PD"lfTKs+]:i`IBQ+?UFTt0qQq]\AA-oCYHVij/)iN4BQ2Lpf'g0^1_(WX<cS5Q&L[Mn3=^r[H;$,;4`=#=X8$MY@4L(pKq>(#:r*dq;!j)POWb[2[@Yj]7*-GRVahkk%oU8_)9QAmAoA85i5r*q7rm$Q4(:Ii/U=)dbLj$2#<LB(X"s5#I7s8mptgB@,Z?&;F]N10cuC_-"B\AO>X4#[\=`>@'JF*Y[YU'?u/#ZnYCU<o.ZOc].">-@3UQZZBc.R\"E"^JU#)mmq>TJ_/(skm7k_X]LtZ41SnHonC!PVLK>dW;HOHMZk;I>:VBek:;D[ES;4OgCus'8#H>d9?WGJi[;sRETF.9OHS%<lAD)Uc?rGa+]Ef:E&,QlZFcJQ^aTA>G!$e-6J5/g'm)=SJJT\]a#'_@<"Q-eo-\<[>">-,cRI>MbpnEJj_Rr/!U?Ub;(i"9/R&d,UaClk[jD'$>`WQ`k^5Rh*-)3H^Ko,Af+(j]M]F`_ChCjj_?!`Tp%L(k?m1[eT.,B[r?sI[[SmF4Y^cR^1;gYe3n;b.e5^uZ<QT!_CE(ba:8agltGQ352,YU47eOXqL8<ItPF']>*g+bgdXFRF5MBVo>[;,H9-d7L.;T>:DJ_@&c&b1&R_jGn"JX&]/DV>UtY//U]"E#nGo>Y\rl5(`m3@@j1&SY+V`e(<H4!Cp1<*jSI`?m'[GrkIDBR\*`^N2!T(ON"P`^ODrJG1=#,r][E%&0JX,*!'ufkHZ[@F:"r]g:btS^=2NV3j!.KH-(k3]SdV,&85>$*:p`dX":H>2b04!-dOaN01)E;!$0]?s[ugT5[38KEAp>koJX\20o;\Itdk[p>GJaIHR&QN*_687N!<<A5,h8Q'c20Y_1PSMStZJqMcUXh^8p_-SeYo<41Rbj'_GC(ngT9>;KIMEc.[$:BNlgPKDK414f>Yjh'/4$!-r*2c.@5Mj$?NhWG*D]</;CaTm)s=*IqAMauMBr01G1N7ci,ntJGbUNjT$aGj6+`['[u7OqmWP2SR&;^\h;S6$-8"s>0+-M__0pt)R%jUb<iBrag[W9^bKhS8:c1#M;P+[:?1`->A>-GhUn#Z2.6Q&nS<_Vc([&d'[C0-u45F9[CLdVB1cOhq=5c8NNkU>/%:;i?^mje)>:O,J!;obJ_;59<!pTX*=<Y@Ns(d$o\Y]B[p^hVO.Ag#IO0rM=E=B"`*>RpR#\-auihc0B+G0B.mo>KlHMpt2/'0:XkF2QOU+k&#\<+6.3uP96n&XK==mI*Q63m3`_k$e^qqcI(g(!cmG^\'KkD">TgG+S*IKfqL(@k?^GDH&cQ9<^i^hAaW`u6CsKtk*l/8@Z@Q)O-736=FTT+,J!`)@/2<7;$+Y]C^AuOZT&VIp4jcN+T1fbjhnPN&3M(HVlcqY/Ef%:"`Z&Ujc22@ldM`6l&M4(Ae<O-%6+7UWmm\=M`JBj$_AOk'!)[q1kY8L1.'e(Ml1,b:r=ATf!Cdp8N1iA`qu1Q=Y@F.KhGl\8VPI2&r/ZkRcK?`2k$Dk]9Nj&Df69b;qm7[HFt;q6jDra"U9g.R8U\Z;6`Nd@U3]bo)137jq3\9=,#J=;)7D/GrY[-o%Z4U(4#mq\0`tq+@="he]_9'ZqatN)Xne<#LbIb)QWN1Mu,3SKCAj8ZQUi^+6Pg6a#7pu^I1Y&#9rtiLb5#Kr).%F2C,HK/X:We&d`:H?etYGnh^8(KU&PK'+c/no(%%S,ZrR@GZ5q+`DU+T8)7=3=k*<`r%p.(=?)q;2X.uVb&6>driEZ`F]K]'2=6J=pfg:G/\3frYjZKCPKp<oC9mRkRnjq0JoC$+>I;i6qn'p@kN"dPd]OZ8.)&cLTS%A&/<6$n?sZ@pOU5?$34H;7(Vmqt.<YfqSZ!pV^\M0!Vk*97d1ab>gsE9sggP&5q1b@FVW+"!"KD2d@<</SW(0#t;$Cc*Z7`R^Q,uiI48Zp3Cpqu^K;+Vq8(?Xe&6E%F\Wn#.ZsYsja2hIU`s3Bb>e\^?`)]E7iCI030.bqpOI?AG^n?DhN-.68&[W3)M;)fn9H)bOL7>6i6hpM&4bR#hQe4n?]?&BICYSM*G"3LIAMaO4>nLi9RO1V*#9U_;[hDH:rb+iH-[/YW2DS_)WkG`5`ni*Va(No6R@KhEp3+A2#<s9Uc#@tFci0&`Zp+YX_INj$CmFAV$ZS$SgDS:uq"AT]gJ*P+>Y40f])Du;oo[B8&i._d,@(/GU3;'(r*.M:B*;:EK*IlOEb&m+6E4%?(:Sar?<\:"rW6u5@0Z~>endstream
 endobj
-258 0 obj
+267 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2447
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2387
 >>
 stream
-Gatm<gN)=4(4;aX5i0.&h5Qme:EIXJ\osT`,fSG!66msf9E>P%8u'mbr:U._M;B8BFHt#/bE*9cdsXu`#5YEVYJ1#SmMPi6@bkDfX?U*nR.Z6*+^9A'GH4MhI4F)Il,@dX>Wg&Wr1DZhLjh)7BZPcH>OC(nA!T+MA@0gZ:>"AT9=WH*rJ0@b`X$>t<tR5ta/+r6_[bD5r.D,cZ.7/WIs'%6cl%fIji#WjW8FhoEnInB-G;TpWB;-lY]'Q;kF]ED/AA$Q&P_OXn'U#Vp^m[Toq7i-)"%NJ>JYR&;^W!;b%\l#n]^QH,$:e'?uhS\@OID889g<%T[-N2pX2[9Gf"P@l:BP;S'*c,L'HY:'@thlR]@HQi>2$&Ur>AHp,$Qi<%8DWb^h*FM_3gZJB0YLbrWVCVk`!]`HIV5l+DVF$;MQ(ZjV+>'6ZA,\%'I$q>rP^+Ei>KRgd=/ladc)DZok2kPpq]o8Uf.$_mSNN/WhaQb1f7TA@,/hp&`>^>@.`oZIs_d0;GKS^/#7[Q,Y-b5gRCEVkPTg/KRQDO:Jg;'_]&re)o_A[7Dh!nC6q;@-qUa0a8M,t'!Y1U*^4M&?.LeB/X[;?L]c6TqO2l#dYAqZB+S+^fr\m3F;?P=6Zh\3X5;7o:X#D;;S3kD9=D7h7Fqo9G0^Fi%X2__RKj:>c+'j(sY@GQOCY,5Mn[GcrpTeoBG`KiQ_!'lHHHlk+F]UkMnP:LYpiX<\u-3`OP4_j3gon<p,[,1*6i4/"A+ZkQ4j>Km!rWPdN4!oQU+]hiC"h,D-"l6n/;DEuohd"&LNAFraIhUe>4D%n_d,A"B(/^U0>6977SJAPu=-GGBlbL:g]JaX&jk3E\e=dkd!n;uR#._HYh=%3hP!cDG07:*V@UZ/%[N2T&4'QaEkHbI_3*lVN5=VR!cS?s%\Z.;_\&o2iK1c9;Ln#Sp(_FU@VHV2YS;?g#"g%STm%pZ[u1!he0P4Slg8<?b.>@I5W7FHY6kS1b3q.r7Dj0hEiRp<cRBi&Hl;hU!Q=:9A1:HdX2ER4jX?N6aM5729aX;,C3J[%&D"'$`-^!<SH0hOIE9UTbFcXLX\Yn>u6b.Wn74G7Yep-;OT/W)qT);62s+1b)<qX2I9N%r@nhP^d+#Z8VB=suc8W0?`b((J&JJ#im!Gh.Ni6TNA1*0dVLH`O2P^t;cj-rGqR0Q+;Comgkp.;/":@F6-J%l]\r$%ClqRQ3U<0seDo0:s<$+K*N?,&(r"`SKqZc[r\a_,rOEnE!nNkS5R8O:cfX?C4--ff9_8U=(`:HS$6g-&P,0N?&b'^Ir6<hdB9IY-)S9+Oi2/*).>*)bf/]R6ToY-$WET9Bb>]Vu[Rni]@DlZacP(X#jO[c^G;(CIO^A&]1YDJO5U%fNN>0Fk@$S49V5SYhu(3=XPVH%k#h7d.[qDro$(!S'MZ!?AaC8ctP/DOqB(mYN8]AG%?YIi^PFtUa]KXgdjpN2Rd4B/S6IF\UbB6ZZU,3"Q-i"PMqEqPQ15Q=.a4,jWl\O:,i_Uf.nLF!g/c2^ZhNo-S8:,h$#kLa<!0P9#:"[2V/blkI^VH?b:e=*`dL@g"49bLK1BiNq1oG<8.M0do0R<Y<#0NI8GN1q`_L_9[Ti>NNNHH6YP@t5F9Ou2)K#):1STKLZYh7]+)bSgheb?E5rj1%q_cLr^>kE+L>@SG\X_ASW3h:k%]fmkJlb'<1EUA;_S[-$(BMf_/sp!\XmN3aC%h\qOgZu,Th[EePSC`<)SS0aH5@[9;;uOVl;A\VGNoT7]Cp<Yb5qorodQ$D$t!5%,4^]9&Kb=5!o?!::4V!.05@+OP4[Uk>-g3H=p.O1J)_E&U[b&(FSDbE7):8;"oV$jJ#o77ZkGE-l]]-aqT9P>8A3j64q$uh-aUr'NI=0`nfZ$2gEq`1q&Yg;W<:HPd[d;J>je/5<"NVa!2U:j=,cV&@N(s&qP@"#EqFe8C,9T@7M$94),1\Zs0&>N`Ll71.J._U-T'&P2gmqW'@iZl/HoVh[GA4DQ>mfGpVE2r6UkJ#o.e6O.U2!5KRlgf*5)s%;*TP8*,t5E-CregPSL7^tpNq#42#O*#@HahT##>YeBLQ8oaDVdj:#+7>US;q)\hO?5#mHB=7Hq?>,]2F)3Qu(COY8\_NNq)df2'YMIJ=bDX:ls#cqRo]hS?%rN2AgHU0s@-dXQO+j4eH+D-@h#BG(Y_>UOpYopVWG@9k:d0UndFuD8WktaddPYjr9D[Zqa,b]<ZFsd$@_+?''-4fofL,CK@G#bW*(pYEe?'t;G-Lk?fMFb!i*g<J[.JY'4.nl2#V^5!kZ/o$S;tkLOF=*\XOgSFqh$5Y5JF5Y05tb#\%9XkX[JZD]#EGjqnEI[mH#9&fs\SPZd_=nR7neI8692@J2VAc^conFFfPMUFiI-gY!f^+,5:(PU8qm(apKqIG@QV$s8!2LB:o/2C9a+s~>endstream
+Gatm<gN)%.(4=G0@,A1f\l![<T,_#(\i,t$-*:hC&L&A)0aVe!:l;^Tj0oOa9(He7dT%n][R.j@FJ%$[%jKTB=6+kN).T:>XSY"e;4jsK//i\dD"WM,=!.G>:qi@GMlY.5I#\6dgMCRl<),@jZ9aPR1A:6ROZN;G[*u9TffUc_m^-F&AU(X@_HOrZ_MlRG<)RSd6(=deZ.4',qN^3XS9$ONN(3b\ip"F\Iq!oXY]5^uqL'=fc[,TDo<%]<OT)uk\R1oUTB5)RG64u:PnR@hT/2UDF7e4.42Gsk0@)Df:'HQ`&^T&.b7;OUX0@6A=hb4&?J/76m>Soj!.KtmHh^*[CQCTC$#POmZ!?(3AN\q^'*dB3JX^djLJfR`YY6Dg]`t8BYF%CbQLWU@7cV"9KuGFJ'hT;\=(h;ANs\ff=j_d&->\_XUfOq9j)u7<Nn1c&7plVj5],[Q'\\)2?/j5!YerJ#(3^T`?N<@mXj1=m-G:T$]'9_%59ngY?[i.CYlB`fSuJScQ&t!e:,@nN'_XpPP?FK79INCSb0uRa+ps.>,^ajZF<1O,gL7R3ZOqorii*UBfb;:AGOZ17DPb<5/bUl6&S3$Q%0r28/TuLpOWBdi4riBRX2&Hjg&[dk[)_2u'=<+]pC(NLgZHR@cW@HfGN]!tcamJth;%kU03:gm>L4KK0*0Mg![Y*%!2GU"KNjI5'\?$0Sg9HD,C`%Hn1mF+:P!75;Q0dd^ggON[1XZLC2ADP9h`L`^Tghb@$*KP!tGcJ*V:8cl?2H1^^^Q%#B:KH/.lmE%?;_j3cuq%f'U%qdLPMnNWD'l\HlIg4BC(8:oWR[%_sjF[\+BbE6:T>1MlSf(Tsl!D8R)h=lWRWg-F+SUGtes`)o.TE1(/]OiZ/uPE$Zl6jS=h,,Z0,5&K+AM!R,nBU[U`k%DfL>VVb*&PZ&C1r[+&pM20=@9cU^k\AItZtTA<dU(Os'5bIt+<DuKKkl5DSX1Pe).=fIi(X%[E=p&,E\-Q7dcT9dZULIT!-h1VV&-c^nRk-#e,jN-=sRFe'Vj`aAW3QTYrZt/'SfOu>)VBZEqR-pqN;&b77aL;<.i-CSfu@<gs\>8iB&_kke`nmoX^3:>X8!Gf%gFpY"K1FNM%CW5oC?s'[9[G]jQ](h_cm;[jsY2ch+`<dD\!l=<^U7*Rtj42E\,Er.IiJ^eld)!']ba%/<V<Y->UX]4(t^:2jEFX\F?b\</+":j*K.l[fHcUQEB].C)e[=+J)Y\.]=HBJO1j62>jeR19IaT/5Ll5Yjj0Xt8]@@W5Wel\%kYI\:^Z%'R3f$F?B"Jb!Z7nOi]R*ct[^fk":d<s`EZLft]HeEU`bU67F-iN+)=[\S=ped=a[#Y=/SgRoNs+AU<q?aHP\ad^K!X1@u?+\H8Ka34`n?U!6I>u!8i73^StMttWb+/P@d.E8)]`)#R?"#VRJ+VRfiR*ATWJN@FLNh"&3mBq&;&i5he=9.E*GaHjS^(_`C>og7!&F,Z(>YQ.k46XHC8:OOR?VdhgbniT0.+uc)llY':&f')9&]bb<:4WuFA.B<:TQb1r:!t`UI&6@_27oF<A:#a8c]]tp*cYZf>!Bl<8*CUqkaRb8n_FEbICYW'b\f+QhXeT`,U->B+h'Pb[R]hX[@N8KI$ji(oD86=p0UN\o4I2n5j;ILjB`tLo)+oE7<i^DlKIXp1rP#dPOd7r^3]p0Rbus$f):#:^RB@ZhnFQQ?aVM'<61Us[67o2TL/cDX"e2Z5m].OrRh;fMAkfh,DDpMqAu/6O:NghdV:W#GZ9<-H2Ik[7SS8LJ,DoUH;u;!!]/Chhg9Vt-u@KbT%ffZVrkgfq9f\YK>i-SeY\W/FI7ArqNE7\Zelk<X'EuX;Ii5[D#/\Ehi`?u*gB1^`)'(&H7NK[rg-(p%*s!'Ju2A8nWp2.W\gdG6,#q)'Q"3gM?qs8WBqc:,0WjbMZ/t/.Ks3?'gd82U.:lpJ%d_<I.qZl_ZZ"&QAZ*]#$d+5%Iu]O:>_=pRj@M_$rnJFLGEG3oPP9N=tC:GX_S?(JYEJr@IZKeEf5,n7UoZ=\e5g,X0d:M#2SA,9.BQ<UPeS0`s$_qiB;jrJb4U\"%]1Q'1gHks(4bX?ume+WO+bZ6:WP9!4bCkag+/;DURQ\?7:]f[h&;$%<k@;]&'N733OSi_[g#ioWm+*FTXp^pdp3!Hu3g0YJI<Q.(SPS9$U2-"uBLbj<j4^NSB>(fVGX:^2I(MBp1b:h=fJnK1LHV^RRQYRnC8#X*$@F6GkmP@uD59JV_5)EaN+(I!Jur[DN81ig5/-^&@'GD$1p8//C0or5(_Mj2:<n5KVr+)'7T3G2$F5OULTbeVZuM%Qb9*9/ij$#4>QX7^\8YC#_euoj2;qfSBJ-C=[B'~>endstream
 endobj
-259 0 obj
+268 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2416
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2266
 >>
 stream
-Gatm=gQL;L&q0LUo]%2CaeC3Kni.M";H"O<B0Fu0AR?PmOq9t`"+VUH[3*/]_2Bph9R9>h*_A^c+E1)"T@7aIA,JaR2;JrE[%b$j&Od@:D((j5VR62bIU9_`o1aXG_)I[T=a_:mWdf38,GKLqA4lBZ<dVE)?YZd9Xmm_qRXX+[>'OQA^P$B,/"IoIB4U+1W*JFg3Z.bY#?q'lWulWdo/W"ZPU)H)ioSjlIpmcMYh>E+is;,7]/CO:h;QN0I/%!+&tTL.9R&d1k@=M($"M!-(#?QeH]pO0KpT1A:HY%@WR)iSH^XbGnYYqel,rHC1MOsTA4B`BEG%POrq8+_5VM_6KJ.SXkOIe3VOuYBfuMo`-RnsJMPa6-T@#'ihl$(b1leTdLa+Kc>q2D!Z);_B+e6G[L":oiOkFPMWe@7db4$fOKp-CB+(ZUL-^0b7'/qD](b8sY;n,fhRC)SoDg"%MJG:,F+]'620TY@<35r_S?SI:c&.gkC(rZg+-Sp3UNoKPD-2mJreV'<.2OiQb[<e%L_a7e0d^;1)`0^jBr_*Z0;D=t'i,K3MTR1PFo()>Mr>2udcQ`&7X-Q#ajZ&T5.kF,*4CI;k*:Ona%Mbl^OOk=l6U"^*q`l4S!&rZD7!d!0^O;V/jWGiI?&4Ih4d^Yk,sJ3GfF1(,3IEg!1F9K?EF,L0Dg-hh-d1SJ=c,J1KJK:Rjtk*#r,+cf/GKY^Pa57.QY0X$XT4\LnZ%Ng;6S2jHF^d#!M6IcHTOK4rPd:I-n)'=pk7b9iSbIXU_gQuV#tF]Q3^\o87*\9c:UYT:!5laWKOD/=DEA5"Nt?2,?U+>nQgMOa$9e3HV(8*#C6&HL.pUTPFWO)as3m3'uVN3#2!"mKisdfPX)3u1pU&Srh:61)(<SJ4<)f'MS]e_4iqLjgXmP<qX9ed_:()F7p9+nYTnWO@5_1_#=1/Wj@ndsV?4)nRq*-*iF[+'`Hs:a/lUZ2=Dj@GIY^,7<<ZcdlkeC:9pj0GJXSI,q?oul0"XEbgj-.X68ls31(F#4'To#9h[!=h4u$SH-*WBaMCg@`9!:RK'd0(/gPQ+4/jMFp@s:C:H7E5VmA"pT`@Vhn$$^<>9BehQL.8EU"3):f/T"m5J7XUS/N>[Kf[EX,3G>3T0KL3Io^_p%7;Psc*NH0eFjb]5U8=T;!uY??E;?$H%LUA?JTe%.dq6Gj&,upWftgSrC_*,WI:R@ZS_oSXf$/_Z-VqgA4;40!<`*TZLUF4[ei5U1C('?^CO$+AA)-e#3J@6*^4tPuF^;th>t`B<>+_lfa90JZYg>(a@)d6D$qMUmC1<:b1/Es:n5jjW_`s\fqS424D[?A]Lt0bT)uH9u!i8)jk%bf<)-KU7M*[5:%brpnT;5k/J6KRUJYf,cE-spV<,P3%P6ZD:h1&]"p_NaneV@ek=L0A79ee2BG\5bR<0jQP.`e;[C9D/[SkA<Gd<m;\'mr0sLm&lr`!O?:LQ=F_Acl<]!8Cn.gq'H^<M5Lo)*$t.(/V5,;R#+C4^)>>.d4Tg?!P;hT,p5T@p+"o_&FSpN'4"hb=)I"lC`'Q:Shl`LVfB[>Lg2,++daOWO_D:?5E#^*tGigDPnse@iJ<+SCU`r<BVuQ'Z(=a>KFE:N0fGd*6+1s_s_dJ#sG"]7jLIspBOOt!W"^NL>QlpARP('pHLrrEa/QnlI*9b6U^rD$=:aXfEcLt)4=;Mc]njD9<mXeBl+k#_$fi5;fkA4?"`_ohpu^*[RLNp>NT2qUID!ae%fJ@an-jHg_Ao>&20E)Wm<D',<,<CPE*Z#phNUR)9hqJok=U+mnZm_4KJC"5bTS9B[*]Qb1VQ:1\$(qIMKH:fKpRc&Xg7AZjZa8Wc%/No6DGEUZA<)[iK[:WsXtLK-"0X4"d=':0sXO<)!jATC,ff/qKc4+.p>r^&9<b#%o6@:H\-kTP.0<[H#X'_JWpj4In.A+sa5<>dn\F^jeE5JU]NVL/NH5mPRD&'@;h]pT>*:GVM?4$WM^Z")kf:UuAg?r][:SR"=#k97m\AZ_?dqfLUc`+DO:T>,XS(Kg)r\T'E6_[:NX9YLKJH\D2dM]D3L]NoN<:-NChmbifp&T7Pu;]!*M3;[)V]Y$;4XH7GCkdu%gd>HN.)1IJR3O=O:i4j+^:#.bY>>r=!iD8Fp3S(3KiL5PH<WS?\%9=RE]0XTf[]@lU`\&u`S$Fa^oPV0iY_Zpm`WTUUA!YHRN//e/B];@]\D5-B^ZL44?98C?MB'A>9lRK1)$C5[Mfnn]PZ897tlF`J#Z/t8hq=jca'er-j2PD,%8OhcL>$B+6eot=u0)5Gi+R<*_OlIS7AJPd@+^HLOIf]DW!BQ'"-N?GYKFsjV#(P:;qj*_2j<MIOa'G$=/^E2$M5&p<J!cGX6?ci:\kDKOaR:^.bJ2FfHLj@m^$&Z~>endstream
+Gatm<gN)%,&:Ml+m%`=/'N(TBdjNaA17k@;C9)XF$Ud;o)Mhc$d#'m_pmqXBOqf?T3Zctc:_3o&Zb,BO@N+2;LZ`bTo^drH^5aW`dqV6i1/)BSQ<p\"I!SY>Zf!L&_c_C."0+StjUlJqh)(hILfSl6qQ87R]sl"Ne7a090=C;hd_CHN>:Z6hO_84d?Dq,j><3VunHW7r9rf@]rpr.JPMpUEDC/\]NVWbCCPL)'1`s]hbh9Do#jVt%7cDMM`SuA%SFWIalQ^j#2F$:t?Mu',.[QB7PCAJSp>rojik=+dHR,fg]^"#-c<G,$]:UK-Bt9S@a&SU%97'MM4G\J658P6U83TRkCj'c/V3VVn^GlMB-k%3bm<j*[Ci</=D`FZ4M1E2s(rQr$/dDa$actrJ)8@_XPONK:rVY]pKU?[99:c`u]/%EeICbU[R9U4%JrIbm9R%@=aHY?>`d*i\J]^ns3qXV0>q2BG^=;KWJWWuZ+GEt*fr?m/&W]\[RF4$uehiV:#/!q?n5Ut13@u85eeiKr3a4045WYKd%FQVdCsY76[)&=YE*mJ#93V6N):&s_'W!Pf=\,/'MM(K32Z+CPEPsdJ^&;ml@A&s40$`tg8a48/1fp`KV!qe0-ZM8@d;W!u-M'Y]M6#0_,:tFS_V!<uW=[A6[R+cH]uY"J.TPE#YVP!k;W4Djd[_qbn-BQq\0KE0A#t&S:>o)>iZ$b@XGaInjrUTua$!Oo/k=7/>.mMa+jqH_\9>o`(c.j/nj=+D0pMd#9=P)[CP/P^]Be@g^f>h!W@+i#5eZ8=QX20n7;P(ok&FXH2qf6$:-0T%1$Sdb4RE5r;gY+=1eC\Z`f2)EfsqHpOjFOEKpHtQ)IkQ+Olu5E-no#a%GuR2<Lrnl=W2A`6DiAs1W[]9/tu#Tr.5)EgJf\Uia2^=GN(n+4/?2NGC+gf)$2p+kO3SEipqjQN@63SGBeo)[,KsX,he/]RaQbo:F3jn)XXT$hH;;LUhNtf4B8\fWn%/o#Knsg,?2eEX$ZJ)?\8qeJRqs3lHhiRFd=27\Fa;Z#).YHoIG`;HjR$\J.&\;nL/r$11s`(;1DFOWsf^'A=c54[\>GXGu$3Mau4E5]`'FY>4=Amf9+W"'^Sq(_ecKI%[P9$Ou&eaRi9Klgl2(X?BRFKin]taQ`9FT/2t^45<p:SWWFkBp'Ya.-HtV45g>a&r<&ooQX(:ZG@'Wog7cVFi"o9ZIeJ17@.F#P+e's4D<+`6@7="='uI$Pkq(^m*:UK=jd_@%)-+T0buumkUNfB.S;MLu]XGYQF<UoVUUUg7`Z)<;D.#!51.AVeS/WI7l,VR!1f>J6*=dG-It)f2CfNP;WiOKhdX@mbV4rVFM&oO`pc_\F+t/c_g8S+HRg!0Vr#1a)Ml4(_9I>re1-(auSs(PQc%'LU:WSGV':N];;/.H`[B-4U3&bek$gWO_Gm6,6D38iKTft_k_nfXD\r'e)QBq9Q5$=)2#;-?X&r\'&Z(*`bC#i&a%!#V8l*1?i)R"&R-d+q#pa<C\K`;-`F`Zoh53S+oW=Q0-'#msAee2"-$51U7]12:R'J'\iCUZ+(FS#q\+-8%=gX5E`L@/-pG:O`l@Xl.=pRX:olj6Ec%#Q(n=n`/dV.uH&LI.u@Ah0.4>;Y6Z7Km-02J-q>2T?,Z[gsRE8N.UW/H`Gtp:,6Bq1CpYiA,B)8M$NBPJk^V:QO(oL^L^H>o+<^f=.s@iGD_ADo!A^Hs1J]"db,Kgsn^J'VA"N&.aIJlWtK813^@/;IO<X]:>2kI*9,h0!3m-9%MXL<">h6'j&qb$Q0Yq%L-.YHZ1r>qJ\E"1`UtRo:OHHQ#e3<q"G"j!s/6VV2!lFH=^LT:%pkAK@2E3^;!>0Fpp,(M%mU]&$QZ,W\Q?';P#BRAsZuQ("1es*.f!frE%#db*fp(\+L]#XV$05Q?eh5BMn#+HCTqKMb^/0q;POcrXSIM=fD0:UG\[]R7oX[%44k.;.hTK,Lr\,I,md$^pD0*,76joU,BQ7.VE\fcbp4bqa'Eq@gd;+7V(pAUE/!r;"_VQ2!KX@&jIo?D9(JgW^:7ATLW&DNXKQbP8EFA<KdO?V`U32a2$)[O&'/t?N,t_ZU;NIidkG@7=trM*J]@cFt;n<l$NdQ+^(Au\qR1(s*-HfKE(-S9(d[oU)O]!(Xn#B5UCY/n?uOm)NIJNo0Ke)%,CP@2V=*O)sU2:7QLqZ;+%qB6LE_[o]\pC<(CMu/aN7\V*;*'j\@X&]eq#U0:t^t?Mk')1jK6~>endstream
 endobj
-260 0 obj
+269 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2156
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2509
 >>
 stream
-Gatm;9lo&I&A@7.m*Y4A[&D;qEcTk\oe`i-=RE((Lg3NM8:gk-.IQiKpFSYQ<0A`r9LcI$;]r=Ap:[rYP_OFZiB8]J?8(O-9hOZ+(+W!)ab1GukblCX%klXT?HO)9afN19"nBX9AOY<j2kA<?8;iW`m[D#Y#A^uo9L1n.9qf5)oFKp7g9PdqWgkW,8lrT-e)&aEGI7.'(>m=77sePil0tos3p\Hq%0:Y<Aj`!t;e4@h2B!e/E+Klh*(PqEQcW3M%Cm#2mu[KIZFkEi]/$gj2\0hFY*N=()qq8XkK7R=O^?F)fmKtSP=@GlV$j[^p_=[]@Ct-O.4\NRied..(Sj3[/KH`Y8\RjXU:+[3F6lfd>Vk4d:[]+gY1CbeA\gI`b-D$A,tGN?ZbJp)QYl`DSG(8DHN+b=jFuYFTTkD51`t!'j#S'5?_m2fqbK,gI^@_g)oDCTKm"C:32CB!d@N/O=MD@p]GXPfV6Neug)/uXLrV56Eimn-0'FjlV=*Q3S#e%>;lIVb!1+Epc3HW1UFPS]h12r!fiM/:;TH1bT:9'=Z.1@q`DYjPAVG+0jt$58J:&Bpfur]&n/]cg+hmEu6VBs.j2uAcF9aimFi#i8'F=>gC6`YdRVATK<RBJB+0TG&fnQj#JRnq`fGE7e+IE0dDm;%r3<8CTM?!q<!Re3'CJ%*Y9W543Q9a94LjZ+3jk%;-BUf+kFE@_se*GsO"W&$<%?rBR=ba/Sn!,aVW?Cd^6=:`$euNpq(.e]51-d,!!G!G'#Cr<E,FF`$E$NiB(1W2Ve])<j-[\<`gApu9IaDPC#,LMU*(["!;ZKQ:H6Z$,G1Qc*+,jkfkfiRPVK4tt#heJ]*44F:h1$c'F!pPsaq.<33cI!?'>#1Uldc51(VfN2hk=@LlVV4Q*n=)hld1AdDN0n/#K.!]fBbUL<7f+sKqX%>X[%,715[BCBDu-3(=jQWf?jYr;^HcA:C+ntG2'5R8LJ45T2@@]5:?&hPAqLM7As6uiB0(82NOjFpH<.'_O(5F$4`p6T_-N0@J0h_O."N+XjnQm_H`:FNlr_0dn1D[J[F&\g^8l:JhN$8,d]NYB^cT"HkOTi2"*X<2RG_[Ui=W%1mUaF[fYVsq[HHfR<B%M"BR7,+Ip=ng)j"rdceO'.;af)WPL?H*dbLnj*ebNhf/8DL_I@NZ`d1_BrH0J17$aCOF1`K'r-H<m6tVZ>?Q0eW.^,)kp[4'a8bBI$P[eXP"li41'K0t:'5fiIrj5-I"9X-@FDBW16"Y6X&0g$[al2;fV29\MkD/uB8Zqbf2du1mYHdT=mM$tf'G]>44(8>F,DD5b8\gV1mg,<S29dALd:Z%CsHCj!2-E"nj`#RO[B36Z"(9kkIC^U1eU\1,Ca?#j@pmEUi8d2!4(YNdJp\BG=mPR_.ci!c[UseF1SP$8&Y9!E!nIVQot^S`_PZCZM7lCPMm>&-5Q=.CdqbcRn"I\@j#Li!XI:<rK1WTF's,Pp'NEFJ-A.J_]p)>Re$e[T/meO8MGe9_I8);^:F(,;[IaX#BJ87]ep@[4_ci+5-<ECN>+e-J2K:4?s/D3+iKJ,%OMbm?LTi%fWo?tIPf-SUHu8ic7]"<m.J%3`[_mrVT!NP`I`41qR$:#$,&,%r^3iQC6Spdp9;`OlNi<CrNd4(TXPH@pXH_(i/'[-(m9A&X0rMlcNlRp;%dW,nMP".Y$a3<5fp$hdaIU"">NGOa%?ug\k2.jqc=.WI/]q#c^C@-EAThXXV7ip9'BoqPFd3pJ:_)2K8.C;j.Y8nSQ&qI8@1W$6/sOj(.X\&qo;q9H"b.T*YjlF5)D,gF!FfHq$G%M@gWnHJF4Ic7qYHX&"0AfJ/VVVh<j6N7lM6t5Nd8DkC`K%+Ll!I@MK8\Ri:0KO0WV8+1/n$HZb&?%UC1U!aWDtk7pdjJK>m!j*sEZ%c`/>0ZXP#aV5q;1.)D3K,.Q$:HKd(CjSuHB:$nHL(U^,pI==[T*U+D4jR1)1,L:R1#S'aZ:ljPV"#9?mLoO,J[j%(O/#4$rYP]*@<1aDI9%.TBB.G@Ssn+]LIjOu9W.(`Hb'd57=f`%Rp?H\i+CsSX]#CEecAg1%ek`kq"PiX[^$o3l&8i(Po6(cX^E!krVY%jTXJ]c6[CBN>)\&8b<_L!gh.s)0E),coI!Z~>endstream
+Gatm<?$##F&q/YEd?!&s`e[DhqrCI\?e8T(N_P\']F7[?ZUc!G7KSdrO2%T*,Re!4OK'o$Jh;hImaHSZT-9p]INne1B1/AhFEnNse>)8uU-WEWe'I[XoYY#Xl8r'fA'u7FfC;-$B,C,,<%g0M:qoZPN*>sU>3\Un8e[\YIa4rmQ,_6:KPLt=cB66_ZCEA7l[1u;@or](knfff+R:,N3U&rfh83$5n$-43@.W0P9B0=hg#-&c?TX4K9*8>Tntt$7l'#i;Wfh'aO"+J8"d;8LKf)F:lWMBkW`c3idj@<3p<CUPnK_r+>jHN`R(mYQ6$1Wp8e=74.%>S-]CPihR[C)I#^k:-R1_.*AcTo;3[Vn;\2NS6iI^T_QfMUcH"N:8!hLlEZZXE*Pu>`,F<-f&R=+4hBFmVm&U!sCqd=e/kXU*BT@B0QI:Vb=dj2P`8CDBYri=JW9lm/[b5['F.e<)%K"+^Ggi49q:mJ5)ZcT2n3NZ:bE<qV!c54Q5L"'(blC<^527E*NE%cb071F0J9UjYZHb.0`nq/^\-pjgrUiCT$Dj*rRs0k[oIX%boKALgReibMg3)5,(a7\8QUct'=_PF/]-E+j0O"5"BT(QCV%-YP7'g`\$\\iHpU^?%f8n<Y.,j8/)2fP,0jRK[pZ6bEYd3X+;6ViYA8PTMYR9U+sGs:E$F=7ukkb))O2?k9"l/blA+:i$$[7>C5Pl8inVeR<2Fh7:AdJ06cGDG(UrVN>:1r4Y2RtbT>Z3:Oi\p:s%^756%V0'=E<!a%sT$n>%g`Us.PggVi;%T"RA:UZ8BZCgbXDGI:m:MlO#3'C[Y`L6VY*/"$[76_]\c4MbI(;M]02c-:UFZr6F/Rq)q4@\#^O$0T_pR"YK_%[/DWr*8fm'JhZll;iH1u^BVMm<@[r#:e=11P7(iP73Mqj+N"p$9DM3F=:aoIX/`5e<"]E=C*<*#e'3=S$7l:ctG_`HCn_F6W>E@>Cm?(;hlq$DFa5Yg?$SFk.D(HhPCpc`\SEJn@;L/<Y!f4ZQ$>rmpcKa.BE76M"@3l`5NrTX-`YT,;6ZJBV*RrU,[bU"A;rGnaR_Y@UGE+r,OOg?((IK<M]@;\VqrG4&Sk:G2L-Vo:4co;-_iTL\h#EuuJ"ZP'<p:4<1Z,,n>2&YPJco_gMQjS7GWeGpR1`6j\!KlRMO:=bL!:o_`0ZsrZ*@3.&=Me[(E?a/a&Y6*fgh5n<NPQKo7[%m9*C]-OY^kQJ,PRrF/pa*LR#FN5O<SA=$hU+BDWQlrYl9oPj6I:@lCB!S^[MU\U*U"@%$0WDj.-u)8utLAHoR+]i5ULD,CMf.$V1=GY>Il\>cI(j-?8EljdrQaWucqrOF^Z@$CdTVU'T,G=GTjAVe#"<0"j3+AN_i)DM\N2;a!ngD*>l4qJ!u0qB'eKg0)^@2T%YGlSKop.MhUt7;m[,)N,N(kpb#.kfKq`l<<fAD6SKYM)E(4F&Q5aP[-R.BVWbI=@dli5Rt!Vl0BHk@V68FNrhKlDmN*-+],2#\3uCch6JM'R/"pho@NNeTki-`rl/0F,#rW]qp++LLtcONV=7/_H1$JN8IP5=a'-78s/'g1;;;mX3o2@)$3H0Vg@Y;bI:&<\Y1daO0<E9T35iHpD#i6UkE')08i:dt0H2i"e/2e(OAYG=qbjc9=^kga#)@iN]*?00G%f@K<:C^P\?QmZX^;aH\alIQr\WZ3>&,@PGgO?uE*HCaL??i67GYj7-t+>k664sB.cW=<+3=.&UOOpHT,$":L^LKnqYAIoBM8qjjG6olhB;-96#bH`5JP>SB>!)/n?0]__S/W9mi@71(1dc&W-Kh<K!'=oKuCdc1na.*Yd`<dbFa`$))3HRS-3g)>GlTb"_.fgFO_o-c1S8Y.9OHP_f.r_8rN9HgOfN*j5[/60F1tk08d,'f3Er\=WuLq>t@S7OU*i]rT\07fiE6F<62L^K-4I`+\X^Vkfc24C/0Q)gS-cY[ijiSgS,1+(1gP-19!_ikGW9^Fa``l=fHnq6osQ*na:rXJ)6I7pdL5*p]D!`.-X#ei/njIYfY3(iM<#3DK%^uQR\?MdVglh0_[9FjbjD\XRSfmeP?raqY<i'cT,A6`+XC[>=VYnf:i5E[7n,`@gQ`^"<&8,N@,-3P.??9;iD<USCGKnW8'U"ha,T%l1(BC+mIZ\W1eF*Cs?p6JoF)E]MEIprUZq[9HEt8I+/q1@AMc;4[1djk(<:S*;8K)s6*]d0b8uC<It%N#1fg0@7IV>@b.kH7t/tC$PVD$GF*3."5VeTa1mA?n*P_2d*i:$1"o3*`&S0fm2B(M:[J`V[X1gRAXCN,H/g;[c%rL#cN2IfH^_("R3,%77?9M[ae8W39kbS2rMN&u_Db1r]8qSs_nHQ\UYo5JYWch0N5ip.4(cbk\t,ca(_/8=2UiA^"b)_Acap@\:<Z*;C8(4PX?ES&%M-1(HT8[fPAH4I)Vs7uf<V:W?,,j[k8b)eWg4)3\Z?1d$">J*_$[]U1lsp!+/9Z6Z2~>endstream
 endobj
-261 0 obj
+270 0 obj
 <<
-/Fields [ 170 0 R 172 0 R 173 0 R 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 180 0 R 181 0 R 
-  182 0 R 183 0 R 184 0 R 185 0 R 187 0 R 188 0 R 189 0 R 192 0 R 194 0 R 197 0 R 
-  199 0 R 202 0 R 204 0 R 206 0 R 208 0 R 210 0 R 212 0 R 214 0 R 216 0 R 217 0 R 
-  219 0 R 223 0 R 225 0 R 226 0 R 227 0 R 228 0 R ]
+/Fields [ 179 0 R 180 0 R 181 0 R 182 0 R 183 0 R 184 0 R 186 0 R 187 0 R 189 0 R 190 0 R 
+  191 0 R 192 0 R 193 0 R 194 0 R 196 0 R 198 0 R 199 0 R 201 0 R 203 0 R 206 0 R 
+  208 0 R 211 0 R 213 0 R 215 0 R 217 0 R 219 0 R 221 0 R 223 0 R 225 0 R 226 0 R 
+  229 0 R 233 0 R 234 0 R 235 0 R 236 0 R 237 0 R ]
 >>
 endobj
 xref
-0 262
+0 271
 0000000000 65535 f 
 0000000061 00000 n 
 0000000113 00000 n 
 0000000220 00000 n 
 0000000332 00000 n 
 0000000555 00000 n 
-0000000781 00000 n 
-0000001018 00000 n 
-0000001253 00000 n 
-0000001476 00000 n 
-0000001712 00000 n 
-0000001951 00000 n 
-0000002178 00000 n 
-0000002400 00000 n 
-0000002658 00000 n 
-0000002880 00000 n 
-0000003127 00000 n 
-0000003351 00000 n 
-0000003623 00000 n 
-0000003849 00000 n 
-0000004094 00000 n 
-0000004317 00000 n 
-0000004539 00000 n 
-0000004773 00000 n 
-0000005012 00000 n 
-0000005248 00000 n 
-0000005477 00000 n 
-0000005715 00000 n 
-0000006086 00000 n 
-0000006308 00000 n 
-0000006537 00000 n 
-0000006763 00000 n 
-0000006992 00000 n 
-0000007214 00000 n 
-0000007433 00000 n 
-0000007655 00000 n 
-0000007879 00000 n 
-0000008114 00000 n 
-0000008340 00000 n 
-0000008564 00000 n 
-0000008800 00000 n 
-0000009030 00000 n 
-0000009265 00000 n 
-0000009371 00000 n 
-0000009591 00000 n 
-0000009850 00000 n 
-0000010079 00000 n 
-0000010302 00000 n 
-0000010565 00000 n 
-0000010832 00000 n 
-0000011095 00000 n 
-0000011305 00000 n 
-0000011675 00000 n 
-0000011898 00000 n 
-0000012135 00000 n 
-0000012369 00000 n 
-0000012600 00000 n 
-0000012823 00000 n 
-0000013058 00000 n 
-0000013295 00000 n 
-0000013529 00000 n 
-0000013764 00000 n 
-0000014037 00000 n 
-0000014265 00000 n 
-0000014498 00000 n 
-0000014728 00000 n 
-0000014951 00000 n 
-0000015183 00000 n 
-0000015411 00000 n 
-0000015636 00000 n 
-0000015872 00000 n 
-0000016105 00000 n 
-0000016336 00000 n 
-0000016568 00000 n 
-0000016790 00000 n 
-0000017006 00000 n 
-0000017233 00000 n 
-0000017473 00000 n 
-0000017706 00000 n 
-0000017933 00000 n 
-0000018162 00000 n 
-0000018389 00000 n 
-0000018629 00000 n 
-0000018860 00000 n 
-0000019087 00000 n 
-0000019309 00000 n 
-0000019549 00000 n 
-0000019776 00000 n 
-0000020008 00000 n 
-0000020248 00000 n 
-0000020473 00000 n 
-0000020703 00000 n 
-0000020941 00000 n 
-0000021168 00000 n 
-0000021400 00000 n 
-0000021640 00000 n 
-0000021865 00000 n 
-0000022117 00000 n 
-0000022355 00000 n 
-0000022580 00000 n 
-0000022818 00000 n 
-0000023048 00000 n 
-0000023281 00000 n 
-0000023522 00000 n 
-0000023748 00000 n 
-0000023992 00000 n 
-0000024521 00000 n 
-0000024749 00000 n 
-0000024992 00000 n 
-0000025232 00000 n 
-0000025458 00000 n 
-0000025692 00000 n 
-0000025922 00000 n 
-0000026161 00000 n 
-0000026398 00000 n 
-0000026624 00000 n 
-0000026886 00000 n 
-0000027156 00000 n 
-0000027390 00000 n 
-0000027627 00000 n 
-0000027858 00000 n 
-0000028083 00000 n 
-0000028306 00000 n 
-0000028547 00000 n 
-0000028768 00000 n 
-0000028997 00000 n 
-0000029228 00000 n 
-0000029463 00000 n 
-0000029698 00000 n 
-0000029928 00000 n 
-0000030145 00000 n 
-0000030367 00000 n 
-0000030603 00000 n 
-0000030834 00000 n 
-0000031061 00000 n 
-0000031297 00000 n 
-0000031519 00000 n 
-0000031741 00000 n 
-0000031970 00000 n 
-0000032446 00000 n 
-0000032675 00000 n 
-0000032900 00000 n 
-0000033120 00000 n 
-0000033345 00000 n 
-0000033581 00000 n 
-0000033805 00000 n 
-0000034028 00000 n 
-0000034245 00000 n 
-0000034474 00000 n 
-0000034696 00000 n 
-0000034930 00000 n 
-0000035159 00000 n 
-0000035389 00000 n 
-0000035612 00000 n 
-0000035938 00000 n 
-0000036168 00000 n 
-0000036398 00000 n 
-0000036629 00000 n 
-0000036859 00000 n 
-0000037076 00000 n 
-0000037302 00000 n 
-0000037529 00000 n 
-0000037744 00000 n 
-0000037974 00000 n 
-0000038205 00000 n 
-0000038822 00000 n 
-0000039080 00000 n 
-0000039698 00000 n 
-0000039958 00000 n 
-0000040576 00000 n 
-0000040835 00000 n 
-0000041330 00000 n 
-0000041632 00000 n 
-0000042146 00000 n 
-0000042637 00000 n 
-0000043212 00000 n 
-0000043686 00000 n 
-0000044203 00000 n 
-0000044700 00000 n 
+0000000791 00000 n 
+0000001028 00000 n 
+0000001249 00000 n 
+0000001473 00000 n 
+0000001708 00000 n 
+0000001942 00000 n 
+0000002164 00000 n 
+0000002399 00000 n 
+0000002640 00000 n 
+0000002865 00000 n 
+0000003089 00000 n 
+0000003349 00000 n 
+0000003573 00000 n 
+0000003822 00000 n 
+0000004044 00000 n 
+0000004314 00000 n 
+0000004538 00000 n 
+0000004781 00000 n 
+0000005002 00000 n 
+0000005226 00000 n 
+0000005462 00000 n 
+0000005699 00000 n 
+0000005937 00000 n 
+0000006168 00000 n 
+0000006408 00000 n 
+0000006800 00000 n 
+0000007022 00000 n 
+0000007251 00000 n 
+0000007477 00000 n 
+0000007706 00000 n 
+0000007928 00000 n 
+0000008147 00000 n 
+0000008369 00000 n 
+0000008593 00000 n 
+0000008828 00000 n 
+0000009054 00000 n 
+0000009278 00000 n 
+0000009514 00000 n 
+0000009744 00000 n 
+0000009979 00000 n 
+0000010085 00000 n 
+0000010305 00000 n 
+0000010564 00000 n 
+0000010793 00000 n 
+0000011016 00000 n 
+0000011279 00000 n 
+0000011546 00000 n 
+0000011809 00000 n 
+0000012019 00000 n 
+0000012389 00000 n 
+0000012612 00000 n 
+0000012849 00000 n 
+0000013083 00000 n 
+0000013314 00000 n 
+0000013537 00000 n 
+0000013772 00000 n 
+0000014009 00000 n 
+0000014243 00000 n 
+0000014478 00000 n 
+0000014751 00000 n 
+0000014979 00000 n 
+0000015212 00000 n 
+0000015442 00000 n 
+0000015665 00000 n 
+0000015897 00000 n 
+0000016125 00000 n 
+0000016350 00000 n 
+0000016586 00000 n 
+0000016819 00000 n 
+0000017050 00000 n 
+0000017282 00000 n 
+0000017504 00000 n 
+0000017720 00000 n 
+0000017947 00000 n 
+0000018187 00000 n 
+0000018420 00000 n 
+0000018647 00000 n 
+0000018876 00000 n 
+0000019103 00000 n 
+0000019343 00000 n 
+0000019574 00000 n 
+0000019801 00000 n 
+0000020023 00000 n 
+0000020263 00000 n 
+0000020490 00000 n 
+0000020722 00000 n 
+0000020962 00000 n 
+0000021187 00000 n 
+0000021417 00000 n 
+0000021655 00000 n 
+0000021882 00000 n 
+0000022114 00000 n 
+0000022354 00000 n 
+0000022579 00000 n 
+0000022831 00000 n 
+0000023070 00000 n 
+0000023296 00000 n 
+0000023535 00000 n 
+0000023765 00000 n 
+0000023998 00000 n 
+0000024239 00000 n 
+0000024465 00000 n 
+0000024709 00000 n 
+0000025241 00000 n 
+0000025469 00000 n 
+0000025712 00000 n 
+0000025952 00000 n 
+0000026178 00000 n 
+0000026412 00000 n 
+0000026642 00000 n 
+0000026881 00000 n 
+0000027118 00000 n 
+0000027344 00000 n 
+0000027606 00000 n 
+0000027876 00000 n 
+0000028110 00000 n 
+0000028347 00000 n 
+0000028578 00000 n 
+0000028803 00000 n 
+0000029048 00000 n 
+0000029286 00000 n 
+0000029522 00000 n 
+0000029747 00000 n 
+0000029990 00000 n 
+0000030213 00000 n 
+0000030444 00000 n 
+0000030673 00000 n 
+0000030910 00000 n 
+0000031147 00000 n 
+0000031375 00000 n 
+0000031594 00000 n 
+0000031818 00000 n 
+0000032056 00000 n 
+0000032285 00000 n 
+0000032510 00000 n 
+0000032744 00000 n 
+0000032966 00000 n 
+0000033188 00000 n 
+0000033417 00000 n 
+0000033917 00000 n 
+0000034148 00000 n 
+0000034375 00000 n 
+0000034593 00000 n 
+0000034816 00000 n 
+0000035050 00000 n 
+0000035272 00000 n 
+0000035493 00000 n 
+0000035712 00000 n 
+0000035943 00000 n 
+0000036167 00000 n 
+0000036419 00000 n 
+0000036653 00000 n 
+0000036885 00000 n 
+0000037110 00000 n 
+0000037436 00000 n 
+0000037662 00000 n 
+0000037912 00000 n 
+0000038142 00000 n 
+0000038372 00000 n 
+0000038603 00000 n 
+0000038833 00000 n 
+0000039050 00000 n 
+0000039276 00000 n 
+0000039503 00000 n 
+0000039718 00000 n 
+0000039948 00000 n 
+0000040179 00000 n 
+0000040489 00000 n 
+0000041106 00000 n 
+0000041364 00000 n 
+0000041982 00000 n 
+0000042242 00000 n 
+0000042860 00000 n 
+0000043119 00000 n 
+0000043610 00000 n 
+0000044124 00000 n 
+0000044615 00000 n 
 0000045190 00000 n 
-0000045422 00000 n 
-0000046011 00000 n 
-0000046493 00000 n 
-0000046934 00000 n 
-0000047478 00000 n 
-0000047965 00000 n 
-0000048433 00000 n 
-0000048664 00000 n 
-0000049225 00000 n 
-0000049680 00000 n 
-0000050170 00000 n 
-0000050528 00000 n 
-0000050759 00000 n 
-0000051326 00000 n 
-0000051561 00000 n 
-0000052068 00000 n 
-0000052291 00000 n 
-0000052519 00000 n 
-0000053043 00000 n 
-0000053273 00000 n 
-0000053798 00000 n 
-0000054050 00000 n 
-0000054281 00000 n 
-0000054853 00000 n 
-0000055108 00000 n 
-0000055679 00000 n 
-0000055909 00000 n 
-0000056415 00000 n 
-0000056654 00000 n 
-0000057192 00000 n 
-0000057418 00000 n 
-0000057988 00000 n 
-0000058218 00000 n 
-0000058708 00000 n 
-0000058939 00000 n 
-0000059450 00000 n 
-0000059682 00000 n 
-0000060197 00000 n 
-0000060679 00000 n 
-0000060906 00000 n 
-0000061464 00000 n 
-0000061695 00000 n 
-0000061922 00000 n 
-0000062167 00000 n 
-0000062758 00000 n 
-0000063242 00000 n 
-0000063725 00000 n 
-0000064225 00000 n 
-0000064722 00000 n 
-0000065209 00000 n 
-0000065462 00000 n 
-0000065685 00000 n 
-0000065897 00000 n 
-0000066126 00000 n 
-0000066401 00000 n 
-0000066509 00000 n 
-0000066860 00000 n 
-0000066938 00000 n 
-0000067062 00000 n 
-0000067182 00000 n 
-0000067315 00000 n 
-0000067442 00000 n 
-0000067602 00000 n 
-0000067737 00000 n 
-0000067886 00000 n 
-0000068029 00000 n 
-0000068173 00000 n 
-0000068321 00000 n 
-0000068447 00000 n 
-0000068586 00000 n 
-0000068725 00000 n 
-0000068858 00000 n 
-0000071277 00000 n 
-0000074029 00000 n 
-0000076612 00000 n 
-0000078870 00000 n 
-0000081785 00000 n 
-0000084792 00000 n 
-0000087341 00000 n 
-0000089881 00000 n 
-0000092390 00000 n 
-0000094639 00000 n 
+0000045664 00000 n 
+0000046181 00000 n 
+0000046433 00000 n 
+0000046967 00000 n 
+0000047457 00000 n 
+0000047689 00000 n 
+0000048278 00000 n 
+0000048760 00000 n 
+0000049201 00000 n 
+0000049745 00000 n 
+0000050232 00000 n 
+0000050700 00000 n 
+0000050931 00000 n 
+0000051492 00000 n 
+0000051850 00000 n 
+0000052301 00000 n 
+0000052788 00000 n 
+0000053019 00000 n 
+0000053586 00000 n 
+0000053821 00000 n 
+0000054328 00000 n 
+0000054551 00000 n 
+0000054779 00000 n 
+0000055303 00000 n 
+0000055533 00000 n 
+0000056058 00000 n 
+0000056310 00000 n 
+0000056541 00000 n 
+0000057113 00000 n 
+0000057368 00000 n 
+0000057939 00000 n 
+0000058169 00000 n 
+0000058675 00000 n 
+0000058914 00000 n 
+0000059452 00000 n 
+0000059678 00000 n 
+0000060248 00000 n 
+0000060478 00000 n 
+0000060968 00000 n 
+0000061199 00000 n 
+0000061710 00000 n 
+0000061942 00000 n 
+0000062457 00000 n 
+0000062939 00000 n 
+0000063388 00000 n 
+0000063613 00000 n 
+0000064167 00000 n 
+0000064397 00000 n 
+0000064628 00000 n 
+0000064877 00000 n 
+0000065465 00000 n 
+0000065948 00000 n 
+0000066448 00000 n 
+0000066945 00000 n 
+0000067432 00000 n 
+0000067685 00000 n 
+0000067908 00000 n 
+0000068120 00000 n 
+0000068349 00000 n 
+0000068675 00000 n 
+0000068783 00000 n 
+0000069134 00000 n 
+0000069212 00000 n 
+0000069336 00000 n 
+0000069456 00000 n 
+0000069589 00000 n 
+0000069716 00000 n 
+0000069876 00000 n 
+0000070011 00000 n 
+0000070160 00000 n 
+0000070303 00000 n 
+0000070447 00000 n 
+0000070595 00000 n 
+0000070721 00000 n 
+0000070860 00000 n 
+0000070999 00000 n 
+0000071132 00000 n 
+0000073662 00000 n 
+0000076504 00000 n 
+0000079087 00000 n 
+0000081345 00000 n 
+0000084167 00000 n 
+0000087196 00000 n 
+0000089659 00000 n 
+0000092139 00000 n 
+0000094498 00000 n 
+0000097100 00000 n 
 trailer
 <<
 /ID 
-[<df45d5b065f11f9cfffe4c184f6db087><df45d5b065f11f9cfffe4c184f6db087>]
+[<0f4f3f64e9eb0aee95ff7c930d98c4a8><0f4f3f64e9eb0aee95ff7c930d98c4a8>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 235 0 R
-/Root 234 0 R
-/Size 262
+/Info 244 0 R
+/Root 243 0 R
+/Size 271
 >>
 startxref
-94971
+97432
 %%EOF

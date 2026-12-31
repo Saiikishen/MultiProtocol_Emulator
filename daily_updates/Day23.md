@@ -63,4 +63,4 @@ new board measurements, gate simulations or timing claims on Day 23.
 **Next step.** Check the largest supported firmware images and data buffers
 against each core's available memory before fixing the release parameters.
 
-[Previous day](Day22.md) · [Daily index](README.md)
+[Previous day](Day22.md) · [Daily index](README.md) · [Next day](Day24.md)

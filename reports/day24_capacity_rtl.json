@@ -1,0 +1,60 @@
+{
+  "command": "python3 tools/run_capacity_rtl.py --offline",
+  "scope": "mpe_dual_core, direct control and memory ports, functional IHP SRAM, ideal GPIO peers",
+  "pdk_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "profiles": [
+    "UART 8E1 115200 TX to RX",
+    "SPI mode 0 half/setup/hold 50/63/57 ticks, inverted MISO",
+    "I2C address 0x50, repeated START, no stretch, timeout 256"
+  ],
+  "checks": [
+    "Program and all 256 data words read back per active core after halt",
+    "No core fault, released pins, no transfer for oversized lengths",
+    "SPI MOSI bits and I2C SDA drive/release checked on rising clocks"
+  ],
+  "limits": "No host SPI transport, pad synchronizers, physical timing or hardware in this test.",
+  "fixture_sizes": {
+    "TX_WORDS": 31,
+    "RX_WORDS": 55,
+    "SPI_WORDS": 56,
+    "I2C_WORDS": 158,
+    "SDA_RISES": 2270
+  },
+  "passed": [
+    {
+      "case": "uart_253",
+      "expected": "transfer",
+      "execution_ticks": 484418
+    },
+    {
+      "case": "uart_254",
+      "expected": "reject",
+      "execution_ticks": 23
+    },
+    {
+      "case": "spi_254",
+      "expected": "transfer",
+      "execution_ticks": 203410
+    },
+    {
+      "case": "spi_255",
+      "expected": "reject",
+      "execution_ticks": 15
+    },
+    {
+      "case": "i2c_125_125",
+      "expected": "transfer",
+      "execution_ticks": 452194
+    },
+    {
+      "case": "i2c_126_125",
+      "expected": "reject",
+      "execution_ticks": 57
+    },
+    {
+      "case": "i2c_125_126",
+      "expected": "reject",
+      "execution_ticks": 59
+    }
+  ]
+}

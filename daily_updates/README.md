@@ -2,11 +2,11 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 23](Day23.md) brings the digital regression together in [one command](../docs/regression.md).
-Three deliberately broken pin tests must fail for specific reasons before the healthy run can pass.
+**Latest update** · [Day 24](Day24.md) measures 79 firmware profiles and tests full buffers.
+All three protocols fit the existing [memory layout](../docs/memory-plan.md#day-24-transfer-limits).
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, check firmware and buffer headroom for the release parameters. Earlier entries preserve the tests and plans from each day.
+Next, build a host driver and document how to reload the chip. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -33,3 +33,4 @@ Next, check firmware and buffer headroom for the release parameters. Earlier ent
 | [Day 21](Day21.md) | Concurrent SPI and mailbox traffic, deadline checks, individual restart and timestamp rollover |
 | [Day 22](Day22.md) | Delayed SPI replay, firmware recovery and failures before, on and after host acknowledgment |
 | [Day 23](Day23.md) | Reproducible digital regression, three deliberate failures, firmware hashes, seeds and proof assumptions |
+| [Day 24](Day24.md) | Firmware sizes, full data banks, oversized requests and readback with functional SRAM |

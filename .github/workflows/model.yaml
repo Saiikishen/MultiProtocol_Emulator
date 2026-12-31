@@ -12,6 +12,10 @@ jobs:
           python-version: '3.11'
       - name: Check the model, host commands, memory budgets and physical verification tools
         run: python -m unittest discover -s tests -v
+      - name: Check maximum transfers and rejected lengths against the memory budget
+        run: |
+          python tools/check_capacity.py
+          cmp reports/day24_capacity.json reports/local/day24/capacity.json
       - name: Report example occupancy and model cycles
         run: python tools/report_model.py --output reports/local/model_examples.json
       - name: Check host-loaded dual-core demonstration
@@ -26,3 +30,4 @@ jobs:
             reports/local/model_examples.json
             reports/local/host_demo.json
             reports/local/memory_plan.json
+            reports/local/day24/capacity.json

@@ -2,6 +2,12 @@
 
 Updated 30 December 2026
 
+**[Day 24](../daily_updates/Day24.md) confirms that the current firmware fits.**
+The largest of [79 assembled profiles](../reports/day24_capacity.json) uses
+158 of 256 instructions. UART receive, SPI and I2C use all 256 data words
+at maximum length. The [RTL tests](../reports/day24_capacity_rtl.json)
+checked three full transfers and four oversized requests.
+
 **[Day 23](../daily_updates/Day23.md) combines the digital tests in [one command](regression.md).**
 Separate simulations caught a shortened deadline, a missing READY response and an unknown MISO value.
 The original firmware passed eight pin tests. The [results](../reports/day23_regression.json)
@@ -96,6 +102,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 21, 29 December | Exchanged ordered mailbox pairs under SPI traffic, stopped and restarted one core and checked deadlines across timestamp rollover. | [Walkthrough](../daily_updates/Day21.md), [stream](../reports/day21_stream.json), [serial tests](../reports/day21_host.json) and [routed run](../reports/day21_routed_gates.json) |
 | Day 22, 29 December | Retried a frozen SPI response after firmware recovery and tested ACK timing on both cores. | [Walkthrough](../daily_updates/Day22.md), [pin test](../test/README.md#retry-a-snapshot-during-fault-recovery) and [serial tests](../test/host/README.md#fault-capture-during-serial-acknowledgment) |
 | Day 23, 30 December | Repeated the digital regression from a fresh clone and verified that three deliberate failures were detected. | [Results](../reports/day23_regression.json), [firmware and seeds](../reports/day23_manifest.json) and [proof assumptions](formal-checks.md) |
+| Day 24, 30 December | Verified maximum firmware and buffer use on both cores and checked rejection of oversized requests. | [Memory limits](memory-plan.md#day-24-transfer-limits), [direct RTL](../reports/day24_capacity_rtl.json) and [full regression](../reports/day24_regression.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -117,7 +124,7 @@ Day 6's three GitHub workflows passed at `6551a95c5aa3eafe0d183038870edee3341d5e
 
 The fabrication top has two identical engines sharing a clock and the 32-bit timestamp supplied by `mpe_system`, with private PCs, registers and execution state. The provisional ISA has 31 operations, eight 16-bit registers per engine and 32-bit instructions. Output ownership is disjoint; both cores may observe synchronized inputs. Open-drain lanes drive low or release. Reset, stop, HALT and fatal faults release outputs in both model and RTL. `mpe_system` resets and gates outputs when disabled, and re-enabling requires configuration and reload. The [Tiny Tapeout wrapper](../src/project.v) connects this system to the chip pins.
 
-The implemented memory allocation is **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**. Unused upper data halfwords are padding. UART uses up to 31 TX and 55 RX instructions on separate cores. SPI uses 53 or 56 instructions and up to 254 payload words in one core. The I2C controller uses 158 instructions and all 256 data words at maximum lengths. The monitor record uses 109 register bits and no SRAM words. The [matched maps](../reports/day18_area.json) show a 9.14% standard-cell area increase with the monitor and its host interface. Check final buffer use and the release layout before freezing capacities. [Memory study](memory-plan.md)
+Keep **256 instruction words and 256 data words per core**. One private 512x32 SRAM per core maps instructions to physical words 0–255 and data to the low halves of words 256–511. Across both cores, 3 KiB of logical storage consumes 4 KiB of physical storage. There are **no spare physical words**. Unused upper data halfwords are padding. The [memory tests](memory-plan.md#day-24-transfer-limits) cover 253 bytes each way on separate UART cores, 254 bytes each way in a shared SPI TX/RX buffer and 125 bytes each way in separate I2C buffers. The monitor record uses 109 register bits and no SRAM words. The [matched maps](../reports/day18_area.json) show a 9.14% standard-cell area increase with the monitor and its host interface.
 
 The two `RM_IHPSG13_1P_512x32_c2_bm_bist` macros consume 13.01% of the die by outline. The RTL regression pins the functional models to IHP revision `89d42ee6d2fd9b50b86a1aada6fee6673c3e6008`. The physical flow uses the matching SRAM views from the PDK selected by LibreLane 3.1.0rc1. The fast SRAM Liberty corner is characterized at −55 °C and used as a proxy alongside −40 °C standard cells. Review this mixed corner before making frequency claims.
 
@@ -126,6 +133,10 @@ The host contract permits programming only a stopped target. BEGIN invalidates i
 The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now encloses it in a serial controller that tracks the declared image length, accepted contiguous words and rolling image CRC before issuing COMMIT. Malformed packets and invalid chunks are rejected before memory/control effects. Unexpected bus errors or missing acknowledgments return INTERNAL_ERROR (16); this integration-failure case requires reset/reload and does not promise rollback of already acknowledged writes. Coherent response packing is implemented; physical CDC and timing acceptance remain open.
 
 ## Feature and protocol status
+
+The [digital regression](regression.md) checks all three protocols. The
+[memory tests](memory-plan.md#day-24-transfer-limits) use simulated peers.
+Board timing and final routed checks remain open.
 
 | Priority feature | Available now | Remaining acceptance work |
 | --- | --- | --- |
@@ -143,7 +154,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Remaining checklist
 
-**25 of 36 baseline items complete, 11 open.** Gate 6 includes the wait, concurrency and diagnostic measurements. The optional final experiment is separate from this count.
+**26 of 36 baseline items complete, 10 open.** All seven items in Gate 1 are complete. The optional final experiment is separate from this count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -153,7 +164,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 - [x] Implement declared image length/validity and address protection; unloaded starts, malformed instructions, out-of-range branches and data accesses fail predictably. Serial upload completeness and CRC acceptance are tracked in Gate 2.
 - [x] Implement and test reset, stop and restart across execution phases; STOP suppresses canceled requests, including an EXEC store.
 - [x] Instantiate both cores and test private simultaneous accesses; tested peer start/wait/stop/reload cases preserve disjoint workload execution through the direct interface.
-- [ ] Measure full firmware and buffer requirements before freezing capacities; resize and rerun affected tests if any required workload exceeds its budget.
+- [x] Measure full firmware and buffer requirements. The [maximum transfers](memory-plan.md#day-24-transfer-limits) fit the existing banks. The largest image leaves 98 instruction words free.
 
 ### Gate 2 Implement the real host and pin interfaces
 
@@ -201,7 +212,7 @@ The Day 5 core still exposes a trusted direct COMMIT internally. Day 6 now enclo
 
 ## Completion sequence and principal risks
 
-Next, check program and data memory headroom at the largest supported transfers before freezing the release parameters. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, implement the SPI host driver and document how to configure, load, start, diagnose and reload the chip. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
 
 Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
 

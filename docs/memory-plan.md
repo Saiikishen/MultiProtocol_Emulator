@@ -1,4 +1,78 @@
-# Day 3 memory capacity study
+# Firmware and memory capacity
+
+## Day 24 transfer limits
+
+Keep **256 instruction words and 256 data words per core** for the current
+firmware. The [largest program](../reports/day24_capacity.json) leaves
+98 instruction words free. At maximum length, UART RX, SPI, I2C and the
+bit counter use every data word in their respective banks. The memory
+adapter fixes the boundary between the two windows. Increasing the
+payload limit would require a new buffer layout or a change to that adapter.
+
+| Firmware | Instructions | Maximum payload | Data addresses at that limit | Free data words |
+| --- | ---: | --- | --- | ---: |
+| [UART TX](uart.md) | 29 or 31 | 253 bytes | Count at 0, bytes at 1–253 | 2 |
+| [UART RX](uart.md) | 49, 55 or 52 | 253 records | Limit at 0, records at 1–253, false starts at 254, count at 255 | 0 |
+| [SPI controller](spi-controller.md) | 56 or 53 | 254 bytes each way | Count at 0, TX replaced by RX at 1–254, completed count at 255 | 0 |
+| [I2C controller](i2c-controller.md) | 158 | 125 bytes each way | Address and counts at 0–2, TX at 3–127, RX at 128–252, counts and status at 253–255 | 0 |
+| [Bit counter](../firmware/examples/bit_count.asm) | 18 | 254 bytes | Count at 0, bytes at 1–254, result at 255 | 0 |
+
+### How to read the results
+
+The [assembly sweep](../tools/program_capacity.py) builds 79 profiles.
+These include 11 static examples, 18 UART programs, 40 SPI programs, three
+I2C timeout settings and seven WAIT benchmark programs. UART TX/RX use
+29/49 words for 8N1, 31/55 for 8E1 and 29/52 for 8N2 at 9600, 19200 and
+115200 baud. SPI modes 0 and 2 use 56 words, modes 1 and 3 use 53. Each
+mode includes eight combinations of timing extremes and two common
+profiles. I2C uses 158 words at timeouts of 1, 256 and 65,535 ticks.
+These are image sizes. The maximum transfers use the settings below.
+
+The [cycle model test](../tools/check_capacity.py) loads both cores
+through the binary host model, initializes every data word, records the
+addresses of each executed load and store and reads both banks back.
+It checks the expected sets of read and write addresses separately.
+For example, an unexpected store to an unused address fails the test
+even if the stored value matches the original marker.
+
+- UART transmits and receives different streams in each of the three
+  formats at 115200 baud. The input source uses an independent fractional
+  clock. The test checks each output tick, each record and both counters.
+- SPI runs all four modes with 50/63/57 ticks for half-period, setup and
+  hold. The target returns the inverse of each transmitted byte.
+- I2C writes 125 bytes to address `0x50`, issues a repeated START and
+  reads 125 bytes with a final NACK. The target stretches one clock by
+  37 ticks. The test checks all 2,268 address, payload and ACK clocks.
+- During each SPI and I2C run the other core counts set bits in a full
+  254-byte buffer. The bit counter assumes its caller supplies a valid length.
+
+The model also writes **35 invalid length combinations** directly into
+firmware headers. Zero-length UART and SPI requests, empty I2C requests,
+one-over-limit counts and 65,535 are rejected before any payload access.
+UART TX can drive idle high while checking. UART RX and SPI clear their
+counters. I2C clears both counts and reports status 5.
+
+The [seven direct RTL tests](../test/core/README.md#full-buffer-tests)
+repeat representative boundaries with the pinned functional SRAM models.
+They read back the uploaded instructions as well as every data word.
+These tests cover digital behavior. Pad timing, physical SRAM timing and
+board operation need separate evidence.
+
+### Reproduce the checks
+
+From the repository root on Linux or WSL with Python 3.11+ and Icarus Verilog,
+run the following commands. Add `--offline` to the RTL command when both
+verified SRAM models are cached. The [complete regression](regression.md)
+also performs both comparisons.
+
+```sh
+python3 tools/check_capacity.py
+cmp reports/day24_capacity.json reports/local/day24/capacity.json
+python3 tools/run_capacity_rtl.py
+cmp reports/day24_capacity_rtl.json reports/local/day24/rtl/capacity_rtl.json
+```
+
+## Day 3 memory capacity study
 
 [Day 7](../daily_updates/Day7.md) integrates this memory organization in the fabrication top. The study below records the original sizing decision.
 

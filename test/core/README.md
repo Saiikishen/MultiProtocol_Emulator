@@ -16,6 +16,28 @@ vendor files as the Day 4 memory tests, with `FUNCTIONAL` selected for simulatio
 The testbench loads instructions and initial data through the hardware
 host-memory port. The standalone timing runner needs no SRAM files.
 
+## Full buffer tests
+
+Run `python3 tools/run_capacity_rtl.py --offline` after the core runner
+has fetched the two SRAM models. The [testbench](tb_capacity.v) drives
+the control and memory ports of `mpe_dual_core` at 20 MHz. It writes
+distinct markers into unused slots, then reads every uploaded instruction
+and all 256 data words per active core after halt. Unknown outputs, a core
+failure, missing acknowledgments or unreleased pins fail the run.
+
+| Connection | Expected transfer | Expected rejection |
+| --- | --- | --- |
+| Core 0 UART TX looped to core 1 RX, 8E1 at 115200 baud | 253 records | 254 records |
+| SPI mode 0 with inverted MOSI on MISO | 254 bytes each way | 255 bytes |
+| I2C target at `0x50`, repeated START without stretching | 125 written and 125 read | 126 written or 126 read with 125 in the other direction |
+
+For rejected requests the test checks that no transfer starts and that
+the payload remains intact. The [results](../../reports/day24_capacity_rtl.json)
+give the execution ticks. This test drives ideal GPIO peers directly.
+The SPI host transport and pad synchronizers are outside this setup.
+See the [memory plan](../../docs/memory-plan.md#day-24-transfer-limits)
+for the wider model sweep and rerun commands.
+
 ## Standalone monitor check
 
 The [timing rule runner](../../tools/run_timing_rules.py) uses Icarus and

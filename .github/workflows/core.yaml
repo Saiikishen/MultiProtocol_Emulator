@@ -9,6 +9,8 @@ on:
       - 'tools/bit_count_fixture.py'
       - 'tools/generate_core_vectors.py'
       - 'tools/run_core_rtl.py'
+      - 'tools/run_capacity_rtl.py'
+      - 'reports/day24_capacity_rtl.json'
       - 'tools/run_timing_rules.py'
       - 'tools/run_monitor_demo.py'
       - 'tools/run_i2c_demo.py'
@@ -25,6 +27,8 @@ on:
       - 'tools/bit_count_fixture.py'
       - 'tools/generate_core_vectors.py'
       - 'tools/run_core_rtl.py'
+      - 'tools/run_capacity_rtl.py'
+      - 'reports/day24_capacity_rtl.json'
       - 'tools/run_timing_rules.py'
       - 'tools/run_monitor_demo.py'
       - 'tools/run_i2c_demo.py'
@@ -45,6 +49,10 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y iverilog yosys
       - name: Compare both cores with the Python model and inspect synthesis
         run: python tools/run_core_rtl.py
+      - name: Check full and oversized buffers on the two cores with functional SRAM
+        run: |
+          python tools/run_capacity_rtl.py --offline
+          cmp reports/day24_capacity_rtl.json reports/local/day24/rtl/capacity_rtl.json
       - name: Check timing rules and retained records against synthetic and I2C traces
         run: python tools/run_timing_rules.py --output reports/local/core-rtl/timing_rules.json
       - name: Check FIFO ordering and reachability over ten steps
@@ -63,4 +71,6 @@ jobs:
             reports/local/core-rtl/*.log
             reports/local/core-rtl/*.ys
             reports/local/core-rtl/vectors/*.json
+            reports/local/day24/rtl/*.json
+            reports/local/day24/rtl/*.log
             reports/local/pdk-sram/manifest.json

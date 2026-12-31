@@ -28,9 +28,9 @@
     "firmware/examples/stream_tx.asm": "ffdf2cc302a4feecb4e5d95dc3caccae311e6eabeffef590784a62cd0d17b63d",
     "firmware/examples/uart_tx.asm": "8c26a3fb08f4a504e7180f29ac4f1b7935ea9800f690e9e51dfe037d776bda8b",
     "reports/baseline_results_8x4.json": "21903913e07b4420a4c82c22306d3da8a8c5bdec3eba8568d7c8c8c1614a382e",
-    "reports/model_examples_v0.1.json": "dcd439c92e1b40cf7f9a87cfe247da294f6b4319862f6841d227120dde7a63f8",
+    "reports/model_examples_v0.1.json": "7cdd1e2e7e1c89b0c05af690408c55c4bd9716274c91562993ed865b062941e3",
     "tools/bit_count_fixture.py": "b219a52fe01543387ddf2563a841d8aa48b1e7c9daf020a0819af467fee81aac",
-    "tools/report_memory.py": "c207f00e02e488e6b076d8f82aa264ffe1b09fdc9605ecdbd4f873d2acc343c1",
+    "tools/report_memory.py": "f3b4f07db6046065db1a53a4b23d9e5375f379e073d6ebb88d06b5e455bc0d3c",
     "tools/report_model.py": "3347121b1bce2bcb8c029240f71f2098184d9f472faa2ecb30a4d5ae8992d0be"
   },
   "candidate": {
@@ -113,7 +113,7 @@
   ],
   "macro_evidence": {
     "name": "RM_IHPSG13_1P_512x32_c2_bm_bist",
-    "status": "provisional_candidate_not_integrated",
+    "status": "original_day3_candidate",
     "pdk_repository": "https://github.com/IHP-GmbH/IHP-Open-PDK",
     "pdk_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
     "cmos5l_library_symlink": "../../ihp-sg13g2/libs.ref/sg13g2_sram",
@@ -227,12 +227,12 @@
   },
   "limits": [
     "Logical 3 KiB uses two 2 KiB macros: 1 KiB physical padding is unused high data halfwords.",
-    "The 512-word layout has no spare physical words; full protocol firmware growth is unmeasured.",
-    "Measure complete UART, SPI and I2C firmware separately before drawing capacity conclusions.",
+    "The 512-word layout has no spare physical words. Program and data windows are independent.",
+    "See reports/day24_capacity.json and reports/day24_capacity_rtl.json for complete protocol workloads.",
     "The bit counter reserves address 255 for its result even for short inputs.",
     "Separate program/data macros remain an alternative; no area ranking without exact chosen views.",
-    "PDN, routing, SRAM timing, reset, wrapper simulation and precheck remain unvalidated.",
+    "This sizing report does not evaluate routing, SRAM timing, reset, wrapper simulation or precheck.",
     "Fast SRAM characterization is at -55 C; any mapping to -40 C flow corner needs explicit review.",
-    "Existing passing GDS/precheck is the adder baseline only."
+    "The baseline used for outline arithmetic is the original adder design."
   ]
 }

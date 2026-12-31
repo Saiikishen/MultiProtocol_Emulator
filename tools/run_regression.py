@@ -126,6 +126,19 @@ def tool(out, name, *args, label=None):
     execute([sys.executable, f"tools/{name}.py", *args], out / f"{label or name}.log")
 
 
+def capacity_check(out, rtl=False):
+    if rtl:
+        tool(out, "run_capacity_rtl", "--offline", "--output", out / "capacity")
+        result = out / "capacity/capacity_rtl.json"
+    else:
+        result = out / "capacity.json"
+        tool(out, "check_capacity", "--output", result)
+    saved = ROOT / "reports" / f"day24_{result.name}"
+    if result.read_bytes() != saved.read_bytes():
+        raise ValueError(f"Capacity check differs from {saved.name}")
+    return read(result)
+
+
 def demos(out):
     tool(out, "report_model", "--output", out / "model.json")
     tool(out, "report_memory", "--model-report", out / "model.json", "--output", out / "memory.json")
@@ -151,6 +164,9 @@ def digital(out):
         for label, key in groups.items():
             checks = data[key]
             results[label] = {k: checks[k] for k in ("case_count", "assertion_checks")}
+    cases = capacity_check(out, rtl=True)["passed"]
+    results["capacity"] = {"case_count": len(cases),
+                           "rejected_lengths": sum(c["expected"] == "reject" for c in cases)}
     tool(out, "run_timing_rules", "--output", out / "timing.json")
     timing = read(out / "timing.json")["simulation"]
     results["timing"] = {"case_count": sum(timing["cases"].values()), "rows": timing["rows_including_reset"]}
@@ -203,7 +219,8 @@ def fingerprint():
                 "tests/*.py", "test/*.py", "test/Makefile", "test/requirements.txt",
                 "test/tb.v", "test/*/*.v", "test/*/*.vh", "test/*/*.ys", "test/*/*.json",
                 "reports/day19_monitor_isolation.json", "reports/day20_wait_benchmark.json",
-                "reports/day21_stream.json", "reports/day22_recovery.json", "reports/day23_manifest.json")
+                "reports/day21_stream.json", "reports/day22_recovery.json", "reports/day23_manifest.json",
+                "reports/day24_capacity.json", "reports/day24_capacity_rtl.json")
     files = {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()).hexdigest()
              for pattern in patterns for p in ROOT.glob(pattern)}
     return sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
@@ -225,6 +242,7 @@ def regression(out, offline):
         rtl = pool.submit(digital, out)
         count = python_suite(out)
         demos_run = demo_results(out, candidate["generated"])
+        capacity = capacity_check(out)
         digital_run, proofs = rtl.result()
         pin_run = wrappers.result()
     if digest != fingerprint():
@@ -236,6 +254,9 @@ def regression(out, offline):
         "manifest_sha256": sha256(REPORT.read_bytes()).hexdigest(), "sram_revision": models["revision"],
         "tools": {"python": platform.python_version(), "cocotb": version("cocotb"), **versions},
         "negative_controls": controls, "python_tests": count, "rtl": digital_run, "verilator_lint": "pass",
+        "capacity": {"profiles_checked": capacity["program_capacity"]["profiles_checked"],
+                     "largest_image": capacity["program_capacity"]["largest_image"],
+                     "rejected_lengths": capacity["rejected_counts"]["cases"]},
         "monitor": {k: v for k, v in read(out / "monitor.json").items() if k not in ("scope", "cases")},
         "formal": proofs, "pins": pin_run, "demos": demos_run,
     }

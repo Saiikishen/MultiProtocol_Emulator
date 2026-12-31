@@ -136,7 +136,7 @@ def report(root=ROOT, model_report=None):
         'examples': [example_capacity(e, 256, 256) for e in examples['examples']],
         'macro_evidence': {
             'name': MACRO,
-            'status': 'provisional_candidate_not_integrated',
+            'status': 'original_day3_candidate',
             'pdk_repository': 'https://github.com/IHP-GmbH/IHP-Open-PDK',
             'pdk_revision': PDK_REVISION,
             'cmos5l_library_symlink': '../../ihp-sg13g2/libs.ref/sg13g2_sram',
@@ -172,13 +172,13 @@ def report(root=ROOT, model_report=None):
         },
         'limits': [
             'Logical 3 KiB uses two 2 KiB macros: 1 KiB physical padding is unused high data halfwords.',
-            'The 512-word layout has no spare physical words; full protocol firmware growth is unmeasured.',
-            'Measure complete UART, SPI and I2C firmware separately before drawing capacity conclusions.',
+            'The 512-word layout has no spare physical words. Program and data windows are independent.',
+            'See reports/day24_capacity.json and reports/day24_capacity_rtl.json for complete protocol workloads.',
             'The bit counter reserves address 255 for its result even for short inputs.',
             'Separate program/data macros remain an alternative; no area ranking without exact chosen views.',
-            'PDN, routing, SRAM timing, reset, wrapper simulation and precheck remain unvalidated.',
+            'This sizing report does not evaluate routing, SRAM timing, reset, wrapper simulation or precheck.',
             'Fast SRAM characterization is at -55 C; any mapping to -40 C flow corner needs explicit review.',
-            'Existing passing GDS/precheck is the adder baseline only.',
+            'The baseline used for outline arithmetic is the original adder design.',
         ],
     }
 

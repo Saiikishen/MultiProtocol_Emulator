@@ -3,7 +3,7 @@
 Use a fresh checkout of the revision you want to verify. The
 [runner](../tools/run_regression.py) covers the Python model and demos,
 functional SRAM models, RTL, wrapper pins, lint and bounded proofs.
-See the [Day 23 results](../reports/day23_regression.json) and
+See the [Day 24 results](../reports/day24_regression.json) and
 [firmware and seed manifest](../reports/day23_manifest.json).
 
 ## One command after setup
@@ -56,6 +56,12 @@ together. An older summary says nothing about a new run.
    with the saved records and digests. It compares the [WAIT](../reports/day20_wait_benchmark.json),
    [stream](../reports/day21_stream.json) and [recovery](../reports/day22_recovery.json)
    reports byte for byte.
+6. The [memory checks](memory-plan.md#day-24-transfer-limits) compare
+   `capacity.json` and `capacity/capacity_rtl.json` byte for byte with
+   the [model](../reports/day24_capacity.json) and
+   [RTL](../reports/day24_capacity_rtl.json) reports. They cover maximum
+   transfers, invalid lengths and private bank readback. The assembly
+   sweep measures 79 profiles. Only the listed settings run full transfers.
 
 | Isolated fault | Required observation | Evidence in the run directory |
 | --- | --- | --- |

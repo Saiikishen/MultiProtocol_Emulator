@@ -1,0 +1,440 @@
+{
+  "scope": "Assembled images and cycle model with binary host commands. No physical timing or hardware.",
+  "geometry": {
+    "cores": 2,
+    "program_words_per_core": 256,
+    "program_word_bits": 32,
+    "data_words_per_core": 256,
+    "data_word_bits": 16,
+    "logical_storage_bits": 24576,
+    "logical_storage_bytes": 3072,
+    "physical_macros": 2,
+    "physical_words_per_macro": 512,
+    "physical_word_bits": 32,
+    "physical_storage_bits": 32768,
+    "program_window_inclusive": [
+      0,
+      255
+    ],
+    "data_window_inclusive": [
+      256,
+      511
+    ],
+    "required_physical_words_per_core": 512,
+    "spare_physical_words_per_core": 0,
+    "word_shortfall_per_core": 0,
+    "width_shortfall_bits": 0,
+    "unused_bits_in_allocated_words": 8192,
+    "capacity_ok": true
+  },
+  "program_capacity": {
+    "words_per_core": 256,
+    "profiles_checked": 79,
+    "largest_image": {
+      "name": "i2c",
+      "used_words": 158,
+      "spare_words": 98
+    },
+    "examples": {
+      "bit_count.asm": {
+        "used_words": 18,
+        "spare_words": 238
+      },
+      "fault_peer.asm": {
+        "used_words": 13,
+        "spare_words": 243
+      },
+      "fault_recovery.asm": {
+        "used_words": 13,
+        "spare_words": 243
+      },
+      "i2c_wait.asm": {
+        "used_words": 9,
+        "spare_words": 247
+      },
+      "mailbox_client.asm": {
+        "used_words": 8,
+        "spare_words": 248
+      },
+      "mailbox_failure.asm": {
+        "used_words": 5,
+        "spare_words": 251
+      },
+      "mailbox_worker.asm": {
+        "used_words": 8,
+        "spare_words": 248
+      },
+      "request_ack.asm": {
+        "used_words": 4,
+        "spare_words": 252
+      },
+      "stream_rx.asm": {
+        "used_words": 38,
+        "spare_words": 218
+      },
+      "stream_tx.asm": {
+        "used_words": 38,
+        "spare_words": 218
+      },
+      "uart_tx.asm": {
+        "used_words": 33,
+        "spare_words": 223
+      }
+    },
+    "uart": {
+      "all_bauds": [
+        9600,
+        19200,
+        115200
+      ],
+      "formats": {
+        "8N1": {
+          "tx": {
+            "used_words": 29,
+            "spare_words": 227
+          },
+          "rx": {
+            "used_words": 49,
+            "spare_words": 207
+          }
+        },
+        "8E1": {
+          "tx": {
+            "used_words": 31,
+            "spare_words": 225
+          },
+          "rx": {
+            "used_words": 55,
+            "spare_words": 201
+          }
+        },
+        "8N2": {
+          "tx": {
+            "used_words": 29,
+            "spare_words": 227
+          },
+          "rx": {
+            "used_words": 52,
+            "spare_words": 204
+          }
+        }
+      }
+    },
+    "spi": {
+      "tick_order": [
+        "half",
+        "setup",
+        "hold"
+      ],
+      "endpoint_product": [
+        [
+          40,
+          65535
+        ],
+        [
+          6,
+          65535
+        ],
+        [
+          20,
+          65535
+        ]
+      ],
+      "additional_samples": [
+        [
+          50,
+          50,
+          50
+        ],
+        [
+          50,
+          63,
+          57
+        ]
+      ],
+      "modes": {
+        "0": {
+          "used_words": 56,
+          "spare_words": 200
+        },
+        "1": {
+          "used_words": 53,
+          "spare_words": 203
+        },
+        "2": {
+          "used_words": 56,
+          "spare_words": 200
+        },
+        "3": {
+          "used_words": 53,
+          "spare_words": 203
+        }
+      }
+    },
+    "i2c": {
+      "sampled_timeout_ticks": [
+        1,
+        256,
+        65535
+      ],
+      "used_words": 158,
+      "spare_words": 98
+    },
+    "wait_benchmark": {
+      "peer": {
+        "used_words": 3,
+        "spare_words": 253
+      },
+      "wait": {
+        "used_words": 6,
+        "spare_words": 250
+      },
+      "wait_batch": {
+        "used_words": 13,
+        "spare_words": 243
+      },
+      "counted": {
+        "used_words": 10,
+        "spare_words": 246
+      },
+      "counted_batch": {
+        "used_words": 17,
+        "spare_words": 239
+      },
+      "unrolled": {
+        "used_words": 39,
+        "spare_words": 217
+      },
+      "unrolled_batch": {
+        "used_words": 46,
+        "spare_words": 210
+      }
+    }
+  },
+  "rejected_counts": {
+    "uart_tx_and_rx_each_format": [
+      0,
+      254,
+      65535
+    ],
+    "spi_each_mode": [
+      0,
+      255,
+      65535
+    ],
+    "i2c_tx_rx": [
+      [
+        0,
+        0
+      ],
+      [
+        126,
+        1
+      ],
+      [
+        1,
+        126
+      ],
+      [
+        65535,
+        1
+      ],
+      [
+        1,
+        65535
+      ]
+    ],
+    "cases": 35
+  },
+  "max_transfers": {
+    "data_sha256_format": "All 256 data words in address order, little-endian unsigned 16-bit",
+    "uart_baud": 115200,
+    "uart": {
+      "8N1": {
+        "bytes_each_way": 253,
+        "ticks": 440396,
+        "tx": {
+          "program_words": 29,
+          "data_words_used": 254,
+          "data_words_free": 2,
+          "last_data_address": 253,
+          "read_addresses": 254,
+          "written_addresses": 0,
+          "data_sha256": "fa009873e83c42bb00a5ef61ae90d59bb61f6e8a4d53dbbf59784f0c75bc256e"
+        },
+        "rx": {
+          "program_words": 49,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 1,
+          "written_addresses": 255,
+          "data_sha256": "eef553c9e8d34fb63041b3b5fa9f892d5e2775b4ba391ec35e6cb7d3d0c6da31"
+        }
+      },
+      "8E1": {
+        "bytes_each_way": 253,
+        "ticks": 484418,
+        "tx": {
+          "program_words": 31,
+          "data_words_used": 254,
+          "data_words_free": 2,
+          "last_data_address": 253,
+          "read_addresses": 254,
+          "written_addresses": 0,
+          "data_sha256": "fa009873e83c42bb00a5ef61ae90d59bb61f6e8a4d53dbbf59784f0c75bc256e"
+        },
+        "rx": {
+          "program_words": 55,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 1,
+          "written_addresses": 255,
+          "data_sha256": "eef553c9e8d34fb63041b3b5fa9f892d5e2775b4ba391ec35e6cb7d3d0c6da31"
+        }
+      },
+      "8N2": {
+        "bytes_each_way": 253,
+        "ticks": 484418,
+        "tx": {
+          "program_words": 29,
+          "data_words_used": 254,
+          "data_words_free": 2,
+          "last_data_address": 253,
+          "read_addresses": 254,
+          "written_addresses": 0,
+          "data_sha256": "fa009873e83c42bb00a5ef61ae90d59bb61f6e8a4d53dbbf59784f0c75bc256e"
+        },
+        "rx": {
+          "program_words": 52,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 1,
+          "written_addresses": 255,
+          "data_sha256": "eef553c9e8d34fb63041b3b5fa9f892d5e2775b4ba391ec35e6cb7d3d0c6da31"
+        }
+      }
+    },
+    "spi_half_setup_hold_ticks": [
+      50,
+      63,
+      57
+    ],
+    "spi": {
+      "0": {
+        "bytes_each_way": 254,
+        "ticks": 203410,
+        "controller": {
+          "program_words": 56,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 255,
+          "data_sha256": "8bd223703829d4fd83d29109def142c7e8498662ff5d703a0000347398c031b8"
+        },
+        "counter": {
+          "program_words": 18,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 1,
+          "data_sha256": "67865dcbe09efc7ae7d32a491b20a0b943fc1ad58e9ae8229b910b6d85511bd3"
+        }
+      },
+      "1": {
+        "bytes_each_way": 254,
+        "ticks": 203408,
+        "controller": {
+          "program_words": 53,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 255,
+          "data_sha256": "8bd223703829d4fd83d29109def142c7e8498662ff5d703a0000347398c031b8"
+        },
+        "counter": {
+          "program_words": 18,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 1,
+          "data_sha256": "67865dcbe09efc7ae7d32a491b20a0b943fc1ad58e9ae8229b910b6d85511bd3"
+        }
+      },
+      "2": {
+        "bytes_each_way": 254,
+        "ticks": 203410,
+        "controller": {
+          "program_words": 56,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 255,
+          "data_sha256": "8bd223703829d4fd83d29109def142c7e8498662ff5d703a0000347398c031b8"
+        },
+        "counter": {
+          "program_words": 18,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 1,
+          "data_sha256": "67865dcbe09efc7ae7d32a491b20a0b943fc1ad58e9ae8229b910b6d85511bd3"
+        }
+      },
+      "3": {
+        "bytes_each_way": 254,
+        "ticks": 203408,
+        "controller": {
+          "program_words": 53,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 255,
+          "data_sha256": "8bd223703829d4fd83d29109def142c7e8498662ff5d703a0000347398c031b8"
+        },
+        "counter": {
+          "program_words": 18,
+          "data_words_used": 256,
+          "data_words_free": 0,
+          "last_data_address": 255,
+          "read_addresses": 255,
+          "written_addresses": 1,
+          "data_sha256": "67865dcbe09efc7ae7d32a491b20a0b943fc1ad58e9ae8229b910b6d85511bd3"
+        }
+      }
+    },
+    "i2c_stretch_ticks": 37,
+    "i2c": {
+      "bytes_each_way": 125,
+      "ticks": 454502,
+      "data_and_ack_clocks": 2268,
+      "controller": {
+        "program_words": 158,
+        "data_words_used": 256,
+        "data_words_free": 0,
+        "last_data_address": 255,
+        "read_addresses": 128,
+        "written_addresses": 128,
+        "data_sha256": "383eeff722f1f6fbda091c6b9da1c6a0ff40c5c33da1d1afda67e0848dc5deaf"
+      },
+      "counter": {
+        "program_words": 18,
+        "data_words_used": 256,
+        "data_words_free": 0,
+        "last_data_address": 255,
+        "read_addresses": 255,
+        "written_addresses": 1,
+        "data_sha256": "67865dcbe09efc7ae7d32a491b20a0b943fc1ad58e9ae8229b910b6d85511bd3"
+      }
+    }
+  }
+}
