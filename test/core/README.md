@@ -5,9 +5,9 @@ Run these checks from the repository root with Python 3.11+, Icarus Verilog and 
 ```sh
 python3 tools/run_core_rtl.py
 python3 tools/run_timing_rules.py
-yosys -s test/core/mailbox_formal.ys
-yosys -s test/core/snapshot_formal.ys
-yosys -s test/core/monitor_record_formal.ys
+python3 tools/run_wait_bounds.py
+cmp reports/day26_wait_bounds.json reports/local/day26/wait_bounds.json
+python3 tools/run_formal.py
 ```
 
 After the pinned IHP models have been fetched, add `--offline` to
@@ -202,6 +202,25 @@ counts from the capture edge. The separate `-falsify` query requires a trace
 from MAILBOX_FULL to MAILBOX_EMPTY on a host ACK with changed counts.
 Finding this witness is expected. These bounded checks leave the FIFO inputs
 unconstrained. Actual two-core transfers are checked in the differential suite.
+
+## Ownership and wait deadlines
+
+The [formal runner](../../tools/run_formal.py) checks five harnesses,
+their witnesses and two deliberate changes to temporary RTL copies.
+The [ownership harness](ownership_formal.v) includes both real cores
+and the memory adapters. Only the two SRAM outputs use arbitrary words.
+It checks competing requests and actual output drive over 12 steps.
+The [wait harness](wait_formal.v) checks a single transition with
+an arbitrary starting core state, then separately requires a reachable
+receive on the deadline. See the [assumptions and commands](../../docs/formal-checks.md).
+
+The [direct test](tb_wait_bounds.v) runs WAIT low, WAIT high, SEND and
+RECV at both timeout extremes. The maximum wait crosses timestamp
+rollover. A hit at timestamp zero succeeds, a hit at one is late and
+STOP at zero cancels even a ready transfer. The [32 results](../../reports/day26_wait_bounds.json)
+also record the saved cause. This bench uses a synchronous instruction
+responder and scripted FIFO counts. The integrated RTL regression
+exercises the real queues separately.
 
 ## Limits
 

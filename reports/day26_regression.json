@@ -1,0 +1,221 @@
+{
+  "scope": "Local digital regression with functional SRAM models. No GDS, SDF or board measurements.",
+  "status": "pass",
+  "source_sha256": "f0aee661311f2aff6c7e5a443f2bfe87fb0c0dc0b34d7d8e810d5a3bca597416",
+  "manifest_sha256": "f27b3e6dd1ad01590abf201456d36305eae7598cb40489fb2c8ef3ad0db94259",
+  "sram_revision": "89d42ee6d2fd9b50b86a1aada6fee6673c3e6008",
+  "tools": {
+    "python": "3.12.3",
+    "cocotb": "2.0.1",
+    "iverilog": "Icarus Verilog version 12.0 (stable) ()",
+    "vvp": "Icarus Verilog runtime version 12.0 (stable) ()",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)"
+  },
+  "negative_controls": {
+    "short_wait": {
+      "expected_failure": "Expected 20 ticks, measured 19",
+      "make_exit": 2
+    },
+    "no_ready": {
+      "expected_failure": "No READY for CONFIG_PINS",
+      "make_exit": 2
+    },
+    "unknown_miso": {
+      "expected_failure": "Can't convert LogicArray to int: it contains non-0/1 values",
+      "make_exit": 2
+    }
+  },
+  "python_tests": 279,
+  "rtl": {
+    "memory": {
+      "case_count": 10,
+      "assertion_checks": 16209
+    },
+    "core": {
+      "case_count": 431,
+      "assertion_checks": 1362213
+    },
+    "host": {
+      "case_count": 67,
+      "assertion_checks": 457462
+    },
+    "controller_faults": {
+      "case_count": 9,
+      "assertion_checks": 1237
+    },
+    "capacity": {
+      "case_count": 7,
+      "rejected_lengths": 4
+    },
+    "timing": {
+      "case_count": 154,
+      "rows": 294077
+    },
+    "wait_bounds": {
+      "case_count": 32,
+      "max_timeout_cases": 20,
+      "immediate_cases": 12
+    }
+  },
+  "verilator_lint": "pass",
+  "capacity": {
+    "profiles_checked": 79,
+    "largest_image": {
+      "name": "i2c",
+      "used_words": 158,
+      "spare_words": 98
+    },
+    "rejected_lengths": 35
+  },
+  "monitor": {
+    "clock_hz": 20000000,
+    "width_limits_ticks": [
+      100,
+      130
+    ],
+    "deadline_ticks": 355,
+    "falling_sda_window_ticks": [
+      0,
+      99
+    ],
+    "wire_to_sample_ticks": 3,
+    "pulse_index": 4,
+    "pin_trace_differences": 0
+  },
+  "formal": {
+    "mailbox": {
+      "harness": "test/core/mailbox_formal.v",
+      "depth": 10,
+      "assertions_per_step": 3,
+      "reset_first": true,
+      "witness": "exercised",
+      "witness_depth": 10,
+      "first_witness_step": 10,
+      "status": "pass"
+    },
+    "snapshot": {
+      "harness": "test/core/snapshot_formal.v",
+      "depth": 10,
+      "assertions_per_step": 4,
+      "reset_first": true,
+      "witness": "replaced",
+      "witness_depth": 10,
+      "first_witness_step": 9,
+      "status": "pass"
+    },
+    "monitor_record": {
+      "harness": "test/core/monitor_record_formal.v",
+      "depth": 10,
+      "assertions_per_step": 8,
+      "reset_first": true,
+      "witness": "replaced",
+      "witness_depth": 10,
+      "first_witness_step": 4,
+      "status": "pass"
+    },
+    "ownership": {
+      "harness": "test/core/ownership_formal.v",
+      "depth": 12,
+      "assertions_per_step": 13,
+      "reset_first": true,
+      "witness": "contested",
+      "witness_depth": 12,
+      "first_witness_step": 12,
+      "status": "pass"
+    },
+    "wait": {
+      "harness": "test/core/wait_formal.v",
+      "depth": 2,
+      "assertions_per_step": 13,
+      "reset_first": false,
+      "witness": "deadline_recv",
+      "witness_depth": 10,
+      "first_witness_step": 10,
+      "status": "pass"
+    }
+  },
+  "formal_negative_controls": {
+    "wait": {
+      "fault": "Expire a pending wait one sample early",
+      "assertion_counterexample": true,
+      "yosys_exit": 1
+    },
+    "ownership": {
+      "fault": "Ignore lane 0 when checking peer ownership",
+      "assertion_counterexample": true,
+      "yosys_exit": 1
+    }
+  },
+  "pins": {
+    "passed": [
+      "request_ack",
+      "compare_wait_pins",
+      "concurrent_mailbox_pins",
+      "fault_recovery_pins",
+      "reload_pins",
+      "test_serial_dual_core_pins",
+      "test_uart_duplex_pins",
+      "test_spi_controller_pins",
+      "test_i2c_controller_pins"
+    ],
+    "host_driver": {
+      "bit_count": 17,
+      "fault": 8,
+      "monitor_rule": 3,
+      "owner_change": [
+        1,
+        0
+      ],
+      "padding_checked": 15,
+      "requests": 161,
+      "retried_fetch_bytes": 39,
+      "saved_mailboxes": [
+        0,
+        2
+      ]
+    },
+    "monitor_comparisons": 10,
+    "samples": 68278,
+    "matched_reports": [
+      "day19_monitor_isolation",
+      "day20_wait_benchmark",
+      "day21_stream",
+      "day22_recovery"
+    ]
+  },
+  "demos": {
+    "uart": {
+      "tx_hex": "00ffa51381",
+      "rx_hex": "9300e742ff",
+      "program_words": {
+        "tx": 31,
+        "rx": 55
+      }
+    },
+    "spi0": {
+      "tx_hex": "960381",
+      "rx_hex": "42d917",
+      "program_words": 56
+    },
+    "spi1": {
+      "tx_hex": "960381",
+      "rx_hex": "42d917",
+      "program_words": 53
+    },
+    "spi2": {
+      "tx_hex": "960381",
+      "rx_hex": "42d917",
+      "program_words": 56
+    },
+    "spi3": {
+      "tx_hex": "960381",
+      "rx_hex": "42d917",
+      "program_words": 53
+    },
+    "i2c": {
+      "tx_hex": "23",
+      "rx_hex": "a55a",
+      "program_words": 158
+    }
+  }
+}

@@ -3,7 +3,7 @@
 Use a fresh checkout of the revision you want to verify. The
 [runner](../tools/run_regression.py) covers the Python model and demos,
 functional SRAM models, RTL, wrapper pins, lint and bounded proofs.
-See the [Day 25 results](../reports/day25_regression.json) and
+See the [Day 26 results](../reports/day26_regression.json) and
 [firmware and seed manifest](../reports/day23_manifest.json).
 
 ## One command after setup
@@ -49,8 +49,9 @@ together. An older summary says nothing about a new run.
    modes and I2C. It compares each exported program against the manifest.
 4. Verilator checks the fabrication source list. Icarus and Yosys run the
    memory, core, serial host and monitor checks. See [formal assumptions](formal-checks.md)
-   for the three ten-step proofs and the counterexample each script must
-   find in a separate reachability query.
+   for the five assertion queries and the separate reachability trace each
+   must produce. Two further temporary RTL copies deliberately break
+   ownership and wait timing. The solver must find both errors.
 5. Six cocotb invocations must contain all nine expected tests, with the
    recorded seed and no skips. The runner compares the [monitor traces](../reports/day19_monitor_isolation.json)
    with the saved records and digests. It compares the [WAIT](../reports/day20_wait_benchmark.json),
@@ -66,18 +67,24 @@ together. An older summary says nothing about a new run.
    [RTL](../reports/day24_capacity_rtl.json) reports. They cover maximum
    transfers, invalid lengths and private bank readback. The assembly
    sweep measures 79 profiles. Only the listed settings run full transfers.
+7. The [wait simulations](formal-checks.md#full-length-simulation) exercise
+   zero and 65,535 ticks. The runner checks all 32 case outcomes and compares
+   `wait_bounds.json` with the [reference](../reports/day26_wait_bounds.json).
 
 | Isolated fault | Required observation | Evidence in the run directory |
 | --- | --- | --- |
 | WAIT deadline shortened from 16 ticks to 15 | Unanswered request falls after 19 ticks, expected 20 | `short_wait.xml` |
 | READY held low | Host exhausts its 512-tick wait for CONFIG_PINS | `no_ready.xml` |
 | MISO forced to X | Reading the digital output fails on an unknown value | `unknown_miso.xml` |
+| GPIO 0 ignored in the peer conflict check | Counterexample to the ownership assertions | `formal/broken-ownership.log` |
+| Wait expiration compares against two instead of one | Counterexample to the wait assertions | `formal/broken-wait.log` |
 
 For each control the exit status alone is insufficient. A simulator
 build failure, a missing testcase, a different error or an unexpected
 pass stops the regression. The healthy handshake checks an 11-tick
 acknowledged pulse and a 20-tick timeout. The checks on intentional
-failures depend on the pinned cocotb error formats.
+failures depend on the pinned cocotb error formats for pin tests and
+the Yosys log format for the formal tests.
 
 ## Review changes to a candidate
 

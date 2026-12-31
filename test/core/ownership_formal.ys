@@ -1,0 +1,11 @@
+# Cut only the macro outputs. Keep the real memory adapters and control paths.
+read_verilog -formal src/sram_bb.v src/mpe_core_memory.v src/mpe_dual_memory.v src/mpe_core.v src/mpe_dual_core.v test/core/ownership_formal.v
+prep -top ownership_formal -flatten
+select -assert-count 2 t:RM_IHPSG13_1P_512x32_c2_bm_bist
+cutpoint t:RM_IHPSG13_1P_512x32_c2_bm_bist
+async2sync
+memory_map
+opt_clean
+select -assert-count 2 t:$anyseq
+sat -verify -seq 12 -set-at 1 rst_n 0 -prove-asserts
+sat -falsify -seq 12 -set-at 1 rst_n 0 -prove contested 0 -show control_req -show control_op -show control_core -show control_value -show control_error -show running -show owners -show drains -show enables -show pins_out -show contested

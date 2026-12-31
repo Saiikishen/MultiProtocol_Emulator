@@ -60,4 +60,4 @@ existing firmware images are unchanged.
 
 Next, extend the bounded proofs to GPIO ownership and wait deadlines.
 
-[Previous day](Day24.md) · [Daily index](README.md)
+[Previous day](Day24.md) · [Daily index](README.md) · [Next day](Day26.md)

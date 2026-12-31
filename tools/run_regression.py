@@ -1,4 +1,4 @@
-"""Run the digital regression with fresh logs and three isolated negative controls."""
+"""Run the digital regression with fresh logs and isolated simulation and formal controls."""
 import argparse
 from hashlib import sha256
 import json
@@ -14,7 +14,6 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.check_formal import HARNESSES, check_formal
 from tools.compare_monitor_pins import collect
 from tools.fetch_sram_models import FILES, DEFAULT_DIRECTORY, fetch_models
 from tools.regression_manifest import COCOTB_SEED, REPORT, manifest
@@ -171,10 +170,18 @@ def digital(out):
     tool(out, "run_timing_rules", "--output", out / "timing.json")
     timing = read(out / "timing.json")["simulation"]
     results["timing"] = {"case_count": sum(timing["cases"].values()), "rows": timing["rows_including_reset"]}
-    for name in HARNESSES:
-        execute(["yosys", "-q", "-l", out / f"{name}.log", "-s", f"test/core/{name}_formal.ys"],
-                out / f"{name}-console.log")
-    return results, check_formal(out)
+    waits = out / "wait_bounds.json"
+    tool(out, "run_wait_bounds", "--output", waits)
+    if waits.read_bytes() != (ROOT / "reports/day26_wait_bounds.json").read_bytes():
+        raise ValueError("Wait boundary results differ from Day 26")
+    data = read(waits)
+    results["wait_bounds"] = {k: data[k] for k in ("case_count", "max_timeout_cases", "immediate_cases")}
+    return results
+
+
+def formal(out):
+    tool(out, "run_formal", "--output-dir", out / "formal")
+    return read(out / "formal/summary.json")
 
 
 def pin_checks(out):
@@ -226,7 +233,8 @@ def fingerprint():
                 "test/tb.v", "test/*/*.v", "test/*/*.vh", "test/*/*.ys", "test/*/*.json",
                 "reports/day19_monitor_isolation.json", "reports/day20_wait_benchmark.json",
                 "reports/day21_stream.json", "reports/day22_recovery.json", "reports/day23_manifest.json",
-                "reports/day24_capacity.json", "reports/day24_capacity_rtl.json")
+                "reports/day24_capacity.json", "reports/day24_capacity_rtl.json",
+                "reports/day26_wait_bounds.json")
     files = {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()).hexdigest()
              for pattern in patterns for p in ROOT.glob(pattern)}
     return sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
@@ -243,13 +251,14 @@ def regression(out, offline):
     models = fetch_models(offline=offline)
     controls = {fault: negative_control(out, fault) for fault in FAILURES}
     # Keep the make invocations serial because they share the waveform file.
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         wrappers = pool.submit(pin_checks, out)
         rtl = pool.submit(digital, out)
+        checks = pool.submit(formal, out)
         count = python_suite(out)
         demos_run = demo_results(out, candidate["generated"])
         capacity = capacity_check(out)
-        digital_run, proofs = rtl.result()
+        digital_run, proofs = rtl.result(), checks.result()
         pin_run = wrappers.result()
     if digest != fingerprint():
         raise ValueError("Regression inputs changed during the run")
@@ -264,7 +273,8 @@ def regression(out, offline):
                      "largest_image": capacity["program_capacity"]["largest_image"],
                      "rejected_lengths": capacity["rejected_counts"]["cases"]},
         "monitor": {k: v for k, v in read(out / "monitor.json").items() if k not in ("scope", "cases")},
-        "formal": proofs, "pins": pin_run, "demos": demos_run,
+        "formal": proofs["proofs"], "formal_negative_controls": proofs["negative_controls"],
+        "pins": pin_run, "demos": demos_run,
     }
 
 

@@ -2,11 +2,12 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 25](Day25.md) adds a [Linux SPI host driver](../docs/host-driver.md)
-and exercises program loading, diagnostics and recovery through simulated wrapper pins.
+**Latest update** · [Day 26](Day26.md) checks GPIO ownership and wait deadlines.
+The [formal checks](../docs/formal-checks.md) cover a rejected pin conflict
+and a successful receive on the final sample.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, extend the bounded checks to GPIO ownership and wait deadlines. Earlier entries preserve the tests and plans from each day.
+Next, review clock, I/O and SRAM timing constraints and document the corner assumptions. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -35,3 +36,4 @@ Next, extend the bounded checks to GPIO ownership and wait deadlines. Earlier en
 | [Day 23](Day23.md) | Reproducible digital regression, three deliberate failures, firmware hashes, seeds and proof assumptions |
 | [Day 24](Day24.md) | Firmware sizes, full data banks, oversized requests and readback with functional SRAM |
 | [Day 25](Day25.md) | Linux SPI host, verified program reload, preserved diagnostics and interrupted response recovery |
+| [Day 26](Day26.md) | GPIO ownership proofs, wait deadlines, maximum-length simulations and deliberate RTL faults |

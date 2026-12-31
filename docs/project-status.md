@@ -2,6 +2,10 @@
 
 Updated 31 December 2026
 
+**[Day 26](../daily_updates/Day26.md) checks GPIO ownership and wait deadlines.**
+The [proofs](formal-checks.md) cover competing pin requests and the 16-bit wait counter.
+[All 32 simulations](../reports/day26_wait_bounds.json) passed at zero and 65,535 ticks.
+
 **[Day 25](../daily_updates/Day25.md) adds a [Linux SPI host driver](host-driver.md).**
 The [wrapper test](../test/host_driver.py) recovered a 39-byte fetch, saved both faults
 and moved GPIO ownership during a two-core reload. The bit counter returned 17.
@@ -31,11 +35,9 @@ WAIT caught all 64 one-tick pulses at the [wrapper pins](../test/README.md#compa
 Counted polling caught eight and unrolled polling caught 16. Peer activity left results and timing unchanged.
 
 **[Day 19](../daily_updates/Day19.md) checks the monitor during all three protocols.**
-The [pin tests](../test/README.md#compare-monitor-observations-across-rtl-and-gates)
-compare ten pairs of runs with the monitor disarmed and armed. The I2C
-monitor accepts 130 ticks low and flags 131. When the target withholds
-the fifth SCL rise, the monitor and core independently record the same
-timeout tick. The hardware remains at the Day 18 revision.
+Ten [pin comparisons](../test/README.md#compare-monitor-observations-across-rtl-and-gates)
+cover armed and disarmed runs. I2C accepts 130 ticks low and flags 131.
+The monitor and core agree on the timeout tick for a missing fifth SCL rise.
 
 The [competition answers and supporting tests](submission.md) use the
 [Day 18 commit](https://github.com/Saiikishen/MultiProtocol_Emulator/commit/97d0a8e8f891673a19c8c26650632ea8773db628).
@@ -102,6 +104,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 23, 30 December | Repeated the digital regression from a fresh clone and verified that three deliberate failures were detected. | [Results](../reports/day23_regression.json), [firmware and seeds](../reports/day23_manifest.json) and [proof assumptions](formal-checks.md) |
 | Day 24, 30 December | Verified maximum firmware and buffer use on both cores and checked rejection of oversized requests. | [Memory limits](memory-plan.md#day-24-transfer-limits), [direct RTL](../reports/day24_capacity_rtl.json) and [full regression](../reports/day24_regression.json) |
 | Day 25, 31 December | Loaded firmware through SPI, recovered a short response and reloaded both cores under simulation. | [Host guide](host-driver.md), [editable example](../firmware/host/bit_count.json) and [results](../reports/day25_regression.json) |
+| Day 26, 31 December | Checked pin ownership and wait bounds. Detected two deliberate RTL errors. | [Proofs](formal-checks.md), [wait cases](../reports/day26_wait_bounds.json) and [regression](../reports/day26_regression.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -153,7 +156,7 @@ Board timing and final routed checks remain open.
 
 ## Remaining checklist
 
-**27 of 36 baseline items complete, 9 open.** Gate 1 is complete. Gate 2 still needs board timing measurements. The optional final experiment is separate from this count.
+**28 of 36 baseline items complete, 8 open.** Gates 1 and 4 are complete. Gate 2 still needs board timing measurements. The optional final experiment is separate from this count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -191,7 +194,7 @@ Board timing and final routed checks remain open.
 - [x] Integrate [monitor configuration, readback and acknowledgment over SPI](host-interface.md#timing-monitor-commands). The serial tests cover simultaneous causes, independent acknowledgments and a new hit on the monitor ACK edge.
 - [x] Implement [standalone pulse-width, cross-signal-window and missing-event rules](timing-monitor.md) with configurable inputs, explicit arming, limits and latency.
 - [x] Verify [boundary cases](../reports/day16_verification.json) one tick below, at and above each threshold. Distinguish I2C START and STOP from data-phase checks and document sampling uncertainty.
-- [ ] Prove focused invariants where practical. The [bounded checks](../test/core/README.md) cover FIFO count and order, core snapshots and monitor record capture and retention over ten steps. Ownership and wait bounds remain open.
+- [x] Check FIFO order, fault records, [GPIO ownership](formal-checks.md#gpio-ownership) and [wait bounds](formal-checks.md#wait-transition). The five formal harnesses require reachable examples. Ownership is bounded to 12 steps.
 
 ### Gate 5 Finish firmware and useful demonstrations
 
@@ -211,16 +214,16 @@ Board timing and final routed checks remain open.
 
 ## Completion sequence and principal risks
 
-Next, extend the [bounded checks](formal-checks.md) to GPIO ownership and wait deadlines. Repeat the [extracted timing checks](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared all four markers with an experimental pattern. Confirm density on the actual filled shuttle when available. A different placement requires a new repair plan.
+Next, review clock, I/O and SRAM constraints, corner mapping and warnings. Repeat [extracted timing](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared four markers experimentally. Check the filled shuttle when available. Replan repairs if placement changes.
 
-Track firmware capacity, SRAM timing, asynchronous input margins, routing and power integrity as the logic grows. Measure isolation, bounded recovery and first-failure behavior in the final system. Tie all release evidence to the same revision.
+On one release revision, check firmware capacity, input margins, routing, power integrity, isolation, recovery and first-failure capture.
 
 ## Last step only · Optional SPI target demonstration
 
 **Start only after all six gates pass and the baseline is tagged.** The [competition FAQ](https://blog.janestreet.com/protocol-emulator-asic-competition/#faq) treats controller and target support as a plus. Attempt this only if there is time to rerun the full release checks before the submission deadline.
 
-1. Load a small mode 0 target program on programmable GPIO using the existing ISA. Keep the dedicated host interface unchanged. Use a separate run for the existing [SPI controller](spi-controller.md).
-2. Have an independent external controller drive chip select, clock and MOSI. Check contrasting bytes in both directions, MSB first. Verify that MISO releases when deselected, including after an interrupted transfer, and that the next transfer starts cleanly.
-3. Report the fastest tested clock, selection timing and MISO release bound. Compare pin traces and host readback for both roles. Run the RTL and gate tests and the official GDS/precheck flow on the proposed revision.
+1. Run a mode 0 target on GPIO with the existing ISA and dedicated host interface. Test the [SPI controller](spi-controller.md) separately.
+2. Drive CS, clock and MOSI externally. Check contrasting bytes both ways, MSB first. Verify MISO release on deselection and clean restart after interruption.
+3. Report the fastest tested clock, CS timing and MISO release bound. Compare pins with host data for both roles. Rerun RTL, gate, GDS and precheck tests.
 
 Use the extended revision only if all checks pass in time. Otherwise submit the saved baseline. Record the submitted revision and keep the receipt in either case.

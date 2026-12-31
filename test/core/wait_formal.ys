@@ -1,0 +1,12 @@
+read_verilog -formal src/mpe_core.v
+# Observation only. Do not cut or replace any driver in the production core.
+expose mpe_core/remaining mpe_core/wait_kind mpe_core/wait_index
+read_verilog -formal test/core/wait_formal.v
+prep -top wait_formal -flatten
+async2sync
+memory_map
+opt_clean
+# One arbitrary transition, including pending operations with large counters.
+sat -verify -seq 2 -prove-asserts
+# Independently reach a deadline tie from reset.
+sat -falsify -seq 10 -set-at 1 rst_n 0 -prove deadline_recv 0 -show phase -show remaining -show rx_pop -show wait_result -show deadline_recv

@@ -1,0 +1,266 @@
+{
+  "scope": "mpe_core RTL, synchronous instruction responder, scripted GPIO and FIFO inputs",
+  "clock_hz": 20000000,
+  "first_exec_tick": 4294901761,
+  "case_count": 32,
+  "max_timeout_cases": 20,
+  "immediate_cases": 12,
+  "passed": [
+    {
+      "op": "WAIT_LOW",
+      "timeout": 0,
+      "case": "absent",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_LOW",
+      "timeout": 0,
+      "case": "on_deadline",
+      "decision_tick": 4294901761,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "WAIT_LOW",
+      "timeout": 0,
+      "case": "one_after",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_LOW",
+      "timeout": 65535,
+      "case": "absent",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_LOW",
+      "timeout": 65535,
+      "case": "one_before",
+      "decision_tick": 4294967295,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "WAIT_LOW",
+      "timeout": 65535,
+      "case": "on_deadline",
+      "decision_tick": 0,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "WAIT_LOW",
+      "timeout": 65535,
+      "case": "one_after",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_LOW",
+      "timeout": 65535,
+      "case": "stop_and_ready",
+      "decision_tick": 0,
+      "outcome": "STOP",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 0,
+      "case": "absent",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 0,
+      "case": "on_deadline",
+      "decision_tick": 4294901761,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 0,
+      "case": "one_after",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 65535,
+      "case": "absent",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 65535,
+      "case": "one_before",
+      "decision_tick": 4294967295,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 65535,
+      "case": "on_deadline",
+      "decision_tick": 0,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 65535,
+      "case": "one_after",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 1
+    },
+    {
+      "op": "WAIT_HIGH",
+      "timeout": 65535,
+      "case": "stop_and_ready",
+      "decision_tick": 0,
+      "outcome": "STOP",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "SEND",
+      "timeout": 0,
+      "case": "absent",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 8
+    },
+    {
+      "op": "SEND",
+      "timeout": 0,
+      "case": "on_deadline",
+      "decision_tick": 4294901761,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "SEND",
+      "timeout": 0,
+      "case": "one_after",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 8
+    },
+    {
+      "op": "SEND",
+      "timeout": 65535,
+      "case": "absent",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 8
+    },
+    {
+      "op": "SEND",
+      "timeout": 65535,
+      "case": "one_before",
+      "decision_tick": 4294967295,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "SEND",
+      "timeout": 65535,
+      "case": "on_deadline",
+      "decision_tick": 0,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "SEND",
+      "timeout": 65535,
+      "case": "one_after",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 8
+    },
+    {
+      "op": "SEND",
+      "timeout": 65535,
+      "case": "stop_and_ready",
+      "decision_tick": 0,
+      "outcome": "STOP",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "RECV",
+      "timeout": 0,
+      "case": "absent",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 9
+    },
+    {
+      "op": "RECV",
+      "timeout": 0,
+      "case": "on_deadline",
+      "decision_tick": 4294901761,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "RECV",
+      "timeout": 0,
+      "case": "one_after",
+      "decision_tick": 4294901761,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 9
+    },
+    {
+      "op": "RECV",
+      "timeout": 65535,
+      "case": "absent",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 9
+    },
+    {
+      "op": "RECV",
+      "timeout": 65535,
+      "case": "one_before",
+      "decision_tick": 4294967295,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "RECV",
+      "timeout": 65535,
+      "case": "on_deadline",
+      "decision_tick": 0,
+      "outcome": "EVENT",
+      "snapshot_cause": 0
+    },
+    {
+      "op": "RECV",
+      "timeout": 65535,
+      "case": "one_after",
+      "decision_tick": 0,
+      "outcome": "TIMEOUT",
+      "snapshot_cause": 9
+    },
+    {
+      "op": "RECV",
+      "timeout": 65535,
+      "case": "stop_and_ready",
+      "decision_tick": 0,
+      "outcome": "STOP",
+      "snapshot_cause": 0
+    }
+  ]
+}

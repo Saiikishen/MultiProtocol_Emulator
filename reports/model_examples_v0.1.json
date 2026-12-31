@@ -30,7 +30,7 @@
     "tests/test_assembler.py": "12da8c84664ebb5f5159a5a0f01a326743d08360f5ab9f5fe61aa33782cd173f",
     "tests/test_audit_reset.py": "ad5e560dc0a0d467cd5f7e9deb0260036c63e248420145cbc3aefb8fbc62901b",
     "tests/test_capacity.py": "a7fb7a315f864dc5beac27d0889262611095568930f117a09747aff3076b9009",
-    "tests/test_check_formal.py": "a6ba4ac4f2ff5d1a122da5b9d518fce22f86625b971e8f3088064b7c0e1783bf",
+    "tests/test_check_formal.py": "a078cb15ce114a6ac8bfc9840303e7e0a46e8da6e691cf16f738b65b72c992f0",
     "tests/test_collect_day9.py": "903ac0ab97c22cc57778796b228b4da82c71d55ec7fbee80a2a1317261601dc6",
     "tests/test_collect_routed.py": "5bd45dc08a3dcc863f85bc8e40ae24825ecc216c9146305c4e2aae5edba17343",
     "tests/test_compare_electrical.py": "384afa0f3fc7003382cfc3099d0b78c4fbc88c9068687c38e5d5d6c9ba2c8e0a",
@@ -69,6 +69,7 @@
     "tests/test_timing_monitor.py": "1a7266c22ca82047a1621e63eff45f48c48b6f4951ffe60f71a09c9e628891c2",
     "tests/test_uart.py": "751d0e1e38c84b2428a8e247e298b97bd61dadc2378ff00033b73196a8d02c84",
     "tests/test_wait_benchmark.py": "dec69fa72570c32bf50475a6020df01a76559d626ae8dca8ef3dd1b146aecbd3",
+    "tests/test_wait_bounds.py": "af58bb6af88ee57ebd98f63f167e5169e67cebf4015060ed082d0c3c081ba894",
     "tools/bit_count_fixture.py": "b219a52fe01543387ddf2563a841d8aa48b1e7c9daf020a0819af467fee81aac",
     "tools/report_model.py": "3347121b1bce2bcb8c029240f71f2098184d9f472faa2ecb30a4d5ae8992d0be"
   },
