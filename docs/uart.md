@@ -4,6 +4,10 @@ Core 0 transmits on GPIO 0. Core 1 receives an independent stream on GPIO 1.
 The SPI host uses its [dedicated pins](pin-map.md). D1 is a finite burst
 test. Both cores run from private SRAM without a host refill during a burst.
 
+The [byte timing comparison](protocol-timing.md) measures 8E1 transmit
+and receive service gaps with the incoming rate up to 2% above or below
+115200 baud.
+
 ## Run D1
 
 From the repository root with Python 3.11 or later, run

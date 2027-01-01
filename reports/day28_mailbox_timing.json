@@ -1,0 +1,1433 @@
+{
+  "scope": "Cycle model and direct dual-core RTL with functional SRAM",
+  "clock_hz": 20000000,
+  "tick_zero": "START_BOTH",
+  "case_count": 55,
+  "events": 38802,
+  "rtl_fifo_count_checks": 271692,
+  "events_sha256": "e537d635e4dc1530d4acfda09a91f026fc027e7f12dec090cfb327997b684f72",
+  "start_delay_ticks_at_timeout_8": {
+    "tx": {
+      "last_success": 7,
+      "first_timeout": 8
+    },
+    "rx": {
+      "last_success": 19,
+      "first_timeout": 20
+    }
+  },
+  "cases": {
+    "day21": [
+      {
+        "accepted": 2048,
+        "delivered": 2048,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 4096,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          8,
+          16
+        ],
+        "max_residence_ticks": 16,
+        "delivery_gap_ticks": [
+          12,
+          28
+        ],
+        "window": {
+          "words": 2046,
+          "ticks": 40920,
+          "words_per_second": 1000000.0
+        }
+      },
+      {
+        "accepted": 2048,
+        "delivered": 2048,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 4096,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          8,
+          16
+        ],
+        "max_residence_ticks": 16,
+        "delivery_gap_ticks": [
+          12,
+          28
+        ],
+        "window": {
+          "words": 2046,
+          "ticks": 40920,
+          "words_per_second": 1000000.0
+        }
+      }
+    ],
+    "one_way": [
+      {
+        "accepted": 2048,
+        "delivered": 2048,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 0,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          2,
+          6
+        ],
+        "window": {
+          "words": 1984,
+          "ticks": 4092,
+          "words_per_second": 9696969.697
+        }
+      }
+    ],
+    "duplex": [
+      {
+        "accepted": 2048,
+        "delivered": 2048,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          2,
+          2
+        ],
+        "max_residence_ticks": 2,
+        "delivery_gap_ticks": [
+          4,
+          8
+        ],
+        "window": {
+          "words": 1984,
+          "ticks": 8060,
+          "words_per_second": 4923076.923
+        }
+      },
+      {
+        "accepted": 2048,
+        "delivered": 2048,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          2,
+          2
+        ],
+        "max_residence_ticks": 2,
+        "delivery_gap_ticks": [
+          4,
+          8
+        ],
+        "window": {
+          "words": 1984,
+          "ticks": 8060,
+          "words_per_second": 4923076.923
+        }
+      }
+    ],
+    "duplex_slow_peer": [
+      {
+        "accepted": 2048,
+        "delivered": 2048,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          2,
+          7
+        ],
+        "max_residence_ticks": 7,
+        "delivery_gap_ticks": [
+          8,
+          12
+        ],
+        "window": {
+          "words": 1984,
+          "ticks": 15996,
+          "words_per_second": 2480620.155
+        }
+      },
+      {
+        "accepted": 2048,
+        "delivered": 2048,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 8187,
+        "max_send_wait": 0,
+        "max_recv_wait": 4,
+        "latency_ticks": [
+          1,
+          2
+        ],
+        "max_residence_ticks": 2,
+        "delivery_gap_ticks": [
+          7,
+          12
+        ],
+        "window": {
+          "words": 1984,
+          "ticks": 15996,
+          "words_per_second": 2480620.155
+        }
+      }
+    ],
+    "both_full": [
+      {
+        "accepted": 2,
+        "delivered": 0,
+        "queued": [
+          63537,
+          63794
+        ],
+        "timeout_ticks": {
+          "send": 24
+        },
+        "full_ticks": 18,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 8,
+        "max_recv_wait": 0,
+        "latency_ticks": null,
+        "max_residence_ticks": null,
+        "delivery_gap_ticks": null
+      },
+      {
+        "accepted": 2,
+        "delivered": 0,
+        "queued": [
+          10158,
+          10415
+        ],
+        "timeout_ticks": {
+          "send": 24
+        },
+        "full_ticks": 18,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 8,
+        "max_recv_wait": 0,
+        "latency_ticks": null,
+        "max_residence_ticks": null,
+        "delivery_gap_ticks": null
+      }
+    ],
+    "periods_6_6": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 0,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          10
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 1372,
+          "words_per_second": 3265306.122
+        }
+      }
+    ],
+    "periods_6_8": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 1766,
+        "send_wait_ticks": 496,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 6,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          21
+        ],
+        "max_residence_ticks": 19,
+        "delivery_gap_ticks": [
+          8,
+          12
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 1820,
+          "words_per_second": 2461538.462
+        }
+      }
+    ],
+    "periods_6_12": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 2808,
+        "send_wait_ticks": 1508,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 10,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          33
+        ],
+        "max_residence_ticks": 27,
+        "delivery_gap_ticks": [
+          12,
+          16
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 2716,
+          "words_per_second": 1649484.536
+        }
+      }
+    ],
+    "periods_6_20": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 4844,
+        "send_wait_ticks": 3532,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 18,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          57
+        ],
+        "max_residence_ticks": 43,
+        "delivery_gap_ticks": [
+          20,
+          24
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 4508,
+          "words_per_second": 993788.82
+        }
+      }
+    ],
+    "periods_8_6": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 511,
+        "max_send_wait": 0,
+        "max_recv_wait": 2,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          8,
+          12
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 1820,
+          "words_per_second": 2461538.462
+        }
+      }
+    ],
+    "periods_8_8": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 0,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          8,
+          12
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 1820,
+          "words_per_second": 2461538.462
+        }
+      }
+    ],
+    "periods_8_12": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 2793,
+        "send_wait_ticks": 998,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 8,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          31
+        ],
+        "max_residence_ticks": 27,
+        "delivery_gap_ticks": [
+          12,
+          16
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 2716,
+          "words_per_second": 1649484.536
+        }
+      }
+    ],
+    "periods_8_20": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 4838,
+        "send_wait_ticks": 3022,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 16,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          55
+        ],
+        "max_residence_ticks": 43,
+        "delivery_gap_ticks": [
+          20,
+          24
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 4508,
+          "words_per_second": 993788.82
+        }
+      }
+    ],
+    "periods_12_6": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1531,
+        "max_send_wait": 0,
+        "max_recv_wait": 6,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          12,
+          16
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 2716,
+          "words_per_second": 1649484.536
+        }
+      }
+    ],
+    "periods_12_8": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1021,
+        "max_send_wait": 0,
+        "max_recv_wait": 4,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          12,
+          16
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 2716,
+          "words_per_second": 1649484.536
+        }
+      }
+    ],
+    "periods_12_12": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 0,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          12,
+          16
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 2716,
+          "words_per_second": 1649484.536
+        }
+      }
+    ],
+    "periods_12_20": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 4815,
+        "send_wait_ticks": 2002,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 12,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          51
+        ],
+        "max_residence_ticks": 43,
+        "delivery_gap_ticks": [
+          20,
+          24
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 4508,
+          "words_per_second": 993788.82
+        }
+      }
+    ],
+    "periods_20_6": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 3571,
+        "max_send_wait": 0,
+        "max_recv_wait": 14,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          20,
+          24
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 4508,
+          "words_per_second": 993788.82
+        }
+      }
+    ],
+    "periods_20_8": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 3061,
+        "max_send_wait": 0,
+        "max_recv_wait": 12,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          20,
+          24
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 4508,
+          "words_per_second": 993788.82
+        }
+      }
+    ],
+    "periods_20_12": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 2041,
+        "max_send_wait": 0,
+        "max_recv_wait": 8,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          20,
+          24
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 4508,
+          "words_per_second": 993788.82
+        }
+      }
+    ],
+    "periods_20_20": [
+      {
+        "accepted": 256,
+        "delivered": 256,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 0,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          20,
+          24
+        ],
+        "window": {
+          "words": 224,
+          "ticks": 4508,
+          "words_per_second": 993788.82
+        }
+      }
+    ],
+    "delay_tx_0": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 0,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_1": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 2,
+        "max_send_wait": 0,
+        "max_recv_wait": 2,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_2": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 3,
+        "max_send_wait": 0,
+        "max_recv_wait": 3,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_3": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 4,
+        "max_send_wait": 0,
+        "max_recv_wait": 4,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_4": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 5,
+        "max_send_wait": 0,
+        "max_recv_wait": 5,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_5": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 6,
+        "max_send_wait": 0,
+        "max_recv_wait": 6,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_6": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 7,
+        "max_send_wait": 0,
+        "max_recv_wait": 7,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_7": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 8,
+        "max_send_wait": 0,
+        "max_recv_wait": 8,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_tx_8": [
+      {
+        "accepted": 2,
+        "delivered": 0,
+        "queued": [
+          63537,
+          63794
+        ],
+        "timeout_ticks": {
+          "send": 36,
+          "recv": 16
+        },
+        "full_ticks": 18,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 8,
+        "max_send_wait": 8,
+        "max_recv_wait": 8,
+        "latency_ticks": null,
+        "max_residence_ticks": null,
+        "delivery_gap_ticks": null
+      }
+    ],
+    "delay_tx_9": [
+      {
+        "accepted": 2,
+        "delivered": 0,
+        "queued": [
+          63537,
+          63794
+        ],
+        "timeout_ticks": {
+          "send": 37,
+          "recv": 16
+        },
+        "full_ticks": 18,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 8,
+        "max_send_wait": 8,
+        "max_recv_wait": 8,
+        "latency_ticks": null,
+        "max_residence_ticks": null,
+        "delivery_gap_ticks": null
+      }
+    ],
+    "delay_tx_10": [
+      {
+        "accepted": 2,
+        "delivered": 0,
+        "queued": [
+          63537,
+          63794
+        ],
+        "timeout_ticks": {
+          "send": 38,
+          "recv": 16
+        },
+        "full_ticks": 18,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 8,
+        "max_send_wait": 8,
+        "max_recv_wait": 8,
+        "latency_ticks": null,
+        "max_residence_ticks": null,
+        "delivery_gap_ticks": null
+      }
+    ],
+    "delay_rx_0": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 1,
+        "max_send_wait": 0,
+        "max_recv_wait": 1,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_1": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          1,
+          1
+        ],
+        "max_residence_ticks": 1,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_2": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          2,
+          2
+        ],
+        "max_residence_ticks": 2,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_3": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          3,
+          3
+        ],
+        "max_residence_ticks": 3,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_4": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          4,
+          4
+        ],
+        "max_residence_ticks": 4,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_5": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          5,
+          5
+        ],
+        "max_residence_ticks": 5,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_6": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 0,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          6,
+          6
+        ],
+        "max_residence_ticks": 6,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_7": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 31,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          7,
+          7
+        ],
+        "max_residence_ticks": 7,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_8": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 62,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          8,
+          8
+        ],
+        "max_residence_ticks": 8,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_9": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 93,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          9,
+          9
+        ],
+        "max_residence_ticks": 9,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_10": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 124,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          10,
+          10
+        ],
+        "max_residence_ticks": 10,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_11": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 155,
+        "send_wait_ticks": 0,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 0,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          11
+        ],
+        "max_residence_ticks": 11,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_12": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 156,
+        "send_wait_ticks": 1,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 1,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          12
+        ],
+        "max_residence_ticks": 12,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_13": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 157,
+        "send_wait_ticks": 2,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 2,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          13
+        ],
+        "max_residence_ticks": 13,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_14": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 158,
+        "send_wait_ticks": 3,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 3,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          14
+        ],
+        "max_residence_ticks": 14,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_15": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 159,
+        "send_wait_ticks": 4,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 4,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          15
+        ],
+        "max_residence_ticks": 15,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_16": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 160,
+        "send_wait_ticks": 5,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 5,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          16
+        ],
+        "max_residence_ticks": 16,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_17": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 161,
+        "send_wait_ticks": 6,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 6,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          17
+        ],
+        "max_residence_ticks": 17,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_18": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 162,
+        "send_wait_ticks": 7,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 7,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          18
+        ],
+        "max_residence_ticks": 18,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_19": [
+      {
+        "accepted": 32,
+        "delivered": 32,
+        "queued": [],
+        "timeout_ticks": {},
+        "full_ticks": 163,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 0,
+        "max_send_wait": 8,
+        "max_recv_wait": 0,
+        "latency_ticks": [
+          11,
+          19
+        ],
+        "max_residence_ticks": 19,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_20": [
+      {
+        "accepted": 2,
+        "delivered": 2,
+        "queued": [],
+        "timeout_ticks": {
+          "send": 28,
+          "recv": 48
+        },
+        "full_ticks": 14,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 8,
+        "max_send_wait": 8,
+        "max_recv_wait": 8,
+        "latency_ticks": [
+          20,
+          20
+        ],
+        "max_residence_ticks": 20,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_21": [
+      {
+        "accepted": 2,
+        "delivered": 2,
+        "queued": [],
+        "timeout_ticks": {
+          "send": 28,
+          "recv": 49
+        },
+        "full_ticks": 15,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 8,
+        "max_send_wait": 8,
+        "max_recv_wait": 8,
+        "latency_ticks": [
+          21,
+          21
+        ],
+        "max_residence_ticks": 21,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ],
+    "delay_rx_22": [
+      {
+        "accepted": 2,
+        "delivered": 2,
+        "queued": [],
+        "timeout_ticks": {
+          "send": 28,
+          "recv": 50
+        },
+        "full_ticks": 16,
+        "send_wait_ticks": 8,
+        "recv_wait_ticks": 8,
+        "max_send_wait": 8,
+        "max_recv_wait": 8,
+        "latency_ticks": [
+          22,
+          22
+        ],
+        "max_residence_ticks": 22,
+        "delivery_gap_ticks": [
+          6,
+          6
+        ]
+      }
+    ]
+  }
+}

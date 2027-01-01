@@ -5,6 +5,10 @@ combine the two operations with a repeated START. At the 20 MHz project
 clock the firmware generates a nominal 100 kHz bus. The dedicated
 [host SPI port](host-interface.md) remains available for commands.
 
+Check result word 255 even when the requested byte counts match.
+The [cumulative stretch test](protocol-timing.md#cumulative-i2c-blocking)
+shows how STOP can time out after the final byte has been recorded.
+
 ## Try a register read
 
 From the repository root, use Python 3.11 or later.

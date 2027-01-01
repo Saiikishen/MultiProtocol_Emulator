@@ -8,6 +8,10 @@ checks the protocol through RTL pins. The GPIO binding tests use a fake
 device. Board wiring, operating voltage, actual pin timing and silicon
 operation still need hardware validation.
 
+The [host timing measurements](host-timing.md) include the request,
+READY polls and response fetch. They show how long a rejected RAM
+transfer occupies the SPI link while a target core runs.
+
 ## Try the example without a board
 
 From the repository root, use Python 3.11 or newer. The first command

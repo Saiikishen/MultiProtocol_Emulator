@@ -15,6 +15,8 @@ on:
       - 'tools/run_formal.py'
       - 'tools/run_wait_bounds.py'
       - 'reports/day26_wait_bounds.json'
+      - 'tools/mailbox_timing*.py'
+      - 'reports/day28_mailbox_timing.json'
       - 'tools/run_timing_rules.py'
       - 'tools/run_monitor_demo.py'
       - 'tools/run_i2c_demo.py'
@@ -37,6 +39,8 @@ on:
       - 'tools/run_formal.py'
       - 'tools/run_wait_bounds.py'
       - 'reports/day26_wait_bounds.json'
+      - 'tools/mailbox_timing*.py'
+      - 'reports/day28_mailbox_timing.json'
       - 'tools/run_timing_rules.py'
       - 'tools/run_monitor_demo.py'
       - 'tools/run_i2c_demo.py'
@@ -67,6 +71,10 @@ jobs:
         run: |
           python tools/run_wait_bounds.py
           cmp reports/day26_wait_bounds.json reports/local/day26/wait_bounds.json
+      - name: Compare mailbox timing with dual-core RTL under unequal service rates
+        run: |
+          python tools/mailbox_timing.py --offline
+          cmp reports/day28_mailbox_timing.json reports/local/day28/mailbox.json
       - name: Check five formal proofs, reachable examples and two deliberate failures
         run: python tools/run_formal.py --output-dir reports/local/core-rtl/formal
       - uses: actions/upload-artifact@v7
@@ -81,6 +89,8 @@ jobs:
             reports/local/core-rtl/vectors/*.json
             reports/local/core-rtl/formal/
             reports/local/day26/wait_bounds.json
+            reports/local/day28/mailbox.json
+            reports/local/day28/mailbox-rtl/*.log
             reports/local/day24/rtl/*.json
             reports/local/day24/rtl/*.log
             reports/local/pdk-sram/manifest.json

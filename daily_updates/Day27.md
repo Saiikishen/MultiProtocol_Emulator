@@ -70,4 +70,4 @@ million 16-bit words per second per direction. Sweep offered load and
 peer service delays to find where queuing or timeouts begin. That
 single measured rate leaves the sustainable maximum open.
 
-[Previous day](Day26.md) · [Daily index](README.md)
+[Previous day](Day26.md) · [Daily index](README.md) · [Next day](Day28.md)

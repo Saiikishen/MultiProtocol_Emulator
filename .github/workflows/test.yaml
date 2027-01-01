@@ -84,6 +84,17 @@ jobs:
             COCOTB_RESULTS_FILE=../reports/local/day25/driver.xml 2>&1 | tee reports/local/day25/driver.log
           python -m cocotb_tools.check_results reports/local/day25/driver.xml
 
+      - name: Measure SPI service under idle, balanced and uneven core traffic
+        shell: bash
+        run: |
+          set -eo pipefail
+          mkdir -p reports/local/day28
+          make -C test PWD=. COCOTB_TEST_MODULES=host_timing \
+            COCOTB_RESULTS_FILE=../reports/local/day28/host.xml 2>&1 | tee reports/local/day28/host.log
+          python -m cocotb_tools.check_results reports/local/day28/host.xml
+          python tools/host_timing.py --rtl-log reports/local/day28/host.log --output reports/local/day28/host.json
+          cmp reports/day28_host_timing.json reports/local/day28/host.json
+
       - name: Program both cores over the Tiny Tapeout wrapper pins
         run: |
           cd test
@@ -102,6 +113,7 @@ jobs:
           check_xml("reports/local/day22/rtl.xml", "fault_recovery")
           check_xml("reports/local/day23/handshake.xml", "try_handshake")
           check_xml("reports/local/day25/driver.xml", "host_driver")
+          check_xml("reports/local/day28/host.xml", "host_timing")
           PY
 
       - name: Test Summary
@@ -114,6 +126,7 @@ jobs:
             reports/local/day22/rtl.xml
             reports/local/day23/handshake.xml
             reports/local/day25/driver.xml
+            reports/local/day28/host.xml
         if: always()
 
       - name: upload waveform and test results
@@ -131,4 +144,5 @@ jobs:
             reports/local/day23/handshake.xml
             reports/local/day23/handshake.log
             reports/local/day25/
+            reports/local/day28/
             test/output/*

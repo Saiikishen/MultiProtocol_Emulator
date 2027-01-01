@@ -7,6 +7,8 @@ python3 tools/run_core_rtl.py
 python3 tools/run_timing_rules.py
 python3 tools/run_wait_bounds.py
 cmp reports/day26_wait_bounds.json reports/local/day26/wait_bounds.json
+python3 tools/mailbox_timing.py --offline
+cmp reports/day28_mailbox_timing.json reports/local/day28/mailbox.json
 python3 tools/run_formal.py
 ```
 
@@ -15,6 +17,13 @@ After the pinned IHP models have been fetched, add `--offline` to
 vendor files as the Day 4 memory tests, with `FUNCTIONAL` selected for simulation.
 The testbench loads instructions and initial data through the hardware
 host-memory port. The standalone timing runner needs no SRAM files.
+
+## Mailbox timing
+
+The [timing bench](tb_mailbox_timing.v) observes every push, pop, timeout
+and HALT in 55 schedules, checks receive writeback and compares both
+FIFO depths on every execution tick. See the [measurement guide](../../docs/mailbox-timing.md)
+for the program definitions, rates and deadline boundaries.
 
 ## Full buffer tests
 

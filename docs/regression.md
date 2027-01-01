@@ -3,7 +3,7 @@
 Use a fresh checkout of the revision you want to verify. The
 [runner](../tools/run_regression.py) covers the Python model and demos,
 functional SRAM models, RTL, wrapper pins, lint and bounded proofs.
-See the [Day 27 results](../reports/day27_regression.json) and
+See the [Day 28 results](../reports/day28_regression.json) and
 [firmware and seed manifest](../reports/day23_manifest.json).
 
 ## One command after setup
@@ -52,7 +52,7 @@ together. An older summary says nothing about a new run.
    for the five assertion queries and the separate reachability trace each
    must produce. Two further temporary RTL copies deliberately break
    ownership and wait timing. The solver must find both errors.
-5. Six cocotb invocations must contain all nine expected tests, with the
+5. Seven cocotb invocations must contain all ten expected tests, with the
    recorded seed and no skips. The runner compares the [monitor traces](../reports/day19_monitor_isolation.json)
    with the saved records and digests. It compares the [WAIT](../reports/day20_wait_benchmark.json),
    [stream](../reports/day21_stream.json) and [recovery](../reports/day22_recovery.json)
@@ -74,6 +74,16 @@ together. An older summary says nothing about a new run.
    `constraints.json` with the [reviewed budget](../reports/day27_constraints.json).
    It checks the clock, ports, SDC and SRAM library mapping. Run the
    extracted timing replay separately with the archived route and PDK.
+9. The Python suite reruns [31 protocol simulations](protocol-timing.md)
+   against the [saved byte timing](../reports/day28_protocol_timing.json).
+   The [mailbox sweep](mailbox-timing.md) compares the cycle model with
+   both RTL cores and checks every FIFO occupancy. Its
+   [55-case report](../reports/day28_mailbox_timing.json) must match
+   byte for byte. The [host timing test](host-timing.md) checks 48 calls
+   over the wrapper pins and compares the [four workloads](../reports/day28_host_timing.json).
+   Each pin trace has its own checker log. For example, `host_timing.log`
+   contains the simulation trace and `verify_host_timing.log` records
+   the comparison. Keep both when investigating a mismatch.
 
 | Isolated fault | Required observation | Evidence in the run directory |
 | --- | --- | --- |

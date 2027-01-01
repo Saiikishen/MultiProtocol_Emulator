@@ -1,0 +1,196 @@
+{
+  "scope": "Simulated wrapper pins, SpiHost with fixed GPIO delay, target core 0.",
+  "clock_hz": 20000000,
+  "sck_hz": 1250000,
+  "fetch_bytes": 40,
+  "cases": {
+    "idle": {
+      "elapsed_ticks": 91920,
+      "peer_period_ticks": 0,
+      "peer_rises": 0,
+      "inferred_mailbox_word_pairs_per_second": 0,
+      "bursts": {
+        "STATUS": {
+          "result": "OK",
+          "commands": 6,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 48,
+          "max_submit_to_fetch_ticks": 48,
+          "min_call_ticks": 6608,
+          "max_call_ticks": 6608,
+          "jitter_ticks": 0,
+          "burst_ticks": 39648,
+          "commands_per_second": 3026.634,
+          "useful_bytes_per_second": 72639.225
+        },
+        "WRITE_DATA": {
+          "result": "OK",
+          "commands": 3,
+          "request_bytes": 43,
+          "min_submit_to_fetch_ticks": 104,
+          "max_submit_to_fetch_ticks": 104,
+          "min_call_ticks": 10760,
+          "max_call_ticks": 10760,
+          "jitter_ticks": 0,
+          "burst_ticks": 32280,
+          "commands_per_second": 1858.736,
+          "useful_bytes_per_second": 59479.554
+        },
+        "READ_DATA": {
+          "result": "OK",
+          "commands": 3,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 104,
+          "max_submit_to_fetch_ticks": 104,
+          "min_call_ticks": 6664,
+          "max_call_ticks": 6664,
+          "jitter_ticks": 0,
+          "burst_ticks": 19992,
+          "commands_per_second": 3001.2,
+          "useful_bytes_per_second": 96038.415
+        }
+      }
+    },
+    "peer_only": {
+      "elapsed_ticks": 91920,
+      "peer_period_ticks": 16,
+      "peer_rises": 5745,
+      "inferred_mailbox_word_pairs_per_second": 0,
+      "bursts": {
+        "STATUS": {
+          "result": "OK",
+          "commands": 6,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 48,
+          "max_submit_to_fetch_ticks": 48,
+          "min_call_ticks": 6608,
+          "max_call_ticks": 6608,
+          "jitter_ticks": 0,
+          "burst_ticks": 39648,
+          "commands_per_second": 3026.634,
+          "useful_bytes_per_second": 72639.225
+        },
+        "WRITE_DATA": {
+          "result": "OK",
+          "commands": 3,
+          "request_bytes": 43,
+          "min_submit_to_fetch_ticks": 104,
+          "max_submit_to_fetch_ticks": 104,
+          "min_call_ticks": 10760,
+          "max_call_ticks": 10760,
+          "jitter_ticks": 0,
+          "burst_ticks": 32280,
+          "commands_per_second": 1858.736,
+          "useful_bytes_per_second": 59479.554
+        },
+        "READ_DATA": {
+          "result": "OK",
+          "commands": 3,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 104,
+          "max_submit_to_fetch_ticks": 104,
+          "min_call_ticks": 6664,
+          "max_call_ticks": 6664,
+          "jitter_ticks": 0,
+          "burst_ticks": 19992,
+          "commands_per_second": 3001.2,
+          "useful_bytes_per_second": 96038.415
+        }
+      }
+    },
+    "balanced": {
+      "elapsed_ticks": 91536,
+      "peer_period_ticks": 12,
+      "peer_rises": 7628,
+      "inferred_mailbox_word_pairs_per_second": 1666666.667,
+      "bursts": {
+        "STATUS": {
+          "result": "OK",
+          "commands": 6,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 48,
+          "max_submit_to_fetch_ticks": 48,
+          "min_call_ticks": 6608,
+          "max_call_ticks": 6608,
+          "jitter_ticks": 0,
+          "burst_ticks": 39648,
+          "commands_per_second": 3026.634,
+          "useful_bytes_per_second": 72639.225
+        },
+        "WRITE_DATA": {
+          "result": "CORE_RUNNING",
+          "commands": 3,
+          "request_bytes": 43,
+          "min_submit_to_fetch_ticks": 56,
+          "max_submit_to_fetch_ticks": 56,
+          "min_call_ticks": 10712,
+          "max_call_ticks": 10712,
+          "jitter_ticks": 0,
+          "burst_ticks": 32136,
+          "commands_per_second": 1867.065,
+          "useful_bytes_per_second": 0.0
+        },
+        "READ_DATA": {
+          "result": "CORE_RUNNING",
+          "commands": 3,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 24,
+          "max_submit_to_fetch_ticks": 24,
+          "min_call_ticks": 6584,
+          "max_call_ticks": 6584,
+          "jitter_ticks": 0,
+          "burst_ticks": 19752,
+          "commands_per_second": 3037.667,
+          "useful_bytes_per_second": 0.0
+        }
+      }
+    },
+    "uneven": {
+      "elapsed_ticks": 91536,
+      "peer_period_ticks": 28,
+      "peer_rises": 3269,
+      "inferred_mailbox_word_pairs_per_second": 714285.714,
+      "bursts": {
+        "STATUS": {
+          "result": "OK",
+          "commands": 6,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 48,
+          "max_submit_to_fetch_ticks": 48,
+          "min_call_ticks": 6608,
+          "max_call_ticks": 6608,
+          "jitter_ticks": 0,
+          "burst_ticks": 39648,
+          "commands_per_second": 3026.634,
+          "useful_bytes_per_second": 72639.225
+        },
+        "WRITE_DATA": {
+          "result": "CORE_RUNNING",
+          "commands": 3,
+          "request_bytes": 43,
+          "min_submit_to_fetch_ticks": 56,
+          "max_submit_to_fetch_ticks": 56,
+          "min_call_ticks": 10712,
+          "max_call_ticks": 10712,
+          "jitter_ticks": 0,
+          "burst_ticks": 32136,
+          "commands_per_second": 1867.065,
+          "useful_bytes_per_second": 0.0
+        },
+        "READ_DATA": {
+          "result": "CORE_RUNNING",
+          "commands": 3,
+          "request_bytes": 11,
+          "min_submit_to_fetch_ticks": 24,
+          "max_submit_to_fetch_ticks": 24,
+          "min_call_ticks": 6584,
+          "max_call_ticks": 6584,
+          "jitter_ticks": 0,
+          "burst_ticks": 19752,
+          "commands_per_second": 3037.667,
+          "useful_bytes_per_second": 0.0
+        }
+      }
+    }
+  }
+}

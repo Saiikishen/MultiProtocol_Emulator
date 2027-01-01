@@ -2,6 +2,10 @@
 
 Updated 1 January 2027
 
+**[Day 28](../daily_updates/Day28.md) measures latency and throughput.**
+The model and RTL agreed on 38,802 [mailbox events](mailbox-timing.md).
+An [SPI status read](host-timing.md) took 330.4 microseconds in all four workloads.
+
 **[Day 27](../daily_updates/Day27.md) checks the 20 MHz timing constraints.**
 The [routed replay](timing-constraints.md) covered both SRAMs and all active I/O at three corners.
 Six new checks track latency, starvation and recovery under overload.
@@ -110,6 +114,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 25, 31 December | Loaded firmware through SPI, recovered a short response and reloaded both cores under simulation. | [Host guide](host-driver.md), [editable example](../firmware/host/bit_count.json) and [results](../reports/day25_regression.json) |
 | Day 26, 31 December | Checked pin ownership and wait bounds. Detected two deliberate RTL errors. | [Proofs](formal-checks.md), [wait cases](../reports/day26_wait_bounds.json) and [regression](../reports/day26_regression.json) |
 | Day 27, 1 January | Replayed the live clock, I/O and memory constraints on the Day 18 layout. Reviewed the clock report and unannotated drivers. | [Constraints](timing-constraints.md), [warnings](timing-warnings.md) and [slack](../reports/day27_routed_timing.json) |
+| Day 28, 1 January | Measured byte timing, host blocking and the first mailbox timeout under unequal rates. | [Protocols](protocol-timing.md), [host](host-timing.md) and [mailboxes](mailbox-timing.md) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -161,7 +166,7 @@ Board timing and final routed checks remain open.
 
 ## Remaining checklist
 
-**29 of 42 items complete, 13 open.** The original six gates account for 29 of 36. All six new performance and overload checks are open. The optional SPI target remains outside the count.
+**30 of 42 items complete, 12 open.** The original six gates account for 29 of 36. One of the six performance and overload checks is complete. The optional SPI target remains outside the count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -221,7 +226,7 @@ Board timing and final routed checks remain open.
 
 Use the same clock, firmware revisions and traffic definitions for comparisons. Prioritize measurements, firmware policy, stress tests, recovery and documentation. The formal progress check follows once the service bounds are defined.
 
-- [ ] Measure worst-case end-to-end latency and throughput. For UART, SPI and I2C, identify deadlines, minimum event spacing, maximum service gaps, cumulative blocking and jitter. Measure sustainable host and mailbox rates in isolation, together and at unequal rates.
+- [x] Measure worst-case end-to-end latency and throughput for the tested workloads. Check [protocol deadlines, event spacing, service gaps, blocking and jitter](protocol-timing.md). Compare [host](host-timing.md) and [mailbox](mailbox-timing.md) rates in isolation, together and at unequal rates.
 - [ ] Define how firmware and the host prevent starvation. Bound retries, backoff and service intervals. Show how both senders recover when both FIFOs are full. Distinguish timeout from successful delivery.
 - [ ] Run sustained overload tests. Combine bursts, unequal producer rates, simultaneous saturation of both FIFOs, delayed host polls and repeated timeouts. Record seeds and randomize service delays with the timing monitor enabled.
 - [ ] Check data integrity and recovery with independent scoreboards. Account for every accepted, delivered, queued, rejected or discarded word. Check order, duplicates, overflow, peer jitter and recovery time after the load drops.
@@ -230,7 +235,7 @@ Use the same clock, firmware revisions and traffic definitions for comparisons. 
 
 ## Completion sequence and principal risks
 
-Next, measure latency and sustainable throughput under isolated, balanced and uneven traffic. Repeat [extracted timing](timing-constraints.md) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared four markers experimentally. Check the filled shuttle when available. Replan repairs if placement changes.
+Next, define a bounded firmware and host service policy and test recovery with both FIFOs full. Repeat [extracted timing](timing-constraints.md) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared four markers experimentally. Check the filled shuttle when available. Replan repairs if placement changes.
 
 On one release revision, check firmware capacity, input margins, routing, power integrity, isolation, recovery and first-failure capture.
 

@@ -2,12 +2,12 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 27](Day27.md) checks the clock, I/O and both SRAMs.
-The [timing review](../docs/timing-constraints.md) covers three corners
-and explains the reported clock mismatch.
+**Latest update** · [Day 28](Day28.md) measures service gaps, throughput
+and blocking. The [mailbox sweep](../docs/mailbox-timing.md) shows
+when a delayed receiver first causes a sender to time out.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, measure service delays and throughput under balanced and uneven traffic. Earlier entries preserve the tests and plans from each day.
+Next, test bounded retries and recovery when both FIFOs are full. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -38,3 +38,4 @@ Next, measure service delays and throughput under balanced and uneven traffic. E
 | [Day 25](Day25.md) | Linux SPI host, verified program reload, preserved diagnostics and interrupted response recovery |
 | [Day 26](Day26.md) | GPIO ownership proofs, wait deadlines, maximum-length simulations and deliberate RTL faults |
 | [Day 27](Day27.md) | Clock, I/O and SRAM timing replay, corner assumptions, warnings and six overload checks added to the plan |
+| [Day 28](Day28.md) | Protocol service gaps, SPI host bandwidth and mailbox timing across 55 balanced and uneven schedules |

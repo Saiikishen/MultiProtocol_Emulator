@@ -25,6 +25,7 @@ PIN_SUITES = {
     "concurrent_stress": ("concurrent_mailbox_pins",),
     "fault_recovery": ("fault_recovery_pins",),
     "host_driver": ("reload_pins",),
+    "host_timing": ("measure_spi_host",),
     "test": TESTS,
 }
 MISMATCH = "Expected 20 ticks, measured 19"
@@ -176,6 +177,12 @@ def digital(out):
         raise ValueError("Wait boundary results differ from Day 26")
     data = read(waits)
     results["wait_bounds"] = {k: data[k] for k in ("case_count", "max_timeout_cases", "immediate_cases")}
+    mailbox = out / "mailbox.json"
+    tool(out, "mailbox_timing", "--offline", "--output", mailbox)
+    if mailbox.read_bytes() != (ROOT / "reports/day28_mailbox_timing.json").read_bytes():
+        raise ValueError("Mailbox timing differs from Day 28")
+    timing = read(mailbox)
+    results["mailbox_timing"] = {k: timing[k] for k in ("case_count", "events", "events_sha256")}
     return results
 
 
@@ -199,9 +206,11 @@ def pin_checks(out):
         ("benchmark_wait", "run_wait_benchmark", "day20_wait_benchmark"),
         ("concurrent_stress", "check_stream", "day21_stream"),
         ("fault_recovery", "check_recovery", "day22_recovery"),
+        ("host_timing", "host_timing", "day28_host_timing"),
     ]:
         result = out / f"{module}.json"
-        tool(out, checker, "--rtl-log", out / f"{module}.log", "--output", result)
+        # A checker can share its module's name. Keep its output separate from the raw pin log.
+        tool(out, checker, "--rtl-log", out / f"{module}.log", "--output", result, label=f"verify_{module}")
         if result.read_bytes() != (ROOT / f"reports/{reference}.json").read_bytes():
             raise ValueError(f"{module} differs from {reference}")
     return {"passed": [case for names in PIN_SUITES.values() for case in names],
@@ -209,7 +218,7 @@ def pin_checks(out):
             "monitor_comparisons": len(comparisons),
             "samples": sum(item["samples"] for item in comparisons.values()),
             "matched_reports": ["day19_monitor_isolation", "day20_wait_benchmark",
-                                "day21_stream", "day22_recovery"]}
+                                "day21_stream", "day22_recovery", "day28_host_timing"]}
 
 
 def demo_results(out, images):
@@ -235,6 +244,8 @@ def fingerprint():
                 "reports/day21_stream.json", "reports/day22_recovery.json", "reports/day23_manifest.json",
                 "reports/day24_capacity.json", "reports/day24_capacity_rtl.json",
                 "reports/day26_wait_bounds.json", "reports/day27_constraints.json",
+                "reports/day28_mailbox_timing.json", "reports/day28_host_timing.json",
+                "reports/day28_protocol_timing.json",
                 "src/config.json", "src/mpe.sdc", "tools/constraint_paths.tcl")
     files = {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()).hexdigest()
              for pattern in patterns for p in ROOT.glob(pattern)}

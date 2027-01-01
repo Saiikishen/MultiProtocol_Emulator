@@ -5,6 +5,9 @@ in one active-low chip-select window. Each byte travels most significant
 bit first. The host sends commands through the separate [mode-0 loader](spi-link.md).
 It can fetch the START response while the GPIO transaction is already running.
 
+See the [byte timing comparison](protocol-timing.md) for 200 and 250 kHz
+bursts in all four modes, with and without a running peer.
+
 ## Run a transfer
 
 From the repository root, use Python 3.11 or later.

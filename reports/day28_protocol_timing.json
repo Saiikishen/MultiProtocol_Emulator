@@ -1,0 +1,360 @@
+{
+  "scope": "Cycle model, immediate start through HALT. No host transfer time or pad delays.",
+  "clock_hz": 20000000,
+  "tx_hex": "00ff81a5369df278",
+  "rx_hex": "ff00c72d4a8619b3",
+  "peer_check": "UART opposite direction, SPI and I2C with 254-byte bit counter. All matched solo.",
+  "uart_8e1_115200": {
+    "bit_ticks": 174,
+    "tx": {
+      "completed_ticks": [
+        2089,
+        4003,
+        5917,
+        7831,
+        9745,
+        11659,
+        13573,
+        15487
+      ],
+      "start_to_halt_ticks": 15488,
+      "gap_min_ticks": 1914,
+      "gap_max_ticks": 1914,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 10330.579
+    },
+    "rx_by_ppm": {
+      "-20000": {
+        "completed_ticks": [
+          2054,
+          4003,
+          5952,
+          7901,
+          9849,
+          11798,
+          13747,
+          15695
+        ],
+        "start_to_halt_ticks": 15700,
+        "gap_min_ticks": 1948,
+        "gap_max_ticks": 1949,
+        "gap_spread_ticks": 1,
+        "payload_bytes_per_second": 10191.083,
+        "start_to_count_ticks": [
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843
+        ]
+      },
+      "0": {
+        "completed_ticks": [
+          2054,
+          3964,
+          5874,
+          7784,
+          9693,
+          11603,
+          13513,
+          15423
+        ],
+        "start_to_halt_ticks": 15428,
+        "gap_min_ticks": 1909,
+        "gap_max_ticks": 1910,
+        "gap_spread_ticks": 1,
+        "payload_bytes_per_second": 10370.754,
+        "start_to_count_ticks": [
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843
+        ]
+      },
+      "20000": {
+        "completed_ticks": [
+          2054,
+          3927,
+          5799,
+          7671,
+          9544,
+          11416,
+          13288,
+          15160
+        ],
+        "start_to_halt_ticks": 15165,
+        "gap_min_ticks": 1872,
+        "gap_max_ticks": 1873,
+        "gap_spread_ticks": 1,
+        "payload_bytes_per_second": 10550.61,
+        "start_to_count_ticks": [
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843,
+          1843
+        ]
+      }
+    }
+  },
+  "spi": [
+    {
+      "mode": 0,
+      "completed_ticks": [
+        866,
+        1666,
+        2466,
+        3266,
+        4066,
+        4866,
+        5666,
+        6466
+      ],
+      "start_to_halt_ticks": 6610,
+      "gap_min_ticks": 800,
+      "gap_max_ticks": 800,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 24205.749,
+      "sck_hz": 200000,
+      "edge_spacing_ticks": 50,
+      "cs_low_ticks": 6470
+    },
+    {
+      "mode": 1,
+      "completed_ticks": [
+        914,
+        1714,
+        2514,
+        3314,
+        4114,
+        4914,
+        5714,
+        6514
+      ],
+      "start_to_halt_ticks": 6608,
+      "gap_min_ticks": 800,
+      "gap_max_ticks": 800,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 24213.075,
+      "sck_hz": 200000,
+      "edge_spacing_ticks": 50,
+      "cs_low_ticks": 6470
+    },
+    {
+      "mode": 2,
+      "completed_ticks": [
+        866,
+        1666,
+        2466,
+        3266,
+        4066,
+        4866,
+        5666,
+        6466
+      ],
+      "start_to_halt_ticks": 6610,
+      "gap_min_ticks": 800,
+      "gap_max_ticks": 800,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 24205.749,
+      "sck_hz": 200000,
+      "edge_spacing_ticks": 50,
+      "cs_low_ticks": 6470
+    },
+    {
+      "mode": 3,
+      "completed_ticks": [
+        914,
+        1714,
+        2514,
+        3314,
+        4114,
+        4914,
+        5714,
+        6514
+      ],
+      "start_to_halt_ticks": 6608,
+      "gap_min_ticks": 800,
+      "gap_max_ticks": 800,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 24213.075,
+      "sck_hz": 200000,
+      "edge_spacing_ticks": 50,
+      "cs_low_ticks": 6470
+    },
+    {
+      "mode": 0,
+      "completed_ticks": [
+        716,
+        1356,
+        1996,
+        2636,
+        3276,
+        3916,
+        4556,
+        5196
+      ],
+      "start_to_halt_ticks": 5320,
+      "gap_min_ticks": 640,
+      "gap_max_ticks": 640,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 30075.188,
+      "sck_hz": 250000,
+      "edge_spacing_ticks": 40,
+      "cs_low_ticks": 5200
+    },
+    {
+      "mode": 1,
+      "completed_ticks": [
+        754,
+        1394,
+        2034,
+        2674,
+        3314,
+        3954,
+        4594,
+        5234
+      ],
+      "start_to_halt_ticks": 5318,
+      "gap_min_ticks": 640,
+      "gap_max_ticks": 640,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 30086.499,
+      "sck_hz": 250000,
+      "edge_spacing_ticks": 40,
+      "cs_low_ticks": 5200
+    },
+    {
+      "mode": 2,
+      "completed_ticks": [
+        716,
+        1356,
+        1996,
+        2636,
+        3276,
+        3916,
+        4556,
+        5196
+      ],
+      "start_to_halt_ticks": 5320,
+      "gap_min_ticks": 640,
+      "gap_max_ticks": 640,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 30075.188,
+      "sck_hz": 250000,
+      "edge_spacing_ticks": 40,
+      "cs_low_ticks": 5200
+    },
+    {
+      "mode": 3,
+      "completed_ticks": [
+        754,
+        1394,
+        2034,
+        2674,
+        3314,
+        3954,
+        4594,
+        5234
+      ],
+      "start_to_halt_ticks": 5318,
+      "gap_min_ticks": 640,
+      "gap_max_ticks": 640,
+      "gap_spread_ticks": 0,
+      "payload_bytes_per_second": 30086.499,
+      "sck_hz": 250000,
+      "edge_spacing_ticks": 40,
+      "cs_low_ticks": 5200
+    }
+  ],
+  "i2c_100khz": {
+    "baseline": {
+      "completed_ticks": [
+        3871,
+        5671,
+        9565,
+        11365
+      ],
+      "start_to_halt_ticks": 11665,
+      "gap_min_ticks": 1800,
+      "gap_max_ticks": 3894,
+      "gap_spread_ticks": 2094,
+      "payload_bytes_per_second": 6858.123,
+      "scl_releases": 56,
+      "cumulative_stretch_ticks": 0,
+      "low_min_ticks": 100,
+      "low_max_ticks": 100,
+      "start_ticks": [
+        149,
+        5849
+      ],
+      "stop_tick": 11549
+    },
+    "alternating": {
+      "completed_ticks": [
+        6166,
+        8986,
+        15430,
+        18250
+      ],
+      "start_to_halt_ticks": 18805,
+      "gap_min_ticks": 2820,
+      "gap_max_ticks": 6444,
+      "gap_spread_ticks": 3624,
+      "payload_bytes_per_second": 4254.188,
+      "scl_releases": 56,
+      "cumulative_stretch_ticks": 7140,
+      "low_min_ticks": 100,
+      "low_max_ticks": 355,
+      "start_ticks": [
+        149,
+        9419
+      ],
+      "stop_tick": 18689
+    },
+    "deadline": {
+      "completed_ticks": [
+        8461,
+        12556,
+        21295,
+        25390
+      ],
+      "start_to_halt_ticks": 25945,
+      "gap_min_ticks": 4095,
+      "gap_max_ticks": 8739,
+      "gap_spread_ticks": 4644,
+      "payload_bytes_per_second": 3083.446,
+      "scl_releases": 56,
+      "cumulative_stretch_ticks": 14280,
+      "low_min_ticks": 355,
+      "low_max_ticks": 355,
+      "start_ticks": [
+        149,
+        12989
+      ],
+      "stop_tick": 25829
+    },
+    "late_stop": {
+      "stop_scl_release_tick": 25474,
+      "timeout_tick": 25732,
+      "halt_tick": 25850,
+      "result": 3,
+      "completed_ticks": [
+        8461,
+        12556,
+        21295,
+        25390
+      ]
+    }
+  }
+}

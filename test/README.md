@@ -1,6 +1,6 @@
 # Tiny Tapeout wrapper verification
 
-For all nine RTL pin tests, protocol examples, model comparisons and bounded proofs,
+For all ten RTL pin tests, protocol examples, model comparisons and bounded proofs,
 follow the [digital regression guide](../docs/regression.md). The commands below
 also let you run individual examples and compare RTL with routed gates.
 
@@ -10,6 +10,9 @@ goes through the public pins, including program loading and readback.
 The [Linux driver test](host_driver.py) runs in RTL and exercises an interrupted
 fetch and a warm reload. See the [host guide](../docs/host-driver.md) to run
 it separately or try the example with a Linux host.
+The separate [SPI timing test](host_timing.py) measures 48 back-to-back
+calls across four workloads. See [host timing](../docs/host-timing.md)
+for the rerun command and the limits of the simulated GPIO timings.
 
 The mailbox test resets the chip and checks INFO against the literal memory geometry.
 It loads different images into the two private SRAM banks and starts them with
