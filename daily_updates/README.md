@@ -2,12 +2,12 @@
 
 The [project checklist](../docs/project-status.md) tracks completed and remaining work. Each entry below describes the design and test results at that stage.
 
-**Latest update** · [Day 26](Day26.md) checks GPIO ownership and wait deadlines.
-The [formal checks](../docs/formal-checks.md) cover a rejected pin conflict
-and a successful receive on the final sample.
+**Latest update** · [Day 27](Day27.md) checks the clock, I/O and both SRAMs.
+The [timing review](../docs/timing-constraints.md) covers three corners
+and explains the reported clock mismatch.
 
 **Current scope** · UART, SPI controller and I2C controller firmware remain in the submission plan.
-Next, review clock, I/O and SRAM timing constraints and document the corner assumptions. Earlier entries preserve the tests and plans from each day.
+Next, measure service delays and throughput under balanced and uneven traffic. Earlier entries preserve the tests and plans from each day.
 
 | Day | Work |
 | --- | --- |
@@ -37,3 +37,4 @@ Next, review clock, I/O and SRAM timing constraints and document the corner assu
 | [Day 24](Day24.md) | Firmware sizes, full data banks, oversized requests and readback with functional SRAM |
 | [Day 25](Day25.md) | Linux SPI host, verified program reload, preserved diagnostics and interrupted response recovery |
 | [Day 26](Day26.md) | GPIO ownership proofs, wait deadlines, maximum-length simulations and deliberate RTL faults |
+| [Day 27](Day27.md) | Clock, I/O and SRAM timing replay, corner assumptions, warnings and six overload checks added to the plan |

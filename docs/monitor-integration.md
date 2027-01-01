@@ -186,6 +186,11 @@ connection, clock designation and final layout digest is checked.
 
 ### Extracted results
 
+The [Day 27 replay](timing-constraints.md) checks the current SDC against
+this layout, including both SRAM interfaces, asynchronous controls and
+active I/O. The [warning review](timing-warnings.md) explains the clock
+heading and the unannotated drivers.
+
 These values use the post-fill netlist, propagated clock, nominal RC
 parasitics and unchanged 50 ns budget. All values are worst slack in ns.
 

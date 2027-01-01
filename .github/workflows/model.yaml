@@ -12,6 +12,10 @@ jobs:
           python-version: '3.11'
       - name: Check the model, host commands, memory budgets and physical verification tools
         run: python -m unittest discover -s tests -v
+      - name: Check the source timing budget and SRAM corner mapping
+        run: |
+          python tools/check_timing.py --output reports/local/day27/constraints.json
+          cmp reports/day27_constraints.json reports/local/day27/constraints.json
       - name: Check maximum transfers and rejected lengths against the memory budget
         run: |
           python tools/check_capacity.py
@@ -31,3 +35,4 @@ jobs:
             reports/local/host_demo.json
             reports/local/memory_plan.json
             reports/local/day24/capacity.json
+            reports/local/day27/constraints.json

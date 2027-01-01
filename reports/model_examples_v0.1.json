@@ -34,6 +34,8 @@
     "tests/test_collect_day9.py": "903ac0ab97c22cc57778796b228b4da82c71d55ec7fbee80a2a1317261601dc6",
     "tests/test_collect_routed.py": "5bd45dc08a3dcc863f85bc8e40ae24825ecc216c9146305c4e2aae5edba17343",
     "tests/test_compare_electrical.py": "384afa0f3fc7003382cfc3099d0b78c4fbc88c9068687c38e5d5d6c9ba2c8e0a",
+    "tests/test_constraint_contract.py": "48bd71ced30da39fe12f49fcd74867750fe570ae4c5224e91917e8230bc39223",
+    "tests/test_constraint_paths.py": "3cd9c08a43c0dcec690b75ebeafc017f4cccc3099c8ebe3fdf532183285f78d9",
     "tests/test_core_tooling.py": "9efd819d16ce2fcccd188ffee7b97bfbb6529cf19f037edaf434a1a54b4e197c",
     "tests/test_density_preview.py": "cd6e6802e9967918ecf73fbf708edfc78190cbe419a0e9897a84427d22440595",
     "tests/test_examples.py": "c3106f948f42b43f8b006b6f7400ecaa47aa38813bf1831274781094cbd9acac",

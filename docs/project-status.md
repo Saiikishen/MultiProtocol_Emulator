@@ -1,6 +1,10 @@
 # MultiProtocol Emulator progress and remaining work
 
-Updated 31 December 2026
+Updated 1 January 2027
+
+**[Day 27](../daily_updates/Day27.md) checks the 20 MHz timing constraints.**
+The [routed replay](timing-constraints.md) covered both SRAMs and all active I/O at three corners.
+Six new checks track latency, starvation and recovery under overload.
 
 **[Day 26](../daily_updates/Day26.md) checks GPIO ownership and wait deadlines.**
 The [proofs](formal-checks.md) cover competing pin requests and the 16-bit wait counter.
@@ -105,6 +109,7 @@ The day labels identify contributions, not consecutive calendar days. The older 
 | Day 24, 30 December | Verified maximum firmware and buffer use on both cores and checked rejection of oversized requests. | [Memory limits](memory-plan.md#day-24-transfer-limits), [direct RTL](../reports/day24_capacity_rtl.json) and [full regression](../reports/day24_regression.json) |
 | Day 25, 31 December | Loaded firmware through SPI, recovered a short response and reloaded both cores under simulation. | [Host guide](host-driver.md), [editable example](../firmware/host/bit_count.json) and [results](../reports/day25_regression.json) |
 | Day 26, 31 December | Checked pin ownership and wait bounds. Detected two deliberate RTL errors. | [Proofs](formal-checks.md), [wait cases](../reports/day26_wait_bounds.json) and [regression](../reports/day26_regression.json) |
+| Day 27, 1 January | Replayed the live clock, I/O and memory constraints on the Day 18 layout. Reviewed the clock report and unannotated drivers. | [Constraints](timing-constraints.md), [warnings](timing-warnings.md) and [slack](../reports/day27_routed_timing.json) |
 
 The completed adder build passed **10 Tiny Tapeout precheck cases and one gate-level test**. Its source is `6327d96528f02c483ecdad33ee30d942260b8e52`. The measured boundary is 1724.16 by 710.64 micrometers. Logic/buffer cells occupy 821.923 square micrometers; there are no SRAM macros in that build. Clock-tree warnings are expected for this combinational example, so its results cannot establish an emulator clock frequency. [Physical run](https://github.com/Saiikishen/MultiProtocol_Emulator/actions/runs/44458164500), [saved results](../reports/baseline_results_8x4.json)
 
@@ -156,7 +161,7 @@ Board timing and final routed checks remain open.
 
 ## Remaining checklist
 
-**28 of 36 baseline items complete, 8 open.** Gates 1 and 4 are complete. Gate 2 still needs board timing measurements. The optional final experiment is separate from this count.
+**29 of 42 items complete, 13 open.** The original six gates account for 29 of 36. All six new performance and overload checks are open. The optional SPI target remains outside the count.
 
 ### Gate 1 Integrate memory and the programmable core
 
@@ -181,7 +186,7 @@ Board timing and final routed checks remain open.
 
 - [x] Use the emulator top and the same source list in simulation and fabrication. Verify both cores through the external pins.
 - [x] Connect both SRAMs to the intended supplies. [Geometry, rail connectivity and LVS](../reports/day9_eco.json) cover both VDD! and VDDARRAY! on VPWR and VSS! on VGND. Repeat these checks when the floorplan changes.
-- [ ] Define clock, I/O and memory timing constraints; document corner mapping and explain every relevant warning.
+- [x] Define [clock, I/O and SRAM constraints](timing-constraints.md), map the three corners and review the [timing warnings](timing-warnings.md). Repeat the checks on the release layout.
 - [ ] Run matched one-core, two-core and diagnostics-inclusive builds; compare retained logic, memory, routing and timing under identical constraints.
 - [x] Demonstrate 8×4 placement and routing with documented layout, LVS, antenna and timing checks. The [Day 9 build](../reports/day9_ci.json) passed all ten official precheck cases. Repeat on the final revision under Gate 6.
 - [x] Repeat the pin test on the [routed local candidate](../reports/day9_eco_gates.json) with both SRAMs. Repeat on the exact release netlist after the workflow build.
@@ -212,9 +217,20 @@ Board timing and final routed checks remain open.
 - [ ] Retain licenses and vendor provenance; package final GDS/precheck evidence, netlists, constraints, tool versions and checksums for the submitted revision.
 - [ ] Reproduce the release from a clean checkout, tag the verified candidate, check the submission form and prepare the repository link and evidence.
 
+### Performance and overload verification
+
+Use the same clock, firmware revisions and traffic definitions for comparisons. Prioritize measurements, firmware policy, stress tests, recovery and documentation. The formal progress check follows once the service bounds are defined.
+
+- [ ] Measure worst-case end-to-end latency and throughput. For UART, SPI and I2C, identify deadlines, minimum event spacing, maximum service gaps, cumulative blocking and jitter. Measure sustainable host and mailbox rates in isolation, together and at unequal rates.
+- [ ] Define how firmware and the host prevent starvation. Bound retries, backoff and service intervals. Show how both senders recover when both FIFOs are full. Distinguish timeout from successful delivery.
+- [ ] Run sustained overload tests. Combine bursts, unequal producer rates, simultaneous saturation of both FIFOs, delayed host polls and repeated timeouts. Record seeds and randomize service delays with the timing monitor enabled.
+- [ ] Check data integrity and recovery with independent scoreboards. Account for every accepted, delivered, queued, rejected or discarded word. Check order, duplicates, overflow, peer jitter and recovery time after the load drops.
+- [ ] Prove forward progress under stated service bounds. Check the deadline for delivery or explicit failure and show what can stall when a peer or the host stops servicing requests.
+- [ ] Publish overload behavior and rerun instructions for each resource. Include rejection, drops, timeouts, retained fault evidence, recovery and measured limits. Separate simulation results from board measurements.
+
 ## Completion sequence and principal risks
 
-Next, review clock, I/O and SRAM constraints, corner mapping and warnings. Repeat [extracted timing](monitor-integration.md#extracted-results) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared four markers experimentally. Check the filled shuttle when available. Replan repairs if placement changes.
+Next, measure latency and sustainable throughput under isolated, balanced and uneven traffic. Repeat [extracted timing](timing-constraints.md) and the official workflow on the submission revision. Keep assembly fill out of the project GDS. The [density preview](density.md) cleared four markers experimentally. Check the filled shuttle when available. Replan repairs if placement changes.
 
 On one release revision, check firmware capacity, input margins, routing, power integrity, isolation, recovery and first-failure capture.
 

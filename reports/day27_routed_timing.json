@@ -1,0 +1,498 @@
+{
+  "scope": "Day 18 post-fill netlist and nominal RC, live src/mpe.sdc, propagated clk.",
+  "reference_sha256": "b24acb05855eb9a625ef7f228a249242aa08bbc4e5489e1e045a210ebee9942f",
+  "opensta": "3.1.0",
+  "contract": {
+    "clock_hz": 20000000,
+    "clock_port": "clk",
+    "period_ns": 50,
+    "sdc_file": "src/mpe.sdc",
+    "input_delay_ns": {
+      "min": 0,
+      "max": 10.0
+    },
+    "output_delay_ns": {
+      "min": 0,
+      "max": 10.0
+    },
+    "nonclock_input_bits": 18,
+    "output_bits": 24,
+    "clock_uncertainty_ns": 0.25,
+    "clock_transition_ns": 0.15,
+    "output_load_pf": 0.006,
+    "driving_cell": "sg13cmos5l_buf_4",
+    "driving_pin": "X",
+    "max_fanout": 10,
+    "timing_derate": {
+      "early": 0.95,
+      "late": 1.05
+    },
+    "timing_exceptions": [],
+    "hold_repair_margin_ns": {
+      "placement": 0.1,
+      "global_routing": 0.05
+    },
+    "sram_instances": [
+      "system_i.engines.memory.bank0.sram",
+      "system_i.engines.memory.bank1.sram"
+    ],
+    "sram_liberty": {
+      "nom_typ_1p20V_25C": [
+        "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_typ_1p20V_25C.lib"
+      ],
+      "nom_fast_1p32V_m40C": [
+        "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_fast_1p32V_m55C.lib"
+      ],
+      "nom_slow_1p08V_125C": [
+        "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib"
+      ]
+    },
+    "fast_sram_proxy": {
+      "standard_cell_c": -40,
+      "sram_c": -55
+    }
+  },
+  "corners": {
+    "nom_typ_1p20V_25C": {
+      "clock": "clk propagated",
+      "unannotated_unused": 30,
+      "top_slack_ns": {
+        "max": 27.09506798,
+        "min": 0.27814218
+      },
+      "worst_pulse_width": {
+        "pin": "system_i.engines.memory.bank0.sram/A_CLK",
+        "phase": "high",
+        "required_ns": 0.21,
+        "actual_ns": 24.973253,
+        "slack_ns": 24.763254
+      },
+      "paths": {
+        "sampled": {
+          "pins": 11,
+          "max": {
+            "from": "uio_in[5]",
+            "to": "_38454_/D",
+            "slack_ns": 37.986549
+          },
+          "min": {
+            "from": "ui_in[1]",
+            "to": "_38437_/D",
+            "slack_ns": 0.538404
+          }
+        },
+        "release": {
+          "pins": 2,
+          "max": {
+            "from": "ena",
+            "to": "_38490_/RESET_B",
+            "slack_ns": 38.817181
+          },
+          "min": {
+            "from": "rst_n",
+            "to": "_38489_/RESET_B",
+            "slack_ns": 0.33766
+          }
+        },
+        "gate_ena": {
+          "pins": 18,
+          "max": {
+            "from": "ena",
+            "to": "uio_oe[3]",
+            "slack_ns": 27.095068
+          },
+          "min": {
+            "from": "ena",
+            "to": "uio_oe[0]",
+            "slack_ns": 1.542104
+          }
+        },
+        "gate_rst_n": {
+          "pins": 18,
+          "max": {
+            "from": "rst_n",
+            "to": "uio_oe[3]",
+            "slack_ns": 27.101788
+          },
+          "min": {
+            "from": "rst_n",
+            "to": "uio_oe[0]",
+            "slack_ns": 1.535517
+          }
+        },
+        "cs_to_miso": {
+          "pins": 1,
+          "max": {
+            "from": "ui_in[0]",
+            "to": "uo_out[0]",
+            "slack_ns": 27.720774
+          },
+          "min": {
+            "from": "ui_in[0]",
+            "to": "uo_out[0]",
+            "slack_ns": 1.335911
+          }
+        },
+        "clocked_outputs": {
+          "pins": 18,
+          "max": {
+            "from": "_38490_/Q",
+            "to": "uio_oe[3]",
+            "slack_ns": 33.778286
+          },
+          "min": {
+            "from": "_38652_/Q",
+            "to": "uo_out[0]",
+            "slack_ns": 1.153862
+          }
+        },
+        "capture0": {
+          "pins": 60,
+          "max": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[18]",
+            "to": "system_i.engines.memory.bank0.sram/A_WEN",
+            "slack_ns": 39.435215
+          },
+          "min": {
+            "from": "_39348_/Q",
+            "to": "system_i.engines.memory.bank0.sram/A_ADDR[5]",
+            "slack_ns": 0.644866
+          }
+        },
+        "read0": {
+          "pins": 32,
+          "max": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[21]",
+            "to": "_38304_/D",
+            "slack_ns": 37.915905
+          },
+          "min": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[22]",
+            "to": "_39441_/D",
+            "slack_ns": 3.498004
+          }
+        },
+        "capture1": {
+          "pins": 60,
+          "max": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[16]",
+            "to": "system_i.engines.memory.bank1.sram/A_WEN",
+            "slack_ns": 40.256653
+          },
+          "min": {
+            "from": "_39734_/Q",
+            "to": "system_i.engines.memory.bank1.sram/A_DIN[24]",
+            "slack_ns": 0.635891
+          }
+        },
+        "read1": {
+          "pins": 32,
+          "max": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[20]",
+            "to": "_38277_/D",
+            "slack_ns": 38.236279
+          },
+          "min": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[20]",
+            "to": "_39238_/D",
+            "slack_ns": 3.738995
+          }
+        }
+      }
+    },
+    "nom_fast_1p32V_m40C": {
+      "clock": "clk propagated",
+      "unannotated_unused": 30,
+      "top_slack_ns": {
+        "max": 27.96114731,
+        "min": 0.08128842
+      },
+      "worst_pulse_width": {
+        "pin": "_39023_/CLK",
+        "phase": "high",
+        "required_ns": 0.109077,
+        "actual_ns": 24.964445,
+        "slack_ns": 24.855368
+      },
+      "paths": {
+        "sampled": {
+          "pins": 11,
+          "max": {
+            "from": "uio_in[5]",
+            "to": "_38454_/D",
+            "slack_ns": 38.600826
+          },
+          "min": {
+            "from": "ui_in[1]",
+            "to": "_38437_/D",
+            "slack_ns": 0.265588
+          }
+        },
+        "release": {
+          "pins": 2,
+          "max": {
+            "from": "ena",
+            "to": "_38490_/RESET_B",
+            "slack_ns": 39.132141
+          },
+          "min": {
+            "from": "rst_n",
+            "to": "_38489_/RESET_B",
+            "slack_ns": 0.122625
+          }
+        },
+        "gate_ena": {
+          "pins": 18,
+          "max": {
+            "from": "ena",
+            "to": "uio_oe[3]",
+            "slack_ns": 27.961147
+          },
+          "min": {
+            "from": "ena",
+            "to": "uio_oe[0]",
+            "slack_ns": 0.950126
+          }
+        },
+        "gate_rst_n": {
+          "pins": 18,
+          "max": {
+            "from": "rst_n",
+            "to": "uio_oe[3]",
+            "slack_ns": 27.965307
+          },
+          "min": {
+            "from": "rst_n",
+            "to": "uio_oe[0]",
+            "slack_ns": 0.94582
+          }
+        },
+        "cs_to_miso": {
+          "pins": 1,
+          "max": {
+            "from": "ui_in[0]",
+            "to": "uo_out[0]",
+            "slack_ns": 28.402578
+          },
+          "min": {
+            "from": "ui_in[0]",
+            "to": "uo_out[0]",
+            "slack_ns": 0.831311
+          }
+        },
+        "clocked_outputs": {
+          "pins": 18,
+          "max": {
+            "from": "_38490_/Q",
+            "to": "uio_oe[3]",
+            "slack_ns": 35.915016
+          },
+          "min": {
+            "from": "_38652_/Q",
+            "to": "uo_out[0]",
+            "slack_ns": 0.705525
+          }
+        },
+        "capture0": {
+          "pins": 60,
+          "max": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[18]",
+            "to": "system_i.engines.memory.bank0.sram/A_WEN",
+            "slack_ns": 43.163731
+          },
+          "min": {
+            "from": "_39348_/Q",
+            "to": "system_i.engines.memory.bank0.sram/A_ADDR[5]",
+            "slack_ns": 0.355395
+          }
+        },
+        "read0": {
+          "pins": 32,
+          "max": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[21]",
+            "to": "_38304_/D",
+            "slack_ns": 42.161221
+          },
+          "min": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[22]",
+            "to": "_39441_/D",
+            "slack_ns": 2.051312
+          }
+        },
+        "capture1": {
+          "pins": 60,
+          "max": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[16]",
+            "to": "system_i.engines.memory.bank1.sram/A_WEN",
+            "slack_ns": 43.712372
+          },
+          "min": {
+            "from": "_39734_/Q",
+            "to": "system_i.engines.memory.bank1.sram/A_DIN[24]",
+            "slack_ns": 0.373672
+          }
+        },
+        "read1": {
+          "pins": 32,
+          "max": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[20]",
+            "to": "_38277_/D",
+            "slack_ns": 42.385151
+          },
+          "min": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[10]",
+            "to": "_39181_/D",
+            "slack_ns": 2.205387
+          }
+        }
+      }
+    },
+    "nom_slow_1p08V_125C": {
+      "clock": "clk propagated",
+      "unannotated_unused": 30,
+      "top_slack_ns": {
+        "max": 25.53085899,
+        "min": 0.59411013
+      },
+      "worst_pulse_width": {
+        "pin": "system_i.engines.memory.bank0.sram/A_CLK",
+        "phase": "high",
+        "required_ns": 0.4,
+        "actual_ns": 24.961975,
+        "slack_ns": 24.561974
+      },
+      "paths": {
+        "sampled": {
+          "pins": 11,
+          "max": {
+            "from": "uio_in[5]",
+            "to": "_38454_/D",
+            "slack_ns": 36.838223
+          },
+          "min": {
+            "from": "ui_in[1]",
+            "to": "_38437_/D",
+            "slack_ns": 1.093028
+          }
+        },
+        "release": {
+          "pins": 2,
+          "max": {
+            "from": "ena",
+            "to": "_38490_/RESET_B",
+            "slack_ns": 38.18988
+          },
+          "min": {
+            "from": "rst_n",
+            "to": "_38489_/RESET_B",
+            "slack_ns": 0.780264
+          }
+        },
+        "gate_ena": {
+          "pins": 18,
+          "max": {
+            "from": "ena",
+            "to": "uio_oe[3]",
+            "slack_ns": 25.530859
+          },
+          "min": {
+            "from": "ena",
+            "to": "uio_oe[0]",
+            "slack_ns": 2.623562
+          }
+        },
+        "gate_rst_n": {
+          "pins": 18,
+          "max": {
+            "from": "rst_n",
+            "to": "uio_oe[3]",
+            "slack_ns": 25.542004
+          },
+          "min": {
+            "from": "rst_n",
+            "to": "uio_oe[0]",
+            "slack_ns": 2.613486
+          }
+        },
+        "cs_to_miso": {
+          "pins": 1,
+          "max": {
+            "from": "ui_in[0]",
+            "to": "uo_out[0]",
+            "slack_ns": 26.497126
+          },
+          "min": {
+            "from": "ui_in[0]",
+            "to": "uo_out[0]",
+            "slack_ns": 2.273519
+          }
+        },
+        "clocked_outputs": {
+          "pins": 18,
+          "max": {
+            "from": "_38490_/Q",
+            "to": "uio_oe[3]",
+            "slack_ns": 30.240374
+          },
+          "min": {
+            "from": "_38652_/Q",
+            "to": "uo_out[0]",
+            "slack_ns": 1.924078
+          }
+        },
+        "capture0": {
+          "pins": 60,
+          "max": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[18]",
+            "to": "system_i.engines.memory.bank0.sram/A_WEN",
+            "slack_ns": 32.879704
+          },
+          "min": {
+            "from": "_39348_/Q",
+            "to": "system_i.engines.memory.bank0.sram/A_ADDR[5]",
+            "slack_ns": 1.136307
+          }
+        },
+        "read0": {
+          "pins": 32,
+          "max": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[21]",
+            "to": "_38301_/D",
+            "slack_ns": 30.536068
+          },
+          "min": {
+            "from": "system_i.engines.memory.bank0.sram/A_DOUT[22]",
+            "to": "_39441_/D",
+            "slack_ns": 6.038979
+          }
+        },
+        "capture1": {
+          "pins": 60,
+          "max": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[16]",
+            "to": "system_i.engines.memory.bank1.sram/A_WEN",
+            "slack_ns": 34.282635
+          },
+          "min": {
+            "from": "_39734_/Q",
+            "to": "system_i.engines.memory.bank1.sram/A_DIN[24]",
+            "slack_ns": 1.167659
+          }
+        },
+        "read1": {
+          "pins": 32,
+          "max": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[20]",
+            "to": "_38277_/D",
+            "slack_ns": 31.010147
+          },
+          "min": {
+            "from": "system_i.engines.memory.bank1.sram/A_DOUT[22]",
+            "to": "_39189_/D",
+            "slack_ns": 6.412871
+          }
+        }
+      }
+    }
+  }
+}

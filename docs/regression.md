@@ -3,7 +3,7 @@
 Use a fresh checkout of the revision you want to verify. The
 [runner](../tools/run_regression.py) covers the Python model and demos,
 functional SRAM models, RTL, wrapper pins, lint and bounded proofs.
-See the [Day 26 results](../reports/day26_regression.json) and
+See the [Day 27 results](../reports/day27_regression.json) and
 [firmware and seed manifest](../reports/day23_manifest.json).
 
 ## One command after setup
@@ -70,6 +70,10 @@ together. An older summary says nothing about a new run.
 7. The [wait simulations](formal-checks.md#full-length-simulation) exercise
    zero and 65,535 ticks. The runner checks all 32 case outcomes and compares
    `wait_bounds.json` with the [reference](../reports/day26_wait_bounds.json).
+8. The [source timing check](timing-constraints.md) compares
+   `constraints.json` with the [reviewed budget](../reports/day27_constraints.json).
+   It checks the clock, ports, SDC and SRAM library mapping. Run the
+   extracted timing replay separately with the archived route and PDK.
 
 | Isolated fault | Required observation | Evidence in the run directory |
 | --- | --- | --- |

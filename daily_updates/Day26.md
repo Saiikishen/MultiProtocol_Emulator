@@ -70,6 +70,6 @@ AI assisted with the harnesses and tests. We checked the results against
 the [ISA contract](../docs/isa-v0.1.md#wait-and-delay-boundaries), independent
 tick expectations, reachable examples and deliberately broken RTL.
 
-Next, review clock, I/O and SRAM timing constraints, corner mapping and warnings.
+[Day 27](Day27.md) reviews clock, I/O and SRAM timing constraints, corner mapping and warnings.
 
 [Previous day](Day25.md) · [Daily index](README.md)

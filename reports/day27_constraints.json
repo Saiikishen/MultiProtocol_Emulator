@@ -1,0 +1,50 @@
+{
+  "clock_hz": 20000000,
+  "clock_port": "clk",
+  "period_ns": 50,
+  "sdc_file": "src/mpe.sdc",
+  "input_delay_ns": {
+    "min": 0,
+    "max": 10.0
+  },
+  "output_delay_ns": {
+    "min": 0,
+    "max": 10.0
+  },
+  "nonclock_input_bits": 18,
+  "output_bits": 24,
+  "clock_uncertainty_ns": 0.25,
+  "clock_transition_ns": 0.15,
+  "output_load_pf": 0.006,
+  "driving_cell": "sg13cmos5l_buf_4",
+  "driving_pin": "X",
+  "max_fanout": 10,
+  "timing_derate": {
+    "early": 0.95,
+    "late": 1.05
+  },
+  "timing_exceptions": [],
+  "hold_repair_margin_ns": {
+    "placement": 0.1,
+    "global_routing": 0.05
+  },
+  "sram_instances": [
+    "system_i.engines.memory.bank0.sram",
+    "system_i.engines.memory.bank1.sram"
+  ],
+  "sram_liberty": {
+    "nom_typ_1p20V_25C": [
+      "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_typ_1p20V_25C.lib"
+    ],
+    "nom_fast_1p32V_m40C": [
+      "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_fast_1p32V_m55C.lib"
+    ],
+    "nom_slow_1p08V_125C": [
+      "pdk_dir::libs.ref/sg13cmos5l_sram/lib/RM_IHPSG13_1P_512x32_c2_bm_bist_slow_1p08V_125C.lib"
+    ]
+  },
+  "fast_sram_proxy": {
+    "standard_cell_c": -40,
+    "sram_c": -55
+  }
+}

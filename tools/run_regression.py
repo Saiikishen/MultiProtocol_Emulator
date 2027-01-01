@@ -234,7 +234,8 @@ def fingerprint():
                 "reports/day19_monitor_isolation.json", "reports/day20_wait_benchmark.json",
                 "reports/day21_stream.json", "reports/day22_recovery.json", "reports/day23_manifest.json",
                 "reports/day24_capacity.json", "reports/day24_capacity_rtl.json",
-                "reports/day26_wait_bounds.json")
+                "reports/day26_wait_bounds.json", "reports/day27_constraints.json",
+                "src/config.json", "src/mpe.sdc", "tools/constraint_paths.tcl")
     files = {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes()).hexdigest()
              for pattern in patterns for p in ROOT.glob(pattern)}
     return sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
@@ -248,6 +249,10 @@ def regression(out, offline):
     candidate = manifest()
     if candidate != read(REPORT):
         raise ValueError("Firmware or seeds differ from reports/day23_manifest.json")
+    budget = out / "constraints.json"
+    tool(out, "check_timing", "--output", budget)
+    if budget.read_bytes() != (ROOT / "reports/day27_constraints.json").read_bytes():
+        raise ValueError("Source timing budget differs from Day 27")
     models = fetch_models(offline=offline)
     controls = {fault: negative_control(out, fault) for fault in FAILURES}
     # Keep the make invocations serial because they share the waveform file.
@@ -266,6 +271,7 @@ def regression(out, offline):
     return {
         "scope": "Local digital regression with functional SRAM models. No GDS, SDF or board measurements.",
         "status": "pass", "source_sha256": digest,
+        "timing_contract_sha256": sha256(budget.read_bytes()).hexdigest(),
         "manifest_sha256": sha256(REPORT.read_bytes()).hexdigest(), "sram_revision": models["revision"],
         "tools": {"python": platform.python_version(), "cocotb": version("cocotb"), **versions},
         "negative_controls": controls, "python_tests": count, "rtl": digital_run, "verilator_lint": "pass",
